@@ -1,0 +1,231 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.pt{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:var(--cds-gap-xl)}
+.pt h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.pt h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.pt .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pt .lede{font-size:var(--cds-font-size-body);max-width:70ch;margin:var(--cds-gap-xs) 0 0}
+.pt .warn{border-left:3px solid var(--color-warn);padding:var(--cds-pad-sm) var(--cds-pad-md);background:var(--color-panel);font-size:var(--cds-font-size-caption)}
+.pt .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.pt .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.pt .big{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt .good{color:var(--color-ok)}.pt .bad{color:var(--color-bad)}
+.pt .scroll{overflow-x:auto}
+.pt table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-caption)}
+.pt th,.pt td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.pt th:first-child,.pt td:first-child{text-align:left}
+.pt th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.pt .sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--cds-gap-md)}
+.pt .sig h3{margin:0;font-size:var(--cds-font-size-body);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pt .pill{font-size:var(--cds-font-size-caption);padding:1px 8px;border-radius:99px;border:1px solid var(--color-border-line);white-space:nowrap}
+.pt .pill.long{color:var(--color-ok);border-color:var(--color-ok)}.pt .pill.short{color:var(--color-bad);border-color:var(--color-bad)}
+.pt .meter{height:8px;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:99px;overflow:hidden;margin:6px 0}
+.pt .meter>i{display:block;height:100%;background:var(--color-fg-muted)}
+.pt .meter>i.long{background:var(--color-ok)}.pt .meter>i.short{background:var(--color-bad)}
+.pt dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.pt dt{color:var(--color-fg-muted)}.pt dd{margin:0;text-align:right}
+.pt .why{font-size:var(--cds-font-size-caption);line-height:1.5;margin:6px 0 0}
+.pt .verdict{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);margin:6px 0 0}
+.pt .chartbox{position:relative;min-height:300px}
+.pt .chartbox svg{display:block;width:100%}
+.pt .chartbox text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.pt .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:4px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.pt .row{display:flex;gap:var(--cds-gap-md);align-items:center;flex-wrap:wrap;justify-content:space-between}
+.pt details{font-size:var(--cds-font-size-caption);line-height:1.6}
+.pt details li{margin-bottom:4px}
+</style>
+
+<div class="pt">
+  <header id="top">
+    <h1>Paper trading wallet</h1>
+    <p class="lede"><span data-draw="takeaway">—</span></p>
+    <p class="muted">Last run <span data-draw="runat" data-source="wallet" data-field="run_at" data-row="0">—</span>. Simulated $10,000 wallet. Long and short positions in crypto, metals and energy, scored on RSI, support and resistance, trend and market cycles.</p>
+  </header>
+
+  <div class="warn" id="disclaimer">Paper trading only. No real orders are placed, no account is connected and no money is at risk. This is a simple rules-based model for learning, not financial advice.</div>
+
+  <section class="kpis" id="kpis">
+    <div class="card"><div class="muted">Equity</div><div class="big dash-skeleton" data-draw="equity" data-source="wallet" data-field="equity" data-row="0"></div></div>
+    <div class="card"><div class="muted">Profit and loss since start</div><div class="big dash-skeleton" data-draw="pnl" data-source="wallet" data-field="pnl" data-row="0"></div></div>
+    <div class="card"><div class="muted">Cash available</div><div class="big dash-skeleton" data-draw="cash" data-source="wallet" data-field="cash" data-row="0"></div></div>
+    <div class="card"><div class="muted">Open positions</div><div class="big dash-skeleton" data-draw="openn" data-source="wallet" data-field="open_positions" data-row="0"></div></div>
+  </section>
+
+  <section id="positions">
+    <h2>Open positions</h2>
+    <div class="scroll card">
+      <table data-source="positions" data-row-key="id">
+        <thead><tr><th data-field="asset">Asset</th><th data-field="side">Side</th><th data-field="strength">Strength</th><th data-field="entry">Entry</th><th data-field="mark">Last price</th><th data-field="stop">Stop</th><th data-field="target">Target</th><th data-field="size_usd">Size</th><th data-field="upnl">Unrealised P&amp;L</th></tr></thead>
+        <tbody data-draw="postable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="signals">
+    <h2>Trade analysis by asset</h2>
+    <p class="muted">Strength runs from 1 to 100. The wallet opens a trade at 30 or more, sized at up to 25% of equity scaled by strength.</p>
+    <div class="sigs" data-draw="sigcards" data-source="signals"></div>
+  </section>
+
+  <section id="chart">
+    <div class="row"><h2>Price, support and resistance</h2>
+      <select class="dash-select" data-draw="assetpick" aria-label="Asset" data-source="prices"></select></div>
+    <div class="card"><div class="chartbox" data-draw="pricechart" data-source="prices signals"></div>
+    <p class="muted">Daily closes, last 120 days. Dashed green lines are support, dashed red lines resistance, nearest to the price first.</p></div>
+  </section>
+
+  <section id="closed">
+    <h2>Closed trades</h2>
+    <div class="scroll card">
+      <table data-source="closed" data-row-key="id">
+        <thead><tr><th data-field="asset">Asset</th><th data-field="side">Side</th><th data-field="entry">Entry</th><th data-field="exit">Exit</th><th data-field="pnl">P&amp;L</th><th data-field="reason">Why closed</th><th data-field="closed">Closed</th></tr></thead>
+        <tbody data-draw="closedtable"></tbody>
+      </table>
+      <p class="muted" data-draw="closedempty"></p>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How trades are scored, and what was assumed</summary>
+    <ul>
+      <li>Each asset gets six readings, each from -1 (short) to +1 (long): daily RSI(14) 20%, weekly RSI(14) 15%, trend (price against a rising or falling 50-day average) 25%, distance to nearest support against nearest resistance 20%, cycle context 15%, and 20-day momentum 5%.</li>
+      <li>Oversold RSI and price near support point long; overbought RSI and price near resistance point short. Trend and momentum follow the direction of travel, so they often argue the other way.</li>
+      <li>Strength is the weighted total scaled to 1 to 100, plus a little for how many readings agree. It is cut by 12 when reward to risk is under 1.2.</li>
+      <li>Support and resistance are clusters of swing highs and lows (4 days each side) within the data, merged when closer than 0.75 of the average true range. Stops sit half an ATR beyond the nearest level; targets at the next level.</li>
+      <li>Bitcoin cycle context uses the halving dates and the last three bear markets, which bottomed 363 to 406 days after their peaks. The October 2025 peak is taken as about $124,700, an approximation.</li>
+      <li>Prices come from Yahoo Finance's daily history pages, read on Dec 4, 2026. Bitcoin's Dec 1 to 3 candles were missing, and Dec 4 for Bitcoin and Ether is an intraday quote. Silver, copper, crude oil and Solana returned history too old to trade, so they are listed without a trade.</li>
+      <li>Shorts are modelled like an inverse position: profit when the price falls, with the same stop and target logic. No fees, funding or slippage are charged.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+{
+  const usd = (v, small) => v == null ? '—' : (Math.abs(v) >= 500 && !small ? d3.format('$,.0f')(v) : d3.format('$,.2f')(v));
+  const px = (v) => v == null ? '—' : (Math.abs(v) >= 500 ? d3.format('$,.0f')(v) : d3.format('$,.2f')(v));
+  const signed = (v) => v == null ? '—' : (v >= 0 ? '+' : '−') + d3.format('$,.2f')(Math.abs(v));
+  const unskel = (el) => el.classList.remove('dash-skeleton');
+  window.ptFmt = {usd, px, signed};
+
+  const wallet = (field, fmt, el) => {
+    const w = dash.data('wallet');
+    if (w.status === 'loading') return;
+    unskel(el);
+    el.textContent = w.status === 'ok' && w.data[0] ? fmt(+w.data[0][field]) : '—';
+    return w.status === 'ok' ? +w.data[0][field] : null;
+  };
+  dash.draw('equity', (el) => wallet('equity', (v) => d3.format('$,.2f')(v), el));
+  dash.draw('cash', (el) => wallet('cash', (v) => d3.format('$,.2f')(v), el));
+  dash.draw('openn', (el) => wallet('open_positions', (v) => String(v), el));
+  dash.draw('pnl', (el) => {
+    const v = wallet('pnl', signed, el);
+    el.classList.toggle('good', v > 0); el.classList.toggle('bad', v < 0);
+  });
+  dash.draw('runat', (el) => { const w = dash.data('wallet'); el.textContent = w.status === 'ok' ? w.data[0].run_at : '—'; });
+
+  dash.draw('takeaway', (el) => {
+    const w = dash.data('wallet'), s = dash.data('signals');
+    if (w.status !== 'ok' || s.status !== 'ok') { el.textContent = '—'; return; }
+    const r = w.data[0];
+    const live = s.data.filter((d) => d.strength != null && d.status !== 'Data too old');
+    const best = live.sort((a, b) => b.strength - a.strength)[0];
+    const n = +r.open_positions;
+    el.textContent = `The wallet holds ${n} open position${n === 1 ? '' : 's'} with ${d3.format('$,.0f')(+r.invested)} at work and ${d3.format('$,.0f')(+r.cash)} in cash. ` +
+      (best ? `The strongest setup is a ${best.side} in ${best.asset} at ${best.strength}/100; ` : '') +
+      `${live.filter((d) => d.strength < 30).length} other asset${live.filter((d) => d.strength < 30).length === 1 ? '' : 's'} showed no edge, and ${s.data.filter((d) => d.status === 'No fresh data').length} had no fresh price data.`;
+  });
+
+  dash.draw('postable', (tb) => {
+    const p = dash.data('positions');
+    tb.replaceChildren();
+    if (p.status === 'error') { const tr = tb.insertRow(); const c = tr.insertCell(); c.colSpan = 9; c.textContent = 'Positions could not be loaded.'; return; }
+    if (p.status !== 'ok') return;
+    if (!p.data.length) { const tr = tb.insertRow(); const c = tr.insertCell(); c.colSpan = 9; c.textContent = 'No open positions. The next run opens one when a signal reaches 30.'; return; }
+    for (const r of p.data) {
+      const tr = tb.insertRow(); tr.dataset.key = r.id;
+      const cells = [r.asset, r.side, r.strength, px(+r.entry), px(+r.mark), px(+r.stop), px(+r.target), d3.format('$,.0f')(+r.size_usd), signed(+r.upnl)];
+      cells.forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i === 8) c.className = +r.upnl > 0 ? 'good' : +r.upnl < 0 ? 'bad' : ''; });
+    }
+  });
+
+  dash.draw('sigcards', (box) => {
+    const s = dash.data('signals');
+    box.replaceChildren();
+    if (s.status === 'error') { box.textContent = 'Trade analysis could not be loaded.'; return; }
+    if (s.status !== 'ok') { box.textContent = '—'; return; }
+    for (const r of s.data) {
+      const k = 'asset=' + encodeURIComponent(r.asset);
+      const card = document.createElement('article'); card.className = 'card sig'; card.id = 'sig-' + r.asset.toLowerCase().replace(/[^a-z]+/g, '-');
+      const h = document.createElement('h3');
+      const nm = document.createElement('span'); nm.textContent = `${r.asset} · ${r.class}`;
+      const pill = document.createElement('span'); pill.className = 'pill ' + (r.status === 'Signal' || r.status === 'Open position' ? r.side : '');
+      pill.textContent = r.side ? `${r.side === 'long' ? 'Long' : 'Short'} ${r.strength}/100` : 'No data';
+      pill.dataset.source = 'signals'; pill.dataset.field = 'strength'; pill.dataset.where = k;
+      h.append(nm, pill); card.append(h);
+      const st = document.createElement('div'); st.className = 'muted'; st.textContent = r.status; card.append(st);
+      if (r.strength != null) {
+        const m = document.createElement('div'); m.className = 'meter';
+        const i = document.createElement('i'); i.className = r.strength >= 30 ? r.side : ''; i.style.width = r.strength + '%'; m.append(i); card.append(m);
+        const dl = document.createElement('dl');
+        const rows = [['Price', px(+r.price), 'price'], ['Daily RSI', d3.format('.0f')(+r.rsi_daily), 'rsi_daily'], ['Weekly RSI', r.rsi_weekly == null ? '—' : d3.format('.0f')(+r.rsi_weekly), 'rsi_weekly'],
+          ['50-day average', px(+r.sma50), 'sma50'], ['Support', px(r.support == null ? null : +r.support), 'support'], ['Resistance', px(r.resistance == null ? null : +r.resistance), 'resistance'],
+          ['Stop', px(+r.stop), 'stop'], ['Target', px(+r.target), 'target'], ['Reward to risk', d3.format('.1f')(+r.reward_risk), 'reward_risk']];
+        for (const [l, v, f] of rows) { const dt = document.createElement('dt'); dt.textContent = l; const dd = document.createElement('dd'); dd.textContent = v; dd.dataset.source = 'signals'; dd.dataset.field = f; dd.dataset.where = k; dl.append(dt, dd); }
+        card.append(dl);
+      }
+      const why = document.createElement('p'); why.className = 'why'; why.textContent = r.analysis; card.append(why);
+      const v = document.createElement('p'); v.className = 'verdict'; v.textContent = r.verdict; card.append(v);
+      box.append(card);
+    }
+  });
+
+  dash.draw('assetpick', (sel) => {
+    const p = dash.data('prices');
+    const names = p.status === 'ok' ? [...new Set(p.data.map((d) => d.asset))] : [];
+    const cur = window.ptAsset || names[0];
+    sel.replaceChildren(...names.map((n) => new Option(n, n)));
+    if (cur) sel.value = cur;
+    sel.onchange = () => { window.ptAsset = sel.value; dash.draw('pricechart'); };
+  });
+
+  dash.draw('pricechart', (el) => {
+    const p = dash.data('prices'), s = dash.data('signals');
+    el.replaceChildren();
+    if (p.status === 'error') { el.textContent = 'Prices could not be loaded.'; return; }
+    if (p.status !== 'ok' || s.status !== 'ok') { el.textContent = '—'; return; }
+    const names = [...new Set(p.data.map((d) => d.asset))];
+    const asset = window.ptAsset || names[0];
+    const rows = p.data.filter((d) => d.asset === asset).map((d) => ({t: new Date(d.date + 'T00:00:00Z'), c: +d.close}));
+    const sig = s.data.find((d) => d.asset === asset) || {};
+    const W = el.clientWidth || 600, H = 300, m = {t: 12, r: 12, b: 26, l: 64};
+    const x = d3.scaleUtc().domain(d3.extent(rows, (d) => d.t)).range([m.l, W - m.r]);
+    const lv = [sig.support, sig.resistance, sig.stop, sig.target].filter((v) => v != null).map(Number);
+    const y = d3.scaleLinear().domain(d3.extent([...rows.map((d) => d.c), ...lv])).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', `${asset} daily closing price over the last 120 days with support and resistance`);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 3 : 6).tickSizeOuter(0)).call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => px(v))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('x2', W - m.l - m.r).style('stroke', 'var(--cds-chart-grid)'));
+    const ref = (v, col, label) => { if (v == null) return; const yy = y(+v);
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yy).attr('y2', yy).style('stroke', col).style('stroke-dasharray', '4 4');
+      svg.append('text').attr('x', W - m.r - 4).attr('y', yy - 4).attr('text-anchor', 'end').text(`${label} ${px(+v)}`); };
+    ref(sig.support, 'var(--color-ok)', 'Support'); ref(sig.resistance, 'var(--color-bad)', 'Resistance');
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2).attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.c)));
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+    const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).style('display', 'none');
+    svg.on('pointermove', (ev) => { const [mx] = d3.pointer(ev); const i = d3.bisector((d) => d.t).center(rows, x.invert(mx)); const d = rows[i]; if (!d) return;
+      dot.style('display', null).attr('cx', x(d.t)).attr('cy', y(d.c)); tip.hidden = false;
+      tip.textContent = `${d3.utcFormat('%b %d, %Y')(d.t)}: ${px(d.c)}`;
+      const left = Math.min(Math.max(0, x(d.t) * el.clientWidth / W - 60), el.clientWidth - 160); tip.style.left = left + 'px'; tip.style.top = '0px'; })
+      .on('pointerleave', () => { tip.hidden = true; dot.style('display', 'none'); });
+  });
+
+  dash.draw('closedtable', (tb) => {
+    const c = dash.data('closed'); tb.replaceChildren();
+    if (c.status !== 'ok') return;
+    for (const r of c.data) { const tr = tb.insertRow(); tr.dataset.key = r.id;
+      [r.asset, r.side, px(+r.entry), px(+r.exit), signed(+r.pnl), r.reason, r.closed].forEach((v) => { tr.insertCell().textContent = v; }); }
+  });
+  dash.draw('closedempty', (el) => { const c = dash.data('closed'); el.textContent = c.status === 'ok' && !c.data.length ? 'No trades closed yet. Positions close when they hit their stop or target, or when the signal flips with strength 50 or more.' : ''; });
+}
+</script>
