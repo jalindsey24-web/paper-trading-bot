@@ -125,8 +125,12 @@ def live_call(method, path, body=None, query=""):
         return None, {"path": path, "error": type(e).__name__}
 
 
+# the owner paused real 15-minute bets on Dec 5 2026 (the fixed real-price backtest shows no edge). Paper bets continue.
+LIVE_PAUSED = True
+
+
 def live_enabled():
-    return (os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
+    return (not LIVE_PAUSED and os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
             and os.environ.get("KALSHI_LIVE_PRIVATE_KEY") and not os.path.exists(os.path.join(HERE, "KILL_SWITCH")))
 
 
