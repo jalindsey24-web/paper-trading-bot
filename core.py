@@ -173,6 +173,8 @@ def fmt(x, ref=None):
 RISK_PER_TRADE = 0.01   # lose 1% of equity at the stop, scaled by strength (0.5x to 1.5x)
 MAX_NOTIONAL = 0.30     # one position uses at most 30% of equity
 MIN_STRENGTH = 30
+INVALIDATE = True      # close a trade early when its re-scored setup disappears, flips, or strength drops below INVALID_BELOW
+INVALID_BELOW = 15
 
 
 def new_wallet(cash=10_000.0):
@@ -210,16 +212,26 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
         if not c: continue
         done = False
         for d, h, l, _ in bars_since(p["symbol"], p["last_checked"]):
+            if str(d) == str(p["opened_at"])[:10]: continue  # entry day's bar includes moves from before the entry
+            recheck = str(d) == p["last_checked"]  # same bar seen on an earlier run: check stops, don't trail again
             if p["side"] == "long" and l <= p["stop"]: close(w, p, min(p["stop"], h), "stop", d); done = True; break
             if p["side"] == "short" and h >= p["stop"]: close(w, p, max(p["stop"], l), "stop", d); done = True; break
             if p.get("target") and ((p["side"] == "long" and h >= p["target"]) or (p["side"] == "short" and l <= p["target"])):
                 close(w, p, p["target"], "target", d); done = True; break
-            if p.get("trail_atr"):  # trailing stop for trend trades
+            if p.get("trail_atr") and not recheck:  # trailing stop for trend trades
                 k = p["trail_atr"] * c["atr"]
                 p["stop"] = max(p["stop"], h - k) if p["side"] == "long" else min(p["stop"], l + k)
         if done: continue
         p["last_checked"] = str(c["as_of"])
         why = strategy.exit(p, c)
+        if not why and INVALIDATE:  # the owner's rule: close when the setup no longer holds
+            g = strategy.signal(c)
+            if g is None or g.get("side") is None:
+                why = "setup no longer valid (no signal now)"
+            elif g["side"] != p["side"]:
+                why = f"setup flipped to {g['side']} ({g['strength']})"
+            elif g["strength"] < INVALID_BELOW:
+                why = f"strength fell to {g['strength']} (setup invalid)"
         if why: close(w, p, c["price"], why, now)
     eq = equity(w, prices)
     held = {p["symbol"] for p in w["positions"]}

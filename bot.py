@@ -55,7 +55,8 @@ def run(live=False, reset=False, today=None):
 
     def bars_since(sym, date_str):
         rows = rows_by[sym]
-        i = bisect.bisect_right([str(r[0]) for r in rows], date_str)
+        # >= so the latest (still forming) daily bar is re-checked on every run that day: stops can fire within the day
+        i = bisect.bisect_left([str(r[0]) for r in rows], date_str)
         return rows[i:]
 
     out = []
