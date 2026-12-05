@@ -1,0 +1,24 @@
+name: Research backtests (no trading)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: paper-trade
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install yfinance cryptography
+      - run: python fifteen.py --kalshi-backtest || true
+      - run: python fifteen.py --backtest || true
+      - name: Commit results
+        run: |
+          git config user.name "paper-trade-bot"
+          git config user.email "paper-trade-bot@users.noreply.github.com"
+          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet || git commit -m "Research backtests $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git pull --rebase -q || true
+          git push
