@@ -148,4 +148,15 @@ if os.path.exists(dbp):
         dump("daytrade_trades", [{"tid": f"open-{p['id']}", "status": "open", "asset": p["asset"], "rule": p["rule"], "side": p["side"], "entry": R(p["entry"]), "exit": None, "pnl": None, "opened": p["opened_at"][:16], "verdict": p["verdict"]} for p in dl.get("open", [])]
              + [{"tid": f"done-{p['id']}", "status": p["exit_reason"], "asset": p["asset"], "rule": p["rule"], "side": p["side"], "entry": R(p["entry"]), "exit": R(p["exit"]), "pnl": R(p["pnl"]), "opened": p["opened_at"][:16], "verdict": p["verdict"]} for p in dl.get("recent", [])], dm)
 
+# real-money mirror status (plan or orders)
+lp = os.path.join(HERE, "live_trades.json")
+if os.path.exists(lp):
+    L = json.load(open(lp))
+    dump("live", [{"lid": "status", "run_at": L.get("run_at"), "enabled": bool(L.get("enabled")), "connected": "equity" in L,
+                   "perps_balance": R(L.get("equity")), "event_cash": R(L.get("event_cash")), "cap_usd": L.get("cap_usd"),
+                   "target_usd": L.get("target_notional_usd"), "orders_planned": len(L.get("plan", [])), "orders_sent": len(L.get("sent", [])),
+                   "notes": " ".join(L.get("notes", [])), "errors": len(L.get("errors", []))}]
+         + [{"lid": f"o{i}", "asset": o.get("asset"), "ticker": o.get("ticker"), "side": o.get("side"), "count": o.get("count"),
+             "price": o.get("price"), "usd": o.get("notional_usd"), "reduce_only": o.get("reduce_only")} for i, o in enumerate(L.get("plan", []))])
+
 print("wrote", sorted(os.listdir(OUT)))
