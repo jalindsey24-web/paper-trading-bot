@@ -26,6 +26,13 @@ jobs:
           KALSHI_DEMO_PRIVATE_KEY: ${{ secrets.KALSHI_DEMO_PRIVATE_KEY }}
           DEMO_TRADING_ENABLED: ${{ vars.DEMO_TRADING_ENABLED }}
         run: python demo_trader.py
+      - name: Mirror trend wallet to the REAL Kalshi account (hard cap; plan-only unless enabled)
+        env:
+          KALSHI_LIVE_API_KEY_ID: ${{ secrets.KALSHI_LIVE_API_KEY_ID }}
+          KALSHI_LIVE_PRIVATE_KEY: ${{ secrets.KALSHI_LIVE_PRIVATE_KEY }}
+          LIVE_TRADING_ENABLED: ${{ vars.LIVE_TRADING_ENABLED }}
+          LIVE_MAX_CAPITAL: ${{ vars.LIVE_MAX_CAPITAL }}
+        run: python live_trader.py
       - name: Backtest (daily, or when run by hand)
         run: |
           if [ "$(date -u +%H)" = "00" ] || [ ! -f backtest.json ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
@@ -37,7 +44,7 @@ jobs:
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
           git add -A data wallets report.json backtest.json dashboard/*.json
-          for f in kalshi_account.json demo_trades.json demo_state.json; do [ -f "$f" ] && git add "$f"; done
+          for f in kalshi_account.json demo_trades.json demo_state.json live_trades.json live_state.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Paper trade run $(date -u +'%Y-%m-%d %H:%M UTC')"
           git pull --rebase -q || true
           git push

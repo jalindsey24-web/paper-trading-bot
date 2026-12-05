@@ -42,3 +42,20 @@ uses separate demo keys, and only plans orders until you switch it on.
    Delete it, or commit a file named `KILL_SWITCH`, to stop new orders.
 Limits: 1% demo-equity risk per position, at most 25% of equity per position and 1x total exposure, at most
 6 orders per run, close-only after a 5% daily drawdown. Real-money trading is not built.
+
+## Real-money trading (small, capped)
+
+`live_trader.py` mirrors the **trend** wallet onto a real Kalshi account. Real money can be lost; this is not financial advice.
+
+Limits enforced in code:
+- `HARD_CAP_USD` (default $100) is the most that may ever be in positions. The repo variable `LIVE_MAX_CAPITAL` can lower it but never raise it. Exposure is also never more than the account holds, so there is no leverage.
+- Each position is at most 40% of the cap, and risks about 2% of the cap at its stop. At most 4 orders per run.
+- If the account is down 10% on the day (UTC), only closing orders are allowed until the next day.
+- `KILL_SWITCH`: create a file with that name in the repo to close every position this bot manages and open nothing.
+- It only touches the markets it mirrors. Positions you open by hand elsewhere are left alone.
+
+Setup:
+1. In the unused Kalshi account, create an API key with trading permission and download the private key. Don't share it with anyone, including in chat.
+2. In GitHub, go to Settings > Secrets and variables > Actions. Add the secrets `KALSHI_LIVE_API_KEY_ID` and `KALSHI_LIVE_PRIVATE_KEY` (paste the whole PEM file).
+3. Run the workflow by hand from the Actions tab. With no `LIVE_TRADING_ENABLED` variable it only writes `live_trades.json` with the exact orders it would send. Check the matched markets and sizes there.
+4. When the plan looks right, add the repository **variable** `LIVE_TRADING_ENABLED` = `true`. Delete it, or add `KILL_SWITCH`, to stop.
