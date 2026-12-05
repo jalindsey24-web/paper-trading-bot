@@ -100,7 +100,7 @@ LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
 LIVE_MAX_BET = 1.50     # most per bet, fees included
 LIVE_DAY_LOSS = 7.50    # stop for the day (UTC) after losing this much
 LIVE_STATE = os.path.join(HERE, "wallets", "fifteen_live.json")
-LIVE_ALLOWED = {("GET", "/portfolio/balance"), ("POST", "/portfolio/orders"), ("GET", "/portfolio/fills")}
+LIVE_ALLOWED = {("GET", "/portfolio/balance"), ("POST", "/portfolio/events/orders"), ("GET", "/portfolio/fills")}
 
 
 def live_call(method, path, body=None, query=""):
@@ -160,12 +160,13 @@ def live_bet(L, look, pick, ask, log):
     n = math.floor(room / per)
     if n < 1: return f"real: skipped, ${room:.2f} room is under one contract (${per:.2f})"
     cents = min(99, math.ceil(ask * 100))
-    body = {"ticker": look["ticker"], "side": pick, "action": "buy", "count": n, "type": "limit",
-            ("yes_price" if pick == "yes" else "no_price"): cents, "time_in_force": "immediate_or_cancel",
-            "client_order_id": __import__("uuid").uuid4().hex}
-    res, err = live_call("POST", "/portfolio/orders", body)
-    o = (res or {}).get("order") or {}
-    filled = float(o.get("fill_count") or o.get("fill_count_fp") or 0)
+    # V2 order endpoint: side refers to the YES leg only. Buying NO at c cents = selling YES at (100 - c) cents.
+    body = {"ticker": look["ticker"], "side": "bid" if pick == "yes" else "ask", "count": f"{n}.00",
+            "price": f"{(cents if pick == 'yes' else 100 - cents) / 100:.2f}", "time_in_force": "immediate_or_cancel",
+            "self_trade_prevention_type": "taker_at_cross", "client_order_id": __import__("uuid").uuid4().hex}
+    res, err = live_call("POST", "/portfolio/events/orders", body)
+    o = (res or {}).get("order") or res or {}
+    filled = float(o.get("fill_count") or 0)
     rec = {"ticker": look["ticker"], "symbol": look["symbol"], "pick": pick, "limit_cents": cents, "asked": n, "filled": filled,
            "cost": round(filled * (cents / 100 + fee(cents / 100)), 2), "window_end": look["window_end"],
            "placed_at": dt.datetime.now(dt.timezone.utc).isoformat(), "order_id": o.get("order_id"), "error": err}
@@ -211,7 +212,12 @@ def run():
     settle(w, log)
     live = bool(live_enabled())
     L = json.load(open(LIVE_STATE)) if os.path.exists(LIVE_STATE) else {"open": [], "closed": [], "days": {}}
-    if live: live_settle(L, log)
+    real_cash = None
+    if live:
+        live_settle(L, log)
+        b_, e_ = live_call("GET", "/portfolio/balance")
+        if b_ and b_.get("balance") is not None: real_cash = round(float(b_["balance"]) / 100, 2)
+        elif e_: log["errors"].append(f"real balance: {e_}")
     log["real_money"] = live
     start, end = window_bounds(now)
     left = (end - now).total_seconds() / 60
@@ -290,7 +296,7 @@ def run():
     json.dump(w, open(WALLET, "w"), indent=1)
     json.dump(L, open(LIVE_STATE, "w"), indent=1)
     done_l = L["closed"]
-    log["real"] = {"on": live, "open": L["open"], "recent": done_l[-50:][::-1], "settled": len(done_l),
+    log["real"] = {"on": live, "cash": real_cash, "checked_at": log["run_at"], "open": L["open"], "recent": done_l[-50:][::-1], "settled": len(done_l),
                    "pnl": round(sum(b["pnl"] for b in done_l), 2), "in_play": round(sum(b["cost"] for b in L["open"]), 2)}
     json.dump(log, open(OUT, "w"), indent=1)
     print(f"15m: {len(log['placed'])} bets placed, equity ${eq:,.2f}, {len(log['errors'])} errors")

@@ -123,7 +123,9 @@ def main():
     subs = (bal or {}).get("subaccount_balances", []) or []
     equity = sum((f(s.get("available_balance")) or 0) + (f(s.get("position_value")) or 0) for s in subs) or f((bal or {}).get("settled_funds")) or 0
     log["equity"] = equity
-    pb, _ = call("GET", "/portfolio/balance", sign)
+    log["balance_raw"] = bal
+    pb, pb_err = call("GET", "/portfolio/balance", sign)
+    if pb_err: log["notes"].append(f"Predictions balance unreadable ({pb_err.get('status') or pb_err.get('error')}).")
     if pb and pb.get("balance") is not None: log["event_cash"] = round(float(pb["balance"]) / 100, 2)  # cents
     if err or equity < 1:
         log["notes"].append("The perpetuals (margin) balance is under $1, so nothing was planned or sent. "
@@ -145,7 +147,11 @@ def main():
     if err:
         log["errors"].append(err); log["notes"].append("Could not read positions, so nothing was sent.")
         json.dump(log, open(OUT, "w"), indent=1); print("live: no positions"); return
-    held = {p.get("market_ticker"): f(p.get("position")) or 0 for p in (pos or {}).get("positions", []) or []}
+    held = {}  # the list can hold several rows per market (e.g. a zero row), so add them up instead of overwriting
+    for p in (pos or {}).get("positions", []) or []:
+        held[p.get("market_ticker")] = round(held.get(p.get("market_ticker"), 0.0) + (f(p.get("position")) or 0), 2)
+    log["held"] = held
+    log["positions_raw"] = (pos or {}).get("positions", [])
     log["positions"] = [{k: p.get(k) for k in ("market_ticker", "position", "entry_price", "unrealized_pnl", "margin_used", "roe")}
                         for p in (pos or {}).get("positions", []) or [] if f(p.get("position"))]
     record_fills(sign, log)

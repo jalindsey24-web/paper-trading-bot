@@ -149,6 +149,19 @@ if os.path.exists(dbp):
         dump("daytrade_trades", [{"tid": f"open-{p['id']}", "status": "open", "asset": p["asset"], "rule": p["rule"], "side": p["side"], "entry": R(p["entry"]), "exit": None, "pnl": None, "opened": p["opened_at"][:16], "verdict": p["verdict"]} for p in dl.get("open", [])]
              + [{"tid": f"done-{p['id']}", "status": p["exit_reason"], "asset": p["asset"], "rule": p["rule"], "side": p["side"], "entry": R(p["entry"]), "exit": R(p["exit"]), "pnl": R(p["pnl"]), "opened": p["opened_at"][:16], "verdict": p["verdict"]} for p in dl.get("recent", [])], dm)
 
+# real 15-minute bets (the owner's one-time exception, $15 budget)
+_flp = os.path.join(HERE, "wallets", "fifteen_live.json")
+_FL = json.load(open(_flp)) if os.path.exists(_flp) else {"open": [], "closed": [], "log": []}
+FL_ = {"pnl": round(sum(b.get("pnl") or 0 for b in _FL["closed"]), 2), "settled": len(_FL["closed"]), "open": len(_FL["open"]),
+       "in_play": round(sum(b.get("cost") or 0 for b in _FL["open"]), 2), "wins": sum(1 for b in _FL["closed"] if b.get("won"))}
+_bets = [dict(b, _st="open") for b in _FL["open"]] + [dict(b, _st="won" if b.get("won") else "lost") for b in _FL["closed"]] \
+    + [dict(b, _st="error" if b.get("error") else "not filled") for b in (_FL.get("log") or []) if not b.get("filled")]
+_bets.sort(key=lambda b: b.get("placed_at") or "", reverse=True)
+dump("live_bets", [{"bid": b.get("order_id") or (b["ticker"] + (b.get("placed_at") or "")), "placed": (b.get("placed_at") or "")[:16].replace("T", " "),
+                    "market": b["ticker"], "asset": NAMES_.get(b.get("symbol"), b.get("symbol")), "pick": "UP" if b["pick"] == "yes" else "DOWN",
+                    "contracts": b.get("filled"), "price_cents": b.get("limit_cents"), "cost": b.get("cost"), "status": b["_st"], "pnl": b.get("pnl")}
+                   for b in _bets[:200]])
+
 # live Kalshi wallet: open positions and every fill
 if os.path.exists(os.path.join(HERE, "live_trades.json")):
     L0 = json.load(open(os.path.join(HERE, "live_trades.json")))
@@ -199,8 +212,14 @@ if os.path.exists(np_):
 lp = os.path.join(HERE, "live_trades.json")
 if os.path.exists(lp):
     L = json.load(open(lp))
+    _fj = json.load(open(os.path.join(HERE, "fifteen.json"))) if os.path.exists(os.path.join(HERE, "fifteen.json")) else {}
+    EC_ = ((_fj.get("real") or {}).get("cash"))
+    if EC_ is None: EC_ = L.get("event_cash")
     dump("live", [{"lid": "status", "run_at": L.get("run_at"), "enabled": bool(L.get("enabled")), "connected": "equity" in L,
-                   "perps_balance": R(L.get("equity")), "event_cash": R(L.get("event_cash")), "cap_usd": L.get("cap_usd"),
+                   "perps_balance": R(L.get("equity")), "event_cash": R(EC_),
+                   "total_balance": R((L.get("equity") or 0) + (EC_ or 0)) if "equity" in L else None,
+                   "fifteen_pnl": FL_["pnl"], "fifteen_settled": FL_["settled"], "fifteen_open": FL_["open"], "fifteen_in_play": FL_["in_play"],
+                   "fifteen_wins": FL_["wins"], "fifteen_budget": 15.0, "cap_usd": L.get("cap_usd"),
                    "target_usd": L.get("target_notional_usd"), "orders_planned": len(L.get("plan", [])), "orders_sent": len(L.get("sent", [])),
                    "notes": " ".join(L.get("notes", [])), "errors": len(L.get("errors", []))}]
          + [{"lid": f"o{i}", "asset": o.get("asset"), "ticker": o.get("ticker"), "side": o.get("side"), "count": o.get("count"),
