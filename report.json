@@ -1,15 +1,17 @@
 {
- "generated": "2026-12-05 00:57 UTC",
+ "generated": "2026-12-05 02:31 UTC",
  "today": "2026-12-05",
  "strategies": [
   {
    "key": "blend",
    "name": "RSI + levels + cycle blend",
    "about": "The original model: oversold RSI and nearby support point long, overbought RSI and nearby resistance point short, weighed against trend, momentum and cycle context. Exits at stop or target.",
-   "equity": 9938.713029086866,
-   "cash": 4861.713642606448,
+   "equity": 9931.799220053024,
+   "cash": 3404.136434558298,
    "start_cash": 10000.0,
-   "opened_this_run": [],
+   "opened_this_run": [
+    6
+   ],
    "positions": [
     {
      "id": 2,
@@ -48,8 +50,8 @@
      "verdict": "Net read: LONG at strength 37/100. Supporting: daily RSI, weekly RSI, support/resistance, cycle. Against: trend, momentum. Stop $40,797, target $58,031, reward to risk 2.8.",
      "last_checked": "2026-12-05",
      "strategy": "blend",
-     "mark": 44138.9609375,
-     "upnl": -25.22237631262976
+     "mark": 43798.5390625,
+     "upnl": -32.13618534647115
     },
     {
      "id": 4,
@@ -89,6 +91,26 @@
      "verdict": "SHORT 30/100. For: trend, support/resistance, momentum. Against: daily RSI, weekly RSI. Stop $5.87, target $5.29, reward to risk 2.0.",
      "strategy": "blend",
      "mark": 5.676499843597412,
+     "upnl": 0.0
+    },
+    {
+     "id": 6,
+     "symbol": "ETH-USD",
+     "name": "Ether",
+     "side": "long",
+     "entry": 1388.449951171875,
+     "qty": 1.049787359506859,
+     "notional": 1457.57720804815,
+     "stop": 1308.0333862304688,
+     "target": 1524.5538940429688,
+     "trail_atr": null,
+     "strength": 35,
+     "opened_at": "2026-12-05 02:31 UTC",
+     "last_checked": "2026-12-05",
+     "analysis": "Ether is at $1,388 (Dec 05). Daily RSI(14) 17 (oversold), weekly RSI 29. Price is below its 50-day average ($2,030) and below its 200-day ($2,085). Nearest support $1,361, resistance $1,525. Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
+     "verdict": "LONG 35/100. For: daily RSI, weekly RSI, support/resistance, cycle. Against: trend, momentum. Stop $1,308, target $1,525, reward to risk 1.7.",
+     "strategy": "blend",
+     "mark": 1388.449951171875,
      "upnl": 0.0
     }
    ],
@@ -135,35 +157,39 @@
     [
      "2026-12-05 00:57 UTC",
      9938.71
+    ],
+    [
+     "2026-12-05 02:31 UTC",
+     9931.8
     ]
    ],
    "signals": {
     "BTC-USD": {
      "side": "long",
      "strength": 2,
-     "stop": 36814.400669642855,
+     "stop": 36306.173549107145,
      "target": 56991.084635416664,
-     "rr": 1.7546614715311297,
-     "analysis": "Bitcoin is at $44,139 (Dec 05). Daily RSI(14) 12 (oversold), weekly RSI 26. Price is below its 50-day average ($70,572) and below its 200-day ($71,020). Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer.",
-     "verdict": "LONG 2/100. For: daily RSI, weekly RSI, cycle. Against: trend, support/resistance, momentum. Stop $36,814, target $56,991, reward to risk 1.8."
+     "rr": 1.760798448678798,
+     "analysis": "Bitcoin is at $43,799 (Dec 05). Daily RSI(14) 12 (oversold), weekly RSI 26. Price is below its 50-day average ($70,566) and below its 200-day ($71,018). Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer.",
+     "verdict": "LONG 2/100. For: daily RSI, weekly RSI, cycle. Against: trend, support/resistance, momentum. Stop $36,306, target $56,991, reward to risk 1.8."
     },
     "ETH-USD": {
-     "side": "short",
-     "strength": 9,
-     "stop": 1575.9624328613281,
-     "target": 1087.9788208007812,
-     "rr": 1.7180813531790438,
-     "analysis": "Ether is at $1,396 (Dec 05). Daily RSI(14) 17 (oversold), weekly RSI 29. Price is below its 50-day average ($2,030) and below its 200-day ($2,085). Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
-     "verdict": "SHORT 9/100. For: trend, support/resistance, momentum. Against: daily RSI, weekly RSI, cycle. Stop $1,576, target $1,088, reward to risk 1.7."
+     "side": "long",
+     "strength": 35,
+     "stop": 1308.0333862304688,
+     "target": 1524.5538940429688,
+     "rr": 1.6924864046389307,
+     "analysis": "Ether is at $1,388 (Dec 05). Daily RSI(14) 17 (oversold), weekly RSI 29. Price is below its 50-day average ($2,030) and below its 200-day ($2,085). Nearest support $1,361, resistance $1,525. Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
+     "verdict": "LONG 35/100. For: daily RSI, weekly RSI, support/resistance, cycle. Against: trend, momentum. Stop $1,308, target $1,525, reward to risk 1.7."
     },
     "SOL-USD": {
      "side": "short",
      "strength": 1,
-     "stop": 69.45951178414481,
-     "target": 42.612773350306924,
-     "rr": 1.0604562555680836,
-     "analysis": "Solana is at $56.43 (Dec 05). Daily RSI(14) 20 (oversold), weekly RSI 32. Price is below its 50-day average ($85.12) and below its 200-day ($87.05). Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
-     "verdict": "SHORT 1/100. For: trend, support/resistance, momentum. Against: daily RSI, weekly RSI, cycle. Stop $69.46, target $42.61, reward to risk 1.1."
+     "stop": 69.51457217080252,
+     "target": 41.45240919930595,
+     "rr": 1.016746152861966,
+     "analysis": "Solana is at $55.60 (Dec 05). Daily RSI(14) 20 (oversold), weekly RSI 32. Price is below its 50-day average ($85.11) and below its 200-day ($87.05). Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
+     "verdict": "SHORT 1/100. For: trend, support/resistance, momentum. Against: daily RSI, weekly RSI, cycle. Stop $69.51, target $41.45, reward to risk 1.0."
     },
     "GC=F": {
      "side": "short",
@@ -207,7 +233,7 @@
    "key": "trend",
    "name": "Trend following",
    "about": "Follows the direction of travel: 3- and 6-month momentum, price against the 200-day average, 50-day against 200-day, and 55-day breakouts. Uses a 3 ATR trailing stop and no fixed target, so winners can run.",
-   "equity": 10034.706534227258,
+   "equity": 10052.283956146603,
    "cash": 4383.8305919259965,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -229,8 +255,8 @@
      "analysis": "Bitcoin is at $45,237 (Dec 05). Daily RSI(14) 13 (oversold), weekly RSI 27. Price is below its 50-day average ($70,594) and below its 200-day ($71,026).",
      "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -46% over 3 months, -28% over 6. Initial stop $56,168 (3 ATR), trailing; no fixed target.",
      "strategy": "trend",
-     "mark": 44138.9609375,
-     "upnl": 15.074510587157569
+     "mark": 43798.5390625,
+     "upnl": 19.74627244122601
     },
     {
      "id": 2,
@@ -249,8 +275,8 @@
      "analysis": "Ether is at $1,420 (Dec 05). Daily RSI(14) 18 (oversold), weekly RSI 30. Price is below its 50-day average ($2,031) and below its 200-day ($2,085).",
      "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -47% over 3 months, -24% over 6. Initial stop $1,727 (3 ATR), trailing; no fixed target.",
      "strategy": "trend",
-     "mark": 1396.4300537109375,
-     "upnl": 11.49001364290853
+     "mark": 1388.449951171875,
+     "upnl": 15.385162766674256
     },
     {
      "id": 3,
@@ -269,8 +295,8 @@
      "analysis": "Solana is at $57.18 (Dec 05). Daily RSI(14) 21 (oversold), weekly RSI 32. Price is below its 50-day average ($85.14) and below its 200-day ($87.06).",
      "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -52% over 3 months, -21% over 6. Initial stop $71.00 (3 ATR), trailing; no fixed target.",
      "strategy": "trend",
-     "mark": 56.43000030517578,
-     "upnl": 8.142009997191057
+     "mark": 55.599998474121094,
+     "upnl": 17.152520938703255
     },
     {
      "id": 4,
@@ -366,38 +392,42 @@
     [
      "2026-12-05 00:57 UTC",
      10034.71
+    ],
+    [
+     "2026-12-05 02:31 UTC",
+     10052.28
     ]
    ],
    "signals": {
     "BTC-USD": {
      "side": "short",
      "strength": 100,
-     "stop": 55125.80133928571,
+     "stop": 55037.08733258929,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
-     "analysis": "Bitcoin is at $44,139 (Dec 05). Daily RSI(14) 12 (oversold), weekly RSI 26. Price is below its 50-day average ($70,572) and below its 200-day ($71,020).",
-     "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -48% over 3 months, -30% over 6. Initial stop $55,126 (3 ATR), trailing; no fixed target."
+     "analysis": "Bitcoin is at $43,799 (Dec 05). Daily RSI(14) 12 (oversold), weekly RSI 26. Price is below its 50-day average ($70,566) and below its 200-day ($71,018).",
+     "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -48% over 3 months, -30% over 6. Initial stop $55,037 (3 ATR), trailing; no fixed target."
     },
     "ETH-USD": {
      "side": "short",
      "strength": 100,
-     "stop": 1704.8812866210938,
+     "stop": 1705.1641845703125,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
-     "analysis": "Ether is at $1,396 (Dec 05). Daily RSI(14) 17 (oversold), weekly RSI 29. Price is below its 50-day average ($2,030) and below its 200-day ($2,085).",
+     "analysis": "Ether is at $1,388 (Dec 05). Daily RSI(14) 17 (oversold), weekly RSI 29. Price is below its 50-day average ($2,030) and below its 200-day ($2,085). Nearest support $1,361, resistance $1,525.",
      "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -48% over 3 months, -25% over 6. Initial stop $1,705 (3 ATR), trailing; no fixed target."
     },
     "SOL-USD": {
      "side": "short",
      "strength": 100,
-     "stop": 70.24722726004464,
+     "stop": 69.74758774893624,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
-     "analysis": "Solana is at $56.43 (Dec 05). Daily RSI(14) 20 (oversold), weekly RSI 32. Price is below its 50-day average ($85.12) and below its 200-day ($87.05).",
-     "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -52% over 3 months, -22% over 6. Initial stop $70.25 (3 ATR), trailing; no fixed target."
+     "analysis": "Solana is at $55.60 (Dec 05). Daily RSI(14) 20 (oversold), weekly RSI 32. Price is below its 50-day average ($85.11) and below its 200-day ($87.05).",
+     "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -53% over 3 months, -24% over 6. Initial stop $69.75 (3 ATR), trailing; no fixed target."
     },
     "GC=F": {
      "side": "short",
@@ -524,6 +554,10 @@
     [
      "2026-12-05 00:57 UTC",
      10000.0
+    ],
+    [
+     "2026-12-05 02:31 UTC",
+     10000.0
     ]
    ],
    "signals": {
@@ -533,7 +567,7 @@
      "stop": null,
      "target": null,
      "rr": null,
-     "analysis": "Bitcoin is at $44,139 (Dec 05). Daily RSI(14) 12 (oversold), weekly RSI 26. Price is below its 50-day average ($70,572) and below its 200-day ($71,020). 2-day RSI is 0.",
+     "analysis": "Bitcoin is at $43,799 (Dec 05). Daily RSI(14) 12 (oversold), weekly RSI 26. Price is below its 50-day average ($70,566) and below its 200-day ($71,018). 2-day RSI is 0.",
      "verdict": "No setup. Downtrend, waiting for a bounce to short (2-day RSI over 90)."
     },
     "ETH-USD": {
@@ -542,7 +576,7 @@
      "stop": null,
      "target": null,
      "rr": null,
-     "analysis": "Ether is at $1,396 (Dec 05). Daily RSI(14) 17 (oversold), weekly RSI 29. Price is below its 50-day average ($2,030) and below its 200-day ($2,085). 2-day RSI is 0.",
+     "analysis": "Ether is at $1,388 (Dec 05). Daily RSI(14) 17 (oversold), weekly RSI 29. Price is below its 50-day average ($2,030) and below its 200-day ($2,085). Nearest support $1,361, resistance $1,525. 2-day RSI is 0.",
      "verdict": "No setup. Downtrend, waiting for a bounce to short (2-day RSI over 90)."
     },
     "SOL-USD": {
@@ -551,7 +585,7 @@
      "stop": null,
      "target": null,
      "rr": null,
-     "analysis": "Solana is at $56.43 (Dec 05). Daily RSI(14) 20 (oversold), weekly RSI 32. Price is below its 50-day average ($85.12) and below its 200-day ($87.05). 2-day RSI is 1.",
+     "analysis": "Solana is at $55.60 (Dec 05). Daily RSI(14) 20 (oversold), weekly RSI 32. Price is below its 50-day average ($85.11) and below its 200-day ($87.05). 2-day RSI is 1.",
      "verdict": "No setup. Downtrend, waiting for a bounce to short (2-day RSI over 90)."
     },
     "GC=F": {
@@ -598,18 +632,18 @@
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "class": "Crypto",
-   "price": 44138.9609375,
+   "price": 43798.5390625,
    "as_of": "2026-12-05",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 12.119304222331579,
-   "rsi_w": 26.353985739550126,
-   "rsi2": 0.2748422441275835,
-   "sma50": 70572.47421875,
-   "sma200": 71020.025703125,
+   "rsi": 11.961816077439082,
+   "rsi_w": 26.201972197441037,
+   "rsi2": 0.26722236436843616,
+   "sma50": 70565.66578125,
+   "sma200": 71018.32359375,
    "support": null,
    "resistance": 56991.084635416664,
-   "ret63": -0.47762819094528175,
+   "ret63": -0.4816569851649134,
    "cycle_txt": "Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer.",
    "series": [
     [
@@ -1330,7 +1364,7 @@
     ],
     [
      "2026-12-05",
-     44138.9609375
+     43798.5390625
     ]
    ]
   },
@@ -1338,18 +1372,18 @@
    "symbol": "ETH-USD",
    "name": "Ether",
    "class": "Crypto",
-   "price": 1396.4300537109375,
+   "price": 1388.449951171875,
    "as_of": "2026-12-05",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 17.491748863319174,
-   "rsi_w": 29.141366953725793,
-   "rsi2": 0.35403705112440775,
-   "sma50": 2030.0376489257812,
-   "sma200": 2085.2629809570312,
-   "support": null,
+   "rsi": 17.275037102982864,
+   "rsi_w": 29.011741909111947,
+   "rsi2": 0.3425155056252578,
+   "sma50": 2029.878046875,
+   "sma200": 2085.223080444336,
+   "support": 1360.819091796875,
    "resistance": 1524.5538940429688,
-   "ret63": -0.4766300747926546,
+   "ret63": -0.4796209483118239,
    "cycle_txt": "Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
    "series": [
     [
@@ -2070,7 +2104,7 @@
     ],
     [
      "2026-12-05",
-     1396.4300537109375
+     1388.449951171875
     ]
    ]
   },
@@ -2078,18 +2112,18 @@
    "symbol": "SOL-USD",
    "name": "Solana",
    "class": "Crypto",
-   "price": 56.43000030517578,
+   "price": 55.599998474121094,
    "as_of": "2026-12-05",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 20.099485998172696,
-   "rsi_w": 31.817975148861137,
-   "rsi2": 0.7793234377213878,
-   "sma50": 85.12464157104492,
-   "sma200": 87.05125671386719,
+   "rsi": 19.605540128293498,
+   "rsi_w": 31.534541782345457,
+   "rsi2": 0.7351583554657282,
+   "sma50": 85.10804153442383,
+   "sma200": 87.04710670471191,
    "support": null,
    "resistance": 67.156640625,
-   "ret63": -0.5242597280371598,
+   "ret63": -0.531257163704361,
    "cycle_txt": "Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
    "series": [
     [
@@ -2810,7 +2844,7 @@
     ],
     [
      "2026-12-05",
-     56.43000030517578
+     55.599998474121094
     ]
    ]
   },
