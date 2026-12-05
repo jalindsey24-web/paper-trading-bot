@@ -212,12 +212,20 @@ if os.path.exists(np_):
 lp = os.path.join(HERE, "live_trades.json")
 if os.path.exists(lp):
     L = json.load(open(lp))
+    # the bot's own profit/loss: only fills from orders it placed (the owner's manual trades, e.g. event bets, are left out)
+    _ids = json.load(open(os.path.join(HERE, "wallets", "live_orders.json"))) if os.path.exists(os.path.join(HERE, "wallets", "live_orders.json")) else {}
+    _fl = json.load(open(os.path.join(HERE, "live_fills.json"))) if os.path.exists(os.path.join(HERE, "live_fills.json")) else []
+    _bf = [x for x in _fl if x.get("order_id") in _ids]
+    _mk = {m["ticker"] for m in (L.get("markets") or {}).values()}
+    BOT_PNL_ = round(sum(float(x.get("realized_pnl") or 0) - float(x.get("fees") or 0) for x in _bf)
+                     + sum(float(p.get("unrealized_pnl") or 0) for p in L.get("positions", []) if p.get("market_ticker") in _mk), 2)
     _fj = json.load(open(os.path.join(HERE, "fifteen.json"))) if os.path.exists(os.path.join(HERE, "fifteen.json")) else {}
     EC_ = ((_fj.get("real") or {}).get("cash"))
     if EC_ is None: EC_ = L.get("event_cash")
     dump("live", [{"lid": "status", "run_at": L.get("run_at"), "enabled": bool(L.get("enabled")), "connected": "equity" in L,
                    "perps_balance": R(L.get("equity")), "event_cash": R(EC_),
                    "total_balance": R((L.get("equity") or 0) + (EC_ or 0)) if "equity" in L else None,
+                   "bot_pnl": BOT_PNL_, "bot_fills": len(_bf), "strategy": L.get("strategy", "trend"),
                    "fifteen_pnl": FL_["pnl"], "fifteen_settled": FL_["settled"], "fifteen_open": FL_["open"], "fifteen_in_play": FL_["in_play"],
                    "fifteen_wins": FL_["wins"], "fifteen_budget": 15.0, "cap_usd": L.get("cap_usd"),
                    "target_usd": L.get("target_notional_usd"), "orders_planned": len(L.get("plan", [])), "orders_sent": len(L.get("sent", [])),

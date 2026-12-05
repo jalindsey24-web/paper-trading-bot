@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Mirror the trend-following paper wallet onto a REAL Kalshi account, with a hard dollar cap.
+"""Mirror the trend + auto leverage paper wallet onto a REAL Kalshi account, with a hard dollar cap.
 
 Real money. Hard safety rules, enforced in code:
   * Sends nothing unless the repo variable LIVE_TRADING_ENABLED is exactly "true". Otherwise it writes the plan only.
   * HARD_CAP_USD is the most money that may ever be in positions (total notional across all markets). The repo
-    variable LIVE_MAX_CAPITAL can lower it, never raise it. Exposure is also never above account equity (no leverage).
+    variable LIVE_MAX_CAPITAL can lower it, never raise it. Leverage follows the paper wallet (set by strength), total exposure at
+    most MAX_GROSS_LEV x that capital.
   * Each position is at most MAX_POSITION_FRAC of the cap. At most MAX_ORDERS orders per run.
   * Daily loss limit: down DAILY_LOSS_LIMIT from the day's starting equity means close-only mode.
   * Kill switch: a file named KILL_SWITCH in the repo closes every position this bot manages and opens nothing.
   * Uses its own secrets, KALSHI_LIVE_API_KEY_ID / KALSHI_LIVE_PRIVATE_KEY, and only the endpoints in ALLOWED.
-  * Backtest gate (the owner's rule): only the trend strategy if it made money in the backtest, and only assets that were
+  * Backtest gate (the owner's rule): only the mirrored strategy if it made money in the backtest, and only assets that were
     profitable for it there. Anything else is closed and never opened with real money.
   * Only touches markets it mirrors. Positions you open by hand in other markets are left alone.
   * Orders are immediate-or-cancel limits within SLIPPAGE of the reference price, so nothing rests on the book.
@@ -24,9 +25,16 @@ PREFIX = "/trade-api/v2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "live_trades.json")
 STATE = os.path.join(HERE, "live_state.json")
+ORDERS = os.path.join(HERE, "wallets", "live_orders.json")  # ids of orders this bot placed, so its P/L leaves out the owner's own trades
+BOT_ORDERS = json.load(open(ORDERS)) if os.path.exists(ORDERS) else {}
 HARD_CAP_USD = 100.0          # the owner's ceiling. Change only with the owner's say-so.
 MAX_POSITION_FRAC = 0.40      # of the cap, per position
 MAX_ORDERS, DAILY_LOSS_LIMIT, SLIPPAGE, RISK_PER_TRADE = 4, 0.10, 0.005, 0.02
+# the owner chose full auto leverage for real money on Dec 5 2026: mirror the strength-levered wallet (1x at strength <=50, up to
+# each market's Kalshi max above 90, always cut so liquidation sits well past the stop). Total exposure is capped at
+# MAX_GROSS_LEV x the capital in use; the capital in use is still capped at HARD_CAP_USD.
+LIVE_STRATEGY = "trend_lev"
+MAX_GROSS_LEV = 5.0
 MATCH = {"BTC-USD": ["BTC"], "ETH-USD": ["ETH"], "SOL-USD": ["SOL"], "GC=F": ["GOLD", "XAU"], "SI=F": ["SILVER", "XAG"], "HG=F": ["COPPER"], "CL=F": ["WTI", "CRUDE", "OIL"]}
 ALLOWED = {("GET", "/portfolio/balance"), ("GET", "/margin/balance"), ("GET", "/margin/positions"), ("GET", "/margin/markets"), ("GET", "/margin/fills"), ("POST", "/margin/orders")}
 
@@ -164,7 +172,7 @@ def main():
     allowed_assets = set()
     try:
         bt = json.load(open(os.path.join(HERE, "backtest.json")))
-        st = next(s for s in bt["strategies"] if s["key"] == "trend")
+        st = next(s for s in bt["strategies"] if s["key"] == LIVE_STRATEGY)
         if st["metrics"]["total_return"] > 0 and (st["metrics"].get("profit_factor") or 0) > 1:
             names = {v: k for k, v in __import__("core").NAMES.items()}
             allowed_assets = {names[a["asset"]] for a in st["by_asset"] if a["pnl"] > 0 and a["asset"] in names}
@@ -174,7 +182,7 @@ def main():
         log["notes"].append(f"No backtest to check ({type(e).__name__}): close-only.")
     log["backtest_passed_assets"] = sorted(allowed_assets)
     report = json.load(open(os.path.join(HERE, "report.json")))
-    trend = next(s for s in report["strategies"] if s["key"] == "trend")
+    trend = next(s for s in report["strategies"] if s["key"] == LIVE_STRATEGY)
     prices = {a["symbol"]: a["price"] for a in report["assets"]}
     unit = lambda s: markets[s]["contract_size"] * markets[s]["multiplier"]
     want = {}
@@ -185,17 +193,20 @@ def main():
             if p["symbol"] not in allowed_assets:
                 log["notes"].append(f"{p['symbol']}: not profitable for this strategy in the backtest, never traded with real money"); continue
             per_unit_risk = abs(p["entry"] - p["stop"]) or 1
-            units = min(budget * RISK_PER_TRADE / per_unit_risk, budget * MAX_POSITION_FRAC / prices[p["symbol"]])
+            lev = max(1.0, float(p.get("leverage") or 1.0))  # set by strength in the paper wallet (risk.auto_leverage)
+            units = min(budget * RISK_PER_TRADE / per_unit_risk, budget * MAX_POSITION_FRAC / prices[p["symbol"]]) * lev
             contracts = units / unit(p["symbol"])
             contracts = int(contracts * 100) / 100 if m["fractional"] else float(int(contracts))
             if contracts <= 0: log["notes"].append(f"{p['symbol']}: cap too small for one contract, skipped"); continue
             want[m["ticker"]] = (contracts if p["side"] == "long" else -contracts, p["symbol"])
     gross = sum(abs(c) * unit(s) * prices[s] for c, s in want.values())
-    if gross > budget:  # scale down so total notional stays under the cap
-        k = budget / gross
+    max_gross = budget * MAX_GROSS_LEV
+    if gross > max_gross:  # scale down so total exposure stays within the leverage ceiling
+        k = max_gross / gross
         want = {t: ((int(c * k * 100) / 100) if markets[s]["fractional"] else float(int(c * k)), s) for t, (c, s) in want.items()}
     log["target_notional_usd"] = round(sum(abs(c) * unit(s) * prices[s] for c, s in want.values()), 2)
-    assert log["target_notional_usd"] <= budget + 0.01, "cap check failed"
+    assert log["target_notional_usd"] <= max_gross + 0.01, "cap check failed"
+    log["strategy"], log["max_gross_usd"] = LIVE_STRATEGY, round(max_gross, 2)
 
     for sym, m in markets.items():
         tgt = want.get(m["ticker"], (0.0, sym))[0]
@@ -219,6 +230,7 @@ def main():
             body = {k: v for k, v in o.items() if k not in ("asset", "from", "to", "notional_usd")}
             res, err = call("POST", "/margin/orders", sign, body=body)
             log["sent"].append({"order": body, "response": res, "error": err})
+            if res and res.get("order_id"): BOT_ORDERS[res["order_id"]] = log["run_at"]
         if log["sent"]:  # read positions again so the dashboard shows them after this run's orders
             pos2, err2 = call("GET", "/margin/positions", sign)
             if not err2:
@@ -227,6 +239,7 @@ def main():
     else:
         log["notes"].append("LIVE_TRADING_ENABLED is not true: plan only, no orders sent.")
     json.dump(state, open(STATE, "w"))
+    json.dump(BOT_ORDERS, open(ORDERS, "w"), indent=1)
     json.dump(log, open(OUT, "w"), indent=1)
     print(f"live: equity {equity}, budget {budget}, {len(log['plan'])} planned, {len(log['sent'])} sent, {len(log['errors'])} errors")
 
