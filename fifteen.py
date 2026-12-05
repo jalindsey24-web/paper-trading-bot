@@ -230,7 +230,7 @@ def run():
             market = ms[0] if ms else None
         except Exception as e:
             log["errors"].append(f"{series} market: {type(e).__name__}")
-        opens = [c for t, c in bars if t <= start]
+        opens = [c for t, c in bars if t < start]  # last close at or before the window start
         target = (market or {}).get("floor_strike") or (opens[-1] if opens else None)
         if not target:
             look["decision"] = "skip: no target price"; log["looks"].append(look); continue
@@ -305,9 +305,10 @@ def backtest():
         for t, i in at.items():
             if t.minute % 15 or i < 121: continue
             k = at.get(t + dt.timedelta(minutes=14))
-            if k is None: continue
+            i = at.get(t - dt.timedelta(minutes=1))  # bar closing at the window start
+            if k is None or i is None: continue
             for m in (2, 7, 11):
-                j = at.get(t + dt.timedelta(minutes=m))
+                j = at.get(t + dt.timedelta(minutes=m - 1))
                 if j is None: continue
                 p, _ = model(closes[:j + 1], closes[i], 15 - m)
                 preds.append((p, closes[k] >= closes[i]))
@@ -350,7 +351,8 @@ def kalshi_backtest(days=6, minute=7):
     _PN = {}
     now = dt.datetime.now(dt.timezone.utc)
     out = {"generated": now.strftime("%Y-%m-%d %H:%M UTC"), "minute": minute, "by_asset": {}, "bets": []}
-    allp = []
+    allp, by_min = [], {}
+    MINUTES = (2, 4, 7, 10, 12)
     for sym, series in SERIES.items():
         try:
             bars = yahoo_1m(sym, "7d")
@@ -377,29 +379,35 @@ def kalshi_backtest(days=6, minute=7):
                 continue
             start = end - dt.timedelta(minutes=15)
             if start < now - dt.timedelta(days=days) or m.get("result") not in ("yes", "no"): continue
-            t_bet = start + dt.timedelta(minutes=minute)
-            j = at.get(t_bet)
-            if j is None or j < 121: continue
             try:
                 cs = get(f"/series/{series}/markets/{m['ticker']}/candlesticks?start_ts={int(start.timestamp())}&end_ts={int(end.timestamp())}&period_interval=1").get("candlesticks", [])
                 time.sleep(0.08)
             except Exception:
                 continue
-            c = next((x for x in cs if x.get("end_period_ts") == int(t_bet.timestamp())), None)
-            if not c: continue
-            ya = f((c.get("yes_ask") or {}).get("close_dollars")); yb = f((c.get("yes_bid") or {}).get("close_dollars"))
-            if ya is None or yb is None: continue
-            na = 1 - yb  # buying NO costs 1 minus the YES bid
-            target = f(m.get("floor_strike")) or closes[at.get(start, j)]
-            p_up, _ = model(closes[:j + 1], target, 15 - minute)
-            options = [("yes", p_up, ya), ("no", 1 - p_up, na)]
-            pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
-            if prob - ask - fee(ask) < EDGE_MIN or not 0.02 <= ask <= 0.98: continue
-            r = (1.0 if m["result"] == pick else 0.0) - ask - fee(ask)
-            pnl.append(r); allp.append(r)
-            out["bets"].append({"ticker": m["ticker"], "pick": pick, "ask": ask, "model": round(prob, 3), "result": m["result"], "pnl": round(r, 4)})
+            by_ts = {x.get("end_period_ts"): x for x in cs}
+            for mm in MINUTES:
+                t_bet = start + dt.timedelta(minutes=mm)
+                j = at.get(t_bet - dt.timedelta(minutes=1))  # Yahoo bars are stamped at their start: this one closes at t_bet
+                c = by_ts.get(int(t_bet.timestamp()))
+                if j is None or j < 121 or not c: continue
+                ya = f((c.get("yes_ask") or {}).get("close_dollars")); yb = f((c.get("yes_bid") or {}).get("close_dollars"))
+                if ya is None or yb is None: continue
+                na = 1 - yb  # buying NO costs 1 minus the YES bid
+                i0 = at.get(start - dt.timedelta(minutes=1))
+                target = f(m.get("floor_strike")) or (closes[i0] if i0 is not None else None)
+                if not target: continue
+                p_up, _ = model(closes[:j + 1], target, 15 - mm)
+                options = [("yes", p_up, ya), ("no", 1 - p_up, na)]
+                pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
+                if prob - ask - fee(ask) < EDGE_MIN or not 0.02 <= ask <= 0.98: continue
+                r = (1.0 if m["result"] == pick else 0.0) - ask - fee(ask)
+                by_min.setdefault(mm, []).append(r)
+                if mm == minute:
+                    pnl.append(r); allp.append(r)
+                    out["bets"].append({"ticker": m["ticker"], "pick": pick, "ask": ask, "model": round(prob, 3), "result": m["result"], "pnl": round(r, 4)})
         out["by_asset"][sym] = summarize(pnl) | {"windows_seen": len(markets)}
     out["all"] = summarize(allp)
+    out["by_minute"] = {str(k): summarize(v) for k, v in sorted(by_min.items())}
     a = out["all"]
     out["passed"] = bool(a.get("bets", 0) >= 100 and a.get("pnl_per_contract", 0) > 0 and a.get("t_stat", 0) >= 2)
     out["bets"] = out["bets"][-300:]
