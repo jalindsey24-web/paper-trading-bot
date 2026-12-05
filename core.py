@@ -212,6 +212,9 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
     """One run of a strategy on a wallet.
     ctxs: {sym: context}; bars_since(sym, date_str) -> rows after that date (for stop/target checks)."""
     prices = {s: c["price"] for s, c in ctxs.items()}
+    b = ctxs.get("BTC-USD")  # Bitcoin's 50-day trend, for rules where Bitcoin leads the other coins
+    btc_trend = (1 if b["price"] > b["sma50"] else -1) if b and b.get("sma50") else 0
+    for c in ctxs.values(): c["btc_trend"] = btc_trend
     for p in list(w["positions"]):
         c = ctxs.get(p["symbol"])
         if not c: continue
@@ -263,7 +266,7 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
         if qty * price < 50: continue
         p = {"id": w["next_id"], "symbol": s, "name": ctxs[s]["name"], "side": g["side"], "entry": price, "qty": qty,
              "notional": qty * price, "margin": qty * price / lev, "leverage": lev, "stop": g["stop"], "target": g.get("target"),
-             "trail_atr": g.get("trail_atr"), "max_days": g.get("max_days"), "strength": g["strength"], "opened_at": str(now), "last_checked": str(ctxs[s]["as_of"]),
+             "trail_atr": g.get("trail_atr"), "max_days": g.get("max_days"), "size_mult": g.get("size_mult", 1.0), "strength": g["strength"], "opened_at": str(now), "last_checked": str(ctxs[s]["as_of"]),
              "analysis": g["analysis"], "verdict": g["verdict"] + (f" Leverage {lev:.1f}x ({lev_why})." if lev_why else ""),
              "confluence": g.get("confluence")}
         if liq_move is not None:

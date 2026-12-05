@@ -146,13 +146,30 @@ class Blend:
             return f"signal flipped to {g['side']} ({g['strength']})"
 
 
+ALTS = {"ETH-USD", "SOL-USD"}
+CRYPTO = ALTS | {"BTC-USD"}
+
+
+def btc_lead(g, c):
+    """Bitcoin leads the other coins (research.py, Dec 5 2026: trading Ether and Solana in Bitcoin's 50-day trend direction had
+    t-stats of 3.3 and 3.7 since 2017 and 2020). An Ether or Solana trade against Bitcoin's trend is skipped; one with it gains 10
+    strength. In the strategy backtest this lifted every trend wallet and turned Ether from a loser into a winner."""
+    if not g or g.get("side") is None or c.get("symbol") not in ALTS or not c.get("btc_trend"): return g
+    want = 1 if g["side"] == "long" else -1
+    if c["btc_trend"] != want:
+        return {**g, "side": None, "verdict": g["verdict"] + f" Skipped: Bitcoin's 50-day trend points {'up' if c['btc_trend'] > 0 else 'down'}, and coins rarely hold against it."}
+    g = dict(g); g["strength"] = min(100, g["strength"] + 10)
+    g["verdict"] += " Bitcoin's trend agrees (+10)."
+    return g
+
+
 class Trend:
     key, name = "trend", "Trend following"
     about = ("Follows the direction of travel: 3- and 6-month momentum, price against the 200-day average, 50-day against 200-day, "
              "and 55-day breakouts. Uses a 3 ATR trailing stop and no fixed target, so winners can run.")
 
     def signal(self, c):
-        return add_confluence(self._signal(c), c)
+        return btc_lead(add_confluence(self._signal(c), c), c)
 
     def _signal(self, c):
         if c["sma200"] is None or c["ret126"] is None: return None
@@ -223,6 +240,13 @@ class TrendLev(Trend):
              "max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x "
              "the stop distance away. More leverage means more risk per trade, not just less margin.")
     lev_cap = True
+    CRYPTO_MULT = 1.5  # the owner's crypto focus: 1.5x the risk on coin trades (backtest: Sharpe 0.92 -> 1.00 after 0.1% costs)
+
+    def signal(self, c):
+        g = super().signal(c)
+        if g and g.get("side") and c.get("symbol") in CRYPTO and type(self).CRYPTO_MULT != 1.0:
+            g = dict(g); g["size_mult"] = self.CRYPTO_MULT
+        return g
 
 
 class Quick(TrendLev):
@@ -231,6 +255,7 @@ class Quick(TrendLev):
              "instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 "
              "at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.")
     R_TARGET = 2.0
+    CRYPTO_MULT = 1.0  # the crypto tilt hurt this one in the backtest
 
     def signal(self, c):
         g = super().signal(c)

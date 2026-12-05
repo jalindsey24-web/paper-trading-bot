@@ -111,3 +111,17 @@ trailing stops (2 and 1.5 ATR) and time limits (3/5/7/10/20 days), with 0, 0.1% 
 (5 days looked great, 3 and 7 days lost money after costs) and were rejected. Taking profit at 2x the stop distance held up in both
 halves and at every cost level (+227% at 0.1% costs vs +121% for the leveraged trend; worst drop -46% vs -37%), so it runs as the
 "quick" wallet. The real account splits its capital 50/50 between trend_lev and quick, each gated by its own backtest, netted per market.
+
+## Crypto and metals research (Dec 5 2026)
+the owner narrowed the bot to crypto and metals (indices and oil dropped) and asked for deep research on both. `research.py` (run by the
+Research workflow) tests ~100 rules over the longest free history (Bitcoin since 2014, Ether 2017, Solana 2020, metals 2000), after
+costs; a rule passes with t >= 2.5, Sharpe >= 0.5 and profit in both halves.
+- Passed (crypto): momentum at 14 to 250 days on Bitcoin and Solana; Ether and Solana traded in Bitcoin's 50-day trend direction
+  (t 3.3 and 3.7); alt momentum confirmed by Bitcoin; Fear & Greed used *with* the crowd on Solana.
+- Failed (crypto): Fear & Greed contrarian, day-of-week and weekend effects, short (7-day) momentum after costs, volatility filter.
+  Funding-rate history (BitMEX) was blocked from GitHub's servers.
+- Metals: almost nothing passed on 26 years of data. Real yields, the dollar, inflation expectations, the gold/silver ratio,
+  month-end and most seasonality failed; only gold's January-February strength scraped through (t 2.7, Sharpe 0.52). Gold trend
+  profits in the 4-year strategy backtest come mostly from the 2024-26 bull market.
+- Adopted: the Bitcoin-lead rule in all trend wallets (alt trades against Bitcoin's trend are skipped, with it +10 strength), and
+  1.5x risk on coins in the leveraged wallet. Leveraged wallet backtest after 0.1% costs: Sharpe 0.73 -> 1.00, Ether turned profitable.

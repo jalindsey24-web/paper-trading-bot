@@ -200,7 +200,8 @@ def main():
                 log["notes"].append(f"{key} {p['symbol']}: not profitable for this strategy in the backtest, never traded with real money"); continue
             per_unit_risk = abs(p["entry"] - p["stop"]) or 1
             lev = max(1.0, float(p.get("leverage") or 1.0))  # set by strength in the paper wallet (risk.auto_leverage)
-            u = min(part * RISK_PER_TRADE / per_unit_risk, part * MAX_POSITION_FRAC / prices[p["symbol"]]) * lev
+            sm = float(p.get("size_mult") or 1.0)  # e.g. 1.5x on coins in the leveraged wallet (the owner's crypto focus)
+            u = min(part * RISK_PER_TRADE * sm / per_unit_risk, part * MAX_POSITION_FRAC / prices[p["symbol"]]) * lev
             units_by[p["symbol"]] = units_by.get(p["symbol"], 0.0) + (u if p["side"] == "long" else -u)
     want = {}
     for sym, u in units_by.items():
