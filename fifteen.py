@@ -16,7 +16,7 @@ Bets settle on Kalshi's published result for the market, or failing that on Yaho
   python fifteen.py --backtest # calibration check on the last 7 days of 1-minute bars
 Not financial advice. These markets are close to coin flips; fees take a cut of every bet.
 """
-import json, math, os, sys, datetime as dt, urllib.request
+import json, math, os, sys, datetime as dt, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WALLET = os.path.join(HERE, "wallets", "fifteen.json")
@@ -81,6 +81,88 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
     return float(v) / 100 if v not in (None, "") else None
 
 
+# ---------------------------------------------------------------- real money (the owner's one-time exception, Dec 5 2026)
+# the owner chose to let this strategy trade a small real budget before it has passed a backtest. Same on/off switch as the
+# perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
+LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
+LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
+LIVE_MAX_BET = 1.50     # most per bet, fees included
+LIVE_DAY_LOSS = 7.50    # stop for the day (UTC) after losing this much
+LIVE_STATE = os.path.join(HERE, "wallets", "fifteen_live.json")
+LIVE_ALLOWED = {("GET", "/portfolio/balance"), ("POST", "/portfolio/orders"), ("GET", "/portfolio/fills")}
+
+
+def live_call(method, path, body=None, query=""):
+    import base64, time, uuid
+    if (method, path) not in LIVE_ALLOWED: raise RuntimeError(f"endpoint not allowed: {method} {path}")
+    from live_trader import signer
+    sign = signer()
+    ts = str(int(time.time() * 1000))
+    full = "/trade-api/v2" + path
+    sig = base64.b64encode(sign((ts + method + full).encode())).decode()
+    req = urllib.request.Request(LIVE_HOST + full + (("?" + query) if query else ""), method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"KALSHI-ACCESS-KEY": os.environ["KALSHI_LIVE_API_KEY_ID"], "KALSHI-ACCESS-TIMESTAMP": ts,
+                                          "KALSHI-ACCESS-SIGNATURE": sig, "Accept": "application/json", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r: return json.load(r), None
+    except urllib.error.HTTPError as e:
+        try: detail = json.load(e)
+        except Exception: detail = None
+        return None, {"path": path, "status": e.code, "detail": detail}
+    except Exception as e:
+        return None, {"path": path, "error": type(e).__name__}
+
+
+def live_enabled():
+    return (os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
+            and os.environ.get("KALSHI_LIVE_PRIVATE_KEY") and not os.path.exists(os.path.join(HERE, "KILL_SWITCH")))
+
+
+def live_settle(L, log):
+    for b in list(L["open"]):
+        end = dt.datetime.fromisoformat(b["window_end"])
+        if dt.datetime.now(dt.timezone.utc) < end + dt.timedelta(minutes=6): continue
+        try:
+            result = (get(f"/markets/{b['ticker']}").get("market") or {}).get("result")
+        except Exception:
+            continue
+        if result not in ("yes", "no"): continue
+        payout = b["filled"] * (1.0 if result == b["pick"] else 0.0)
+        b.update({"result": result, "won": result == b["pick"], "payout": payout, "pnl": round(payout - b["cost"], 2)})
+        L["open"].remove(b); L["closed"].append(b)
+        day = b["window_end"][:10]
+        L.setdefault("days", {}).setdefault(day, 0.0); L["days"][day] = round(L["days"][day] + b["pnl"], 2)
+
+
+def live_bet(L, look, pick, ask, log):
+    """Place one small real bet mirroring a paper bet. Returns a note."""
+    today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    if L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS: return f"real: skipped, down ${-L['days'][today]:.2f} today"
+    in_play = sum(b["cost"] for b in L["open"])
+    per = ask + fee(ask)
+    room = min(LIVE_MAX_BET, LIVE_BUDGET - in_play)
+    bal, err = live_call("GET", "/portfolio/balance")
+    if err: log["errors"].append(f"real balance: {err}"); return "real: skipped, balance unreadable"
+    cash = float(bal.get("balance", 0)) / 100
+    room = min(room, cash)
+    n = math.floor(room / per)
+    if n < 1: return f"real: skipped, ${room:.2f} room is under one contract (${per:.2f})"
+    cents = min(99, math.ceil(ask * 100))
+    body = {"ticker": look["ticker"], "side": pick, "action": "buy", "count": n, "type": "limit",
+            ("yes_price" if pick == "yes" else "no_price"): cents, "time_in_force": "immediate_or_cancel",
+            "client_order_id": __import__("uuid").uuid4().hex}
+    res, err = live_call("POST", "/portfolio/orders", body)
+    o = (res or {}).get("order") or {}
+    filled = float(o.get("fill_count") or o.get("fill_count_fp") or 0)
+    rec = {"ticker": look["ticker"], "symbol": look["symbol"], "pick": pick, "limit_cents": cents, "asked": n, "filled": filled,
+           "cost": round(filled * (cents / 100 + fee(cents / 100)), 2), "window_end": look["window_end"],
+           "placed_at": dt.datetime.now(dt.timezone.utc).isoformat(), "order_id": o.get("order_id"), "error": err}
+    L.setdefault("log", []).append(rec)
+    if filled: L["open"].append(rec)
+    return f"real: {'error ' + str(err.get('status')) if err else f'{filled:.0f} of {n} filled at up to {cents}c'}"
+
+
 def window_bounds(now):
     start = now.replace(minute=now.minute - now.minute % 15, second=0, microsecond=0)
     return start, start + dt.timedelta(minutes=15)
@@ -116,6 +198,10 @@ def run():
     w = json.load(open(WALLET)) if os.path.exists(WALLET) else {"start_cash": START_CASH, "cash": START_CASH, "open": [], "closed": [], "next_id": 1}
     log = {"run_at": now.strftime("%Y-%m-%d %H:%M UTC"), "looks": [], "placed": [], "errors": []}
     settle(w, log)
+    live = bool(live_enabled())
+    L = json.load(open(LIVE_STATE)) if os.path.exists(LIVE_STATE) else {"open": [], "closed": [], "days": {}}
+    if live: live_settle(L, log)
+    log["real_money"] = live
     start, end = window_bounds(now)
     left = (end - now).total_seconds() / 60
     for sym, series in SERIES.items():
@@ -172,6 +258,9 @@ def run():
                                     f"{contracts} contracts for ${cost:.2f}, pays ${contracts:.2f} if right."}
                     w["next_id"] += 1; w["cash"] -= cost; w["open"].append(b); log["placed"].append(b)
                     look["decision"] = b["verdict"]
+                    if live and look.get("ticker"):
+                        look["real"] = live_bet(L, {**look, "window_end": end.isoformat()}, pick, ask, log)
+                        look["decision"] += " " + look["real"] + "."
         log["looks"].append(look)
     eq = w["cash"] + sum(b["cost"] for b in w["open"])
     done = w["closed"]
@@ -181,6 +270,10 @@ def run():
     log["recent"] = done[-50:][::-1]
     log["open"] = w["open"]
     json.dump(w, open(WALLET, "w"), indent=1)
+    json.dump(L, open(LIVE_STATE, "w"), indent=1)
+    done_l = L["closed"]
+    log["real"] = {"on": live, "open": L["open"], "recent": done_l[-50:][::-1], "settled": len(done_l),
+                   "pnl": round(sum(b["pnl"] for b in done_l), 2), "in_play": round(sum(b["cost"] for b in L["open"]), 2)}
     json.dump(log, open(OUT, "w"), indent=1)
     print(f"15m: {len(log['placed'])} bets placed, equity ${eq:,.2f}, {len(log['errors'])} errors")
 

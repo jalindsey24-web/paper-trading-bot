@@ -25,7 +25,11 @@ jobs:
         run: python bot.py --live
       - name: Day-trade rules (paper; only rules that passed the backtest)
         run: python daytrade.py
-      - name: 15-minute crypto markets (paper)
+      - name: 15-minute crypto markets (paper; small real bets when LIVE_TRADING_ENABLED, the owner's exception)
+        env:
+          KALSHI_LIVE_API_KEY_ID: ${{ secrets.KALSHI_LIVE_API_KEY_ID }}
+          KALSHI_LIVE_PRIVATE_KEY: ${{ secrets.KALSHI_LIVE_PRIVATE_KEY }}
+          LIVE_TRADING_ENABLED: ${{ vars.LIVE_TRADING_ENABLED }}
         run: python fifteen.py
       - name: Mirror trend wallet to Kalshi DEMO (fake money; plan-only unless enabled)
         env:

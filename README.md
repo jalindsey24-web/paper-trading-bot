@@ -90,3 +90,10 @@ That setting was the best of eight tried, so the backtest flatters it a little.
 - **Day-trade rules** (`daytrade.py`): opening-range breakout and first-hour/last-hour momentum, tested on ~2 years of hourly bars
   with costs. The paper wallet only trades a rule-asset pair with t-stat >= 3 and profits in both halves of the test.
 - **15-minute markets**: the momentum and RSI tilts are now off unless the daily check finds them significant (t >= 3).
+
+## Real-money 15-minute bets (the owner's one-time exception, Dec 5 2026)
+
+the owner chose to let the 15-minute strategy trade a small real budget before it passed a backtest; every other strategy still
+needs a backtest pass. It uses the same switch (`LIVE_TRADING_ENABLED`). Limits in `fifteen.py`: at most $15 in open bets,
+$1.50 per bet including fees, stop for the day after a $7.50 loss, IOC limit orders at Kalshi's ask, and the same 5-cent
+edge rule as the paper bets. `KILL_SWITCH` stops it too. The real-price backtest (`fifteen.py --kalshi-backtest`) runs daily.
