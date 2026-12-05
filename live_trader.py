@@ -34,6 +34,9 @@ MAX_ORDERS, DAILY_LOSS_LIMIT, SLIPPAGE, RISK_PER_TRADE = 4, 0.10, 0.005, 0.02
 # each market's Kalshi max above 90, always cut so liquidation sits well past the stop). Total exposure is capped at
 # MAX_GROSS_LEV x the capital in use; the capital in use is still capped at HARD_CAP_USD.
 LIVE_STRATEGY = "trend_lev"
+# Dec 5 2026: the owner asked for quicker trades alongside the swings. Capital is split between the strategies below, each one gated by
+# its own backtest; targets in the same market are netted into one position.
+LIVE_STRATEGIES = {"trend_lev": 0.5, "quick": 0.5}
 MAX_GROSS_LEV = 5.0
 MATCH = {"BTC-USD": ["BTC"], "ETH-USD": ["ETH"], "SOL-USD": ["SOL"], "GC=F": ["GOLD", "XAU"], "SI=F": ["SILVER", "XAG"], "HG=F": ["COPPER"], "CL=F": ["WTI", "CRUDE", "OIL"]}
 ALLOWED = {("GET", "/portfolio/balance"), ("GET", "/margin/balance"), ("GET", "/margin/positions"), ("GET", "/margin/markets"), ("GET", "/margin/fills"), ("POST", "/margin/orders")}
@@ -169,36 +172,41 @@ def main():
 
     # the owner's rule: nothing that failed the backtest trades real money. The strategy must have made money with a profit
     # factor above 1, and each asset must have been profitable for it in the backtest; otherwise it is closed and skipped.
-    allowed_assets = set()
+    names = {v: k for k, v in __import__("core").NAMES.items()}
     try:
         bt = json.load(open(os.path.join(HERE, "backtest.json")))
-        st = next(s for s in bt["strategies"] if s["key"] == LIVE_STRATEGY)
-        if st["metrics"]["total_return"] > 0 and (st["metrics"].get("profit_factor") or 0) > 1:
-            names = {v: k for k, v in __import__("core").NAMES.items()}
-            allowed_assets = {names[a["asset"]] for a in st["by_asset"] if a["pnl"] > 0 and a["asset"] in names}
-        else:
-            log["notes"].append("Trend strategy failed the backtest gate: close-only.")
     except Exception as e:
-        log["notes"].append(f"No backtest to check ({type(e).__name__}): close-only.")
-    log["backtest_passed_assets"] = sorted(allowed_assets)
+        bt = {"strategies": []}; log["notes"].append(f"No backtest to check ({type(e).__name__}): close-only.")
     report = json.load(open(os.path.join(HERE, "report.json")))
-    trend = next(s for s in report["strategies"] if s["key"] == LIVE_STRATEGY)
     prices = {a["symbol"]: a["price"] for a in report["assets"]}
     unit = lambda s: markets[s]["contract_size"] * markets[s]["multiplier"]
-    want = {}
-    if not kill:
-        for p in trend["positions"]:  # same direction and stop as the paper trade
-            m = markets.get(p["symbol"])
-            if not m: continue
-            if p["symbol"] not in allowed_assets:
-                log["notes"].append(f"{p['symbol']}: not profitable for this strategy in the backtest, never traded with real money"); continue
+    units_by = {}  # symbol -> signed units, summed over strategies
+    log["backtest_passed_assets"] = {}
+    for key, share in LIVE_STRATEGIES.items():
+        st = next((x for x in bt["strategies"] if x["key"] == key), None)
+        allowed = set()
+        if st and st["metrics"]["total_return"] > 0 and (st["metrics"].get("profit_factor") or 0) > 1:
+            allowed = {names[a["asset"]] for a in st["by_asset"] if a["pnl"] > 0 and a["asset"] in names}
+        else:
+            log["notes"].append(f"{key}: failed or missing in the backtest, so it gets no real money.")
+        log["backtest_passed_assets"][key] = sorted(allowed)
+        src = next((x for x in report["strategies"] if x["key"] == key), None)
+        if kill or not src: continue
+        part = budget * share
+        for p in src["positions"]:  # same direction and stop as the paper trade
+            if p["symbol"] not in markets: continue
+            if p["symbol"] not in allowed:
+                log["notes"].append(f"{key} {p['symbol']}: not profitable for this strategy in the backtest, never traded with real money"); continue
             per_unit_risk = abs(p["entry"] - p["stop"]) or 1
             lev = max(1.0, float(p.get("leverage") or 1.0))  # set by strength in the paper wallet (risk.auto_leverage)
-            units = min(budget * RISK_PER_TRADE / per_unit_risk, budget * MAX_POSITION_FRAC / prices[p["symbol"]]) * lev
-            contracts = units / unit(p["symbol"])
-            contracts = int(contracts * 100) / 100 if m["fractional"] else float(int(contracts))
-            if contracts <= 0: log["notes"].append(f"{p['symbol']}: cap too small for one contract, skipped"); continue
-            want[m["ticker"]] = (contracts if p["side"] == "long" else -contracts, p["symbol"])
+            u = min(part * RISK_PER_TRADE / per_unit_risk, part * MAX_POSITION_FRAC / prices[p["symbol"]]) * lev
+            units_by[p["symbol"]] = units_by.get(p["symbol"], 0.0) + (u if p["side"] == "long" else -u)
+    want = {}
+    for sym, u in units_by.items():
+        m = markets[sym]; contracts = abs(u) / unit(sym)
+        contracts = int(contracts * 100) / 100 if m["fractional"] else float(int(contracts))
+        if contracts <= 0: log["notes"].append(f"{sym}: cap too small for one contract, skipped"); continue
+        want[m["ticker"]] = (contracts if u > 0 else -contracts, sym)
     gross = sum(abs(c) * unit(s) * prices[s] for c, s in want.values())
     max_gross = budget * MAX_GROSS_LEV
     if gross > max_gross:  # scale down so total exposure stays within the leverage ceiling
@@ -206,7 +214,7 @@ def main():
         want = {t: ((int(c * k * 100) / 100) if markets[s]["fractional"] else float(int(c * k)), s) for t, (c, s) in want.items()}
     log["target_notional_usd"] = round(sum(abs(c) * unit(s) * prices[s] for c, s in want.values()), 2)
     assert log["target_notional_usd"] <= max_gross + 0.01, "cap check failed"
-    log["strategy"], log["max_gross_usd"] = LIVE_STRATEGY, round(max_gross, 2)
+    log["strategy"], log["strategies"], log["max_gross_usd"] = "+".join(LIVE_STRATEGIES), LIVE_STRATEGIES, round(max_gross, 2)
 
     for sym, m in markets.items():
         tgt = want.get(m["ticker"], (0.0, sym))[0]

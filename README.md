@@ -104,3 +104,10 @@ VIX/VXN/RVX/GVZ/OVX) on about two years of hourly bars, after costs, for crypto,
 (S&P 500, Nasdaq 100, Russell 2000). A rule trades (paper) only with t >= 3 and profit in both halves. On Dec 5 only the S&P 500
 short straddle passed (t 4.3); it paper-trades daily. It is a proxy built from implied-volatility indices, not real option or Kalshi
 prices, so it does not trade real money until it also passes on Kalshi's own S&P range-market prices.
+
+## Quick trades alongside swings (Dec 5 2026)
+the owner asked for quicker trades alongside the swings. Tested on the leveraged trend trades: profit targets at 1R/2R/3R, tighter
+trailing stops (2 and 1.5 ATR) and time limits (3/5/7/10/20 days), with 0, 0.1% and 0.2% round-trip costs. Time limits were fragile
+(5 days looked great, 3 and 7 days lost money after costs) and were rejected. Taking profit at 2x the stop distance held up in both
+halves and at every cost level (+227% at 0.1% costs vs +121% for the leveraged trend; worst drop -46% vs -37%), so it runs as the
+"quick" wallet. The real account splits its capital 50/50 between trend_lev and quick, each gated by its own backtest, netted per market.

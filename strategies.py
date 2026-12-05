@@ -225,6 +225,23 @@ class TrendLev(Trend):
     lev_cap = True
 
 
+class Quick(TrendLev):
+    key, name = "quick", "Quick trend (profit at 2x risk)"
+    about = ("The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, "
+             "instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 "
+             "at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.")
+    R_TARGET = 2.0
+
+    def signal(self, c):
+        g = super().signal(c)
+        if not g or g.get("side") is None: return g
+        g = dict(g); p = c["price"]; d = abs(p - g["stop"])
+        g["target"] = p + self.R_TARGET * d if g["side"] == "long" else p - self.R_TARGET * d
+        g["rr"] = self.R_TARGET
+        g["verdict"] = g["verdict"].replace("trailing; no fixed target.", f"trailing; takes profit at {fmt(g['target'], p)} (2x risk).")
+        return g
+
+
 class Tsmom:
     key, name = "tsmom", "Multi-horizon trend (AQR-style)"
     about = ("Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from "
@@ -254,4 +271,4 @@ class Tsmom:
 
 
 # Blend and RsiTrend lost money in the backtest and were dropped at the owner's request (Dec 5 2026); the classes stay for reference.
-ALL = [Trend(), TrendLev(), Tsmom()]
+ALL = [Trend(), TrendLev(), Quick(), Tsmom()]

@@ -226,6 +226,12 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
         if done: continue
         p["last_checked"] = str(c["as_of"])
         why = strategy.exit(p, c)
+        if not why and p.get("max_days"):  # time limit for quicker trades
+            try:
+                held_days = (dt.date.fromisoformat(str(c["as_of"])[:10]) - dt.date.fromisoformat(str(p["opened_at"])[:10])).days
+                if held_days >= p["max_days"]: why = f"time limit ({p['max_days']} days)"
+            except ValueError:
+                pass
         if not why and INVALIDATE:  # the owner's rule: close when the setup no longer holds
             g = strategy.signal(c)
             if g is None or g.get("side") is None:
@@ -254,7 +260,7 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
         if qty * price < 50: continue
         p = {"id": w["next_id"], "symbol": s, "name": ctxs[s]["name"], "side": g["side"], "entry": price, "qty": qty,
              "notional": qty * price, "margin": qty * price / lev, "leverage": lev, "stop": g["stop"], "target": g.get("target"),
-             "trail_atr": g.get("trail_atr"), "strength": g["strength"], "opened_at": str(now), "last_checked": str(ctxs[s]["as_of"]),
+             "trail_atr": g.get("trail_atr"), "max_days": g.get("max_days"), "strength": g["strength"], "opened_at": str(now), "last_checked": str(ctxs[s]["as_of"]),
              "analysis": g["analysis"], "verdict": g["verdict"] + (f" Leverage {lev:.1f}x ({lev_why})." if lev_why else ""),
              "confluence": g.get("confluence")}
         if liq_move is not None:
