@@ -1,41 +1,80 @@
 #!/usr/bin/env python3
-"""Turn report.json into the dashboard's data files (dashboard/*.json, each {rows, meta})."""
+"""Turn report.json and backtest.json into the dashboard's data files (dashboard/*.json, each {rows, meta})."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "dashboard"); os.makedirs(OUT, exist_ok=True)
 r = json.load(open(os.path.join(HERE, "report.json")))
-code = open(os.path.join(HERE, "bot.py")).read()
-meta = [{"label": "bot.py", "value": code, "type": "code", "lang": "python"},
-        {"label": "Run", "value": r["generated"]},
-        {"label": "Input", "value": "data/*.csv: daily high, low, close from Yahoo Finance history pages"}]
-R = lambda x, n=2: None if x is None else round(x, n)
-def dump(name, rows):
-    json.dump({"rows": rows, "meta": meta}, open(os.path.join(OUT, name + ".json"), "w"))
-pnl = r["equity"] - r["start_cash"]
-dump("wallet", [{"equity": R(r["equity"]), "cash": R(r["cash"]), "start_cash": R(r["start_cash"]),
-                 "pnl": R(pnl), "pnl_pct": R(pnl / r["start_cash"] * 100, 2), "open_positions": len(r["positions"]),
-                 "invested": R(sum(p["notional"] for p in r["positions"])), "run_at": r["generated"]}])
-dump("positions", [{"id": p["id"], "asset": p["name"], "side": p["side"], "strength": p["strength"],
-                    "entry": R(p["entry"]), "mark": R(p["mark"]), "stop": R(p["stop"]), "target": R(p["target"]),
-                    "size_usd": R(p["notional"]), "qty": R(p["qty"], 6), "upnl": R(p["upnl"]), "opened": p["opened_at"],
-                    "analysis": p["analysis"], "verdict": p["verdict"]} for p in r["positions"]])
-dump("closed", [{"id": p["id"], "asset": p["name"], "side": p["side"], "entry": R(p["entry"]), "exit": R(p["exit"]),
-                 "pnl": R(p["pnl"]), "reason": p["exit_reason"], "closed": p["closed_at"]} for p in r["closed"]])
-held = {p["symbol"] for p in r["positions"]}
+bt_path = os.path.join(HERE, "backtest.json")
+bt = json.load(open(bt_path)) if os.path.exists(bt_path) else None
+code = lambda f: open(os.path.join(HERE, f)).read()
+meta = [{"label": "bot.py", "value": code("bot.py"), "type": "code", "lang": "python"},
+        {"label": "strategies.py", "value": code("strategies.py"), "type": "code", "lang": "python"},
+        {"label": "core.py", "value": code("core.py"), "type": "code", "lang": "python"},
+        {"label": "Live run", "value": r["generated"]},
+        {"label": "Input", "value": "Daily high, low, close from Yahoo Finance via yfinance (5 years)"}]
+bt_meta = meta[:3] + [{"label": "backtest.py", "value": code("backtest.py"), "type": "code", "lang": "python"},
+                      {"label": "Backtest run", "value": bt["generated"] if bt else "not run"}]
+R = lambda x, n=2: None if x is None else round(float(x), n)
+
+
+def dump(name, rows, m=meta):
+    json.dump({"rows": rows, "meta": m}, open(os.path.join(OUT, name + ".json"), "w"))
+
+
+btm = {s["key"]: s["metrics"] for s in bt["strategies"]} if bt else {}
+srows = []
+for s in r["strategies"]:
+    m = btm.get(s["key"], {})
+    srows.append({"key": s["key"], "strategy": s["name"], "about": s["about"], "equity": R(s["equity"]), "cash": R(s["cash"]),
+                  "pnl": R(s["equity"] - s["start_cash"]), "pnl_pct": R((s["equity"] / s["start_cash"] - 1) * 100),
+                  "open_positions": len(s["positions"]), "closed_trades": len(s["closed"]),
+                  "bt_return_pct": R(m.get("total_return", 0) * 100, 1) if m else None,
+                  "bt_cagr_pct": R(m["cagr"] * 100, 1) if m.get("cagr") is not None else None,
+                  "bt_max_drawdown_pct": R(m["max_drawdown"] * 100, 1) if m else None,
+                  "bt_sharpe": R(m.get("sharpe")), "bt_trades": m.get("trades"),
+                  "bt_win_rate_pct": R(m["win_rate"] * 100, 0) if m.get("win_rate") is not None else None,
+                  "bt_profit_factor": R(m.get("profit_factor")), "run_at": r["generated"]})
+if bt and bt.get("benchmark"):
+    m = bt["benchmark"]["metrics"]
+    srows.append({"key": "benchmark", "strategy": bt["benchmark"]["name"], "about": "Holds every asset in equal dollar amounts from the start of the test, for comparison.",
+                  "equity": None, "cash": None, "pnl": None, "pnl_pct": None, "open_positions": None, "closed_trades": None,
+                  "bt_return_pct": R(m["total_return"] * 100, 1), "bt_cagr_pct": R(m["cagr"] * 100, 1) if m.get("cagr") is not None else None,
+                  "bt_max_drawdown_pct": R(m["max_drawdown"] * 100, 1), "bt_sharpe": R(m.get("sharpe")), "bt_trades": None,
+                  "bt_win_rate_pct": None, "bt_profit_factor": None, "run_at": r["generated"]})
+dump("strategies", srows, meta + bt_meta[3:])
+
+eq = []
+if bt:
+    for s in bt["strategies"]:
+        eq += [{"strategy": s["name"], "date": d, "equity": e} for d, e in s["equity"]]
+    if bt.get("benchmark"):
+        eq += [{"strategy": bt["benchmark"]["name"], "date": d, "equity": e} for d, e in bt["benchmark"]["equity"]]
+dump("backtest_equity", eq, bt_meta)
+
+dump("positions", [{"pid": f"{s['key']}-{p['id']}", "strategy": s["name"], "asset": p["name"], "side": p["side"], "strength": p["strength"],
+                    "entry": R(p["entry"]), "mark": R(p["mark"]), "stop": R(p["stop"]), "target": R(p.get("target")),
+                    "size_usd": R(p["notional"]), "upnl": R(p["upnl"]), "opened": p["opened_at"],
+                    "analysis": p["analysis"], "verdict": p["verdict"]} for s in r["strategies"] for p in s["positions"]])
+closed = [{"pid": f"{s['key']}-{p['id']}", "strategy": s["name"], "asset": p["name"], "side": p["side"], "entry": R(p["entry"]),
+           "exit": R(p["exit"]), "pnl": R(p["pnl"]), "reason": p["exit_reason"], "closed": str(p["closed_at"])[:16]}
+          for s in r["strategies"] for p in s["closed"]]
+dump("closed", sorted(closed, key=lambda x: x["closed"], reverse=True))
+
+held = {(s["key"], p["symbol"]) for s in r["strategies"] for p in s["positions"]}
+names = {a["symbol"]: a for a in r["assets"]}
 sig = []
-for a in sorted(r["assets"], key=lambda a: -a["strength"]):
-    status = "Open position" if a["symbol"] in held else ("Data too old" if not a["tradeable"] else
-             ("No trade: below threshold" if a["strength"] < r["settings"]["min_strength"] else "Signal"))
-    sig.append({"asset": a["name"], "class": a["class"], "price": R(a["price"]), "as_of": a["as_of"],
-                "rsi_daily": R(a["rsi_d"], 1), "rsi_weekly": R(a["rsi_w"], 1), "sma50": R(a["sma50"]),
-                "support": R(a["support"]), "resistance": R(a["resistance"]), "side": a["side"],
-                "strength": a["strength"], "reward_risk": R(a["rr"], 2), "stop": R(a["stop"]), "target": R(a["target"]),
-                "status": status, "analysis": a["analysis"], "verdict": a["verdict"]})
-for s in r["skipped"]:
-    sig.append({"asset": s["name"], "class": s["class"], "price": None, "as_of": None, "rsi_daily": None,
-                "rsi_weekly": None, "sma50": None, "support": None, "resistance": None, "side": None, "strength": None,
-                "reward_risk": None, "stop": None, "target": None, "status": "No fresh data",
-                "analysis": s["reason"], "verdict": "Not analysed this run."})
+for s in r["strategies"]:
+    for sym, g in s["signals"].items():
+        a = names[sym]
+        status = ("Open position" if (s["key"], sym) in held else "Data too old" if not a["tradeable"]
+                  else "No setup" if g["side"] is None else "Below threshold" if g["strength"] < r["settings"]["min_strength"] else "Signal")
+        sig.append({"sid": f"{s['key']}-{sym}", "strategy": s["name"], "asset": a["name"], "side": g["side"], "strength": g["strength"],
+                    "stop": R(g.get("stop")), "target": R(g.get("target")), "status": status, "verdict": g["verdict"]})
 dump("signals", sig)
+
+dump("assets", [{"asset": a["name"], "class": a["class"], "price": R(a["price"]), "as_of": a["as_of"], "rsi_daily": R(a["rsi"], 1),
+                 "rsi_weekly": R(a["rsi_w"], 1), "rsi_2day": R(a["rsi2"], 1), "sma50": R(a["sma50"]), "sma200": R(a["sma200"]),
+                 "support": R(a["support"]), "resistance": R(a["resistance"]), "momentum_3m_pct": R((a["ret63"] or 0) * 100, 1),
+                 "cycle": a["cycle_txt"]} for a in r["assets"]])
 dump("prices", [{"asset": a["name"], "date": d, "close": R(c)} for a in r["assets"] for d, c in a["series"]])
-print("wrote", os.listdir(OUT))
+print("wrote", sorted(os.listdir(OUT)))

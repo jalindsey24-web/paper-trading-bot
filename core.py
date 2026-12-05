@@ -1,0 +1,232 @@
+"""Shared pieces: price data, indicators, market context, and the paper wallet. PAPER ONLY."""
+import csv, json, os, datetime as dt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "data")
+
+UNIVERSE = [
+    # symbol, name, class, max staleness in days before we refuse to trade it
+    ("BTC-USD", "Bitcoin", "Crypto", 2),
+    ("ETH-USD", "Ether", "Crypto", 2),
+    ("SOL-USD", "Solana", "Crypto", 2),
+    ("GC=F", "Gold", "Metals", 4),
+    ("SI=F", "Silver", "Metals", 4),
+    ("HG=F", "Copper", "Metals", 4),
+    ("CL=F", "WTI crude oil", "Energy", 4),
+]
+NAMES = {s: n for s, n, _, _ in UNIVERSE}
+
+# ---------------------------------------------------------------- data
+
+def load_csv(sym):
+    p = os.path.join(DATA, f"{sym}.csv")
+    if not os.path.exists(p):
+        return None
+    with open(p) as f:
+        rows = [(dt.date.fromisoformat(r["date"]), float(r["high"]), float(r["low"]), float(r["close"])) for r in csv.DictReader(f)]
+    return sorted(rows)
+
+
+def load_live(sym, period="5y"):
+    import yfinance as yf  # only needed for live runs
+    df = yf.download(sym, period=period, interval="1d", progress=False, auto_adjust=False)
+    if df is None or df.empty:
+        return None
+    if hasattr(df.columns, "levels"):
+        df.columns = df.columns.get_level_values(0)
+    df = df.dropna(subset=["High", "Low", "Close"])
+    rows = sorted((i.date(), float(r["High"]), float(r["Low"]), float(r["Close"])) for i, r in df.iterrows())
+    with open(os.path.join(DATA, f"{sym}.csv"), "w") as f:
+        f.write("date,high,low,close\n")
+        for d, h, l, c in reversed(rows):
+            f.write(f"{d},{h},{l},{c}\n")
+    return rows
+
+# ---------------------------------------------------------------- indicators
+
+def rsi(closes, n=14):
+    if len(closes) <= n:
+        return None
+    gains = [max(closes[i] - closes[i - 1], 0) for i in range(1, len(closes))]
+    losses = [max(closes[i - 1] - closes[i], 0) for i in range(1, len(closes))]
+    ag, al = sum(gains[:n]) / n, sum(losses[:n]) / n
+    for g, l in zip(gains[n:], losses[n:]):  # Wilder smoothing
+        ag, al = (ag * (n - 1) + g) / n, (al * (n - 1) + l) / n
+    return 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
+
+
+def weekly_closes(rows):
+    out, last = [], None
+    for d, _, _, c in rows:
+        k = d.isocalendar()[:2]
+        if k != last:
+            out.append(c); last = k
+        else:
+            out[-1] = c
+    return out
+
+
+def sma(xs, n):
+    return sum(xs[-n:]) / n if len(xs) >= n else None
+
+
+def atr(rows, n=14):
+    trs = [max(rows[i][1] - rows[i][2], abs(rows[i][1] - rows[i - 1][3]), abs(rows[i][2] - rows[i - 1][3])) for i in range(max(1, len(rows) - n), len(rows))]
+    return sum(trs) / len(trs)
+
+
+def levels(rows, a, k=4):
+    """Support/resistance from swing highs/lows (k bars each side), clustered within 0.75 ATR (max 1.5 ATR wide)."""
+    piv = []
+    for i in range(k, len(rows) - k):
+        h, l = rows[i][1], rows[i][2]
+        win = rows[i - k:i + k + 1]
+        if h == max(r[1] for r in win): piv.append(h)
+        if l == min(r[2] for r in win): piv.append(l)
+    piv += [max(r[1] for r in rows), min(r[2] for r in rows)]
+    piv.sort()
+    cl = []
+    for p in piv:
+        if cl and p - cl[-1][-1] <= 0.75 * a and p - cl[-1][0] <= 1.5 * a:
+            cl[-1].append(p)
+        else:
+            cl.append([p])
+    return [(sum(c) / len(c), len(c)) for c in cl]
+
+# ---------------------------------------------------------------- cycle context
+
+BTC_HALVINGS = [dt.date(2012, 11, 28), dt.date(2016, 7, 9), dt.date(2020, 5, 11), dt.date(2024, 4, 20)]
+BTC_CYCLES = [  # (peak date, peak, bottom date, bottom), approximate daily closes
+    (dt.date(2013, 12, 4), 1150, dt.date(2015, 1, 14), 172),
+    (dt.date(2017, 12, 17), 19_500, dt.date(2018, 12, 15), 3_200),
+    (dt.date(2021, 11, 10), 67_500, dt.date(2022, 11, 21), 15_600),
+    (dt.date(2025, 10, 6), 124_700, None, None),  # assumption: approx Oct 2025 all-time-high close
+]
+
+
+def cycle_context(sym, today, price):
+    """(score in [-1, 1], text). Uses only cycles whose peak is before `today`, so backtests don't peek."""
+    if sym in ("BTC-USD", "ETH-USD", "SOL-USD"):
+        done = [c for c in BTC_CYCLES if c[2] and c[2] < today]
+        peaks = [c for c in BTC_CYCLES if c[0] <= today]
+        halv = [h for h in BTC_HALVINGS if h <= today]
+        if not done or not peaks or not halv:
+            return 0.0, ""
+        pk_d, pk = peaks[-1][0], peaks[-1][1]
+        if peaks[-1][2] and peaks[-1][2] < today:  # last peak already bottomed: early bull phase
+            d = (today - halv[-1]).days
+            return (0.4 if d < 550 else -0.2), f"Bitcoin is {d} days past its last halving; past cycles peaked 525 to 550 days after a halving."
+        past = [((b - p).days, 1 - bl / pv) for p, pv, b, bl in done]
+        lo, hi = min(d for d, _ in past), max(d for d, _ in past)
+        since = (today - pk_d).days
+        txt = (f"Bitcoin is {(today - halv[-1]).days} days past its last halving and {since} days past the cycle peak. "
+               f"Past bear markets bottomed {lo} to {hi} days after their peaks, down {min(x for _, x in past):.0%} to {max(x for _, x in past):.0%}.")
+        if since > hi: score, txt = 0.35, txt + " We are past that window: the cycle leans toward a bottoming zone, though it can run longer."
+        elif since >= lo: score, txt = 0.5, txt + " We are inside that window, which historically favoured accumulation."
+        else: score, txt = -0.4, txt + " We are before that window, so the cycle still favours the bear trend."
+        if sym != "BTC-USD":
+            score *= 0.7; txt += " Altcoins follow Bitcoin's cycle with higher beta."
+        return score, txt
+    if sym == "GC=F":
+        m = today.month
+        s = 0.3 if m in (12, 1, 2) else (-0.2 if m in (3, 4, 6) else 0.0)
+        return s, "Gold tends to be seasonally strong from December to February." if s > 0 else "No strong seasonal tilt for gold this month."
+    if sym == "CL=F":
+        return -0.1, "Crude is seasonally soft into winter."
+    return 0.0, ""
+
+
+def context(sym, rows, today):
+    """Everything a strategy might read about one asset as of the last row."""
+    rows = rows[-260:]
+    closes = [r[3] for r in rows]
+    price = closes[-1]
+    a = atr(rows)
+    c = {"symbol": sym, "name": NAMES.get(sym, sym), "price": price, "as_of": rows[-1][0], "atr": a,
+         "rsi": rsi(closes[-120:]), "rsi2": rsi(closes[-30:], 2), "rsi_w": rsi(weekly_closes(rows)),
+         "sma5": sma(closes, 5), "sma20": sma(closes, 20), "sma50": sma(closes, 50), "sma200": sma(closes, 200),
+         "sma50_prev": sum(closes[-60:-10]) / 50 if len(closes) >= 60 else None,
+         "ret20": price / closes[-21] - 1 if len(closes) > 21 else 0,
+         "ret63": price / closes[-64] - 1 if len(closes) > 64 else None,
+         "ret126": price / closes[-127] - 1 if len(closes) > 127 else None,
+         "hi20": max(r[1] for r in rows[-21:-1]), "lo20": min(r[2] for r in rows[-21:-1]),
+         "hi55": max(r[1] for r in rows[-56:-1]), "lo55": min(r[2] for r in rows[-56:-1])}
+    lv = levels(rows[-180:], a)
+    sup = [l for l in lv if l[0] < price - 0.25 * a]
+    res = [l for l in lv if l[0] > price + 0.25 * a]
+    c["support"] = max(sup) if sup else None
+    c["resistance"] = min(res) if res else None
+    c["cycle"], c["cycle_txt"] = cycle_context(sym, today, price)
+    return c
+
+
+def fmt(x, ref=None):
+    ref = ref if ref is not None else x
+    return "—" if x is None else (f"${x:,.0f}" if abs(ref) >= 500 else f"${x:,.2f}")
+
+# ---------------------------------------------------------------- wallet
+
+RISK_PER_TRADE = 0.01   # lose 1% of equity at the stop, scaled by strength (0.5x to 1.5x)
+MAX_NOTIONAL = 0.30     # one position uses at most 30% of equity
+MIN_STRENGTH = 30
+
+
+def new_wallet(cash=10_000.0):
+    return {"start_cash": cash, "cash": cash, "positions": [], "closed": [], "equity_history": [], "next_id": 1}
+
+
+def pnl(p, price):
+    return (price - p["entry"]) * p["qty"] if p["side"] == "long" else (p["entry"] - price) * p["qty"]
+
+
+def equity(w, prices):
+    return w["cash"] + sum(p["notional"] + pnl(p, prices.get(p["symbol"], p["entry"])) for p in w["positions"])
+
+
+def close(w, p, price, reason, when):
+    w["cash"] += p["notional"] + pnl(p, price)
+    w["positions"].remove(p)
+    w["closed"].append({**p, "exit": price, "exit_reason": reason, "closed_at": str(when), "pnl": pnl(p, price)})
+
+
+def step(w, strategy, ctxs, bars_since, now, record=True):
+    """One run of a strategy on a wallet.
+    ctxs: {sym: context}; bars_since(sym, date_str) -> rows after that date (for stop/target checks)."""
+    prices = {s: c["price"] for s, c in ctxs.items()}
+    for p in list(w["positions"]):
+        c = ctxs.get(p["symbol"])
+        if not c: continue
+        done = False
+        for d, h, l, _ in bars_since(p["symbol"], p["last_checked"]):
+            if p["side"] == "long" and l <= p["stop"]: close(w, p, min(p["stop"], h), "stop", d); done = True; break
+            if p["side"] == "short" and h >= p["stop"]: close(w, p, max(p["stop"], l), "stop", d); done = True; break
+            if p.get("target") and ((p["side"] == "long" and h >= p["target"]) or (p["side"] == "short" and l <= p["target"])):
+                close(w, p, p["target"], "target", d); done = True; break
+            if p.get("trail_atr"):  # trailing stop for trend trades
+                k = p["trail_atr"] * c["atr"]
+                p["stop"] = max(p["stop"], h - k) if p["side"] == "long" else min(p["stop"], l + k)
+        if done: continue
+        p["last_checked"] = str(c["as_of"])
+        why = strategy.exit(p, c)
+        if why: close(w, p, c["price"], why, now)
+    eq = equity(w, prices)
+    held = {p["symbol"] for p in w["positions"]}
+    opened = []
+    sigs = {s: strategy.signal(c) for s, c in ctxs.items()}
+    for s, g in sorted(sigs.items(), key=lambda kv: -(kv[1]["strength"] if kv[1] else 0)):
+        if s in held or not g or g["side"] is None or g["strength"] < MIN_STRENGTH or not ctxs[s].get("tradeable", True):
+            continue
+        price = ctxs[s]["price"]
+        risk_per_unit = abs(price - g["stop"])
+        if risk_per_unit <= 0: continue
+        risk = eq * RISK_PER_TRADE * (0.5 + g["strength"] / 100)
+        qty = min(risk / risk_per_unit, eq * MAX_NOTIONAL / price, w["cash"] / price)
+        if qty * price < 50: continue
+        p = {"id": w["next_id"], "symbol": s, "name": ctxs[s]["name"], "side": g["side"], "entry": price, "qty": qty,
+             "notional": qty * price, "stop": g["stop"], "target": g.get("target"), "trail_atr": g.get("trail_atr"),
+             "strength": g["strength"], "opened_at": str(now), "last_checked": str(ctxs[s]["as_of"]),
+             "analysis": g["analysis"], "verdict": g["verdict"]}
+        w["next_id"] += 1; w["cash"] -= p["notional"]; w["positions"].append(p); opened.append(p["id"])
+    if record:
+        w["equity_history"].append([str(now), round(equity(w, prices), 2)])
+    return sigs, opened
