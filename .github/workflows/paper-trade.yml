@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install yfinance cryptography
+      - run: python news.py || true
       - name: Read Kalshi account (read-only, skipped if no key)
         env:
           KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}

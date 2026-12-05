@@ -83,12 +83,17 @@ def add_confluence(g, c):
     own = g["strength"]
     nudge = (LEARNED.get("asset_nudge") or {}).get(c.get("symbol"), 0.0)  # learned from this asset's closed trades
     if ENTRY_ON_OWN: g["entry_strength"] = own
-    g["strength"] = round(clamp((1 - CONF_WEIGHT) * own + CONF_WEIGHT * score + nudge, 1, 100))
+    ev_pen, ev_txt = 0, ""
+    if not _os.environ.get("NO_LEARNING"):  # live only: the backtest has no event history
+        import news, datetime as _dt
+        soon = news.high_impact_within(_dt.datetime.now(_dt.timezone.utc), 24)
+        if soon: ev_pen, ev_txt = -10, f" {soon[0]['name']} within 24 hours: strength -10."
+    g["strength"] = round(clamp((1 - CONF_WEIGHT) * own + CONF_WEIGHT * score + nudge + ev_pen, 1, 100))
     g["confluence"] = {"agree": agree, "against": against, "score": round(score)}
     g["verdict"] = g["verdict"].replace(f"{g['side'].upper()} {own}/100.", f"{g['side'].upper()} {g['strength']}/100.", 1)
     g["verdict"] += (f" Confluence {len(agree)} of {CONF_N} ({', '.join(agree) or 'none'})"
                      + (f"; against: {', '.join(against)}." if against else ".")
-                     + (f" Track record nudge {nudge:+.0f}." if nudge else ""))
+                     + (f" Track record nudge {nudge:+.0f}." if nudge else "") + ev_txt)
     return g
 
 

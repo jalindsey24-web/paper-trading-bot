@@ -215,6 +215,11 @@ def run():
     log["real_money"] = live
     start, end = window_bounds(now)
     left = (end - now).total_seconds() / 60
+    try:
+        import news
+        blackout = news.high_impact_within(now, 0.25, 0.75)
+    except Exception:
+        blackout = []
     for sym, series in SERIES.items():
         look = {"symbol": sym, "series": series, "window": f"{start:%H:%M}-{end:%H:%M} UTC", "minutes_left": round(left, 1)}
         try:
@@ -240,6 +245,8 @@ def run():
                      "yes_ask": yes_ask, "no_ask": no_ask, "analysis": notes})
         if any(b["window_end"] == end.isoformat() and b["symbol"] == sym for b in w["open"]):
             look["decision"] = "already bet this window"
+        elif blackout:
+            look["decision"] = f"skip: {blackout[0]['name']} release, no bets from 15 minutes before to 45 after"
         elif left < MIN_MINUTES_LEFT:
             look["decision"] = f"skip: under {MIN_MINUTES_LEFT} minutes left"
         elif yes_ask is None or no_ask is None:

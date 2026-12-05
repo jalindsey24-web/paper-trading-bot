@@ -186,6 +186,15 @@ if os.path.exists(pp_):
                        "vs_chance_pts": v.get("vs_chance_pts"), "used": bool(v["n"] >= 15 and v.get("vs_chance_pts") is not None and (v["hit_rate"] - PT.get("chance_rate", 0.4)) * v["n"] / (v["n"] + 30) >= 0.05)}
                       for k, v in sorted(PT["stats"].items(), key=lambda kv: -kv[1]["n"])])
 
+# events and headlines
+np_ = os.path.join(HERE, "news.json")
+if os.path.exists(np_):
+    NW = json.load(open(np_))
+    dump("events", [{"eid": f"{x['time']}-{x['name']}", "time_utc": x["time"][:16].replace("T", " "), "event": x["name"], "impact": x["impact"],
+                     "assets": "all" if x["assets"] == "all" else NAMES_.get(x["assets"], x["assets"])} for x in NW.get("events", [])])
+    dump("headlines", [{"hid": f"{k}-{i}", "asset": NAMES_.get(k, "Economy"), "title": h["title"], "source": h.get("source"), "published": h.get("published"), "link": h.get("link")}
+                       for k, v in NW.get("headlines", {}).items() for i, h in enumerate(v)])
+
 # real-money mirror status (plan or orders)
 lp = os.path.join(HERE, "live_trades.json")
 if os.path.exists(lp):
