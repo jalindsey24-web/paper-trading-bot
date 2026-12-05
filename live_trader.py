@@ -28,7 +28,7 @@ HARD_CAP_USD = 100.0          # the owner's ceiling. Change only with the owner'
 MAX_POSITION_FRAC = 0.40      # of the cap, per position
 MAX_ORDERS, DAILY_LOSS_LIMIT, SLIPPAGE, RISK_PER_TRADE = 4, 0.10, 0.005, 0.02
 MATCH = {"BTC-USD": ["BTC"], "ETH-USD": ["ETH"], "SOL-USD": ["SOL"], "GC=F": ["GOLD", "XAU"], "SI=F": ["SILVER", "XAG"], "HG=F": ["COPPER"], "CL=F": ["WTI", "CRUDE", "OIL"]}
-ALLOWED = {("GET", "/portfolio/balance"), ("GET", "/margin/balance"), ("GET", "/margin/positions"), ("GET", "/margin/markets"), ("POST", "/margin/orders")}
+ALLOWED = {("GET", "/portfolio/balance"), ("GET", "/margin/balance"), ("GET", "/margin/positions"), ("GET", "/margin/markets"), ("GET", "/margin/fills"), ("POST", "/margin/orders")}
 
 
 def signer():
@@ -90,6 +90,21 @@ def find_markets(sign, log):
     return out
 
 
+def record_fills(sign, log):
+    """Keep every fill ever seen in live_fills.json, so past trades survive Kalshi's paging."""
+    path = os.path.join(HERE, "live_fills.json")
+    seen = json.load(open(path)) if os.path.exists(path) else []
+    ids = {x["fill_id"] for x in seen}
+    res, err = call("GET", "/margin/fills", sign, "limit=200")
+    if err: log["errors"].append(err); return
+    for x in (res or {}).get("fills", []) or []:
+        if x.get("fill_id") not in ids:
+            seen.append({k: x.get(k) for k in ("fill_id", "order_id", "created_time", "ticker", "side", "count", "price", "entry_price", "fees", "realized_pnl", "order_source")})
+    seen.sort(key=lambda x: x.get("created_time") or "")
+    json.dump(seen, open(path, "w"), indent=1)
+    log["fills_total"] = len(seen)
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     cap = cap_usd()
@@ -131,6 +146,9 @@ def main():
         log["errors"].append(err); log["notes"].append("Could not read positions, so nothing was sent.")
         json.dump(log, open(OUT, "w"), indent=1); print("live: no positions"); return
     held = {p.get("market_ticker"): f(p.get("position")) or 0 for p in (pos or {}).get("positions", []) or []}
+    log["positions"] = [{k: p.get(k) for k in ("market_ticker", "position", "entry_price", "unrealized_pnl", "margin_used", "roe")}
+                        for p in (pos or {}).get("positions", []) or [] if f(p.get("position"))]
+    record_fills(sign, log)
     markets = find_markets(sign, log)
     log["markets"] = markets
 

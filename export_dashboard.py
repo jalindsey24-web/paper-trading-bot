@@ -148,6 +148,20 @@ if os.path.exists(dbp):
         dump("daytrade_trades", [{"tid": f"open-{p['id']}", "status": "open", "asset": p["asset"], "rule": p["rule"], "side": p["side"], "entry": R(p["entry"]), "exit": None, "pnl": None, "opened": p["opened_at"][:16], "verdict": p["verdict"]} for p in dl.get("open", [])]
              + [{"tid": f"done-{p['id']}", "status": p["exit_reason"], "asset": p["asset"], "rule": p["rule"], "side": p["side"], "entry": R(p["entry"]), "exit": R(p["exit"]), "pnl": R(p["pnl"]), "opened": p["opened_at"][:16], "verdict": p["verdict"]} for p in dl.get("recent", [])], dm)
 
+# live Kalshi wallet: open positions and every fill
+if os.path.exists(os.path.join(HERE, "live_trades.json")):
+    L0 = json.load(open(os.path.join(HERE, "live_trades.json")))
+    dump("live_positions", [{"lpid": p["market_ticker"], "market": p["market_ticker"], "side": "long" if (float(p.get("position") or 0)) > 0 else "short",
+                             "contracts": abs(float(p.get("position") or 0)), "entry": R(p.get("entry_price"), 4), "upnl": R(p.get("unrealized_pnl"), 4),
+                             "margin": R(p.get("margin_used"), 4), "roe_pct": R(float(p["roe"]) * 100 if p.get("roe") not in (None, "") else None)}
+                            for p in L0.get("positions", [])])
+fills_p = os.path.join(HERE, "live_fills.json")
+if os.path.exists(fills_p):
+    dump("live_fills", [{"fid": x["fill_id"], "time": (x.get("created_time") or "")[:16].replace("T", " "), "market": x.get("ticker"),
+                         "side": "buy" if x.get("side") == "bid" else "sell", "contracts": x.get("count"), "price": R(x.get("price"), 4),
+                         "fees": R(x.get("fees"), 4), "realized_pnl": R(x.get("realized_pnl"), 4), "by": x.get("order_source")}
+                        for x in reversed(json.load(open(fills_p)))])
+
 # real-money mirror status (plan or orders)
 lp = os.path.join(HERE, "live_trades.json")
 if os.path.exists(lp):
