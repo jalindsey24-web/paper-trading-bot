@@ -77,4 +77,43 @@ dump("assets", [{"asset": a["name"], "class": a["class"], "price": R(a["price"])
                  "support": R(a["support"]), "resistance": R(a["resistance"]), "momentum_3m_pct": R((a["ret63"] or 0) * 100, 1),
                  "cycle": a["cycle_txt"]} for a in r["assets"]])
 dump("prices", [{"asset": a["name"], "date": d, "close": R(c)} for a in r["assets"] for d, c in a["series"]])
+
+# ---- Kalshi account (read-only) and sizing on the real balance when connected
+import risk
+acct_path = os.path.join(HERE, "kalshi_account.json")
+acct = json.load(open(acct_path)) if os.path.exists(acct_path) else {"connected": False}
+connected = bool(acct.get("connected"))
+real_bal = None
+if connected:
+    m = acct.get("margin") or {}
+    real_bal = m.get("available") or m.get("settled_funds") or acct.get("cash")
+balance = real_bal or 10_000.0
+dump("account", [{"connected": connected, "checked_at": acct.get("checked_at"), "cash": R(acct.get("cash")),
+                  "portfolio_value": R(acct.get("portfolio_value")), "margin_available": R((acct.get("margin") or {}).get("available")),
+                  "margin_settled": R((acct.get("margin") or {}).get("settled_funds")),
+                  "maintenance_margin": R((acct.get("margin") or {}).get("maintenance_margin")),
+                  "sizing_balance": R(balance), "sizing_balance_source": "Kalshi available balance" if real_bal else "Paper $10,000 (Kalshi not connected)",
+                  "errors": "; ".join(acct.get("errors") or [])}])
+dump("kalshi_positions", [{"pid": f"{p['ticker']}-{p.get('subaccount_type')}", **{k: (R(v) if isinstance(v, float) else v) for k, v in p.items()}}
+                          for p in acct.get("perp_positions", []) or []])
+best = {}
+for s in r["strategies"]:
+    for sym, g in s["signals"].items():
+        if g and g.get("side") and g["strength"] >= r["settings"]["min_strength"] and g.get("stop"):
+            if sym not in best or g["strength"] > best[sym][1]["strength"]:
+                best[sym] = (s["name"], g)
+sz = []
+for sym, (sname, g) in sorted(best.items(), key=lambda kv: -kv[1][1]["strength"]):
+    a = names[sym]
+    mx = risk.KALSHI_MAX_LEVERAGE.get(sym)
+    t = risk.size_trade(balance, a["price"], g["stop"], 1.0, 1.0, 0.5, g["side"], mx)
+    need = t["suggested_leverage_min"]
+    safe = min(t["suggested_leverage_max"] or need, mx or 99)
+    t2 = risk.size_trade(balance, a["price"], g["stop"], 1.0, safe, 0.5, g["side"], mx)
+    sz.append({"sid": f"{sym}", "asset": a["name"], "strategy": sname, "side": g["side"], "strength": g["strength"],
+               "entry": R(a["price"]), "stop": R(g["stop"]), "risk_usd": R(t["risk_usd"]), "units": R(t["qty"], 6),
+               "notional": R(t["notional"]), "leverage_needed": R(need, 1), "margin_at_needed": R(t["notional"] / need),
+               "max_safe_leverage": R(safe, 1), "kalshi_max_leverage": mx, "liquidation_at_max_safe": R(t2["liquidation_price"]),
+               "warnings": " ".join(t["warnings"])})
+dump("sizing", sz)
 print("wrote", sorted(os.listdir(OUT)))

@@ -20,3 +20,14 @@ Trades open at strength 30 or more (1 to 100).
 
 GitHub Actions runs the bot hourly and the backtest daily (.github/workflows/paper-trade.yml).
 Backtests ignore fees, slippage and funding, so real results would be worse.
+
+## Risk sizing and your Kalshi account (read-only)
+`risk.py` sizes a trade from balance, risk %, entry and stop, and reports the margin, effective leverage and an
+estimated liquidation price at a given leverage, warning when liquidation would come before the stop.
+`kalshi_account.py` reads your Kalshi balance and positions. It only sends GET requests to four allow-listed paths
+and has no order code. To connect it:
+1. On kalshi.com, Account > API Keys > Create New API Key. Give it only the **read** scope. Save the private key file.
+2. In this repo on GitHub: Settings > Secrets and variables > Actions > New repository secret.
+   Add `KALSHI_API_KEY_ID` (the key ID) and `KALSHI_PRIVATE_KEY` (the whole private key file, including the BEGIN/END lines).
+3. Actions > Paper trade > Run workflow. The next run reads your account; with no secrets it skips quietly.
+Your balance and positions are then written to kalshi_account.json in this private repo and shown on the dashboard.

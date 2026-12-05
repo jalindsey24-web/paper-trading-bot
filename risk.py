@@ -9,6 +9,11 @@ and how close liquidation sits. The tool flags any leverage whose liquidation pr
 import argparse, json, os
 
 
+# Max leverage Kalshi listed for its perpetuals (kalshi.com/perpetuals/learn/leverage-trading-crypto, Dec 2026).
+# These change without notice; None means not listed there.
+KALSHI_MAX_LEVERAGE = {"BTC-USD": 6.3, "ETH-USD": 4.8, "SOL-USD": 3.0, "GC=F": 15.2, "SI=F": None, "HG=F": None, "CL=F": None}
+
+
 def kelly(win_rate, payoff):
     """Kelly fraction of equity to risk per trade, from win rate and average win / average loss."""
     return max(0.0, win_rate - (1 - win_rate) / payoff) if payoff > 0 else 0.0
