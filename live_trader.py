@@ -219,6 +219,11 @@ def main():
             body = {k: v for k, v in o.items() if k not in ("asset", "from", "to", "notional_usd")}
             res, err = call("POST", "/margin/orders", sign, body=body)
             log["sent"].append({"order": body, "response": res, "error": err})
+        if log["sent"]:  # read positions again so the dashboard shows them after this run's orders
+            pos2, err2 = call("GET", "/margin/positions", sign)
+            if not err2:
+                log["positions"] = [{k: p.get(k) for k in ("market_ticker", "position", "entry_price", "unrealized_pnl", "margin_used", "roe")}
+                                    for p in (pos2 or {}).get("positions", []) or [] if f(p.get("position"))]
     else:
         log["notes"].append("LIVE_TRADING_ENABLED is not true: plan only, no orders sent.")
     json.dump(state, open(STATE, "w"))
