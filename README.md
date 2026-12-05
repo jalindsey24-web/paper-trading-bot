@@ -31,3 +31,14 @@ and has no order code. To connect it:
    Add `KALSHI_API_KEY_ID` (the key ID) and `KALSHI_PRIVATE_KEY` (the whole private key file, including the BEGIN/END lines).
 3. Actions > Paper trade > Run workflow. The next run reads your account; with no secrets it skips quietly.
 Your balance and positions are then written to kalshi_account.json in this private repo and shown on the dashboard.
+
+## Kalshi DEMO trading (fake money, real API)
+`demo_trader.py` mirrors the trend-following wallet onto a Kalshi demo account. It is hard-locked to the demo host,
+uses separate demo keys, and only plans orders until you switch it on.
+1. Create a demo account at demo.kalshi.co and an API key there (demo keys are separate from production).
+2. In this repo: Settings > Secrets and variables > Actions. Add secrets `KALSHI_DEMO_API_KEY_ID` and `KALSHI_DEMO_PRIVATE_KEY`.
+3. Check `demo_trades.json` after the next run: it lists the matched demo markets and the orders it would send.
+4. To let it send demo orders, add a repository **variable** (Variables tab) `DEMO_TRADING_ENABLED` = `true`.
+   Delete it, or commit a file named `KILL_SWITCH`, to stop new orders.
+Limits: 1% demo-equity risk per position, at most 25% of equity per position and 1x total exposure, at most
+6 orders per run, close-only after a 5% daily drawdown. Real-money trading is not built.
