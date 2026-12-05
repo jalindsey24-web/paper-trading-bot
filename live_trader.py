@@ -121,7 +121,8 @@ def main():
     bal, err = call("GET", "/margin/balance", sign, "compute_available_balance=true")
     if err: log["errors"].append(err)
     subs = (bal or {}).get("subaccount_balances", []) or []
-    equity = sum((f(s.get("available_balance")) or 0) + (f(s.get("position_value")) or 0) for s in subs) or f((bal or {}).get("settled_funds")) or 0
+    # account_equity is cash plus open profit/loss. (position_value is signed: negative for shorts, so it can't be added.)
+    equity = sum(f(s.get("account_equity")) or 0 for s in subs) or f((bal or {}).get("settled_funds")) or 0
     log["equity"] = equity
     log["balance_raw"] = bal
     pb, pb_err = call("GET", "/portfolio/balance", sign)
