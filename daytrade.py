@@ -20,8 +20,8 @@ BT = os.path.join(HERE, "daytrade_backtest.json")
 WALLET = os.path.join(HERE, "wallets", "daytrade.json")
 OUT = os.path.join(HERE, "daytrade.json")
 CRYPTO = ["BTC-USD", "ETH-USD", "SOL-USD"]
-FUTURES = ["GC=F", "SI=F", "HG=F", "CL=F", "ES=F", "NQ=F", "RTY=F", "YM=F"]
-NAMES = {"BTC-USD": "Bitcoin", "ETH-USD": "Ether", "SOL-USD": "Solana", "GC=F": "Gold", "SI=F": "Silver", "HG=F": "Copper", "CL=F": "WTI crude oil", "ES=F": "S&P 500 futures", "NQ=F": "Nasdaq 100 futures", "RTY=F": "Russell 2000 futures", "YM=F": "Dow futures"}
+FUTURES = ["GC=F", "SI=F", "HG=F", "CL=F", "ES=F", "NQ=F", "RTY=F"]  # indices: the three Kalshi lists (S&P 500, Nasdaq 100, Russell 2000)
+NAMES = {"BTC-USD": "Bitcoin", "ETH-USD": "Ether", "SOL-USD": "Solana", "GC=F": "Gold", "SI=F": "Silver", "HG=F": "Copper", "CL=F": "WTI crude oil", "ES=F": "S&P 500 futures", "NQ=F": "Nasdaq 100 futures", "RTY=F": "Russell 2000 futures"}
 COST = {s: 0.0010 for s in CRYPTO} | {s: 0.0004 for s in FUTURES}
 RISK, MAX_NOTIONAL, START = 0.005, 0.5, 10_000.0
 
@@ -235,7 +235,7 @@ def turtle_soup(sym, d, cost):
     return out
 
 
-VOL_INDEX = {"ES=F": "^VIX", "NQ=F": "^VXN", "RTY=F": "^RVX", "YM=F": "^VXD", "GC=F": "^GVZ", "CL=F": "^OVX"}
+VOL_INDEX = {"ES=F": "^VIX", "NQ=F": "^VXN", "RTY=F": "^RVX", "GC=F": "^GVZ", "CL=F": "^OVX"}
 _VOLS = {}
 
 
@@ -275,7 +275,7 @@ RULES = {"orb": ("Opening-range breakout", per_day(trade_orb)),
          "pivot": ("Fade floor-trader pivots R1/S1", pivots),
          "soup": ("Turtle Soup failed breakout (Raschke)", turtle_soup),
          "straddle": ("Short 0DTE straddle (options, proxy)", short_straddle)}
-LIVE_RULES = {"orb", "imom"}  # rules the live paper run knows how to place; others are backtest-only until they pass
+LIVE_RULES = {"orb", "imom", "straddle"}  # rules the live paper run knows how to place; others are backtest-only until they pass
 
 
 def stats(rs):
@@ -330,7 +330,16 @@ def run():
         today = days(bars, sym).get(now.date(), [])
         o, cl = session(sym)
         # manage open trades: stop, target, or session over
-        for p in [p for p in w["open"] if p["symbol"] == sym]:
+        for p in [p for p in w["open"] if p["symbol"] == sym and p["rule"] == "straddle"]:
+            # settle a paper straddle at the first session close after the one it was sold at
+            later = [dd for dd in sorted(days(bars, sym)) if dd.isoformat() > p["day"]]
+            done_ = [dd for dd in later if dd < now.date() or now.hour >= cl]
+            if done_:
+                exit_ = days(bars, sym)[done_[0]][-1][4]
+                pnl = p["qty"] * (p["premium"] * 0.9 - abs(exit_ - p["entry"]))
+                w["cash"] += pnl
+                w["open"].remove(p); w["closed"].append({**p, "exit": exit_, "exit_reason": "next session close", "closed_at": now.isoformat(), "pnl": round(pnl, 2)})
+        for p in [p for p in w["open"] if p["symbol"] == sym and p["rule"] != "straddle"]:
             after = [b for b in bars if b[0] > dt.datetime.fromisoformat(p["entry_bar"])]
             exit_, why = None, None
             for b in after:
@@ -343,10 +352,28 @@ def run():
                 pnl = p["qty"] * (exit_ - p["entry"]) * sgn - p["notional"] * COST[sym]
                 w["cash"] += p["notional"] + pnl
                 w["open"].remove(p); w["closed"].append({**p, "exit": exit_, "exit_reason": why, "closed_at": now.isoformat(), "pnl": round(pnl, 2)})
+        # sell a paper one-day straddle after the session closes, if that rule passed for this asset
+        if (sym, "straddle") in passed and now.hour >= cl and today and not any(p["symbol"] == sym and p["rule"] == "straddle" for p in w["open"]) \
+                and not any(p["symbol"] == sym and p["rule"] == "straddle" and p["day"] == now.date().isoformat() for p in w["closed"]):
+            try:
+                import yfinance as yf
+                h = yf.Ticker(VOL_INDEX[sym]).history(period="5d", interval="1d"); iv = float(h["Close"].dropna().iloc[-1])
+                entry = today[-1][4]; prem = 0.8 * iv / 100 / math.sqrt(252) * entry
+                eq = w["cash"] + sum(p["notional"] for p in w["open"])
+                qty = eq * MAX_NOTIONAL / entry
+                p = {"id": w["next_id"], "symbol": sym, "asset": NAMES[sym], "rule": "straddle", "side": "short straddle", "entry": entry, "qty": qty,
+                     "notional": 0.0, "underlying_usd": round(qty * entry, 2), "premium": prem, "stop": None, "target": None, "day": now.date().isoformat(),
+                     "entry_bar": today[-1][0].isoformat(), "opened_at": now.isoformat(),
+                     "verdict": f"SHORT STRADDLE {NAMES[sym]} at {entry:,.2f}: {VOL_INDEX[sym]} is {iv:.1f}, so the one-day straddle is priced at about {prem:,.2f} "
+                                f"({prem / entry:.2%}). It makes money if the index ends the next session within that distance. Paper only: on Kalshi the matching trade is selling the far strikes of the daily range market."}
+                w["next_id"] += 1; w["open"].append(p); log["opened"].append(p)
+            except Exception as e:
+                log["notes"].append(f"{sym} straddle: {type(e).__name__}")
         # open new trades for rules that passed, once a day each
         if len(today) < 1 or not o <= now.hour < cl - 1: continue
         first = today[0]
         for s, rule in passed:
+            if rule == "straddle": continue
             if s != sym or any(p["symbol"] == sym and p["rule"] == rule and p["day"] == now.date().isoformat() for p in w["open"] + w["closed"]): continue
             if first[4] == first[1]: continue
             side = "long" if first[4] > first[1] else "short"

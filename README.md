@@ -97,3 +97,10 @@ the owner chose to let the 15-minute strategy trade a small real budget before i
 needs a backtest pass. It uses the same switch (`LIVE_TRADING_ENABLED`). Limits in `fifteen.py`: at most $15 in open bets,
 $1.50 per bet including fees, stop for the day after a $7.50 loss, IOC limit orders at Kalshi's ask, and the same 5-cent
 edge rule as the paper bets. `KILL_SWITCH` stops it too. The real-price backtest (`fifteen.py --kalshi-backtest`) runs daily.
+
+## Day trades (Dec 5 2026)
+`daytrade.py --backtest` tests 11 published day-trading rules plus a one-day short straddle (the options day trade, proxied from
+VIX/VXN/RVX/GVZ/OVX) on about two years of hourly bars, after costs, for crypto, metals, copper, oil and the three indices Kalshi lists
+(S&P 500, Nasdaq 100, Russell 2000). A rule trades (paper) only with t >= 3 and profit in both halves. On Dec 5 only the S&P 500
+short straddle passed (t 4.3); it paper-trades daily. It is a proxy built from implied-volatility indices, not real option or Kalshi
+prices, so it does not trade real money until it also passes on Kalshi's own S&P range-market prices.
