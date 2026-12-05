@@ -26,7 +26,7 @@ HARD_CAP_USD = 100.0          # the owner's ceiling. Change only with the owner'
 MAX_POSITION_FRAC = 0.40      # of the cap, per position
 MAX_ORDERS, DAILY_LOSS_LIMIT, SLIPPAGE, RISK_PER_TRADE = 4, 0.10, 0.005, 0.02
 MATCH = {"BTC-USD": ["BTC"], "ETH-USD": ["ETH"], "SOL-USD": ["SOL"], "GC=F": ["GOLD", "XAU"], "SI=F": ["SILVER", "XAG"], "HG=F": ["COPPER"], "CL=F": ["WTI", "CRUDE", "OIL"]}
-ALLOWED = {("GET", "/margin/balance"), ("GET", "/margin/positions"), ("GET", "/margin/markets"), ("POST", "/margin/orders")}
+ALLOWED = {("GET", "/portfolio/balance"), ("GET", "/margin/balance"), ("GET", "/margin/positions"), ("GET", "/margin/markets"), ("POST", "/margin/orders")}
 
 
 def signer():
@@ -77,12 +77,14 @@ def find_markets(sign, log):
     out = {}
     for sym, words in MATCH.items():
         hits = [m for m in markets if any(w in (str(m.get("ticker", "")) + " " + str(m.get("title", "")) + " " + str(m.get("underlying", ""))).upper() for w in words)]
+        exact = [m for m in hits if str(m.get("ticker", "")).upper() in {f"KX{w}PERP" for w in words}]
+        if len(hits) > 1 and len(exact) == 1: hits = exact  # prefer the plain perpetual, e.g. KXGOLDPERP
         if len(hits) == 1:
             m = hits[0]
             out[sym] = {"ticker": m.get("ticker"), "title": m.get("title"), "contract_size": f(m.get("contract_size")) or 1.0,
                         "multiplier": f(m.get("underlying_multiplier")) or 1.0, "fractional": bool(m.get("fractional_trading_enabled"))}
         else:
-            log["notes"].append(f"{sym}: {len(hits)} markets matched, skipped (needs a manual ticker)")
+            log["notes"].append(f"{sym}: {len(hits)} markets matched, skipped (needs a manual ticker): " + ", ".join(f"{m.get('ticker')} ({m.get('title')})" for m in hits))
     return out
 
 
@@ -104,8 +106,12 @@ def main():
     subs = (bal or {}).get("subaccount_balances", []) or []
     equity = sum((f(s.get("available_balance")) or 0) + (f(s.get("position_value")) or 0) for s in subs) or f((bal or {}).get("settled_funds")) or 0
     log["equity"] = equity
-    if err or not equity:
-        log["notes"].append("Could not read the balance, so nothing was planned or sent.")
+    pb, _ = call("GET", "/portfolio/balance", sign)
+    if pb and pb.get("balance") is not None: log["event_cash"] = round(float(pb["balance"]) / 100, 2)  # cents
+    if err or equity < 1:
+        log["notes"].append("The perpetuals (margin) balance is under $1, so nothing was planned or sent. "
+                            "If your money shows as event-contract cash, move it to the perpetuals balance in the Kalshi app."
+                            if not err else "Could not read the balance, so nothing was planned or sent.")
         json.dump(log, open(OUT, "w"), indent=1); print("live: no balance"); return
     budget = min(cap, equity)  # never more than the cap, never more than the account holds
     log["budget_usd"] = round(budget, 2)

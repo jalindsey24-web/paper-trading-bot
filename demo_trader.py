@@ -68,12 +68,14 @@ def find_markets(sign, log):
     out = {}
     for sym, words in MATCH.items():
         hits = [m for m in markets if any(w in (str(m.get("ticker", "")) + " " + str(m.get("title", "")) + " " + str(m.get("underlying", ""))).upper() for w in words)]
+        exact = [m for m in hits if str(m.get("ticker", "")).upper() in {f"KX{w}PERP" for w in words}]
+        if len(hits) > 1 and len(exact) == 1: hits = exact  # prefer the plain perpetual, e.g. KXGOLDPERP
         if len(hits) == 1:
             m = hits[0]
             out[sym] = {"ticker": m.get("ticker"), "contract_size": f(m.get("contract_size")) or 1.0,
                         "multiplier": f(m.get("underlying_multiplier")) or 1.0, "fractional": bool(m.get("fractional_trading_enabled"))}
         else:
-            log["notes"].append(f"{sym}: {len(hits)} demo markets matched, skipped (needs a manual ticker)")
+            log["notes"].append(f"{sym}: {len(hits)} demo markets matched, skipped (needs a manual ticker): " + ", ".join(f"{m.get('ticker')} ({m.get('title')})" for m in hits))
     return out
 
 
