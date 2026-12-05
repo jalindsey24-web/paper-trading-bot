@@ -1,90 +1,586 @@
 {
- "generated": "2026-12-05 00:00 UTC",
+ "generated": "2026-12-05 00:23 UTC",
  "today": "2026-12-05",
- "equity": 9963.935405399496,
- "cash": 7223.853168914634,
- "start_cash": 10000.0,
- "opened_this_run": [
-  2,
-  3,
-  4
- ],
- "positions": [
+ "strategies": [
   {
-   "id": 2,
-   "symbol": "SI=F",
-   "name": "Silver",
-   "side": "short",
-   "entry": 46.5,
-   "qty": 20.356427172321553,
-   "notional": 946.5738635129521,
-   "stop": 49.67189202989851,
-   "target": 40.051998138427734,
-   "strength": 38,
-   "opened_at": "2026-12-05 00:00 UTC",
-   "opened_on": "2026-12-04",
-   "analysis": "Silver last traded at $46.50 on Dec 04. Daily RSI(14) is 47 (neutral) and weekly RSI is 38 (weak). Price is below its 50-day average ($52.52), which is falling; the 20-day move is -11.0%. Nearest support is $40.05 (2 touches), 2.9 ATR below; nearest resistance is $48.55 (1 touch), 0.9 ATR above. The range in this data is $40.05 to $121.30. Industrial metals track global growth and the dollar; no strong seasonal edge in December.",
-   "verdict": "Net read: SHORT at strength 38/100. Supporting: trend, support/resistance, momentum. Against: daily RSI, weekly RSI. Stop $49.67, target $40.05, reward to risk 2.0.",
-   "mark": 46.5,
-   "upnl": 0.0
+   "key": "blend",
+   "name": "RSI + levels + cycle blend",
+   "about": "The original model: oversold RSI and nearby support point long, overbought RSI and nearby resistance point short, weighed against trend, momentum and cycle context. Exits at stop or target.",
+   "equity": 9961.022018871408,
+   "cash": 4861.713642606448,
+   "start_cash": 10000.0,
+   "opened_this_run": [
+    5
+   ],
+   "positions": [
+    {
+     "id": 2,
+     "symbol": "SI=F",
+     "name": "Silver",
+     "side": "short",
+     "entry": 46.5,
+     "qty": 20.356427172321553,
+     "notional": 946.5738635129521,
+     "stop": 49.67189202989851,
+     "target": 40.051998138427734,
+     "strength": 38,
+     "opened_at": "2026-12-05 00:00 UTC",
+     "opened_on": "2026-12-04",
+     "analysis": "Silver last traded at $46.50 on Dec 04. Daily RSI(14) is 47 (neutral) and weekly RSI is 38 (weak). Price is below its 50-day average ($52.52), which is falling; the 20-day move is -11.0%. Nearest support is $40.05 (2 touches), 2.9 ATR below; nearest resistance is $48.55 (1 touch), 0.9 ATR above. The range in this data is $40.05 to $121.30. Industrial metals track global growth and the dollar; no strong seasonal edge in December.",
+     "verdict": "Net read: SHORT at strength 38/100. Supporting: trend, support/resistance, momentum. Against: daily RSI, weekly RSI. Stop $49.67, target $40.05, reward to risk 2.0.",
+     "last_checked": "2026-12-04",
+     "strategy": "blend",
+     "mark": 46.5,
+     "upnl": 0.0
+    },
+    {
+     "id": 3,
+     "symbol": "BTC-USD",
+     "name": "Bitcoin",
+     "side": "long",
+     "entry": 45380.859375,
+     "qty": 0.020309532205712078,
+     "notional": 921.6640249994534,
+     "stop": 40796.81096540178,
+     "target": 58031.275,
+     "strength": 37,
+     "opened_at": "2026-12-05 00:00 UTC",
+     "opened_on": "2026-12-05",
+     "analysis": "Bitcoin last traded at $45,381 on Dec 05. Daily RSI(14) is 13 (oversold) and weekly RSI is 26 (oversold). Price is below its 50-day average ($70,597), which is falling; the 20-day move is -29.2%. Nearest support is $42,716 (1 touch), 0.7 ATR below; nearest resistance is $58,031 (5 touches), 3.3 ATR above. The range in this data is $42,716 to $97,861. Bitcoin is 959 days past the April 2024 halving and 425 days past the October 2025 cycle peak. The last three bear markets bottomed 363 to 406 days after their peaks (drawdowns of 77% to 85%), which put the historical bottom window at Oct 04 to Nov 16, 2026. BTC is 64% below its peak, shallower than past bear markets. We are past that window, so the cycle leans toward a bottoming zone, but a shallower bear could still extend lower.",
+     "verdict": "Net read: LONG at strength 37/100. Supporting: daily RSI, weekly RSI, support/resistance, cycle. Against: trend, momentum. Stop $40,797, target $58,031, reward to risk 2.8.",
+     "last_checked": "2026-12-05",
+     "strategy": "blend",
+     "mark": 45237.41015625,
+     "upnl": -2.913386528087362
+    },
+    {
+     "id": 4,
+     "symbol": "GC=F",
+     "name": "Gold",
+     "side": "short",
+     "entry": 3820.10009765625,
+     "qty": 0.22822552438020133,
+     "notional": 871.8443479724559,
+     "stop": 4035.9190557570682,
+     "target": 3425.199951171875,
+     "strength": 35,
+     "opened_at": "2026-12-05 00:00 UTC",
+     "opened_on": "2026-12-04",
+     "analysis": "Gold last traded at $3,820 on Dec 04. Daily RSI(14) is 50 (neutral) and weekly RSI is 41 (weak). Price is below its 50-day average ($3,984), which is falling; the 20-day move is -7.1%. Nearest support is $3,425 (2 touches), 3.0 ATR below; nearest resistance is $3,971 (6 touches), 1.2 ATR above. The range in this data is $3,425 to $5,586. Gold has a well-documented seasonal tailwind from December to February (Indian wedding season, Lunar New Year buying, year-start allocations). Bigger picture, gold is in a sharp correction from its January 2026 high near $5,590; after the 2011 parabolic top gold fell about 45% over four years, so post-blow-off corrections can run long.",
+     "verdict": "Net read: SHORT at strength 35/100. Supporting: trend, support/resistance, momentum. Against: weekly RSI, cycle. Stop $4,036, target $3,425, reward to risk 1.8.",
+     "last_checked": "2026-12-04",
+     "strategy": "blend",
+     "mark": 3820.10009765625,
+     "upnl": 0.0
+    },
+    {
+     "id": 5,
+     "symbol": "HG=F",
+     "name": "Copper",
+     "side": "short",
+     "entry": 5.676499843597412,
+     "qty": 416.1260620789887,
+     "notional": 2362.1395263081863,
+     "stop": 5.867999928338187,
+     "target": 5.286499977111816,
+     "trail_atr": null,
+     "strength": 30,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-04",
+     "analysis": "Copper is at $5.68 (Dec 04). Daily RSI(14) 42 (weak), weekly RSI 37. Price is below its 50-day average ($6.24) and below its 200-day ($6.21). Nearest support $5.29, resistance $5.79.",
+     "verdict": "SHORT 30/100. For: trend, support/resistance, momentum. Against: daily RSI, weekly RSI. Stop $5.87, target $5.29, reward to risk 2.0.",
+     "strategy": "blend",
+     "mark": 5.676499843597412,
+     "upnl": 0.0
+    }
+   ],
+   "closed": [
+    {
+     "id": 1,
+     "symbol": "BTC-USD",
+     "name": "Bitcoin",
+     "side": "long",
+     "entry": 59193.78,
+     "qty": 0.015204300181539345,
+     "notional": 900.0,
+     "stop": 56821.78035714285,
+     "target": 63978.15142857143,
+     "strength": 36,
+     "opened_at": "2026-12-04 23:54 UTC",
+     "opened_on": "2026-12-04",
+     "analysis": "Bitcoin last traded at $59,194 on Dec 04. Daily RSI(14) is 29 (oversold) and weekly RSI is 32 (weak). Price is below its 50-day average ($72,370), which is falling; the 20-day move is -20.0%. Nearest support is $58,311 (3 touches), 0.3 ATR below; nearest resistance is $63,978 (7 touches), 1.6 ATR above. The range in this data is $55,150 to $87,364. Bitcoin is 958 days past the April 2024 halving and 424 days past the October 2025 cycle peak. The last three bear markets bottomed 363 to 406 days after their peaks (drawdowns of 77% to 85%), which put the historical bottom window at Oct 04 to Nov 16, 2026. BTC is 53% below its peak, shallower than past bear markets. We are past that window, so the cycle leans toward a bottoming zone, but a shallower bear could still extend lower.",
+     "verdict": "Net read: LONG at strength 36/100. Supporting: daily RSI, weekly RSI, support/resistance, cycle. Against: trend, momentum. Stop $56,822, target $63,978, reward to risk 2.0.",
+     "exit": 56821.78035714285,
+     "exit_reason": "stop",
+     "closed_at": "2026-12-05",
+     "pnl": -36.06459460050418,
+     "strategy": "blend"
+    }
+   ],
+   "equity_history": [
+    [
+     "2026-12-04 23:54 UTC",
+     10000.0
+    ],
+    [
+     "2026-12-05 00:00 UTC",
+     9963.94
+    ],
+    [
+     "2026-12-05 00:23 UTC",
+     9961.02
+    ]
+   ],
+   "signals": {
+    "BTC-USD": {
+     "side": "long",
+     "strength": 1,
+     "stop": 37950.611607142855,
+     "target": 56991.084635416664,
+     "rr": 1.6130093895084896,
+     "analysis": "Bitcoin is at $45,237 (Dec 05). Daily RSI(14) 13 (oversold), weekly RSI 27. Price is below its 50-day average ($70,594) and below its 200-day ($71,026). Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer.",
+     "verdict": "LONG 1/100. For: daily RSI, weekly RSI, cycle. Against: trend, support/resistance, momentum. Stop $37,951, target $56,991, reward to risk 1.6."
+    },
+    "ETH-USD": {
+     "side": "short",
+     "strength": 10,
+     "stop": 1575.7721034458705,
+     "target": 1112.6607142857142,
+     "rr": 1.9724329250667454,
+     "analysis": "Ether is at $1,420 (Dec 05). Daily RSI(14) 18 (oversold), weekly RSI 30. Price is below its 50-day average ($2,031) and below its 200-day ($2,085). Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
+     "verdict": "SHORT 10/100. For: trend, support/resistance, momentum. Against: daily RSI, weekly RSI, cycle. Stop $1,576, target $1,113, reward to risk 2.0."
+    },
+    "SOL-USD": {
+     "side": "short",
+     "strength": 1,
+     "stop": 69.45951178414481,
+     "target": 43.362773350306924,
+     "rr": 1.1252261116847733,
+     "analysis": "Solana is at $57.18 (Dec 05). Daily RSI(14) 21 (oversold), weekly RSI 32. Price is below its 50-day average ($85.14) and below its 200-day ($87.06). Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
+     "verdict": "SHORT 1/100. For: trend, support/resistance, momentum. Against: daily RSI, weekly RSI, cycle. Stop $69.46, target $43.36, reward to risk 1.1."
+    },
+    "GC=F": {
+     "side": "short",
+     "strength": 35,
+     "stop": 4035.9190557570682,
+     "target": 3425.199951171875,
+     "rr": 1.8297750575734886,
+     "analysis": "Gold is at $3,820 (Dec 04). Daily RSI(14) 50 (neutral), weekly RSI 41. Price is below its 50-day average ($3,984) and below its 200-day ($4,384). Nearest support $3,425, resistance $3,971. Gold tends to be seasonally strong from December to February.",
+     "verdict": "SHORT 35/100. For: trend, support/resistance, momentum. Against: weekly RSI, cycle. Stop $4,036, target $3,425, reward to risk 1.8."
+    },
+    "SI=F": {
+     "side": "short",
+     "strength": 38,
+     "stop": 49.67189202989851,
+     "target": 40.051998138427734,
+     "rr": 2.0328566675009374,
+     "analysis": "Silver is at $46.50 (Dec 04). Daily RSI(14) 47 (neutral), weekly RSI 38. Price is below its 50-day average ($52.52) and below its 200-day ($65.93). Nearest support $40.05, resistance $48.55.",
+     "verdict": "SHORT 38/100. For: trend, support/resistance, momentum. Against: daily RSI, weekly RSI. Stop $49.67, target $40.05, reward to risk 2.0."
+    },
+    "HG=F": {
+     "side": "short",
+     "strength": 30,
+     "stop": 5.867999928338187,
+     "target": 5.286499977111816,
+     "rr": 2.0365519264052607,
+     "analysis": "Copper is at $5.68 (Dec 04). Daily RSI(14) 42 (weak), weekly RSI 37. Price is below its 50-day average ($6.24) and below its 200-day ($6.21). Nearest support $5.29, resistance $5.79.",
+     "verdict": "SHORT 30/100. For: trend, support/resistance, momentum. Against: daily RSI, weekly RSI. Stop $5.87, target $5.29, reward to risk 2.0."
+    },
+    "CL=F": {
+     "side": "short",
+     "strength": 8,
+     "stop": 88.5790475209554,
+     "target": 79.25749969482422,
+     "rr": 0.6920433658092584,
+     "analysis": "WTI crude oil is at $83.07 (Dec 04). Daily RSI(14) 41 (weak), weekly RSI 46. Price is below its 50-day average ($91.41) and below its 200-day ($89.17). Nearest support $79.26, resistance $86.89. Crude is seasonally soft into winter.",
+     "verdict": "SHORT 8/100. For: trend, momentum. Against: daily RSI, weekly RSI. Stop $88.58, target $79.26, reward to risk 0.7."
+    }
+   }
   },
   {
-   "id": 3,
-   "symbol": "BTC-USD",
-   "name": "Bitcoin",
-   "side": "long",
-   "entry": 45380.859375,
-   "qty": 0.020309532205712078,
-   "notional": 921.6640249994534,
-   "stop": 40796.81096540178,
-   "target": 58031.275,
-   "strength": 37,
-   "opened_at": "2026-12-05 00:00 UTC",
-   "opened_on": "2026-12-05",
-   "analysis": "Bitcoin last traded at $45,381 on Dec 05. Daily RSI(14) is 13 (oversold) and weekly RSI is 26 (oversold). Price is below its 50-day average ($70,597), which is falling; the 20-day move is -29.2%. Nearest support is $42,716 (1 touch), 0.7 ATR below; nearest resistance is $58,031 (5 touches), 3.3 ATR above. The range in this data is $42,716 to $97,861. Bitcoin is 959 days past the April 2024 halving and 425 days past the October 2025 cycle peak. The last three bear markets bottomed 363 to 406 days after their peaks (drawdowns of 77% to 85%), which put the historical bottom window at Oct 04 to Nov 16, 2026. BTC is 64% below its peak, shallower than past bear markets. We are past that window, so the cycle leans toward a bottoming zone, but a shallower bear could still extend lower.",
-   "verdict": "Net read: LONG at strength 37/100. Supporting: daily RSI, weekly RSI, support/resistance, cycle. Against: trend, momentum. Stop $40,797, target $58,031, reward to risk 2.8.",
-   "mark": 45380.859375,
-   "upnl": 0.0
+   "key": "trend",
+   "name": "Trend following",
+   "about": "Follows the direction of travel: 3- and 6-month momentum, price against the 200-day average, 50-day against 200-day, and 55-day breakouts. Uses a 3 ATR trailing stop and no fixed target, so winners can run.",
+   "equity": 10000.0,
+   "cash": 4383.8305919259965,
+   "start_cash": 10000.0,
+   "opened_this_run": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "positions": [
+    {
+     "id": 1,
+     "symbol": "BTC-USD",
+     "name": "Bitcoin",
+     "side": "short",
+     "entry": 45237.41015625,
+     "qty": 0.01372344786617617,
+     "notional": 620.8132398801253,
+     "stop": 56167.60797991071,
+     "target": null,
+     "trail_atr": 3.0,
+     "strength": 100,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-05",
+     "analysis": "Bitcoin is at $45,237 (Dec 05). Daily RSI(14) 13 (oversold), weekly RSI 27. Price is below its 50-day average ($70,594) and below its 200-day ($71,026).",
+     "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -46% over 3 months, -28% over 6. Initial stop $56,168 (3 ATR), trailing; no fixed target.",
+     "strategy": "trend",
+     "mark": 45237.41015625,
+     "upnl": 0.0
+    },
+    {
+     "id": 2,
+     "symbol": "ETH-USD",
+     "name": "Ether",
+     "side": "short",
+     "entry": 1419.969970703125,
+     "qty": 0.488107653341423,
+     "notional": 693.0982102151914,
+     "stop": 1727.2792271205358,
+     "target": null,
+     "trail_atr": 3.0,
+     "strength": 100,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-05",
+     "analysis": "Ether is at $1,420 (Dec 05). Daily RSI(14) 18 (oversold), weekly RSI 30. Price is below its 50-day average ($2,031) and below its 200-day ($2,085).",
+     "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -47% over 3 months, -24% over 6. Initial stop $1,727 (3 ATR), trailing; no fixed target.",
+     "strategy": "trend",
+     "mark": 1419.969970703125,
+     "upnl": 0.0
+    },
+    {
+     "id": 3,
+     "symbol": "SOL-USD",
+     "name": "Solana",
+     "side": "short",
+     "entry": 57.18000030517578,
+     "qty": 10.856013329588077,
+     "notional": 620.7468454988385,
+     "stop": 70.99722726004464,
+     "target": null,
+     "trail_atr": 3.0,
+     "strength": 100,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-05",
+     "analysis": "Solana is at $57.18 (Dec 05). Daily RSI(14) 21 (oversold), weekly RSI 32. Price is below its 50-day average ($85.14) and below its 200-day ($87.06).",
+     "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -52% over 3 months, -21% over 6. Initial stop $71.00 (3 ATR), trailing; no fixed target.",
+     "strategy": "trend",
+     "mark": 57.18000030517578,
+     "upnl": 0.0
+    },
+    {
+     "id": 4,
+     "symbol": "GC=F",
+     "name": "Gold",
+     "side": "short",
+     "entry": 3820.10009765625,
+     "qty": 0.30356486585814,
+     "notional": 1159.6481737096872,
+     "stop": 4208.814383370536,
+     "target": null,
+     "trail_atr": 3.0,
+     "strength": 68,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-04",
+     "analysis": "Gold is at $3,820 (Dec 04). Daily RSI(14) 50 (neutral), weekly RSI 41. Price is below its 50-day average ($3,984) and below its 200-day ($4,384). Nearest support $3,425, resistance $3,971.",
+     "verdict": "SHORT 68/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -15% over 3 months, -12% over 6. Initial stop $4,209 (3 ATR), trailing; no fixed target.",
+     "strategy": "trend",
+     "mark": 3820.10009765625,
+     "upnl": 0.0
+    },
+    {
+     "id": 5,
+     "symbol": "SI=F",
+     "name": "Silver",
+     "side": "short",
+     "entry": 46.5,
+     "qty": 17.529898393337135,
+     "notional": 815.1402752901768,
+     "stop": 53.23135675702776,
+     "target": null,
+     "trail_atr": 3.0,
+     "strength": 68,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-04",
+     "analysis": "Silver is at $46.50 (Dec 04). Daily RSI(14) 47 (neutral), weekly RSI 38. Price is below its 50-day average ($52.52) and below its 200-day ($65.93). Nearest support $40.05, resistance $48.55.",
+     "verdict": "SHORT 68/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -30% over 3 months, -33% over 6. Initial stop $53.23 (3 ATR), trailing; no fixed target.",
+     "strategy": "trend",
+     "mark": 46.5,
+     "upnl": 0.0
+    },
+    {
+     "id": 6,
+     "symbol": "HG=F",
+     "name": "Copper",
+     "side": "short",
+     "entry": 5.676499843597412,
+     "qty": 179.48725660880427,
+     "notional": 1018.859384067606,
+     "stop": 6.144499642508371,
+     "target": null,
+     "trail_atr": 3.0,
+     "strength": 34,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-04",
+     "analysis": "Copper is at $5.68 (Dec 04). Daily RSI(14) 42 (weak), weekly RSI 37. Price is below its 50-day average ($6.24) and below its 200-day ($6.21). Nearest support $5.29, resistance $5.79.",
+     "verdict": "SHORT 34/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day. Against: 50-day vs 200-day. Momentum is -14% over 3 months, -9% over 6. Initial stop $6.14 (3 ATR), trailing; no fixed target.",
+     "strategy": "trend",
+     "mark": 5.676499843597412,
+     "upnl": 0.0
+    },
+    {
+     "id": 7,
+     "symbol": "CL=F",
+     "name": "WTI crude oil",
+     "side": "short",
+     "entry": 83.06999969482422,
+     "qty": 8.280525844942755,
+     "notional": 687.8632794123787,
+     "stop": 93.21428298950195,
+     "target": null,
+     "trail_atr": 3.0,
+     "strength": 34,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-04",
+     "analysis": "WTI crude oil is at $83.07 (Dec 04). Daily RSI(14) 41 (weak), weekly RSI 46. Price is below its 50-day average ($91.41) and below its 200-day ($89.17). Nearest support $79.26, resistance $86.89.",
+     "verdict": "SHORT 34/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day. Against: 50-day vs 200-day. Momentum is -9% over 3 months, -8% over 6. Initial stop $93.21 (3 ATR), trailing; no fixed target.",
+     "strategy": "trend",
+     "mark": 83.06999969482422,
+     "upnl": 0.0
+    }
+   ],
+   "closed": [],
+   "equity_history": [
+    [
+     "2026-12-05 00:23 UTC",
+     10000.0
+    ]
+   ],
+   "signals": {
+    "BTC-USD": {
+     "side": "short",
+     "strength": 100,
+     "stop": 56167.60797991071,
+     "target": null,
+     "trail_atr": 3.0,
+     "rr": null,
+     "analysis": "Bitcoin is at $45,237 (Dec 05). Daily RSI(14) 13 (oversold), weekly RSI 27. Price is below its 50-day average ($70,594) and below its 200-day ($71,026).",
+     "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -46% over 3 months, -28% over 6. Initial stop $56,168 (3 ATR), trailing; no fixed target."
+    },
+    "ETH-USD": {
+     "side": "short",
+     "strength": 100,
+     "stop": 1727.2792271205358,
+     "target": null,
+     "trail_atr": 3.0,
+     "rr": null,
+     "analysis": "Ether is at $1,420 (Dec 05). Daily RSI(14) 18 (oversold), weekly RSI 30. Price is below its 50-day average ($2,031) and below its 200-day ($2,085).",
+     "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -47% over 3 months, -24% over 6. Initial stop $1,727 (3 ATR), trailing; no fixed target."
+    },
+    "SOL-USD": {
+     "side": "short",
+     "strength": 100,
+     "stop": 70.99722726004464,
+     "target": null,
+     "trail_atr": 3.0,
+     "rr": null,
+     "analysis": "Solana is at $57.18 (Dec 05). Daily RSI(14) 21 (oversold), weekly RSI 32. Price is below its 50-day average ($85.14) and below its 200-day ($87.06).",
+     "verdict": "SHORT 100/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day, 55-day breakout. Against: none. Momentum is -52% over 3 months, -21% over 6. Initial stop $71.00 (3 ATR), trailing; no fixed target."
+    },
+    "GC=F": {
+     "side": "short",
+     "strength": 68,
+     "stop": 4208.814383370536,
+     "target": null,
+     "trail_atr": 3.0,
+     "rr": null,
+     "analysis": "Gold is at $3,820 (Dec 04). Daily RSI(14) 50 (neutral), weekly RSI 41. Price is below its 50-day average ($3,984) and below its 200-day ($4,384). Nearest support $3,425, resistance $3,971.",
+     "verdict": "SHORT 68/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -15% over 3 months, -12% over 6. Initial stop $4,209 (3 ATR), trailing; no fixed target."
+    },
+    "SI=F": {
+     "side": "short",
+     "strength": 68,
+     "stop": 53.23135675702776,
+     "target": null,
+     "trail_atr": 3.0,
+     "rr": null,
+     "analysis": "Silver is at $46.50 (Dec 04). Daily RSI(14) 47 (neutral), weekly RSI 38. Price is below its 50-day average ($52.52) and below its 200-day ($65.93). Nearest support $40.05, resistance $48.55.",
+     "verdict": "SHORT 68/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -30% over 3 months, -33% over 6. Initial stop $53.23 (3 ATR), trailing; no fixed target."
+    },
+    "HG=F": {
+     "side": "short",
+     "strength": 34,
+     "stop": 6.144499642508371,
+     "target": null,
+     "trail_atr": 3.0,
+     "rr": null,
+     "analysis": "Copper is at $5.68 (Dec 04). Daily RSI(14) 42 (weak), weekly RSI 37. Price is below its 50-day average ($6.24) and below its 200-day ($6.21). Nearest support $5.29, resistance $5.79.",
+     "verdict": "SHORT 34/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day. Against: 50-day vs 200-day. Momentum is -14% over 3 months, -9% over 6. Initial stop $6.14 (3 ATR), trailing; no fixed target."
+    },
+    "CL=F": {
+     "side": "short",
+     "strength": 34,
+     "stop": 93.21428298950195,
+     "target": null,
+     "trail_atr": 3.0,
+     "rr": null,
+     "analysis": "WTI crude oil is at $83.07 (Dec 04). Daily RSI(14) 41 (weak), weekly RSI 46. Price is below its 50-day average ($91.41) and below its 200-day ($89.17). Nearest support $79.26, resistance $86.89.",
+     "verdict": "SHORT 34/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day. Against: 50-day vs 200-day. Momentum is -9% over 3 months, -8% over 6. Initial stop $93.21 (3 ATR), trailing; no fixed target."
+    }
+   }
   },
   {
-   "id": 4,
-   "symbol": "GC=F",
-   "name": "Gold",
-   "side": "short",
-   "entry": 3820.10009765625,
-   "qty": 0.22822552438020133,
-   "notional": 871.8443479724559,
-   "stop": 4035.9190557570682,
-   "target": 3425.199951171875,
-   "strength": 35,
-   "opened_at": "2026-12-05 00:00 UTC",
-   "opened_on": "2026-12-04",
-   "analysis": "Gold last traded at $3,820 on Dec 04. Daily RSI(14) is 50 (neutral) and weekly RSI is 41 (weak). Price is below its 50-day average ($3,984), which is falling; the 20-day move is -7.1%. Nearest support is $3,425 (2 touches), 3.0 ATR below; nearest resistance is $3,971 (6 touches), 1.2 ATR above. The range in this data is $3,425 to $5,586. Gold has a well-documented seasonal tailwind from December to February (Indian wedding season, Lunar New Year buying, year-start allocations). Bigger picture, gold is in a sharp correction from its January 2026 high near $5,590; after the 2011 parabolic top gold fell about 45% over four years, so post-blow-off corrections can run long.",
-   "verdict": "Net read: SHORT at strength 35/100. Supporting: trend, support/resistance, momentum. Against: weekly RSI, cycle. Stop $4,036, target $3,425, reward to risk 1.8.",
-   "mark": 3820.10009765625,
-   "upnl": 0.0
-  }
- ],
- "closed": [
-  {
-   "id": 1,
-   "symbol": "BTC-USD",
-   "name": "Bitcoin",
-   "side": "long",
-   "entry": 59193.78,
-   "qty": 0.015204300181539345,
-   "notional": 900.0,
-   "stop": 56821.78035714285,
-   "target": 63978.15142857143,
-   "strength": 36,
-   "opened_at": "2026-12-04 23:54 UTC",
-   "opened_on": "2026-12-04",
-   "analysis": "Bitcoin last traded at $59,194 on Dec 04. Daily RSI(14) is 29 (oversold) and weekly RSI is 32 (weak). Price is below its 50-day average ($72,370), which is falling; the 20-day move is -20.0%. Nearest support is $58,311 (3 touches), 0.3 ATR below; nearest resistance is $63,978 (7 touches), 1.6 ATR above. The range in this data is $55,150 to $87,364. Bitcoin is 958 days past the April 2024 halving and 424 days past the October 2025 cycle peak. The last three bear markets bottomed 363 to 406 days after their peaks (drawdowns of 77% to 85%), which put the historical bottom window at Oct 04 to Nov 16, 2026. BTC is 53% below its peak, shallower than past bear markets. We are past that window, so the cycle leans toward a bottoming zone, but a shallower bear could still extend lower.",
-   "verdict": "Net read: LONG at strength 36/100. Supporting: daily RSI, weekly RSI, support/resistance, cycle. Against: trend, momentum. Stop $56,822, target $63,978, reward to risk 2.0.",
-   "exit": 56821.78035714285,
-   "exit_reason": "stop",
-   "closed_at": "2026-12-05",
-   "pnl": -36.06459460050418
+   "key": "rsi_trend",
+   "name": "RSI dips with trend filter",
+   "about": "Buys short, sharp pullbacks (2-day RSI under 10) only when price is above its 200-day average, and shorts spikes (2-day RSI over 90) only below it. Exits when price crosses back over its 5-day average, or at a 2.5 ATR stop.",
+   "equity": 10000.0,
+   "cash": 5638.057407653221,
+   "start_cash": 10000.0,
+   "opened_this_run": [
+    1,
+    2,
+    3
+   ],
+   "positions": [
+    {
+     "id": 1,
+     "symbol": "SI=F",
+     "name": "Silver",
+     "side": "short",
+     "entry": 46.5,
+     "qty": 24.601281135056183,
+     "notional": 1143.9595727801125,
+     "stop": 52.1094639641898,
+     "target": null,
+     "trail_atr": null,
+     "strength": 88,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-04",
+     "analysis": "Silver is at $46.50 (Dec 04). Daily RSI(14) 47 (neutral), weekly RSI 38. Price is below its 50-day average ($52.52) and below its 200-day ($65.93). Nearest support $40.05, resistance $48.55. 2-day RSI is 96.",
+     "verdict": "SHORT 88/100. Bounce in a downtrend: price is 42% below the 200-day average and 2-day RSI is 96. Exit on a close back below the 5-day average ($44.48); stop $52.11.",
+     "strategy": "rsi_trend",
+     "mark": 46.5,
+     "upnl": 0.0
+    },
+    {
+     "id": 2,
+     "symbol": "GC=F",
+     "name": "Gold",
+     "side": "short",
+     "entry": 3820.10009765625,
+     "qty": 0.3889746416758543,
+     "notional": 1485.922066651736,
+     "stop": 4144.028669084822,
+     "target": null,
+     "trail_atr": null,
+     "strength": 76,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-04",
+     "analysis": "Gold is at $3,820 (Dec 04). Daily RSI(14) 50 (neutral), weekly RSI 41. Price is below its 50-day average ($3,984) and below its 200-day ($4,384). Nearest support $3,425, resistance $3,971. 2-day RSI is 95.",
+     "verdict": "SHORT 76/100. Bounce in a downtrend: price is 15% below the 200-day average and 2-day RSI is 95. Exit on a close back below the 5-day average ($3,713); stop $4,144.",
+     "strategy": "rsi_trend",
+     "mark": 3820.10009765625,
+     "upnl": 0.0
+    },
+    {
+     "id": 3,
+     "symbol": "HG=F",
+     "name": "Copper",
+     "side": "short",
+     "entry": 5.676499843597412,
+     "qty": 305.1283362349671,
+     "notional": 1732.0609529149292,
+     "stop": 6.066499676023211,
+     "target": null,
+     "trail_atr": null,
+     "strength": 69,
+     "opened_at": "2026-12-05 00:23 UTC",
+     "last_checked": "2026-12-04",
+     "analysis": "Copper is at $5.68 (Dec 04). Daily RSI(14) 42 (weak), weekly RSI 37. Price is below its 50-day average ($6.24) and below its 200-day ($6.21). Nearest support $5.29, resistance $5.79. 2-day RSI is 94.",
+     "verdict": "SHORT 69/100. Bounce in a downtrend: price is 9% below the 200-day average and 2-day RSI is 94. Exit on a close back below the 5-day average ($5.57); stop $6.07.",
+     "strategy": "rsi_trend",
+     "mark": 5.676499843597412,
+     "upnl": 0.0
+    }
+   ],
+   "closed": [],
+   "equity_history": [
+    [
+     "2026-12-05 00:23 UTC",
+     10000.0
+    ]
+   ],
+   "signals": {
+    "BTC-USD": {
+     "side": null,
+     "strength": 0,
+     "stop": null,
+     "target": null,
+     "rr": null,
+     "analysis": "Bitcoin is at $45,237 (Dec 05). Daily RSI(14) 13 (oversold), weekly RSI 27. Price is below its 50-day average ($70,594) and below its 200-day ($71,026). 2-day RSI is 0.",
+     "verdict": "No setup. Downtrend, waiting for a bounce to short (2-day RSI over 90)."
+    },
+    "ETH-USD": {
+     "side": null,
+     "strength": 0,
+     "stop": null,
+     "target": null,
+     "rr": null,
+     "analysis": "Ether is at $1,420 (Dec 05). Daily RSI(14) 18 (oversold), weekly RSI 30. Price is below its 50-day average ($2,031) and below its 200-day ($2,085). 2-day RSI is 0.",
+     "verdict": "No setup. Downtrend, waiting for a bounce to short (2-day RSI over 90)."
+    },
+    "SOL-USD": {
+     "side": null,
+     "strength": 0,
+     "stop": null,
+     "target": null,
+     "rr": null,
+     "analysis": "Solana is at $57.18 (Dec 05). Daily RSI(14) 21 (oversold), weekly RSI 32. Price is below its 50-day average ($85.14) and below its 200-day ($87.06). 2-day RSI is 1.",
+     "verdict": "No setup. Downtrend, waiting for a bounce to short (2-day RSI over 90)."
+    },
+    "GC=F": {
+     "side": "short",
+     "strength": 76,
+     "stop": 4144.028669084822,
+     "target": null,
+     "rr": null,
+     "analysis": "Gold is at $3,820 (Dec 04). Daily RSI(14) 50 (neutral), weekly RSI 41. Price is below its 50-day average ($3,984) and below its 200-day ($4,384). Nearest support $3,425, resistance $3,971. 2-day RSI is 95.",
+     "verdict": "SHORT 76/100. Bounce in a downtrend: price is 15% below the 200-day average and 2-day RSI is 95. Exit on a close back below the 5-day average ($3,713); stop $4,144."
+    },
+    "SI=F": {
+     "side": "short",
+     "strength": 88,
+     "stop": 52.1094639641898,
+     "target": null,
+     "rr": null,
+     "analysis": "Silver is at $46.50 (Dec 04). Daily RSI(14) 47 (neutral), weekly RSI 38. Price is below its 50-day average ($52.52) and below its 200-day ($65.93). Nearest support $40.05, resistance $48.55. 2-day RSI is 96.",
+     "verdict": "SHORT 88/100. Bounce in a downtrend: price is 42% below the 200-day average and 2-day RSI is 96. Exit on a close back below the 5-day average ($44.48); stop $52.11."
+    },
+    "HG=F": {
+     "side": "short",
+     "strength": 69,
+     "stop": 6.066499676023211,
+     "target": null,
+     "rr": null,
+     "analysis": "Copper is at $5.68 (Dec 04). Daily RSI(14) 42 (weak), weekly RSI 37. Price is below its 50-day average ($6.24) and below its 200-day ($6.21). Nearest support $5.29, resistance $5.79. 2-day RSI is 94.",
+     "verdict": "SHORT 69/100. Bounce in a downtrend: price is 9% below the 200-day average and 2-day RSI is 94. Exit on a close back below the 5-day average ($5.57); stop $6.07."
+    },
+    "CL=F": {
+     "side": null,
+     "strength": 0,
+     "stop": null,
+     "target": null,
+     "rr": null,
+     "analysis": "WTI crude oil is at $83.07 (Dec 04). Daily RSI(14) 41 (weak), weekly RSI 46. Price is below its 50-day average ($91.41) and below its 200-day ($89.17). Nearest support $79.26, resistance $86.89. 2-day RSI is 20.",
+     "verdict": "No setup. Downtrend, waiting for a bounce to short (2-day RSI over 90)."
+    }
+   }
   }
  ],
  "assets": [
@@ -92,78 +588,260 @@
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "class": "Crypto",
-   "price": 45380.859375,
+   "price": 45237.41015625,
    "as_of": "2026-12-05",
    "stale_days": 0,
-   "rsi_d": 12.7313030565781,
-   "rsi_w": 25.508520942422265,
-   "sma20": 59857.2419921875,
-   "sma50": 70597.3121875,
-   "sma100": 75912.153046875,
-   "atr": 3838.4640066964284,
-   "support": 42716.04296875,
-   "resistance": 58031.275,
-   "levels": [
-    [
-     42716.043,
-     1
-    ],
-    [
-     58031.275,
-     5
-    ],
-    [
-     64831.0243,
-     14
-    ],
-    [
-     72294.8415,
-     7
-    ],
-    [
-     78778.2793,
-     12
-    ],
-    [
-     84396.257,
-     10
-    ],
-    [
-     90058.3646,
-     3
-    ],
-    [
-     94681.8203,
-     2
-    ],
-    [
-     97860.6016,
-     2
-    ]
-   ],
-   "range": [
-    42716.04296875,
-    97860.6015625
-   ],
-   "ret20": -0.29233995385575284,
-   "components": {
-    "rsi_d": 1,
-    "rsi_w": 1,
-    "trend": -1.0,
-    "levels": 0.6520044357391949,
-    "cycle": 0.35,
-    "momentum": -1
-   },
-   "score": 0.232900887147839,
-   "side": "long",
-   "strength": 37,
-   "stop": 40796.81096540178,
-   "target": 58031.275,
-   "rr": 2.7596601289183997,
    "tradeable": true,
-   "analysis": "Bitcoin last traded at $45,381 on Dec 05. Daily RSI(14) is 13 (oversold) and weekly RSI is 26 (oversold). Price is below its 50-day average ($70,597), which is falling; the 20-day move is -29.2%. Nearest support is $42,716 (1 touch), 0.7 ATR below; nearest resistance is $58,031 (5 touches), 3.3 ATR above. The range in this data is $42,716 to $97,861. Bitcoin is 959 days past the April 2024 halving and 425 days past the October 2025 cycle peak. The last three bear markets bottomed 363 to 406 days after their peaks (drawdowns of 77% to 85%), which put the historical bottom window at Oct 04 to Nov 16, 2026. BTC is 64% below its peak, shallower than past bear markets. We are past that window, so the cycle leans toward a bottoming zone, but a shallower bear could still extend lower.",
-   "verdict": "Net read: LONG at strength 37/100. Supporting: daily RSI, weekly RSI, support/resistance, cycle. Against: trend, momentum. Stop $40,797, target $58,031, reward to risk 2.8.",
+   "rsi": 12.657009601644162,
+   "rsi_w": 26.85674985940892,
+   "rsi2": 0.3026932282747197,
+   "sma50": 70594.443203125,
+   "sma200": 71025.51794921875,
+   "support": null,
+   "resistance": 56991.084635416664,
+   "ret63": -0.464628362825955,
+   "cycle_txt": "Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer.",
    "series": [
+    [
+     "2026-06-08",
+     63090.58984375
+    ],
+    [
+     "2026-06-09",
+     61643.78125
+    ],
+    [
+     "2026-06-10",
+     61449.2890625
+    ],
+    [
+     "2026-06-11",
+     63561.0546875
+    ],
+    [
+     "2026-06-12",
+     63543.19921875
+    ],
+    [
+     "2026-06-13",
+     64421.32421875
+    ],
+    [
+     "2026-06-14",
+     65710.3984375
+    ],
+    [
+     "2026-06-15",
+     66289.5
+    ],
+    [
+     "2026-06-16",
+     65600.640625
+    ],
+    [
+     "2026-06-17",
+     64418.4453125
+    ],
+    [
+     "2026-06-18",
+     62896.47265625
+    ],
+    [
+     "2026-06-19",
+     63540.8359375
+    ],
+    [
+     "2026-06-20",
+     64239.67578125
+    ],
+    [
+     "2026-06-21",
+     63237.5390625
+    ],
+    [
+     "2026-06-22",
+     63952.10546875
+    ],
+    [
+     "2026-06-23",
+     62668.01953125
+    ],
+    [
+     "2026-06-24",
+     60995.1328125
+    ],
+    [
+     "2026-06-25",
+     59721.67578125
+    ],
+    [
+     "2026-06-26",
+     60016.4296875
+    ],
+    [
+     "2026-06-27",
+     59940.09765625
+    ],
+    [
+     "2026-06-28",
+     59532.33984375
+    ],
+    [
+     "2026-06-29",
+     60138.37890625
+    ],
+    [
+     "2026-06-30",
+     58558.859375
+    ],
+    [
+     "2026-07-01",
+     60003.7578125
+    ],
+    [
+     "2026-07-02",
+     61485.30078125
+    ],
+    [
+     "2026-07-03",
+     62544.19921875
+    ],
+    [
+     "2026-07-04",
+     63088.3046875
+    ],
+    [
+     "2026-07-05",
+     63547.8828125
+    ],
+    [
+     "2026-07-06",
+     63995.015625
+    ],
+    [
+     "2026-07-07",
+     63297.39453125
+    ],
+    [
+     "2026-07-08",
+     62257.57421875
+    ],
+    [
+     "2026-07-09",
+     63193.1484375
+    ],
+    [
+     "2026-07-10",
+     64127.140625
+    ],
+    [
+     "2026-07-11",
+     63802.02734375
+    ],
+    [
+     "2026-07-12",
+     63758.21875
+    ],
+    [
+     "2026-07-13",
+     62239.12109375
+    ],
+    [
+     "2026-07-14",
+     64956.11328125
+    ],
+    [
+     "2026-07-15",
+     64712.375
+    ],
+    [
+     "2026-07-16",
+     63789.28125
+    ],
+    [
+     "2026-07-17",
+     63899.4609375
+    ],
+    [
+     "2026-07-18",
+     64796.6015625
+    ],
+    [
+     "2026-07-19",
+     64690.8046875
+    ],
+    [
+     "2026-07-20",
+     65230.02734375
+    ],
+    [
+     "2026-07-21",
+     66505.125
+    ],
+    [
+     "2026-07-22",
+     66100.796875
+    ],
+    [
+     "2026-07-23",
+     65044.8125
+    ],
+    [
+     "2026-07-24",
+     64098.49609375
+    ],
+    [
+     "2026-07-25",
+     64311.8125
+    ],
+    [
+     "2026-07-26",
+     65340.30078125
+    ],
+    [
+     "2026-07-27",
+     63724.8984375
+    ],
+    [
+     "2026-07-28",
+     63871.36328125
+    ],
+    [
+     "2026-07-29",
+     63908.16796875
+    ],
+    [
+     "2026-07-30",
+     64725.30859375
+    ],
+    [
+     "2026-07-31",
+     62813.74609375
+    ],
+    [
+     "2026-08-01",
+     62763.3203125
+    ],
+    [
+     "2026-08-02",
+     63482.0
+    ],
+    [
+     "2026-08-03",
+     63460.8984375
+    ],
+    [
+     "2026-08-04",
+     64055.953125
+    ],
+    [
+     "2026-08-05",
+     64597.5
+    ],
+    [
+     "2026-08-06",
+     64262.11328125
+    ],
     [
      "2026-08-07",
      64880.19140625
@@ -642,7 +1320,7 @@
     ],
     [
      "2026-12-05",
-     45380.859375
+     45237.41015625
     ]
    ]
   },
@@ -650,94 +1328,260 @@
    "symbol": "ETH-USD",
    "name": "Ether",
    "class": "Crypto",
-   "price": 1412.6300048828125,
+   "price": 1419.969970703125,
    "as_of": "2026-12-05",
    "stale_days": 0,
-   "rsi_d": 17.948831685897005,
-   "rsi_w": 28.306974482862316,
-   "sma20": 1687.5248229980468,
-   "sma50": 2030.3616479492186,
-   "sma100": 2292.309949951172,
-   "atr": 106.97560337611607,
-   "support": 1351.9595947265625,
-   "resistance": 1518.537841796875,
-   "levels": [
-    [
-     1351.9596,
-     1
-    ],
-    [
-     1518.5378,
-     3
-    ],
-    [
-     1794.7658,
-     10
-    ],
-    [
-     1945.7861,
-     7
-    ],
-    [
-     2204.7466,
-     8
-    ],
-    [
-     2396.1682,
-     11
-    ],
-    [
-     2544.6552,
-     4
-    ],
-    [
-     2663.0503,
-     1
-    ],
-    [
-     2785.3812,
-     3
-    ],
-    [
-     2888.988,
-     1
-    ],
-    [
-     3055.5273,
-     3
-    ],
-    [
-     3303.5635,
-     1
-    ],
-    [
-     3430.3811,
-     3
-    ]
-   ],
-   "range": [
-    1351.9595947265625,
-    3446.622802734375
-   ],
-   "ret20": -0.20150717933626283,
-   "components": {
-    "rsi_d": 1,
-    "rsi_w": 1,
-    "trend": -1.0,
-    "levels": 0.271568632480073,
-    "cycle": 0.24499999999999997,
-    "momentum": -1
-   },
-   "score": 0.1410637264960146,
-   "side": "long",
-   "strength": 12,
-   "stop": 1298.4717930385045,
-   "target": 1518.537841796875,
-   "rr": 0.9277285900247145,
    "tradeable": true,
-   "analysis": "Ether last traded at $1,413 on Dec 05. Daily RSI(14) is 18 (oversold) and weekly RSI is 28 (oversold). Price is below its 50-day average ($2,030), which is falling; the 20-day move is -20.2%. Nearest support is $1,352 (1 touch), 0.6 ATR below; nearest resistance is $1,519 (3 touches), 1.0 ATR above. The range in this data is $1,352 to $3,447. Bitcoin is 959 days past the April 2024 halving and 425 days past the October 2025 cycle peak. The last three bear markets bottomed 363 to 406 days after their peaks (drawdowns of 77% to 85%), which put the historical bottom window at Oct 04 to Nov 16, 2026. We are past that window, so the cycle leans toward a bottoming zone, but a shallower bear could still extend lower. Altcoins follow Bitcoin's cycle with higher beta, so this read applies with less confidence.",
-   "verdict": "Net read: LONG at strength 12/100. Supporting: daily RSI, weekly RSI, support/resistance, cycle. Against: trend, momentum. Stop $1,298, target $1,519, reward to risk 0.9. Note: reward to risk is only 0.9, so strength is cut by 12.",
+   "rsi": 18.16390339307607,
+   "rsi_w": 29.530576509504286,
+   "rsi2": 0.3930366367507787,
+   "sma50": 2030.508447265625,
+   "sma200": 2085.380680541992,
+   "support": null,
+   "resistance": 1524.5538940429688,
+   "ret63": -0.46780751718380886,
+   "cycle_txt": "Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
    "series": [
+    [
+     "2026-06-08",
+     1690.1485595703125
+    ],
+    [
+     "2026-06-09",
+     1637.7066650390625
+    ],
+    [
+     "2026-06-10",
+     1620.1376953125
+    ],
+    [
+     "2026-06-11",
+     1672.2806396484375
+    ],
+    [
+     "2026-06-12",
+     1665.1278076171875
+    ],
+    [
+     "2026-06-13",
+     1680.214599609375
+    ],
+    [
+     "2026-06-14",
+     1724.61328125
+    ],
+    [
+     "2026-06-15",
+     1794.961181640625
+    ],
+    [
+     "2026-06-16",
+     1790.398193359375
+    ],
+    [
+     "2026-06-17",
+     1747.885498046875
+    ],
+    [
+     "2026-06-18",
+     1709.533447265625
+    ],
+    [
+     "2026-06-19",
+     1710.982421875
+    ],
+    [
+     "2026-06-20",
+     1739.3013916015625
+    ],
+    [
+     "2026-06-21",
+     1704.58056640625
+    ],
+    [
+     "2026-06-22",
+     1726.5108642578125
+    ],
+    [
+     "2026-06-23",
+     1665.436767578125
+    ],
+    [
+     "2026-06-24",
+     1619.9249267578125
+    ],
+    [
+     "2026-06-25",
+     1564.816650390625
+    ],
+    [
+     "2026-06-26",
+     1576.6160888671875
+    ],
+    [
+     "2026-06-27",
+     1571.5882568359375
+    ],
+    [
+     "2026-06-28",
+     1570.3612060546875
+    ],
+    [
+     "2026-06-29",
+     1610.205810546875
+    ],
+    [
+     "2026-06-30",
+     1569.5838623046875
+    ],
+    [
+     "2026-07-01",
+     1608.960693359375
+    ],
+    [
+     "2026-07-02",
+     1698.16943359375
+    ],
+    [
+     "2026-07-03",
+     1756.5186767578125
+    ],
+    [
+     "2026-07-04",
+     1779.032958984375
+    ],
+    [
+     "2026-07-05",
+     1783.0059814453125
+    ],
+    [
+     "2026-07-06",
+     1797.57373046875
+    ],
+    [
+     "2026-07-07",
+     1768.511474609375
+    ],
+    [
+     "2026-07-08",
+     1742.6776123046875
+    ],
+    [
+     "2026-07-09",
+     1744.484619140625
+    ],
+    [
+     "2026-07-10",
+     1795.6932373046875
+    ],
+    [
+     "2026-07-11",
+     1788.099609375
+    ],
+    [
+     "2026-07-12",
+     1805.7880859375
+    ],
+    [
+     "2026-07-13",
+     1773.500732421875
+    ],
+    [
+     "2026-07-14",
+     1889.4798583984375
+    ],
+    [
+     "2026-07-15",
+     1916.9437255859375
+    ],
+    [
+     "2026-07-16",
+     1863.193359375
+    ],
+    [
+     "2026-07-17",
+     1840.9881591796875
+    ],
+    [
+     "2026-07-18",
+     1861.39208984375
+    ],
+    [
+     "2026-07-19",
+     1871.508544921875
+    ],
+    [
+     "2026-07-20",
+     1903.7589111328125
+    ],
+    [
+     "2026-07-21",
+     1928.3837890625
+    ],
+    [
+     "2026-07-22",
+     1933.4901123046875
+    ],
+    [
+     "2026-07-23",
+     1877.1002197265625
+    ],
+    [
+     "2026-07-24",
+     1860.1767578125
+    ],
+    [
+     "2026-07-25",
+     1873.222412109375
+    ],
+    [
+     "2026-07-26",
+     1953.4112548828125
+    ],
+    [
+     "2026-07-27",
+     1890.613525390625
+    ],
+    [
+     "2026-07-28",
+     1919.948486328125
+    ],
+    [
+     "2026-07-29",
+     1908.51904296875
+    ],
+    [
+     "2026-07-30",
+     1917.3729248046875
+    ],
+    [
+     "2026-07-31",
+     1860.345947265625
+    ],
+    [
+     "2026-08-01",
+     1843.417724609375
+    ],
+    [
+     "2026-08-02",
+     1882.52197265625
+    ],
+    [
+     "2026-08-03",
+     1858.2564697265625
+    ],
+    [
+     "2026-08-04",
+     1868.3858642578125
+    ],
+    [
+     "2026-08-05",
+     1906.5260009765625
+    ],
+    [
+     "2026-08-06",
+     1902.0574951171875
+    ],
     [
      "2026-08-07",
      1913.2794189453125
@@ -1216,7 +2060,7 @@
     ],
     [
      "2026-12-05",
-     1412.6300048828125
+     1419.969970703125
     ]
    ]
   },
@@ -1224,90 +2068,260 @@
    "symbol": "SOL-USD",
    "name": "Solana",
    "class": "Crypto",
-   "price": 57.40999984741211,
+   "price": 57.18000030517578,
    "as_of": "2026-12-05",
    "stale_days": 0,
-   "rsi_d": 20.71376942576289,
-   "rsi_w": 31.402980997943175,
-   "sma20": 70.66825084686279,
-   "sma50": 85.14424156188964,
-   "sma100": 97.30421245574951,
-   "atr": 4.837079456874302,
-   "support": 54.10661315917969,
-   "resistance": 60.41471862792969,
-   "levels": [
-    [
-     54.1066,
-     1
-    ],
-    [
-     60.4147,
-     1
-    ],
-    [
-     67.4125,
-     6
-    ],
-    [
-     76.6571,
-     12
-    ],
-    [
-     83.7506,
-     9
-    ],
-    [
-     91.0275,
-     7
-    ],
-    [
-     98.0522,
-     7
-    ],
-    [
-     107.4217,
-     4
-    ],
-    [
-     118.4447,
-     2
-    ],
-    [
-     125.3542,
-     3
-    ],
-    [
-     132.8212,
-     1
-    ],
-    [
-     146.0528,
-     4
-    ]
-   ],
-   "range": [
-    54.10661315917969,
-    148.21600341796875
-   ],
-   "ret20": -0.18192403726764117,
-   "components": {
-    "rsi_d": 1,
-    "rsi_w": 0.9298509501028412,
-    "trend": -1.0,
-    "levels": -0.047346688985215504,
-    "cycle": 0.24499999999999997,
-    "momentum": -1
-   },
-   "score": 0.06675830471838308,
-   "side": "long",
-   "strength": 1,
-   "stop": 51.688073430742534,
-   "target": 60.41471862792969,
-   "rr": 0.5251236317482151,
    "tradeable": true,
-   "analysis": "Solana last traded at $57.41 on Dec 05. Daily RSI(14) is 21 (oversold) and weekly RSI is 31 (weak). Price is below its 50-day average ($85.14), which is falling; the 20-day move is -18.2%. Nearest support is $54.11 (1 touch), 0.7 ATR below; nearest resistance is $60.41 (1 touch), 0.6 ATR above. The range in this data is $54.11 to $148.22. Bitcoin is 959 days past the April 2024 halving and 425 days past the October 2025 cycle peak. The last three bear markets bottomed 363 to 406 days after their peaks (drawdowns of 77% to 85%), which put the historical bottom window at Oct 04 to Nov 16, 2026. We are past that window, so the cycle leans toward a bottoming zone, but a shallower bear could still extend lower. Altcoins follow Bitcoin's cycle with higher beta, so this read applies with less confidence.",
-   "verdict": "Net read: LONG at strength 1/100. Supporting: daily RSI, weekly RSI, cycle. Against: trend, momentum. Stop $51.69, target $60.41, reward to risk 0.5. Note: reward to risk is only 0.5, so strength is cut by 12.",
+   "rsi": 20.567726579345646,
+   "rsi_w": 32.07850699105222,
+   "rsi2": 0.8240574496062152,
+   "sma50": 85.13964157104492,
+   "sma200": 87.05500671386719,
+   "support": null,
+   "resistance": 67.156640625,
+   "ret63": -0.5179367579495732,
+   "cycle_txt": "Bitcoin is 959 days past its last halving and 425 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
    "series": [
+    [
+     "2026-06-08",
+     66.79495239257812
+    ],
+    [
+     "2026-06-09",
+     64.9620590209961
+    ],
+    [
+     "2026-06-10",
+     63.160953521728516
+    ],
+    [
+     "2026-06-11",
+     66.82200622558594
+    ],
+    [
+     "2026-06-12",
+     66.74927520751953
+    ],
+    [
+     "2026-06-13",
+     68.87278747558594
+    ],
+    [
+     "2026-06-14",
+     71.16618347167969
+    ],
+    [
+     "2026-06-15",
+     73.97933197021484
+    ],
+    [
+     "2026-06-16",
+     73.41378784179688
+    ],
+    [
+     "2026-06-17",
+     71.93098449707031
+    ],
+    [
+     "2026-06-18",
+     69.62649536132812
+    ],
+    [
+     "2026-06-19",
+     69.7206039428711
+    ],
+    [
+     "2026-06-20",
+     73.17265319824219
+    ],
+    [
+     "2026-06-21",
+     72.41815948486328
+    ],
+    [
+     "2026-06-22",
+     71.90816497802734
+    ],
+    [
+     "2026-06-23",
+     69.64368438720703
+    ],
+    [
+     "2026-06-24",
+     67.98249816894531
+    ],
+    [
+     "2026-06-25",
+     67.57408905029297
+    ],
+    [
+     "2026-06-26",
+     71.83538055419922
+    ],
+    [
+     "2026-06-27",
+     70.41069793701172
+    ],
+    [
+     "2026-06-28",
+     71.31294250488281
+    ],
+    [
+     "2026-06-29",
+     74.94681549072266
+    ],
+    [
+     "2026-06-30",
+     73.52330780029297
+    ],
+    [
+     "2026-07-01",
+     77.38370513916016
+    ],
+    [
+     "2026-07-02",
+     80.64398193359375
+    ],
+    [
+     "2026-07-03",
+     82.28005981445312
+    ],
+    [
+     "2026-07-04",
+     81.6496353149414
+    ],
+    [
+     "2026-07-05",
+     81.42304229736328
+    ],
+    [
+     "2026-07-06",
+     81.91517639160156
+    ],
+    [
+     "2026-07-07",
+     80.6487045288086
+    ],
+    [
+     "2026-07-08",
+     77.78702545166016
+    ],
+    [
+     "2026-07-09",
+     78.04546356201172
+    ],
+    [
+     "2026-07-10",
+     78.06661224365234
+    ],
+    [
+     "2026-07-11",
+     76.82416534423828
+    ],
+    [
+     "2026-07-12",
+     76.87384033203125
+    ],
+    [
+     "2026-07-13",
+     74.86138916015625
+    ],
+    [
+     "2026-07-14",
+     77.76244354248047
+    ],
+    [
+     "2026-07-15",
+     77.26406860351562
+    ],
+    [
+     "2026-07-16",
+     75.27197265625
+    ],
+    [
+     "2026-07-17",
+     75.0115966796875
+    ],
+    [
+     "2026-07-18",
+     75.46090698242188
+    ],
+    [
+     "2026-07-19",
+     76.35526275634766
+    ],
+    [
+     "2026-07-20",
+     77.79191589355469
+    ],
+    [
+     "2026-07-21",
+     78.10860443115234
+    ],
+    [
+     "2026-07-22",
+     77.90626525878906
+    ],
+    [
+     "2026-07-23",
+     75.85980224609375
+    ],
+    [
+     "2026-07-24",
+     73.87991333007812
+    ],
+    [
+     "2026-07-25",
+     74.4285659790039
+    ],
+    [
+     "2026-07-26",
+     76.60216522216797
+    ],
+    [
+     "2026-07-27",
+     74.141845703125
+    ],
+    [
+     "2026-07-28",
+     73.69912719726562
+    ],
+    [
+     "2026-07-29",
+     73.59720611572266
+    ],
+    [
+     "2026-07-30",
+     74.46800231933594
+    ],
+    [
+     "2026-07-31",
+     72.78968048095703
+    ],
+    [
+     "2026-08-01",
+     71.86627960205078
+    ],
+    [
+     "2026-08-02",
+     73.44882202148438
+    ],
+    [
+     "2026-08-03",
+     73.47370147705078
+    ],
+    [
+     "2026-08-04",
+     73.71775817871094
+    ],
+    [
+     "2026-08-05",
+     73.96138000488281
+    ],
+    [
+     "2026-08-06",
+     72.57652282714844
+    ],
     [
      "2026-08-07",
      73.64265441894531
@@ -1786,7 +2800,7 @@
     ],
     [
      "2026-12-05",
-     57.40999984741211
+     57.18000030517578
     ]
    ]
   },
@@ -1797,83 +2811,257 @@
    "price": 3820.10009765625,
    "as_of": "2026-12-04",
    "stale_days": 1,
-   "rsi_d": 49.9241822086811,
-   "rsi_w": 41.418075066063054,
-   "sma20": 3780.2199829101564,
+   "tradeable": true,
+   "rsi": 49.92162563264674,
+   "rsi_w": 41.40283353301326,
+   "rsi2": 94.71086719516063,
    "sma50": 3984.4459912109373,
-   "sma100": 4166.205991210937,
-   "atr": 129.57142857142858,
+   "sma200": 4383.962998046875,
    "support": 3425.199951171875,
    "resistance": 3971.133341471354,
-   "levels": [
-    [
-     3425.2,
-     2
-    ],
-    [
-     3971.1333,
-     6
-    ],
-    [
-     4177.38,
-     10
-    ],
-    [
-     4404.9858,
-     7
-    ],
-    [
-     4612.3667,
-     3
-    ],
-    [
-     4839.6601,
-     5
-    ],
-    [
-     5005.0,
-     1
-    ],
-    [
-     5144.5,
-     1
-    ],
-    [
-     5248.7002,
-     1
-    ],
-    [
-     5434.1001,
-     1
-    ],
-    [
-     5586.2002,
-     2
-    ]
-   ],
-   "range": [
-    3425.199951171875,
-    5586.2001953125
-   ],
-   "ret20": -0.07132609756746078,
-   "components": {
-    "rsi_d": 0.003790889565944866,
-    "rsi_w": 0.4290962466968473,
-    "trend": -1.0,
-    "levels": -0.4466971740554183,
-    "cycle": 0.3,
-    "momentum": -0.4755073171164052
-   },
-   "score": -0.25299218574918786,
-   "side": "short",
-   "strength": 35,
-   "stop": 4035.9190557570682,
-   "target": 3425.199951171875,
-   "rr": 1.8297750575734886,
-   "tradeable": true,
-   "analysis": "Gold last traded at $3,820 on Dec 04. Daily RSI(14) is 50 (neutral) and weekly RSI is 41 (weak). Price is below its 50-day average ($3,984), which is falling; the 20-day move is -7.1%. Nearest support is $3,425 (2 touches), 3.0 ATR below; nearest resistance is $3,971 (6 touches), 1.2 ATR above. The range in this data is $3,425 to $5,586. Gold has a well-documented seasonal tailwind from December to February (Indian wedding season, Lunar New Year buying, year-start allocations). Bigger picture, gold is in a sharp correction from its January 2026 high near $5,590; after the 2011 parabolic top gold fell about 45% over four years, so post-blow-off corrections can run long.",
-   "verdict": "Net read: SHORT at strength 35/100. Supporting: trend, support/resistance, momentum. Against: weekly RSI, cycle. Stop $4,036, target $3,425, reward to risk 1.8.",
+   "ret63": -0.1466514733678611,
+   "cycle_txt": "Gold tends to be seasonally strong from December to February.",
    "series": [
+    [
+     "2026-03-20",
+     4574.89990234375
+    ],
+    [
+     "2026-03-23",
+     4407.2998046875
+    ],
+    [
+     "2026-03-24",
+     4402.0
+    ],
+    [
+     "2026-03-25",
+     4552.2998046875
+    ],
+    [
+     "2026-03-26",
+     4376.2998046875
+    ],
+    [
+     "2026-03-27",
+     4492.5
+    ],
+    [
+     "2026-03-30",
+     4526.0
+    ],
+    [
+     "2026-03-31",
+     4647.60009765625
+    ],
+    [
+     "2026-04-01",
+     4813.10009765625
+    ],
+    [
+     "2026-04-02",
+     4679.7001953125
+    ],
+    [
+     "2026-04-06",
+     4684.7001953125
+    ],
+    [
+     "2026-04-07",
+     4684.7001953125
+    ],
+    [
+     "2026-04-08",
+     4777.2001953125
+    ],
+    [
+     "2026-04-09",
+     4818.0
+    ],
+    [
+     "2026-04-10",
+     4787.39990234375
+    ],
+    [
+     "2026-04-13",
+     4767.39990234375
+    ],
+    [
+     "2026-04-14",
+     4850.10009765625
+    ],
+    [
+     "2026-04-15",
+     4823.60009765625
+    ],
+    [
+     "2026-04-16",
+     4808.2998046875
+    ],
+    [
+     "2026-04-17",
+     4879.60009765625
+    ],
+    [
+     "2026-04-20",
+     4828.7998046875
+    ],
+    [
+     "2026-04-21",
+     4719.60009765625
+    ],
+    [
+     "2026-04-22",
+     4753.0
+    ],
+    [
+     "2026-04-23",
+     4724.0
+    ],
+    [
+     "2026-04-24",
+     4740.89990234375
+    ],
+    [
+     "2026-04-27",
+     4693.7001953125
+    ],
+    [
+     "2026-04-28",
+     4608.39990234375
+    ],
+    [
+     "2026-04-29",
+     4561.5
+    ],
+    [
+     "2026-04-30",
+     4629.60009765625
+    ],
+    [
+     "2026-05-01",
+     4644.5
+    ],
+    [
+     "2026-05-04",
+     4533.2998046875
+    ],
+    [
+     "2026-05-05",
+     4568.5
+    ],
+    [
+     "2026-05-06",
+     4694.2998046875
+    ],
+    [
+     "2026-05-07",
+     4710.89990234375
+    ],
+    [
+     "2026-05-08",
+     4730.7001953125
+    ],
+    [
+     "2026-05-11",
+     4728.7001953125
+    ],
+    [
+     "2026-05-12",
+     4686.7001953125
+    ],
+    [
+     "2026-05-13",
+     4706.7001953125
+    ],
+    [
+     "2026-05-14",
+     4685.2998046875
+    ],
+    [
+     "2026-05-15",
+     4561.89990234375
+    ],
+    [
+     "2026-05-18",
+     4558.0
+    ],
+    [
+     "2026-05-19",
+     4511.2001953125
+    ],
+    [
+     "2026-05-20",
+     4535.2998046875
+    ],
+    [
+     "2026-05-21",
+     4542.5
+    ],
+    [
+     "2026-05-22",
+     4523.2001953125
+    ],
+    [
+     "2026-05-26",
+     4502.2998046875
+    ],
+    [
+     "2026-05-27",
+     4448.39990234375
+    ],
+    [
+     "2026-05-28",
+     4499.2998046875
+    ],
+    [
+     "2026-05-29",
+     4593.0
+    ],
+    [
+     "2026-06-01",
+     4506.2998046875
+    ],
+    [
+     "2026-06-02",
+     4519.89990234375
+    ],
+    [
+     "2026-06-03",
+     4466.89990234375
+    ],
+    [
+     "2026-06-04",
+     4505.0
+    ],
+    [
+     "2026-06-05",
+     4365.2998046875
+    ],
+    [
+     "2026-06-08",
+     4363.39990234375
+    ],
+    [
+     "2026-06-09",
+     4286.39990234375
+    ],
+    [
+     "2026-06-10",
+     4133.2998046875
+    ],
+    [
+     "2026-06-11",
+     4114.0
+    ],
+    [
+     "2026-06-12",
+     4238.7998046875
+    ],
+    [
+     "2026-06-15",
+     4351.60009765625
+    ],
     [
      "2026-06-16",
      4354.39990234375
@@ -2363,99 +3551,257 @@
    "price": 46.5,
    "as_of": "2026-12-04",
    "stale_days": 1,
-   "rsi_d": 47.24034784489643,
-   "rsi_w": 38.01355736431098,
-   "sma20": 46.01409969329834,
+   "tradeable": true,
+   "rsi": 47.23542454460557,
+   "rsi_w": 38.12403463373378,
+   "rsi2": 96.47334015924017,
    "sma50": 52.519039916992185,
-   "sma100": 57.99115993499756,
-   "atr": 2.2437855856759206,
+   "sma200": 65.93391479492188,
    "support": 40.051998138427734,
    "resistance": 48.54999923706055,
-   "levels": [
-    [
-     40.052,
-     2
-    ],
-    [
-     48.55,
-     1
-    ],
-    [
-     53.21,
-     1
-    ],
-    [
-     56.4962,
-     5
-    ],
-    [
-     62.1206,
-     7
-    ],
-    [
-     63.745,
-     1
-    ],
-    [
-     68.051,
-     5
-    ],
-    [
-     71.393,
-     5
-    ],
-    [
-     73.79,
-     1
-    ],
-    [
-     76.025,
-     1
-    ],
-    [
-     79.35,
-     2
-    ],
-    [
-     82.83,
-     1
-    ],
-    [
-     89.239,
-     2
-    ],
-    [
-     95.86,
-     1
-    ],
-    [
-     121.3,
-     2
-    ]
-   ],
-   "range": [
-    40.051998138427734,
-    121.30000305175781
-   ],
-   "ret20": -0.10975822796717172,
-   "components": {
-    "rsi_d": 0.13798260775517868,
-    "rsi_w": 0.5993221317844512,
-    "trend": -1.0,
-    "levels": -0.5175337792341876,
-    "cycle": 0.0,
-    "momentum": -0.7317215197811449
-   },
-   "score": -0.27259799051719136,
-   "side": "short",
-   "strength": 38,
-   "stop": 49.67189202989851,
-   "target": 40.051998138427734,
-   "rr": 2.0328566675009374,
-   "tradeable": true,
-   "analysis": "Silver last traded at $46.50 on Dec 04. Daily RSI(14) is 47 (neutral) and weekly RSI is 38 (weak). Price is below its 50-day average ($52.52), which is falling; the 20-day move is -11.0%. Nearest support is $40.05 (2 touches), 2.9 ATR below; nearest resistance is $48.55 (1 touch), 0.9 ATR above. The range in this data is $40.05 to $121.30. Industrial metals track global growth and the dollar; no strong seasonal edge in December.",
-   "verdict": "Net read: SHORT at strength 38/100. Supporting: trend, support/resistance, momentum. Against: daily RSI, weekly RSI. Stop $49.67, target $40.05, reward to risk 2.0.",
+   "ret63": -0.29595587895545206,
+   "cycle_txt": "",
    "series": [
+    [
+     "2026-03-20",
+     69.36000061035156
+    ],
+    [
+     "2026-03-23",
+     69.04900360107422
+    ],
+    [
+     "2026-03-24",
+     69.27400207519531
+    ],
+    [
+     "2026-03-25",
+     72.36100006103516
+    ],
+    [
+     "2026-03-26",
+     67.6709976196289
+    ],
+    [
+     "2026-03-27",
+     69.54499816894531
+    ],
+    [
+     "2026-03-30",
+     70.3239974975586
+    ],
+    [
+     "2026-03-31",
+     74.69000244140625
+    ],
+    [
+     "2026-04-01",
+     75.86699676513672
+    ],
+    [
+     "2026-04-02",
+     72.73500061035156
+    ],
+    [
+     "2026-04-06",
+     72.66100311279297
+    ],
+    [
+     "2026-04-07",
+     71.82599639892578
+    ],
+    [
+     "2026-04-08",
+     75.2239990234375
+    ],
+    [
+     "2026-04-09",
+     76.2770004272461
+    ],
+    [
+     "2026-04-10",
+     76.3239974975586
+    ],
+    [
+     "2026-04-13",
+     75.52300262451172
+    ],
+    [
+     "2026-04-14",
+     79.39099884033203
+    ],
+    [
+     "2026-04-15",
+     79.49099731445312
+    ],
+    [
+     "2026-04-16",
+     78.60600280761719
+    ],
+    [
+     "2026-04-17",
+     81.73799896240234
+    ],
+    [
+     "2026-04-20",
+     79.95099639892578
+    ],
+    [
+     "2026-04-21",
+     76.41100311279297
+    ],
+    [
+     "2026-04-22",
+     77.89299774169922
+    ],
+    [
+     "2026-04-23",
+     75.46499633789062
+    ],
+    [
+     "2026-04-24",
+     76.38300323486328
+    ],
+    [
+     "2026-04-27",
+     75.00299835205078
+    ],
+    [
+     "2026-04-28",
+     73.20500183105469
+    ],
+    [
+     "2026-04-29",
+     71.56900024414062
+    ],
+    [
+     "2026-04-30",
+     73.53399658203125
+    ],
+    [
+     "2026-05-01",
+     75.95099639892578
+    ],
+    [
+     "2026-05-04",
+     73.0719985961914
+    ],
+    [
+     "2026-05-05",
+     73.10800170898438
+    ],
+    [
+     "2026-05-06",
+     76.81099700927734
+    ],
+    [
+     "2026-05-07",
+     79.70099639892578
+    ],
+    [
+     "2026-05-08",
+     80.3949966430664
+    ],
+    [
+     "2026-05-11",
+     85.48500061035156
+    ],
+    [
+     "2026-05-12",
+     85.12999725341797
+    ],
+    [
+     "2026-05-13",
+     88.88800048828125
+    ],
+    [
+     "2026-05-14",
+     84.91200256347656
+    ],
+    [
+     "2026-05-15",
+     77.16100311279297
+    ],
+    [
+     "2026-05-18",
+     77.072998046875
+    ],
+    [
+     "2026-05-19",
+     74.8280029296875
+    ],
+    [
+     "2026-05-20",
+     75.85099792480469
+    ],
+    [
+     "2026-05-21",
+     76.41400146484375
+    ],
+    [
+     "2026-05-22",
+     75.89299774169922
+    ],
+    [
+     "2026-05-26",
+     76.30500030517578
+    ],
+    [
+     "2026-05-27",
+     74.5989990234375
+    ],
+    [
+     "2026-05-28",
+     75.6449966430664
+    ],
+    [
+     "2026-05-29",
+     75.61599731445312
+    ],
+    [
+     "2026-06-01",
+     75.00700378417969
+    ],
+    [
+     "2026-06-02",
+     75.31099700927734
+    ],
+    [
+     "2026-06-03",
+     73.47599792480469
+    ],
+    [
+     "2026-06-04",
+     73.77899932861328
+    ],
+    [
+     "2026-06-05",
+     68.94300079345703
+    ],
+    [
+     "2026-06-08",
+     68.42500305175781
+    ],
+    [
+     "2026-06-09",
+     65.09400177001953
+    ],
+    [
+     "2026-06-10",
+     64.5989990234375
+    ],
+    [
+     "2026-06-11",
+     63.8849983215332
+    ],
+    [
+     "2026-06-12",
+     67.85900115966797
+    ],
+    [
+     "2026-06-15",
+     70.06600189208984
+    ],
     [
      "2026-06-16",
      69.89900207519531
@@ -2945,67 +4291,257 @@
    "price": 5.676499843597412,
    "as_of": "2026-12-04",
    "stale_days": 1,
-   "rsi_d": 41.81570372953739,
-   "rsi_w": 36.56793456651954,
-   "sma20": 5.786300015449524,
-   "sma50": 6.238070001602173,
-   "sma100": 6.383025012016296,
-   "atr": 0.15599993297031947,
-   "support": 5.438499927520752,
-   "resistance": 6.014799976348877,
-   "levels": [
-    [
-     5.2483,
-     4
-    ],
-    [
-     5.4385,
-     1
-    ],
-    [
-     5.6731,
-     4
-    ],
-    [
-     6.0148,
-     10
-    ],
-    [
-     6.2575,
-     6
-    ],
-    [
-     6.4567,
-     7
-    ],
-    [
-     6.7342,
-     9
-    ]
-   ],
-   "range": [
-    5.210000038146973,
-    6.829999923706055
-   ],
-   "ret20": -0.09161469390969301,
-   "components": {
-    "rsi_d": 0.4092148135231305,
-    "rsi_w": 0.671603271674023,
-    "trend": -1.0,
-    "levels": 0.17404165916480496,
-    "cycle": 0.0,
-    "momentum": -0.6107646260646201
-   },
-   "score": -0.06314644601454047,
-   "side": "short",
-   "strength": 1,
-   "stop": 6.092799942834037,
-   "target": 5.438499927520752,
-   "rr": 0.5717027608522887,
    "tradeable": true,
-   "analysis": "Copper last traded at $5.68 on Dec 04. Daily RSI(14) is 42 (weak) and weekly RSI is 37 (weak). Price is below its 50-day average ($6.24), which is falling; the 20-day move is -9.2%. Nearest support is $5.44 (1 touch), 1.5 ATR below; nearest resistance is $6.01 (10 touches), 2.2 ATR above. The range in this data is $5.21 to $6.83. Industrial metals track global growth and the dollar; no strong seasonal edge in December.",
-   "verdict": "Net read: SHORT at strength 1/100. Supporting: trend, momentum. Against: daily RSI, weekly RSI, support/resistance. Stop $6.09, target $5.44, reward to risk 0.6. Note: reward to risk is only 0.6, so strength is cut by 12.",
+   "rsi": 41.81155489082204,
+   "rsi_w": 36.99546225465193,
+   "rsi2": 94.23526798516534,
+   "sma50": 6.238070001602173,
+   "sma200": 6.210362498760223,
+   "support": 5.286499977111816,
+   "resistance": 5.789999961853027,
+   "ret63": -0.13953316074580024,
+   "cycle_txt": "",
    "series": [
+    [
+     "2026-03-20",
+     5.34250020980835
+    ],
+    [
+     "2026-03-23",
+     5.439499855041504
+    ],
+    [
+     "2026-03-24",
+     5.422500133514404
+    ],
+    [
+     "2026-03-25",
+     5.5289998054504395
+    ],
+    [
+     "2026-03-26",
+     5.446499824523926
+    ],
+    [
+     "2026-03-27",
+     5.4670000076293945
+    ],
+    [
+     "2026-03-30",
+     5.47599983215332
+    ],
+    [
+     "2026-03-31",
+     5.587500095367432
+    ],
+    [
+     "2026-04-01",
+     5.624000072479248
+    ],
+    [
+     "2026-04-02",
+     5.563000202178955
+    ],
+    [
+     "2026-04-06",
+     5.583499908447266
+    ],
+    [
+     "2026-04-07",
+     5.54449987411499
+    ],
+    [
+     "2026-04-08",
+     5.759500026702881
+    ],
+    [
+     "2026-04-09",
+     5.748000144958496
+    ],
+    [
+     "2026-04-10",
+     5.870500087738037
+    ],
+    [
+     "2026-04-13",
+     5.97599983215332
+    ],
+    [
+     "2026-04-14",
+     6.070499897003174
+    ],
+    [
+     "2026-04-15",
+     6.072000026702881
+    ],
+    [
+     "2026-04-16",
+     6.066500186920166
+    ],
+    [
+     "2026-04-17",
+     6.103499889373779
+    ],
+    [
+     "2026-04-20",
+     6.035999774932861
+    ],
+    [
+     "2026-04-21",
+     6.001500129699707
+    ],
+    [
+     "2026-04-22",
+     6.119999885559082
+    ],
+    [
+     "2026-04-23",
+     6.075500011444092
+    ],
+    [
+     "2026-04-24",
+     6.023499965667725
+    ],
+    [
+     "2026-04-27",
+     6.01800012588501
+    ],
+    [
+     "2026-04-28",
+     5.9145002365112305
+    ],
+    [
+     "2026-04-29",
+     5.878499984741211
+    ],
+    [
+     "2026-04-30",
+     5.926000118255615
+    ],
+    [
+     "2026-05-01",
+     5.932000160217285
+    ],
+    [
+     "2026-05-04",
+     5.795000076293945
+    ],
+    [
+     "2026-05-05",
+     5.942999839782715
+    ],
+    [
+     "2026-05-06",
+     6.136499881744385
+    ],
+    [
+     "2026-05-07",
+     6.127500057220459
+    ],
+    [
+     "2026-05-08",
+     6.249000072479248
+    ],
+    [
+     "2026-05-11",
+     6.41349983215332
+    ],
+    [
+     "2026-05-12",
+     6.485000133514404
+    ],
+    [
+     "2026-05-13",
+     6.635499954223633
+    ],
+    [
+     "2026-05-14",
+     6.567500114440918
+    ],
+    [
+     "2026-05-15",
+     6.251500129699707
+    ],
+    [
+     "2026-05-18",
+     6.271999835968018
+    ],
+    [
+     "2026-05-19",
+     6.164999961853027
+    ],
+    [
+     "2026-05-20",
+     6.290500164031982
+    ],
+    [
+     "2026-05-21",
+     6.256999969482422
+    ],
+    [
+     "2026-05-22",
+     6.3420000076293945
+    ],
+    [
+     "2026-05-26",
+     6.361000061035156
+    ],
+    [
+     "2026-05-27",
+     6.304999828338623
+    ],
+    [
+     "2026-05-28",
+     6.395999908447266
+    ],
+    [
+     "2026-05-29",
+     6.359499931335449
+    ],
+    [
+     "2026-06-01",
+     6.52400016784668
+    ],
+    [
+     "2026-06-02",
+     6.649499893188477
+    ],
+    [
+     "2026-06-03",
+     6.480999946594238
+    ],
+    [
+     "2026-06-04",
+     6.511000156402588
+    ],
+    [
+     "2026-06-05",
+     6.263500213623047
+    ],
+    [
+     "2026-06-08",
+     6.329500198364258
+    ],
+    [
+     "2026-06-09",
+     6.302499771118164
+    ],
+    [
+     "2026-06-10",
+     6.249000072479248
+    ],
+    [
+     "2026-06-11",
+     6.258999824523926
+    ],
+    [
+     "2026-06-12",
+     6.430500030517578
+    ],
+    [
+     "2026-06-15",
+     6.482500076293945
+    ],
     [
      "2026-06-16",
      6.488999843597412
@@ -3495,87 +5031,257 @@
    "price": 83.06999969482422,
    "as_of": "2026-12-04",
    "stale_days": 1,
-   "rsi_d": 41.455951906685755,
-   "rsi_w": 45.6456386255692,
-   "sma20": 85.09700050354004,
-   "sma50": 91.41320022583008,
-   "sma100": 89.59280036926269,
-   "atr": 3.381427764892578,
-   "support": 79.25749969482422,
-   "resistance": 86.52857208251953,
-   "levels": [
-    [
-     55.24,
-     3
-    ],
-    [
-     61.0883,
-     6
-    ],
-    [
-     66.45,
-     3
-    ],
-    [
-     74.24,
-     1
-    ],
-    [
-     79.2575,
-     4
-    ],
-    [
-     86.5286,
-     7
-    ],
-    [
-     91.1833,
-     3
-    ],
-    [
-     97.0,
-     1
-    ],
-    [
-     102.055,
-     2
-    ],
-    [
-     105.87,
-     2
-    ],
-    [
-     110.2933,
-     3
-    ],
-    [
-     118.8633,
-     3
-    ]
-   ],
-   "range": [
-    54.97999954223633,
-    119.4800033569336
-   ],
-   "ret20": -0.08230222298415024,
-   "components": {
-    "rsi_d": 0.42720240466571224,
-    "rsi_w": 0.2177180687215401,
-    "trend": -1.0,
-    "levels": -0.048676122782607946,
-    "cycle": -0.1,
-    "momentum": -0.5486814865610017
-   },
-   "score": -0.18407110764319823,
-   "side": "short",
-   "strength": 10,
-   "stop": 88.21928596496582,
-   "target": 79.25749969482422,
-   "rr": 0.7403938720802872,
    "tradeable": true,
-   "analysis": "WTI crude oil last traded at $83.07 on Dec 04. Daily RSI(14) is 41 (weak) and weekly RSI is 46 (neutral). Price is below its 50-day average ($91.41), which is falling; the 20-day move is -8.2%. Nearest support is $79.26 (4 touches), 1.1 ATR below; nearest resistance is $86.53 (7 touches), 1.0 ATR above. The range in this data is $54.98 to $119.48. Crude is seasonally soft into winter as refinery runs and driving demand fall.",
-   "verdict": "Net read: SHORT at strength 10/100. Supporting: trend, momentum. Against: daily RSI, weekly RSI. Stop $88.22, target $79.26, reward to risk 0.7. Note: reward to risk is only 0.7, so strength is cut by 12.",
+   "rsi": 41.456962807054,
+   "rsi_w": 45.59226681168858,
+   "rsi2": 20.411295591580725,
+   "sma50": 91.41320022583008,
+   "sma200": 89.1734001159668,
+   "support": 79.25749969482422,
+   "resistance": 86.88833363850911,
+   "ret63": -0.09193269953538918,
+   "cycle_txt": "Crude is seasonally soft into winter.",
    "series": [
+    [
+     "2026-03-20",
+     98.31999969482422
+    ],
+    [
+     "2026-03-23",
+     88.12999725341797
+    ],
+    [
+     "2026-03-24",
+     92.3499984741211
+    ],
+    [
+     "2026-03-25",
+     90.31999969482422
+    ],
+    [
+     "2026-03-26",
+     94.4800033569336
+    ],
+    [
+     "2026-03-27",
+     99.63999938964844
+    ],
+    [
+     "2026-03-30",
+     102.87999725341797
+    ],
+    [
+     "2026-03-31",
+     101.37999725341797
+    ],
+    [
+     "2026-04-01",
+     100.12000274658203
+    ],
+    [
+     "2026-04-02",
+     111.54000091552734
+    ],
+    [
+     "2026-04-06",
+     112.41000366210938
+    ],
+    [
+     "2026-04-07",
+     112.94999694824219
+    ],
+    [
+     "2026-04-08",
+     94.41000366210938
+    ],
+    [
+     "2026-04-09",
+     97.87000274658203
+    ],
+    [
+     "2026-04-10",
+     96.56999969482422
+    ],
+    [
+     "2026-04-13",
+     99.08000183105469
+    ],
+    [
+     "2026-04-14",
+     91.27999877929688
+    ],
+    [
+     "2026-04-15",
+     91.29000091552734
+    ],
+    [
+     "2026-04-16",
+     94.69000244140625
+    ],
+    [
+     "2026-04-17",
+     83.8499984741211
+    ],
+    [
+     "2026-04-20",
+     89.61000061035156
+    ],
+    [
+     "2026-04-21",
+     92.12999725341797
+    ],
+    [
+     "2026-04-22",
+     92.95999908447266
+    ],
+    [
+     "2026-04-23",
+     95.8499984741211
+    ],
+    [
+     "2026-04-24",
+     94.4000015258789
+    ],
+    [
+     "2026-04-27",
+     96.37000274658203
+    ],
+    [
+     "2026-04-28",
+     99.93000030517578
+    ],
+    [
+     "2026-04-29",
+     106.87999725341797
+    ],
+    [
+     "2026-04-30",
+     105.06999969482422
+    ],
+    [
+     "2026-05-01",
+     101.94000244140625
+    ],
+    [
+     "2026-05-04",
+     106.41999816894531
+    ],
+    [
+     "2026-05-05",
+     102.2699966430664
+    ],
+    [
+     "2026-05-06",
+     95.08000183105469
+    ],
+    [
+     "2026-05-07",
+     94.80999755859375
+    ],
+    [
+     "2026-05-08",
+     95.41999816894531
+    ],
+    [
+     "2026-05-11",
+     98.06999969482422
+    ],
+    [
+     "2026-05-12",
+     102.18000030517578
+    ],
+    [
+     "2026-05-13",
+     101.0199966430664
+    ],
+    [
+     "2026-05-14",
+     101.16999816894531
+    ],
+    [
+     "2026-05-15",
+     105.41999816894531
+    ],
+    [
+     "2026-05-18",
+     108.66000366210938
+    ],
+    [
+     "2026-05-19",
+     107.7699966430664
+    ],
+    [
+     "2026-05-20",
+     98.26000213623047
+    ],
+    [
+     "2026-05-21",
+     96.3499984741211
+    ],
+    [
+     "2026-05-22",
+     96.5999984741211
+    ],
+    [
+     "2026-05-26",
+     93.88999938964844
+    ],
+    [
+     "2026-05-27",
+     88.68000030517578
+    ],
+    [
+     "2026-05-28",
+     88.9000015258789
+    ],
+    [
+     "2026-05-29",
+     87.36000061035156
+    ],
+    [
+     "2026-06-01",
+     92.16000366210938
+    ],
+    [
+     "2026-06-02",
+     93.76000213623047
+    ],
+    [
+     "2026-06-03",
+     96.0199966430664
+    ],
+    [
+     "2026-06-04",
+     93.04000091552734
+    ],
+    [
+     "2026-06-05",
+     90.54000091552734
+    ],
+    [
+     "2026-06-08",
+     91.30000305175781
+    ],
+    [
+     "2026-06-09",
+     88.19999694824219
+    ],
+    [
+     "2026-06-10",
+     90.02999877929688
+    ],
+    [
+     "2026-06-11",
+     87.70999908447266
+    ],
+    [
+     "2026-06-12",
+     84.87999725341797
+    ],
+    [
+     "2026-06-15",
+     80.75
+    ],
     [
      "2026-06-16",
      76.05000305175781
@@ -4060,18 +5766,9 @@
   }
  ],
  "skipped": [],
- "equity_history": [
-  [
-   "2026-12-04 23:54 UTC",
-   10000.0
-  ],
-  [
-   "2026-12-05 00:00 UTC",
-   9963.94
-  ]
- ],
  "settings": {
   "min_strength": 30,
-  "max_alloc": 0.25
+  "risk_per_trade": 0.01,
+  "max_notional": 0.3
  }
 }
