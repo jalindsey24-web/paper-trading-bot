@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 23:40 UTC",
+ "generated": "2026-12-05 23:41 UTC",
  "start": "2022-07-03",
  "end": "2026-12-05",
  "years": 4.424366872005476,
@@ -17,16 +17,16 @@
    "name": "Trend following",
    "about": "Follows the direction of travel: 3- and 6-month momentum, price against the 200-day average, 50-day against 200-day, and 55-day breakouts. Uses a 3 ATR trailing stop and no fixed target, so winners can run.",
    "metrics": {
-    "total_return": 1.1058963321802135,
-    "cagr": 0.18332370413798493,
+    "total_return": 1.1051905752450137,
+    "cagr": 0.18323405896050993,
     "max_drawdown": -0.13047111773909015,
-    "sharpe": 1.1681037855033083,
+    "sharpe": 1.167628675098148,
     "trades": 989,
     "win_rate": 0.3862487360970677,
     "profit_factor": 1.513806477959056,
     "avg_win": 75.77494148829417,
     "avg_loss": -31.50140484716687,
-    "end_equity": 21058.96332180213,
+    "end_equity": 21051.905752450133,
     "avg_leverage": 1.0,
     "liquidations": 0
    },
@@ -995,7 +995,7 @@
     ],
     [
      "2026-12-05",
-     21058.96
+     21051.91
     ]
    ]
   },
@@ -1004,16 +1004,16 @@
    "name": "Trend + auto leverage",
    "about": "Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x the stop distance away. More leverage means more risk per trade, not just less margin.",
    "metrics": {
-    "total_return": 4.364804176726357,
-    "cagr": 0.46182210599480267,
+    "total_return": 4.3622233782054405,
+    "cagr": 0.46166313258613423,
     "max_drawdown": -0.3512889708933469,
-    "sharpe": 1.1124024190455335,
+    "sharpe": 1.1121466129472122,
     "trades": 978,
     "win_rate": 0.38752556237218816,
     "profit_factor": 1.5300193256537167,
     "avg_win": 301.2809730599727,
     "avg_loss": -124.59114484308503,
-    "end_equity": 53648.04176726357,
+    "end_equity": 53622.233782054405,
     "avg_leverage": 1.4705419222903886,
     "liquidations": 0
    },
@@ -1982,7 +1982,7 @@
     ],
     [
      "2026-12-05",
-     53648.04
+     53622.23
     ]
    ]
   },
@@ -1991,16 +1991,16 @@
    "name": "Quick trend (profit at 2x risk)",
    "about": "The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.",
    "metrics": {
-    "total_return": 4.95976612962103,
-    "cagr": 0.4969872923549472,
+    "total_return": 4.953991260396056,
+    "cagr": 0.49665931577406486,
     "max_drawdown": -0.3651380375088684,
-    "sharpe": 1.129063258627095,
+    "sharpe": 1.1285802079487262,
     "trades": 1070,
     "win_rate": 0.3925233644859813,
     "profit_factor": 1.4421588719931109,
     "avg_win": 376.3585194319851,
     "avg_loss": -168.62601588939634,
-    "end_equity": 59597.66129621028,
+    "end_equity": 59539.91260396055,
     "avg_leverage": 1.6773364485981308,
     "liquidations": 0
    },
@@ -2969,7 +2969,7 @@
     ],
     [
      "2026-12-05",
-     59597.66
+     59539.91
     ]
    ]
   },
@@ -2978,16 +2978,16 @@
    "name": "Multi-horizon trend (AQR-style)",
    "about": "Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.",
    "metrics": {
-    "total_return": 0.7197242342207184,
-    "cagr": 0.13036485302750878,
+    "total_return": 0.7189151260788902,
+    "cagr": 0.13024462814484838,
     "max_drawdown": -0.25585216507248765,
-    "sharpe": 0.7988725185583346,
+    "sharpe": 0.7982706963578076,
     "trades": 928,
     "win_rate": 0.3609913793103448,
     "profit_factor": 1.2318032208390837,
     "avg_win": 103.5005379479377,
     "avg_loss": -47.46695639292055,
-    "end_equity": 17197.242342207184,
+    "end_equity": 17189.1512607889,
     "avg_leverage": 1.0,
     "liquidations": 0
    },
@@ -3956,7 +3956,7 @@
     ],
     [
      "2026-12-05",
-     17197.24
+     17189.15
     ]
    ]
   }
@@ -3964,16 +3964,16 @@
  "benchmark": {
   "name": "Buy and hold, equal weight",
   "metrics": {
-   "total_return": 0.7897152290479943,
-   "cagr": 0.14990817491287856,
-   "max_drawdown": -0.5237430663946521,
-   "sharpe": 0.5484959940868068,
+   "total_return": 0.7922312205634845,
+   "cagr": 0.15029590731232245,
+   "max_drawdown": -0.5230735417771619,
+   "sharpe": 0.5493405739467094,
    "trades": 0,
    "win_rate": null,
    "profit_factor": null,
    "avg_win": null,
    "avg_loss": null,
-   "end_equity": 17897.152290479942
+   "end_equity": 17922.312205634844
   },
   "equity": [
    [
@@ -4850,7 +4850,7 @@
    ],
    [
     "2026-12-05",
-    17897.15
+    17922.31
    ]
   ]
  }
