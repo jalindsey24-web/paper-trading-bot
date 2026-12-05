@@ -22,6 +22,60 @@ def common_text(c):
     return t
 
 
+# ---------------------------------------------------------------- confluence
+# Seven independent families of evidence. Each one votes for long, short, or neither. A trade whose direction is backed by
+# more families rates higher, and each family that points the other way costs strength (the owner's rule: confluence = strength).
+TREND_SAFE = False
+ENTRY_ON_OWN = True   # confluence changes size and leverage; the strategy's own rating decides whether to trade
+CONF_WEIGHT = 0.2   # final strength = 60% the strategy's own rating + 40% the confluence score
+
+
+def confluence(c, side):
+    sgn = 1 if side == "long" else -1
+    p, a = c["price"], c["atr"]
+    v = {}
+    # 1. time-series momentum over 1, 3 and 12 months (Moskowitz, Ooi & Pedersen 2012; Hurst, Ooi & Pedersen 2017)
+    m = [x for x in (c.get("ret21") or c.get("ret20"), c.get("ret63"), c.get("ret252")) if x is not None]
+    if m: v["1/3/12-month momentum"] = 1 if sum(x > 0 for x in m) * 2 > len(m) else -1
+    # 2. moving-average trend (price and 50-day vs 200-day)
+    if c.get("sma200") and c.get("sma50"):
+        t = (p > c["sma200"]) + (c["sma50"] > c["sma200"])
+        v["200-day trend"] = 1 if t == 2 else -1 if t == 0 else 0
+    # 3. 55-day channel breakout (the Turtle rule)
+    v["55-day breakout"] = 1 if p > c["hi55"] else -1 if p < c["lo55"] else 0
+    # 4. short-term pullback timing (Connors 2-day RSI)
+    if c.get("rsi2") is not None: v["2-day RSI pullback"] = 1 if c["rsi2"] < 15 else -1 if c["rsi2"] > 85 else 0
+    # 5. support and resistance: room to run before the next level, or bouncing off one
+    if c.get("support") and c.get("resistance"):
+        ds, dr = (p - c["support"][0]) / a, (c["resistance"][0] - p) / a
+        v["support/resistance"] = 1 if (ds < 1 or dr > 3 * max(ds, 0.5)) else -1 if (dr < 1 or ds > 3 * max(dr, 0.5)) else 0
+        if TREND_SAFE:  # only blocks: a level right in the way of the trade
+            v["support/resistance"] = (-1 if (sgn > 0 and dr < 1) or (sgn < 0 and ds < 1) else 1 if (sgn > 0 and dr > 3) or (sgn < 0 and ds > 3) else 0) * sgn
+    # 6. weekly RSI not stretched against the trade
+    if c.get("rsi_w") is not None: v["weekly RSI"] = (0 if 25 <= c["rsi_w"] <= 75 else -1 if c["rsi_w"] > 75 else 1) if not TREND_SAFE else \
+        (-1 if (sgn > 0 and c["rsi_w"] > 80) or (sgn < 0 and c["rsi_w"] < 20) else 0) * sgn
+    # 7. cycle and seasonality
+    if c.get("cycle") is not None: v["cycle"] = 1 if c["cycle"] > 0.15 else -1 if c["cycle"] < -0.15 else 0
+    agree = [k for k, x in v.items() if x * sgn > 0]
+    against = [k for k, x in v.items() if x * sgn < 0]
+    n = max(len(v), 1)
+    score = max(0.0, min(100.0, 100 * len(agree) / n - 50 * len(against) / n + (10 if len(agree) >= 5 else 0)))
+    return agree, against, score
+
+
+def add_confluence(g, c):
+    if not g or g.get("side") is None: return g
+    agree, against, score = confluence(c, g["side"])
+    own = g["strength"]
+    if ENTRY_ON_OWN: g["entry_strength"] = own
+    g["strength"] = round(clamp((1 - CONF_WEIGHT) * own + CONF_WEIGHT * score, 1, 100))
+    g["confluence"] = {"agree": agree, "against": against, "score": round(score)}
+    g["verdict"] = g["verdict"].replace(f"{g['side'].upper()} {own}/100.", f"{g['side'].upper()} {g['strength']}/100.", 1)
+    g["verdict"] += (f" Confluence {len(agree)} of 7 ({', '.join(agree) or 'none'})"
+                     + (f"; against: {', '.join(against)}." if against else "."))
+    return g
+
+
 class Blend:
     key, name = "blend", "RSI + levels + cycle blend"
     about = ("The original model: oversold RSI and nearby support point long, overbought RSI and nearby resistance point short, "
@@ -30,6 +84,9 @@ class Blend:
     LBL = {"rsi_d": "daily RSI", "rsi_w": "weekly RSI", "trend": "trend", "levels": "support/resistance", "cycle": "cycle", "momentum": "momentum"}
 
     def signal(self, c):
+        return add_confluence(self._signal(c), c)
+
+    def _signal(self, c):
         if c["rsi"] is None or not c["sma50"]: return None
         p, a = c["price"], c["atr"]
         k = {"rsi_d": clamp((50 - c["rsi"]) / 20), "rsi_w": clamp((50 - c["rsi_w"]) / 20) if c["rsi_w"] is not None else 0}
@@ -74,6 +131,9 @@ class Trend:
              "and 55-day breakouts. Uses a 3 ATR trailing stop and no fixed target, so winners can run.")
 
     def signal(self, c):
+        return add_confluence(self._signal(c), c)
+
+    def _signal(self, c):
         if c["sma200"] is None or c["ret126"] is None: return None
         p, a = c["price"], c["atr"]
         parts = {
@@ -109,6 +169,9 @@ class RsiTrend:
              "(2-day RSI over 90) only below it. Exits when price crosses back over its 5-day average, or at a 2.5 ATR stop.")
 
     def signal(self, c):
+        return add_confluence(self._signal(c), c)
+
+    def _signal(self, c):
         if c["sma200"] is None or c["rsi2"] is None: return None
         p, a, r2 = c["price"], c["atr"], c["rsi2"]
         up = p > c["sma200"]
@@ -141,4 +204,32 @@ class TrendLev(Trend):
     lev_cap = True
 
 
-ALL = [Blend(), Trend(), RsiTrend(), TrendLev()]
+class Tsmom:
+    key, name = "tsmom", "Multi-horizon trend (AQR-style)"
+    about = ("Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from "
+             "the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR "
+             "stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.")
+
+    def signal(self, c):
+        return add_confluence(self._signal(c), c)
+
+    def _signal(self, c):
+        if c.get("ret252") is None or c.get("ret63") is None: return None
+        p, a = c["price"], c["atr"]
+        rets = {"1-month": c["ret21"], "3-month": c["ret63"], "12-month": c["ret252"]}
+        score = sum(1 if r > 0 else -1 for r in rets.values()) / 3
+        side = "long" if score > 0 else "short"
+        strength = round(35 + 35 * abs(score))  # 47 when 2 of 3 agree, 70 when all 3 do
+        stop = p - 2.5 * a if side == "long" else p + 2.5 * a
+        verdict = (f"{side.upper()} {strength}/100. Returns: " + ", ".join(f"{k} {v:+.0%}" for k, v in rets.items()) +
+                   f". {'All three' if abs(score) == 1 else 'Two of three'} point {('up' if side == 'long' else 'down')}. "
+                   f"Stop {fmt(stop, p)} (2.5 ATR, trailing); exits when the vote flips.")
+        return {"side": side, "strength": strength, "stop": stop, "target": None, "trail_atr": 2.5, "rr": None,
+                "analysis": common_text(c), "verdict": verdict}
+
+    def exit(self, p, c):
+        g = self._signal(c)
+        if g and g["side"] != p["side"]: return "momentum vote flipped"
+
+
+ALL = [Blend(), Trend(), RsiTrend(), TrendLev(), Tsmom()]

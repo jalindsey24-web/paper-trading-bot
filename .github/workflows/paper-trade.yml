@@ -24,6 +24,9 @@ jobs:
       - name: Daily-chart strategies
         if: github.event.schedule != '37 * * * *'
         run: python bot.py --live
+      - name: Day-trade rules (paper; only rules that passed the backtest)
+        if: github.event.schedule != '37 * * * *'
+        run: python daytrade.py
       - name: 15-minute crypto markets (paper)
         run: python fifteen.py
       - name: Mirror trend wallet to Kalshi DEMO (fake money; plan-only unless enabled)
@@ -48,6 +51,7 @@ jobs:
           if [ "$(date -u +%H)" = "00" ] || [ ! -f backtest.json ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python backtest.py
             python fifteen.py --backtest || true
+            python daytrade.py --backtest || true
           fi
       - run: python export_dashboard.py
       - name: Commit results
@@ -55,7 +59,7 @@ jobs:
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
           git add -A data wallets report.json backtest.json dashboard/*.json
-          for f in kalshi_account.json demo_trades.json demo_state.json live_trades.json live_state.json fifteen.json fifteen_backtest.json; do [ -f "$f" ] && git add "$f"; done
+          for f in kalshi_account.json demo_trades.json demo_state.json live_trades.json live_state.json fifteen.json fifteen_backtest.json fifteen_params.json daytrade.json daytrade_backtest.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Paper trade run $(date -u +'%Y-%m-%d %H:%M UTC')"
           git pull --rebase -q || true
           git push

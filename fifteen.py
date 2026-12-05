@@ -24,7 +24,10 @@ OUT = os.path.join(HERE, "fifteen.json")
 API = "https://api.elections.kalshi.com/trade-api/v2"
 SERIES = {"BTC-USD": "KXBTC15M", "ETH-USD": "KXETH15M", "SOL-USD": "KXSOL15M"}
 EDGE_MIN, MAX_STAKE, KELLY_FRAC, MIN_MINUTES_LEFT, START_CASH = 0.05, 0.02, 0.25, 4, 1_000.0
-TILT_MOM, TILT_RSI = 0.15, 0.10  # in z-score units; deliberately small
+TILT_MOM, TILT_RSI = 0.0, 0.0  # in z-score units; set from data by --backtest (fifteen_params.json), zero until then
+PARAMS = os.path.join(HERE, "fifteen_params.json")
+if os.path.exists(PARAMS):
+    _p = json.load(open(PARAMS)); TILT_MOM, TILT_RSI = _p.get("tilt_mom", 0.0), _p.get("tilt_rsi", 0.0)
 
 
 def fee(price):  # Kalshi taker fee per contract, approx 0.07 * P * (1 - P)
@@ -186,7 +189,9 @@ def backtest():
     """Calibration check on the last 7 days of 1-minute bars: at minutes 2, 7 and 11 of every window, compare the model's
     chance of UP with what happened. If "70%" calls come true about 70% of the time, the model is calibrated, and only then
     can its gaps with Kalshi's prices be edge rather than error. Kalshi's own past quotes aren't used here."""
-    res = {}
+    global TILT_MOM, TILT_RSI
+    TILT_MOM = TILT_RSI = 0.0  # judge the plain model first, then ask whether momentum or RSI explain what it misses
+    res, resid = {}, {"mom": [], "rsi": []}
     for sym in SERIES:
         bars = yahoo_1m(sym, "7d")
         at = {t.replace(second=0, microsecond=0): i for i, (t, _) in enumerate(bars)}
@@ -201,6 +206,11 @@ def backtest():
                 if j is None: continue
                 p, _ = model(closes[:j + 1], closes[i], 15 - m)
                 preds.append((p, closes[k] >= closes[i]))
+                cl = closes[:j + 1]; o = (closes[k] >= closes[i]) - p
+                ms = ((cl[-1] > cl[-16]) - (cl[-1] < cl[-16]) + (cl[-1] > cl[-61]) - (cl[-1] < cl[-61])) / 2
+                if ms: resid["mom"].append(o * ms)
+                r = rsi(cl)
+                if r > 80 or r < 20: resid["rsi"].append(o * (1 if r < 20 else -1))
         if not preds: res[sym] = {"checks": 0}; continue
         brier = sum((p - o) ** 2 for p, o in preds) / len(preds)
         buckets = []
@@ -210,6 +220,17 @@ def backtest():
             if g: buckets.append({"model": f"{lo:.0%}-{min(hi, 1):.0%}", "n": len(g), "avg_model": round(sum(p for p, _ in g) / len(g), 3),
                                   "actual_up": round(sum(o for _, o in g) / len(g), 3)})
         res[sym] = {"checks": len(preds), "brier": round(brier, 4), "coin_flip_brier": 0.25, "buckets": buckets}
+    # Momentum/RSI tilts are only switched on if, across all three coins, they explain misses with t >= 3
+    params = {"tilt_mom": 0.0, "tilt_rsi": 0.0, "evidence": {}}
+    for k, name, size in (("mom", "tilt_mom", 0.15), ("rsi", "tilt_rsi", 0.10)):
+        xs = resid[k]
+        if len(xs) < 50: continue
+        m = sum(xs) / len(xs); sd = (sum((x - m) ** 2 for x in xs) / (len(xs) - 1)) ** 0.5 or 1e-9
+        t = m / sd * math.sqrt(len(xs))
+        params["evidence"][k] = {"n": len(xs), "avg_miss_explained": round(m, 4), "t_stat": round(t, 2)}
+        if abs(t) >= 3: params[name] = size if t > 0 else -size
+    json.dump(params, open(PARAMS, "w"), indent=1)
+    res["tilts"] = params
     json.dump(res, open(os.path.join(HERE, "fifteen_backtest.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
 

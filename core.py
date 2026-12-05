@@ -148,8 +148,11 @@ def context(sym, rows, today):
          "sma5": sma(closes, 5), "sma20": sma(closes, 20), "sma50": sma(closes, 50), "sma200": sma(closes, 200),
          "sma50_prev": sum(closes[-60:-10]) / 50 if len(closes) >= 60 else None,
          "ret20": price / closes[-21] - 1 if len(closes) > 21 else 0,
+         "ret21": price / closes[-22] - 1 if len(closes) > 22 else 0,
          "ret63": price / closes[-64] - 1 if len(closes) > 64 else None,
          "ret126": price / closes[-127] - 1 if len(closes) > 127 else None,
+         "ret252": price / closes[-253] - 1 if len(closes) > 252 else None,
+         "vol60": (sum((closes[i] / closes[i - 1] - 1) ** 2 for i in range(len(closes) - 60, len(closes))) / 60) ** 0.5 if len(closes) > 61 else None,
          "hi20": max(r[1] for r in rows[-21:-1]), "lo20": min(r[2] for r in rows[-21:-1]),
          "hi55": max(r[1] for r in rows[-56:-1]), "lo55": min(r[2] for r in rows[-56:-1])}
     lv = levels(rows[-180:], a)
@@ -223,7 +226,7 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
     opened = []
     sigs = {s: strategy.signal(c) for s, c in ctxs.items()}
     for s, g in sorted(sigs.items(), key=lambda kv: -(kv[1]["strength"] if kv[1] else 0)):
-        if s in held or not g or g["side"] is None or g["strength"] < MIN_STRENGTH or not ctxs[s].get("tradeable", True):
+        if s in held or not g or g["side"] is None or g.get("entry_strength", g["strength"]) < MIN_STRENGTH or not ctxs[s].get("tradeable", True):
             continue
         price = ctxs[s]["price"]
         risk_per_unit = abs(price - g["stop"])

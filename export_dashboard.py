@@ -136,4 +136,16 @@ if os.path.exists(fp):
              for b in ff.get("recent", [])]
     dump("fifteen", rows, fm)
     dump("fifteen_looks", [{"lid": l["symbol"], **{k: l.get(k) for k in ("symbol", "window", "minutes_left", "target", "p_up", "yes_ask", "no_ask", "edge", "decision", "analysis")}} for l in ff.get("looks", [])], fm)
+# day-trade rules
+dbp, dlp = os.path.join(HERE, "daytrade_backtest.json"), os.path.join(HERE, "daytrade.json")
+if os.path.exists(dbp):
+    db = json.load(open(dbp))
+    dm = [{"label": "daytrade.py", "value": code("daytrade.py"), "type": "code", "lang": "python"}, {"label": "Day-rule backtest", "value": db["generated"]}]
+    dump("daytrade_rules", [{"rid": f"{r['symbol']}-{r.get('rule')}", **{k: r.get(k) for k in ("asset", "rule_name", "from", "to", "trades", "win_rate", "avg_bps", "t_stat", "total_return_pct", "max_drawdown_pct", "first_half_bps", "second_half_bps", "passed")}}
+                             for r in db["results"] if r.get("rule")], dm)
+    if os.path.exists(dlp):
+        dl = json.load(open(dlp))
+        dump("daytrade_trades", [{"tid": f"open-{p['id']}", "status": "open", "asset": p["asset"], "rule": p["rule"], "side": p["side"], "entry": R(p["entry"]), "exit": None, "pnl": None, "opened": p["opened_at"][:16], "verdict": p["verdict"]} for p in dl.get("open", [])]
+             + [{"tid": f"done-{p['id']}", "status": p["exit_reason"], "asset": p["asset"], "rule": p["rule"], "side": p["side"], "entry": R(p["entry"]), "exit": R(p["exit"]), "pnl": R(p["pnl"]), "opened": p["opened_at"][:16], "verdict": p["verdict"]} for p in dl.get("recent", [])], dm)
+
 print("wrote", sorted(os.listdir(OUT)))

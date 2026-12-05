@@ -75,3 +75,18 @@ variable `DEMO_STRATEGY` = `trend_lev`. The real-money trader stays at 1x.
 real quoted prices, using Kalshi's public market data (no key). It runs twice an hour (:07 and :37; GitHub often starts these
 late, so each run bets on whichever window is open, if at least 4 minutes are left). Results in `fifteen.json`; a 7-day
 signal check runs daily into `fifteen_backtest.json`. Paper only.
+
+## Confluence scoring (all strategies)
+
+Every signal is checked against seven independent families of evidence: 1/3/12-month momentum, the 200-day trend, a 55-day
+breakout, a 2-day RSI pullback, support and resistance, weekly RSI, and the cycle. Strength becomes 80% the strategy's own
+rating plus 20% a confluence score (share of families that agree, minus half the share against, plus 10 when 5 or more agree).
+The strategy's own rating still decides whether to trade; confluence changes the size and, in the leverage wallet, the leverage.
+That setting was the best of eight tried, so the backtest flatters it a little.
+
+## Research wallets
+
+- **Multi-horizon trend (AQR-style)**: 1-, 3- and 12-month momentum votes, volatility-sized (Hurst, Ooi & Pedersen 2017).
+- **Day-trade rules** (`daytrade.py`): opening-range breakout and first-hour/last-hour momentum, tested on ~2 years of hourly bars
+  with costs. The paper wallet only trades a rule-asset pair with t-stat >= 3 and profits in both halves of the test.
+- **15-minute markets**: the momentum and RSI tilts are now off unless the daily check finds them significant (t >= 3).
