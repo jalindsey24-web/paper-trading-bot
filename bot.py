@@ -50,7 +50,7 @@ def run(live=False, reset=False, today=None):
         c = core.context(sym, rows, today)
         c["class"] = klass
         c["stale_days"] = (today - c["as_of"]).days
-        c["tradeable"] = c["stale_days"] <= stale_max
+        c["tradeable"] = c["stale_days"] <= stale_max and sym not in core.DROPPED
         ctxs[sym] = c
 
     import patterns
@@ -66,6 +66,8 @@ def run(live=False, reset=False, today=None):
     out = []
     for s in ALL:
         w = load_wallet(s.key, reset)
+        for p in [p for p in w["positions"] if p["symbol"] in core.DROPPED and p["symbol"] in ctxs]:
+            core.close(w, p, ctxs[p["symbol"]]["price"], "market dropped (the owner moved the bot to crypto)", now)
         sigs, opened = s_step = core.step(w, s, ctxs, bars_since, now)
         json.dump(w, open(wallet_path(s.key), "w"), indent=1, default=str)
         prices = {k: c["price"] for k, c in ctxs.items()}

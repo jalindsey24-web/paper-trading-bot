@@ -36,6 +36,7 @@ def metrics(curve, closed, years):
 def main():
     rows_by = {}
     for sym, *_ in core.UNIVERSE:
+        if sym in core.DROPPED: continue
         r = core.load_csv(sym)
         if r and len(r) > WARMUP + 60: rows_by[sym] = r
     import patterns

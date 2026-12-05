@@ -20,7 +20,7 @@ BT = os.path.join(HERE, "daytrade_backtest.json")
 WALLET = os.path.join(HERE, "wallets", "daytrade.json")
 OUT = os.path.join(HERE, "daytrade.json")
 CRYPTO = ["BTC-USD", "ETH-USD", "SOL-USD"]
-FUTURES = ["GC=F", "SI=F", "HG=F", "CL=F", "ES=F", "NQ=F", "RTY=F"]  # indices: the three Kalshi lists (S&P 500, Nasdaq 100, Russell 2000)
+FUTURES = ["CL=F"]  # the owner dropped metals and indices on Dec 5 2026 (crypto focus); oil stays on paper
 NAMES = {"BTC-USD": "Bitcoin", "ETH-USD": "Ether", "SOL-USD": "Solana", "GC=F": "Gold", "SI=F": "Silver", "HG=F": "Copper", "CL=F": "WTI crude oil", "ES=F": "S&P 500 futures", "NQ=F": "Nasdaq 100 futures", "RTY=F": "Russell 2000 futures"}
 COST = {s: 0.0010 for s in CRYPTO} | {s: 0.0004 for s in FUTURES}
 RISK, MAX_NOTIONAL, START = 0.005, 0.5, 10_000.0

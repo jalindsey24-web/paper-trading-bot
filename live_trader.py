@@ -36,7 +36,8 @@ MAX_ORDERS, DAILY_LOSS_LIMIT, SLIPPAGE, RISK_PER_TRADE = 4, 0.10, 0.005, 0.02
 LIVE_STRATEGY = "trend_lev"
 # Dec 5 2026: the owner asked for quicker trades alongside the swings. Capital is split between the strategies below, each one gated by
 # its own backtest; targets in the same market are netted into one position.
-LIVE_STRATEGIES = {"trend_lev": 0.5, "quick": 0.5}
+# Quick trend made +2% with a profit factor of 1.0 once metals were dropped (loses after costs), so it is paper-only for now.
+LIVE_STRATEGIES = {"trend_lev": 1.0}
 MAX_GROSS_LEV = 5.0
 MATCH = {"BTC-USD": ["BTC"], "ETH-USD": ["ETH"], "SOL-USD": ["SOL"], "GC=F": ["GOLD", "XAU"], "SI=F": ["SILVER", "XAG"], "HG=F": ["COPPER"], "CL=F": ["WTI", "CRUDE", "OIL"]}
 ALLOWED = {("GET", "/portfolio/balance"), ("GET", "/margin/balance"), ("GET", "/margin/positions"), ("GET", "/margin/markets"), ("GET", "/margin/fills"), ("POST", "/margin/orders")}
@@ -172,7 +173,8 @@ def main():
 
     # the owner's rule: nothing that failed the backtest trades real money. The strategy must have made money with a profit
     # factor above 1, and each asset must have been profitable for it in the backtest; otherwise it is closed and skipped.
-    names = {v: k for k, v in __import__("core").NAMES.items()}
+    core_ = __import__("core")
+    names = {v: k for k, v in core_.NAMES.items()}
     try:
         bt = json.load(open(os.path.join(HERE, "backtest.json")))
     except Exception as e:
@@ -186,7 +188,7 @@ def main():
         st = next((x for x in bt["strategies"] if x["key"] == key), None)
         allowed = set()
         if st and st["metrics"]["total_return"] > 0 and (st["metrics"].get("profit_factor") or 0) > 1:
-            allowed = {names[a["asset"]] for a in st["by_asset"] if a["pnl"] > 0 and a["asset"] in names}
+            allowed = {names[a["asset"]] for a in st["by_asset"] if a["pnl"] > 0 and a["asset"] in names} - core_.DROPPED
         else:
             log["notes"].append(f"{key}: failed or missing in the backtest, so it gets no real money.")
         log["backtest_passed_assets"][key] = sorted(allowed)
