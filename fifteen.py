@@ -13,7 +13,7 @@ How a bet is chosen, for the window open when the run starts (runs can start lat
 Bets settle on Kalshi's published result for the market, or failing that on Yahoo's 1-minute bars.
 
   python fifteen.py            # one live paper run (needs internet: Yahoo + Kalshi's public market data, no key)
-  python fifteen.py --backtest # last 7 days of 1-minute bars, assuming a 50-cent price at the window open
+  python fifteen.py --backtest # calibration check on the last 7 days of 1-minute bars
 Not financial advice. These markets are close to coin flips; fees take a cut of every bet.
 """
 import json, math, os, sys, datetime as dt, urllib.request
@@ -45,8 +45,8 @@ def rsi(closes, n=14):
 def model(closes, target, minutes_left):
     """closes: 1-minute closes up to now (last = current). Returns (p_up, notes)."""
     p = closes[-1]
-    rets = [math.log(b / a) for a, b in zip(closes[-61:-1], closes[-60:]) if a > 0]
-    sigma = (sum(r * r for r in rets) / len(rets)) ** 0.5 if rets else 0.001
+    rets = sorted(abs(math.log(b / a)) for a, b in zip(closes[-121:-1], closes[-120:]) if a > 0)
+    sigma = rets[len(rets) // 2] * 1.4826 if rets else 0.001  # robust: median move, so one bad Yahoo tick can't inflate it
     sigma = max(sigma, 1e-5)
     dist = math.log(p / target) / (sigma * math.sqrt(max(minutes_left, 0.5)))
     m15 = math.log(p / closes[-16]) if len(closes) > 16 else 0.0
@@ -56,7 +56,7 @@ def model(closes, target, minutes_left):
     tilt += -TILT_RSI if r > 80 else TILT_RSI if r < 20 else 0
     p_up = min(max(phi(dist + tilt), 0.01), 0.99)
     notes = (f"Price {p:,.2f} vs target {target:,.2f} ({(p / target - 1) * 100:+.2f}%), {minutes_left:.0f} min left, "
-             f"1-min volatility {sigma * 100:.3f}%. 15-min momentum {m15 * 100:+.2f}%, 60-min {m60 * 100:+.2f}%, 1-min RSI {r:.0f}.")
+             f"typical 1-min move {sigma * 100:.3f}%. 15-min momentum {m15 * 100:+.2f}%, 60-min {m60 * 100:+.2f}%, 1-min RSI {r:.0f}.")
     return p_up, notes
 
 
@@ -183,33 +183,33 @@ def run():
 
 
 def backtest():
-    """Signal check on the last 7 days of 1-minute bars: bet at minute 2 of each window, assuming the market price
-    is the random-walk fair price (no tilt) plus a 1-cent spread. Only the momentum/RSI tilt can make money here."""
+    """Calibration check on the last 7 days of 1-minute bars: at minutes 2, 7 and 11 of every window, compare the model's
+    chance of UP with what happened. If "70%" calls come true about 70% of the time, the model is calibrated, and only then
+    can its gaps with Kalshi's prices be edge rather than error. Kalshi's own past quotes aren't used here."""
     res = {}
     for sym in SERIES:
         bars = yahoo_1m(sym, "7d")
-        idx = {t.replace(second=0): i for i, (t, _) in enumerate(bars)}
-        n = wins = 0; pnl = 0.0
+        at = {t.replace(second=0, microsecond=0): i for i, (t, _) in enumerate(bars)}
         closes = [c for _, c in bars]
-        for i, (t, c) in enumerate(bars):
-            if t.minute % 15 or i < 61: continue
-            j, k = idx.get(t + dt.timedelta(minutes=2)), idx.get(t + dt.timedelta(minutes=14))
-            if j is None or k is None: continue
-            target = closes[i]
-            p_up, _ = model(closes[:j + 1], target, 13)
-            saved = globals()["TILT_MOM"], globals()["TILT_RSI"]
-            globals()["TILT_MOM"] = globals()["TILT_RSI"] = 0
-            fair, _ = model(closes[:j + 1], target, 13)
-            globals()["TILT_MOM"], globals()["TILT_RSI"] = saved
-            for pick, prob, ask in (("yes", p_up, fair + 0.01), ("no", 1 - p_up, 1 - fair + 0.01)):
-                ask = min(max(ask, 0.02), 0.98)
-                if prob - ask - fee(ask) >= EDGE_MIN:
-                    up = closes[k] >= target
-                    win = (pick == "yes") == up
-                    n += 1; wins += win; pnl += (1.0 if win else 0.0) - ask - fee(ask)
-                    break
-        res[sym] = {"bets": n, "win_rate": round(wins / n, 3) if n else None, "pnl_per_contract": round(pnl, 2),
-                    "avg_per_bet_cents": round(pnl / n * 100, 2) if n else None}
+        preds = []
+        for t, i in at.items():
+            if t.minute % 15 or i < 121: continue
+            k = at.get(t + dt.timedelta(minutes=14))
+            if k is None: continue
+            for m in (2, 7, 11):
+                j = at.get(t + dt.timedelta(minutes=m))
+                if j is None: continue
+                p, _ = model(closes[:j + 1], closes[i], 15 - m)
+                preds.append((p, closes[k] >= closes[i]))
+        if not preds: res[sym] = {"checks": 0}; continue
+        brier = sum((p - o) ** 2 for p, o in preds) / len(preds)
+        buckets = []
+        for lo in (0.0, 0.1, 0.3, 0.5, 0.7, 0.9):
+            hi = {0.0: 0.1, 0.1: 0.3, 0.3: 0.5, 0.5: 0.7, 0.7: 0.9, 0.9: 1.01}[lo]
+            g = [(p, o) for p, o in preds if lo <= p < hi]
+            if g: buckets.append({"model": f"{lo:.0%}-{min(hi, 1):.0%}", "n": len(g), "avg_model": round(sum(p for p, _ in g) / len(g), 3),
+                                  "actual_up": round(sum(o for _, o in g) / len(g), 3)})
+        res[sym] = {"checks": len(preds), "brier": round(brier, 4), "coin_flip_brier": 0.25, "buckets": buckets}
     json.dump(res, open(os.path.join(HERE, "fifteen_backtest.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
 
