@@ -1,5 +1,6 @@
 """Shared pieces: price data, indicators, market context, and the paper wallet. PAPER ONLY."""
 import csv, json, os, datetime as dt
+import risk as risk_mod
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
@@ -179,14 +180,22 @@ def pnl(p, price):
     return (price - p["entry"]) * p["qty"] if p["side"] == "long" else (p["entry"] - price) * p["qty"]
 
 
+def margin(p):
+    return p.get("margin", p["notional"])  # cash tied up; equals notional when unleveraged
+
+
 def equity(w, prices):
-    return w["cash"] + sum(p["notional"] + pnl(p, prices.get(p["symbol"], p["entry"])) for p in w["positions"])
+    return w["cash"] + sum(margin(p) + max(pnl(p, prices.get(p["symbol"], p["entry"])), -margin(p)) for p in w["positions"])
 
 
 def close(w, p, price, reason, when):
-    w["cash"] += p["notional"] + pnl(p, price)
+    liq = p.get("liquidation")
+    if liq and ((p["side"] == "long" and price <= liq) or (p["side"] == "short" and price >= liq)):
+        reason = f"liquidated (gapped past {reason})"
+    r = max(pnl(p, price), -margin(p))  # an isolated-margin position can't lose more than its margin
+    w["cash"] += margin(p) + r
     w["positions"].remove(p)
-    w["closed"].append({**p, "exit": price, "exit_reason": reason, "closed_at": str(when), "pnl": pnl(p, price)})
+    w["closed"].append({**p, "exit": price, "exit_reason": reason, "closed_at": str(when), "pnl": r})
 
 
 def step(w, strategy, ctxs, bars_since, now, record=True):
@@ -220,13 +229,19 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
         risk_per_unit = abs(price - g["stop"])
         if risk_per_unit <= 0: continue
         risk = eq * RISK_PER_TRADE * (0.5 + g["strength"] / 100)
-        qty = min(risk / risk_per_unit, eq * MAX_NOTIONAL / price, w["cash"] / price)
+        lev, lev_why, liq_move = 1.0, None, None
+        if getattr(strategy, "lev_cap", None):  # strength-based leverage scales the whole position (and its risk)
+            lev, lev_why, liq_move = risk_mod.auto_leverage(g["strength"], price, g["stop"], s)
+        qty = min(risk / risk_per_unit, eq * MAX_NOTIONAL / price) * lev
+        qty = min(qty, w["cash"] * lev / price)  # margin must fit in free cash
         if qty * price < 50: continue
         p = {"id": w["next_id"], "symbol": s, "name": ctxs[s]["name"], "side": g["side"], "entry": price, "qty": qty,
-             "notional": qty * price, "stop": g["stop"], "target": g.get("target"), "trail_atr": g.get("trail_atr"),
-             "strength": g["strength"], "opened_at": str(now), "last_checked": str(ctxs[s]["as_of"]),
-             "analysis": g["analysis"], "verdict": g["verdict"]}
-        w["next_id"] += 1; w["cash"] -= p["notional"]; w["positions"].append(p); opened.append(p["id"])
+             "notional": qty * price, "margin": qty * price / lev, "leverage": lev, "stop": g["stop"], "target": g.get("target"),
+             "trail_atr": g.get("trail_atr"), "strength": g["strength"], "opened_at": str(now), "last_checked": str(ctxs[s]["as_of"]),
+             "analysis": g["analysis"], "verdict": g["verdict"] + (f" Leverage {lev:.1f}x ({lev_why})." if lev_why else "")}
+        if liq_move is not None:
+            p["liquidation"] = price * (1 - liq_move) if g["side"] == "long" else price * (1 + liq_move)
+        w["next_id"] += 1; w["cash"] -= p["margin"]; w["positions"].append(p); opened.append(p["id"])
     if record:
         w["equity_history"].append([str(now), round(equity(w, prices), 2)])
     return sigs, opened

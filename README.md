@@ -59,3 +59,19 @@ Setup:
 2. In GitHub, go to Settings > Secrets and variables > Actions. Add the secrets `KALSHI_LIVE_API_KEY_ID` and `KALSHI_LIVE_PRIVATE_KEY` (paste the whole PEM file).
 3. Run the workflow by hand from the Actions tab. With no `LIVE_TRADING_ENABLED` variable it only writes `live_trades.json` with the exact orders it would send. Check the matched markets and sizes there.
 4. When the plan looks right, add the repository **variable** `LIVE_TRADING_ENABLED` = `true`. Delete it, or add `KILL_SWITCH`, to stop.
+
+## Leverage by strength (paper and demo)
+
+The **Trend + auto leverage** wallet takes the same trades as trend following, levered by strength (`risk.auto_leverage`):
+1x at strength 50 or below, rising in a straight line to Kalshi's listed max for the market at 90, and the full max above 90
+(BTC 6.3x, ETH 4.8x, SOL 3x, gold 15.2x; 3x where none is listed). Leverage is always cut so the liquidation price sits at least
+1.5x the stop distance past entry, otherwise the stop could never fire. Leverage multiplies the position, so it multiplies
+the risk too. The backtest shows its average leverage and any liquidations. To mirror it on the demo account, set the repo
+variable `DEMO_STRATEGY` = `trend_lev`. The real-money trader stays at 1x.
+
+## 15-minute crypto markets (paper)
+
+`fifteen.py` paper-bets Kalshi's 15-minute "up or down" markets for BTC, ETH and SOL (KXBTC15M, KXETH15M, KXSOL15M) at Kalshi's
+real quoted prices, using Kalshi's public market data (no key). It runs twice an hour (:07 and :37; GitHub often starts these
+late, so each run bets on whichever window is open, if at least 4 minutes are left). Results in `fifteen.json`; a 7-day
+signal check runs daily into `fifteen_backtest.json`. Paper only.

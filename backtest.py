@@ -80,8 +80,12 @@ def main():
         for t in w["closed"]:
             a = by_asset.setdefault(t["name"], {"asset": t["name"], "trades": 0, "pnl": 0.0, "wins": 0})
             a["trades"] += 1; a["pnl"] += t["pnl"]; a["wins"] += t["pnl"] > 0
+        m = metrics(curves[st.key], w["closed"], years)
+        levs = [t.get("leverage", 1.0) for t in w["closed"]]
+        m["avg_leverage"] = sum(levs) / len(levs) if levs else 1.0
+        m["liquidations"] = sum("liquidated" in str(t.get("exit_reason")) for t in w["closed"])
         res["strategies"].append({"key": st.key, "name": st.name, "about": st.about,
-                                  "metrics": metrics(curves[st.key], w["closed"], years),
+                                  "metrics": m,
                                   "by_asset": sorted(by_asset.values(), key=lambda a: -a["pnl"]),
                                   "equity": [[d, round(e, 2)] for d, e in weekly(curves[st.key])]})
     if bench_curve:

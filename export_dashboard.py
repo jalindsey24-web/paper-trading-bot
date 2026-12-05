@@ -53,7 +53,8 @@ dump("backtest_equity", eq, bt_meta)
 
 dump("positions", [{"pid": f"{s['key']}-{p['id']}", "strategy": s["name"], "asset": p["name"], "side": p["side"], "strength": p["strength"],
                     "entry": R(p["entry"]), "mark": R(p["mark"]), "stop": R(p["stop"]), "target": R(p.get("target")),
-                    "size_usd": R(p["notional"]), "upnl": R(p["upnl"]), "opened": p["opened_at"],
+                    "size_usd": R(p["notional"]), "leverage": p.get("leverage", 1.0), "margin_usd": R(p.get("margin", p["notional"])),
+                    "liquidation": R(p.get("liquidation")), "upnl": R(p["upnl"]), "opened": p["opened_at"],
                     "analysis": p["analysis"], "verdict": p["verdict"]} for s in r["strategies"] for p in s["positions"]])
 closed = [{"pid": f"{s['key']}-{p['id']}", "strategy": s["name"], "asset": p["name"], "side": p["side"], "entry": R(p["entry"]),
            "exit": R(p["exit"]), "pnl": R(p["pnl"]), "reason": p["exit_reason"], "closed": str(p["closed_at"])[:16]}
@@ -116,4 +117,23 @@ for sym, (sname, g) in sorted(best.items(), key=lambda kv: -kv[1][1]["strength"]
                "max_safe_leverage": R(safe, 1), "kalshi_max_leverage": mx, "liquidation_at_max_safe": R(t2["liquidation_price"]),
                "warnings": " ".join(t["warnings"])})
 dump("sizing", sz)
+
+# 15-minute crypto markets (paper)
+fp = os.path.join(HERE, "fifteen.json")
+if os.path.exists(fp):
+    ff = json.load(open(fp))
+    fm = [{"label": "fifteen.py", "value": code("fifteen.py"), "type": "code", "lang": "python"},
+          {"label": "Last 15-minute run", "value": ff["run_at"]}]
+    sm = ff.get("summary", {})
+    fm += [{"label": "15-minute wallet", "value": f"${sm.get('equity', 0):,.2f} from ${sm.get('start_cash', 0):,.0f}"},
+           {"label": "Settled bets", "value": str(sm.get("bets", 0))}]
+    bpath = os.path.join(HERE, "fifteen_backtest.json")
+    if os.path.exists(bpath):
+        fm.append({"label": "7-day signal check", "value": json.dumps(json.load(open(bpath)))})
+    rows = [{"bid": f"open-{b['id']}", "status": "open", **{k: b.get(k) for k in ("symbol", "ticker", "pick", "price", "contracts", "cost", "strength", "verdict", "analysis", "window_end")}, "pnl": None}
+            for b in ff.get("open", [])]
+    rows += [{"bid": f"done-{b['id']}", "status": "won" if b.get("won") else "lost", **{k: b.get(k) for k in ("symbol", "ticker", "pick", "price", "contracts", "cost", "strength", "verdict", "analysis", "window_end")}, "pnl": R(b.get("pnl"))}
+             for b in ff.get("recent", [])]
+    dump("fifteen", rows, fm)
+    dump("fifteen_looks", [{"lid": l["symbol"], **{k: l.get(k) for k in ("symbol", "window", "minutes_left", "target", "p_up", "yes_ask", "no_ask", "edge", "decision", "analysis")}} for l in ff.get("looks", [])], fm)
 print("wrote", sorted(os.listdir(OUT)))

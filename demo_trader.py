@@ -106,20 +106,24 @@ def main():
     log["markets"] = markets
 
     report = json.load(open(os.path.join(HERE, "report.json")))
-    trend = next(s for s in report["strategies"] if s["key"] == "trend")
+    key = os.environ.get("DEMO_STRATEGY") or "trend"  # "trend_lev" mirrors the strength-levered wallet
+    trend = next(s for s in report["strategies"] if s["key"] == key)
+    log["mirrors"] = key
     prices = {a["symbol"]: a["price"] for a in report["assets"]}
     want = {}
     for p in trend["positions"]:  # same direction and stop as the paper trade, sized to 1% demo-equity risk
         m = markets.get(p["symbol"])
         if not m or not equity: continue
         per_unit_risk = abs(p["entry"] - p["stop"]) or 1
-        units = min(equity * RISK_PER_TRADE / per_unit_risk, equity * MAX_POSITION_FRAC / prices[p["symbol"]])
+        lev = p.get("leverage", 1.0)
+        units = min(equity * RISK_PER_TRADE / per_unit_risk, equity * MAX_POSITION_FRAC / prices[p["symbol"]]) * lev
         contracts = units / (m["contract_size"] * m["multiplier"])
         contracts = round(contracts, 2) if m["fractional"] else float(int(contracts))
         want[m["ticker"]] = (contracts if p["side"] == "long" else -contracts, p["symbol"])
     gross = sum(abs(c) * markets[s]["contract_size"] * markets[s]["multiplier"] * prices[s] for c, s in want.values())
-    if equity and gross > equity:  # keep total exposure at or under 1x equity while testing
-        k = equity / gross
+    max_gross = equity * (5.0 if key == "trend_lev" else 1.0)  # levered mirror: at most 5x equity in total
+    if equity and gross > max_gross:
+        k = max_gross / gross
         want = {t: (round(c * k, 2), s) for t, (c, s) in want.items()}
 
     for sym, m in markets.items():

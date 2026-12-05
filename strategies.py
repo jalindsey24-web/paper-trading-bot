@@ -133,4 +133,12 @@ class RsiTrend:
         if p["side"] == "short" and c["price"] < c["sma5"]: return "closed below 5-day average"
 
 
-ALL = [Blend(), Trend(), RsiTrend()]
+class TrendLev(Trend):
+    key, name = "trend_lev", "Trend + auto leverage"
+    about = ("Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's "
+             "max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x "
+             "the stop distance away. More leverage means more risk per trade, not just less margin.")
+    lev_cap = True
+
+
+ALL = [Blend(), Trend(), RsiTrend(), TrendLev()]

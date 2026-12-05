@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Paper trading on Kalshi's 15-minute crypto "up or down" markets (KXBTC15M, KXETH15M, KXSOL15M). PAPER ONLY.
+
+Each market asks: will the price at the end of this 15-minute window be at or above the price at its start (the target)?
+A YES or NO contract costs 1-99 cents and pays $1.00 if right, $0.00 if wrong.
+
+How a bet is chosen, for the window open when the run starts (runs can start late, so it trades whatever window is live):
+  * Fair odds from a random walk: how far price is from the target, measured in this hour's 1-minute volatility,
+    over the minutes left. A price well above the target with 2 minutes left is close to a sure YES.
+  * A small tilt from short-term signals: 15- and 60-minute momentum, and 1-minute RSI extremes (fade over 80 / under 20).
+  * Bet only when that estimate beats Kalshi's ask by EDGE_MIN after fees. Stake is a quarter of the Kelly bet, at most
+    MAX_STAKE of the wallet, and nothing with under MIN_MINUTES_LEFT to go.
+Bets settle on Kalshi's published result for the market, or failing that on Yahoo's 1-minute bars.
+
+  python fifteen.py            # one live paper run (needs internet: Yahoo + Kalshi's public market data, no key)
+  python fifteen.py --backtest # last 7 days of 1-minute bars, assuming a 50-cent price at the window open
+Not financial advice. These markets are close to coin flips; fees take a cut of every bet.
+"""
+import json, math, os, sys, datetime as dt, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WALLET = os.path.join(HERE, "wallets", "fifteen.json")
+OUT = os.path.join(HERE, "fifteen.json")
+API = "https://api.elections.kalshi.com/trade-api/v2"
+SERIES = {"BTC-USD": "KXBTC15M", "ETH-USD": "KXETH15M", "SOL-USD": "KXSOL15M"}
+EDGE_MIN, MAX_STAKE, KELLY_FRAC, MIN_MINUTES_LEFT, START_CASH = 0.05, 0.02, 0.25, 4, 1_000.0
+TILT_MOM, TILT_RSI = 0.15, 0.10  # in z-score units; deliberately small
+
+
+def fee(price):  # Kalshi taker fee per contract, approx 0.07 * P * (1 - P)
+    return math.ceil(0.07 * price * (1 - price) * 100) / 100
+
+
+def phi(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def rsi(closes, n=14):
+    if len(closes) <= n: return 50.0
+    g = l = 0.0
+    for a, b in zip(closes[-n - 1:-1], closes[-n:]):
+        d = b - a; g += max(d, 0); l += max(-d, 0)
+    return 100.0 if l == 0 else 100 - 100 / (1 + g / l)
+
+
+def model(closes, target, minutes_left):
+    """closes: 1-minute closes up to now (last = current). Returns (p_up, notes)."""
+    p = closes[-1]
+    rets = [math.log(b / a) for a, b in zip(closes[-61:-1], closes[-60:]) if a > 0]
+    sigma = (sum(r * r for r in rets) / len(rets)) ** 0.5 if rets else 0.001
+    sigma = max(sigma, 1e-5)
+    dist = math.log(p / target) / (sigma * math.sqrt(max(minutes_left, 0.5)))
+    m15 = math.log(p / closes[-16]) if len(closes) > 16 else 0.0
+    m60 = math.log(p / closes[-61]) if len(closes) > 61 else 0.0
+    r = rsi(closes)
+    tilt = TILT_MOM * ((m15 > 0) - (m15 < 0) + (m60 > 0) - (m60 < 0)) / 2
+    tilt += -TILT_RSI if r > 80 else TILT_RSI if r < 20 else 0
+    p_up = min(max(phi(dist + tilt), 0.01), 0.99)
+    notes = (f"Price {p:,.2f} vs target {target:,.2f} ({(p / target - 1) * 100:+.2f}%), {minutes_left:.0f} min left, "
+             f"1-min volatility {sigma * 100:.3f}%. 15-min momentum {m15 * 100:+.2f}%, 60-min {m60 * 100:+.2f}%, 1-min RSI {r:.0f}.")
+    return p_up, notes
+
+
+def yahoo_1m(sym, period="1d"):
+    import yfinance as yf
+    h = yf.Ticker(sym).history(period=period, interval="1m")
+    return [(ts.to_pydatetime().astimezone(dt.timezone.utc), float(c)) for ts, c in zip(h.index, h["Close"]) if c == c]
+
+
+def get(path):
+    with urllib.request.urlopen(urllib.request.Request(API + path, headers={"Accept": "application/json"}), timeout=15) as r:
+        return json.load(r)
+
+
+def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (yes_ask_dollars)
+    v = m.get(name + "_dollars")
+    if v not in (None, ""): return float(v)
+    v = m.get(name)
+    return float(v) / 100 if v not in (None, "") else None
+
+
+def window_bounds(now):
+    start = now.replace(minute=now.minute - now.minute % 15, second=0, microsecond=0)
+    return start, start + dt.timedelta(minutes=15)
+
+
+def settle(w, log):
+    for b in list(w["open"]):
+        end = dt.datetime.fromisoformat(b["closes_at"])
+        if dt.datetime.now(dt.timezone.utc) < end + dt.timedelta(minutes=6): continue
+        result = None
+        try:
+            result = (get(f"/markets/{b['ticker']}").get("market") or {}).get("result") if b.get("ticker") else None
+        except Exception as e:
+            log["errors"].append(f"settle {b['ticker']}: {type(e).__name__}")
+        source = "Kalshi"
+        if result not in ("yes", "no"):
+            try:
+                bars = [c for t, c in yahoo_1m(b["symbol"], "5d") if t < end]
+                if not bars: continue
+                result, source = ("yes" if bars[-1] >= b["target"] else "no"), "Yahoo 1-min close (approximate)"
+            except Exception:
+                continue
+        won = result == b["pick"]
+        payout = b["contracts"] if won else 0.0
+        b.update({"result": result, "won": won, "payout": payout, "pnl": payout - b["cost"], "settled_by": source})
+        w["cash"] += payout
+        w["open"].remove(b); w["closed"].append(b)
+
+
+def run():
+    now = dt.datetime.now(dt.timezone.utc)
+    os.makedirs(os.path.dirname(WALLET), exist_ok=True)
+    w = json.load(open(WALLET)) if os.path.exists(WALLET) else {"start_cash": START_CASH, "cash": START_CASH, "open": [], "closed": [], "next_id": 1}
+    log = {"run_at": now.strftime("%Y-%m-%d %H:%M UTC"), "looks": [], "placed": [], "errors": []}
+    settle(w, log)
+    start, end = window_bounds(now)
+    left = (end - now).total_seconds() / 60
+    for sym, series in SERIES.items():
+        look = {"symbol": sym, "series": series, "window": f"{start:%H:%M}-{end:%H:%M} UTC", "minutes_left": round(left, 1)}
+        try:
+            bars = yahoo_1m(sym)
+        except Exception as e:
+            log["errors"].append(f"{sym} prices: {type(e).__name__}"); continue
+        if len(bars) < 30 or (now - bars[-1][0]).total_seconds() > 300:
+            look["decision"] = "skip: no fresh 1-minute prices"; log["looks"].append(look); continue
+        market = None
+        try:
+            ms = get(f"/markets?series_ticker={series}&status=open&limit=20").get("markets", [])
+            ms = [m for m in ms if m.get("close_time") and abs((dt.datetime.fromisoformat(m["close_time"].replace("Z", "+00:00")) - end).total_seconds()) < 90]
+            market = ms[0] if ms else None
+        except Exception as e:
+            log["errors"].append(f"{series} market: {type(e).__name__}")
+        opens = [c for t, c in bars if t <= start]
+        target = (market or {}).get("floor_strike") or (opens[-1] if opens else None)
+        if not target:
+            look["decision"] = "skip: no target price"; log["looks"].append(look); continue
+        p_up, notes = model([c for _, c in bars], float(target), left)
+        yes_ask, no_ask = (dollars(market, "yes_ask"), dollars(market, "no_ask")) if market else (None, None)
+        look.update({"ticker": (market or {}).get("ticker"), "target": float(target), "p_up": round(p_up, 3),
+                     "yes_ask": yes_ask, "no_ask": no_ask, "analysis": notes})
+        if any(b["window_end"] == end.isoformat() and b["symbol"] == sym for b in w["open"]):
+            look["decision"] = "already bet this window"
+        elif left < MIN_MINUTES_LEFT:
+            look["decision"] = f"skip: under {MIN_MINUTES_LEFT} minutes left"
+        elif yes_ask is None or no_ask is None:
+            look["decision"] = "skip: no Kalshi quote (paper bets need a real price)"
+        else:
+            options = [("yes", p_up, yes_ask), ("no", 1 - p_up, no_ask)]
+            pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
+            edge = prob - ask - fee(ask)
+            look["edge"] = round(edge, 3)
+            if edge < EDGE_MIN or not 0.02 <= ask <= 0.98:
+                look["decision"] = f"pass: best edge {edge * 100:+.1f} cents ({pick.upper()} at {ask * 100:.0f}c), need {EDGE_MIN * 100:.0f}"
+            else:
+                kelly = edge / (1 - ask)
+                stake = min(w["cash"] * MAX_STAKE, w["cash"] * kelly * KELLY_FRAC)
+                contracts = math.floor(stake / (ask + fee(ask)))
+                if contracts < 1:
+                    look["decision"] = "pass: stake under one contract"
+                else:
+                    strength = round(min(100, max(1, 30 + edge * 400)))
+                    cost = contracts * (ask + fee(ask))
+                    b = {"id": w["next_id"], "symbol": sym, "ticker": look["ticker"], "pick": pick, "price": ask, "contracts": contracts,
+                         "cost": round(cost, 2), "target": float(target), "p_model": round(prob, 3), "edge": round(edge, 3),
+                         "strength": strength, "opened_at": now.isoformat(), "window_end": end.isoformat(), "closes_at": end.isoformat(),
+                         "analysis": notes,
+                         "verdict": f"{pick.upper()} {strength}/100: model says {prob:.0%}, Kalshi asks {ask * 100:.0f}c plus "
+                                    f"{fee(ask) * 100:.0f}c fee, so about {edge * 100:.0f} cents of edge per contract. "
+                                    f"{contracts} contracts for ${cost:.2f}, pays ${contracts:.2f} if right."}
+                    w["next_id"] += 1; w["cash"] -= cost; w["open"].append(b); log["placed"].append(b)
+                    look["decision"] = b["verdict"]
+        log["looks"].append(look)
+    eq = w["cash"] + sum(b["cost"] for b in w["open"])
+    done = w["closed"]
+    log["summary"] = {"equity": round(eq, 2), "start_cash": w["start_cash"], "bets": len(done), "open": len(w["open"]),
+                      "win_rate": round(sum(b["won"] for b in done) / len(done), 3) if done else None,
+                      "pnl": round(sum(b["pnl"] for b in done), 2)}
+    log["recent"] = done[-50:][::-1]
+    log["open"] = w["open"]
+    json.dump(w, open(WALLET, "w"), indent=1)
+    json.dump(log, open(OUT, "w"), indent=1)
+    print(f"15m: {len(log['placed'])} bets placed, equity ${eq:,.2f}, {len(log['errors'])} errors")
+
+
+def backtest():
+    """Signal check on the last 7 days of 1-minute bars: bet at minute 2 of each window, assuming the market price
+    is the random-walk fair price (no tilt) plus a 1-cent spread. Only the momentum/RSI tilt can make money here."""
+    res = {}
+    for sym in SERIES:
+        bars = yahoo_1m(sym, "7d")
+        idx = {t.replace(second=0): i for i, (t, _) in enumerate(bars)}
+        n = wins = 0; pnl = 0.0
+        closes = [c for _, c in bars]
+        for i, (t, c) in enumerate(bars):
+            if t.minute % 15 or i < 61: continue
+            j, k = idx.get(t + dt.timedelta(minutes=2)), idx.get(t + dt.timedelta(minutes=14))
+            if j is None or k is None: continue
+            target = closes[i]
+            p_up, _ = model(closes[:j + 1], target, 13)
+            saved = globals()["TILT_MOM"], globals()["TILT_RSI"]
+            globals()["TILT_MOM"] = globals()["TILT_RSI"] = 0
+            fair, _ = model(closes[:j + 1], target, 13)
+            globals()["TILT_MOM"], globals()["TILT_RSI"] = saved
+            for pick, prob, ask in (("yes", p_up, fair + 0.01), ("no", 1 - p_up, 1 - fair + 0.01)):
+                ask = min(max(ask, 0.02), 0.98)
+                if prob - ask - fee(ask) >= EDGE_MIN:
+                    up = closes[k] >= target
+                    win = (pick == "yes") == up
+                    n += 1; wins += win; pnl += (1.0 if win else 0.0) - ask - fee(ask)
+                    break
+        res[sym] = {"bets": n, "win_rate": round(wins / n, 3) if n else None, "pnl_per_contract": round(pnl, 2),
+                    "avg_per_bet_cents": round(pnl / n * 100, 2) if n else None}
+    json.dump(res, open(os.path.join(HERE, "fifteen_backtest.json"), "w"), indent=1)
+    print(json.dumps(res, indent=1))
+
+
+if __name__ == "__main__":
+    backtest() if "--backtest" in sys.argv else run()

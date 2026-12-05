@@ -14,6 +14,27 @@ import argparse, json, os
 KALSHI_MAX_LEVERAGE = {"BTC-USD": 6.3, "ETH-USD": 4.8, "SOL-USD": 3.0, "GC=F": 15.2, "SI=F": None, "HG=F": None, "CL=F": None}
 
 
+FALLBACK_MAX_LEVERAGE = 3.0   # for markets where Kalshi lists no max
+FULL_LEVERAGE_AT = 90         # strength above this gets the full max (the owner's rule)
+MAINT_MARGIN = 0.005
+
+
+def auto_leverage(strength, entry, stop, symbol=None, cap=None):
+    """Leverage from a trade's strength: 1x at 50 or below, rising in a straight line to the max at 90, and the max above 90.
+    The max is Kalshi's listed max for the market (or `cap` if given and lower). It is then cut, if needed, so
+    liquidation sits at least 1.5x the stop distance away: past that point the stop would never get a chance to work."""
+    top = KALSHI_MAX_LEVERAGE.get(symbol) or FALLBACK_MAX_LEVERAGE
+    if cap: top = min(top, cap)
+    want = 1.0 + min(1.0, max(0.0, strength - 50) / (FULL_LEVERAGE_AT - 50)) * (top - 1.0)
+    stop_frac = abs(entry - stop) / entry if entry else 0
+    safe = 1 / (1.5 * stop_frac + MAINT_MARGIN) if stop_frac > 0 else top
+    lev = max(1.0, min(want, safe))
+    why = f"strength {strength} suggests {want:.1f}x of a {top:.1f}x max"
+    if lev < want - 1e-9:
+        why += f", cut to {lev:.1f}x so liquidation stays well past the stop"
+    return round(lev, 2), why, 1 / lev - MAINT_MARGIN
+
+
 def kelly(win_rate, payoff):
     """Kelly fraction of equity to risk per trade, from win rate and average win / average loss."""
     return max(0.0, win_rate - (1 - win_rate) / payoff) if payoff > 0 else 0.0
