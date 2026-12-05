@@ -235,5 +235,86 @@ def backtest():
     print(json.dumps(res, indent=1))
 
 
+def kalshi_backtest(days=6, minute=7):
+    """The real test: Kalshi's own past 15-minute markets and the prices it actually quoted.
+    For every settled window in the last `days` days, take the YES/NO asks `minute` minutes in (the live runs fire about
+    7 minutes into a window), run the same model and the same 5-cent rule, and settle on Kalshi's result. Fees included.
+    Writes fifteen_kalshi_backtest.json with a pass/fail gate: at least 100 bets, profit after fees, t-stat 2 or more."""
+    import time
+    now = dt.datetime.now(dt.timezone.utc)
+    out = {"generated": now.strftime("%Y-%m-%d %H:%M UTC"), "minute": minute, "by_asset": {}, "bets": []}
+    allp = []
+    for sym, series in SERIES.items():
+        try:
+            bars = yahoo_1m(sym, "7d")
+        except Exception as e:
+            out["by_asset"][sym] = {"error": f"prices: {type(e).__name__}"}; continue
+        at = {t.replace(second=0, microsecond=0): i for i, (t, _) in enumerate(bars)}
+        closes = [c for _, c in bars]
+        markets, cursor = [], ""
+        while True:
+            q = f"/markets?series_ticker={series}&status=settled&limit=1000" + (f"&cursor={cursor}" if cursor else "")
+            try:
+                res = get(q)
+            except Exception as e:
+                out["by_asset"][sym] = {"error": f"markets: {type(e).__name__}"}; break
+            markets += res.get("markets", [])
+            cursor = res.get("cursor") or ""
+            oldest = min((m.get("close_time") or "9") for m in res.get("markets", [])) if res.get("markets") else ""
+            if not cursor or oldest < (now - dt.timedelta(days=days)).isoformat(): break
+        pnl = []
+        for m in markets:
+            try:
+                end = dt.datetime.fromisoformat(m["close_time"].replace("Z", "+00:00"))
+            except Exception:
+                continue
+            start = end - dt.timedelta(minutes=15)
+            if start < now - dt.timedelta(days=days) or m.get("result") not in ("yes", "no"): continue
+            t_bet = start + dt.timedelta(minutes=minute)
+            j = at.get(t_bet)
+            if j is None or j < 121: continue
+            try:
+                cs = get(f"/series/{series}/markets/{m['ticker']}/candlesticks?start_ts={int(start.timestamp())}&end_ts={int(end.timestamp())}&period_interval=1").get("candlesticks", [])
+                time.sleep(0.08)
+            except Exception:
+                continue
+            c = next((x for x in cs if x.get("end_period_ts") == int(t_bet.timestamp())), None)
+            if not c: continue
+            ya = f((c.get("yes_ask") or {}).get("close_dollars")); yb = f((c.get("yes_bid") or {}).get("close_dollars"))
+            if ya is None or yb is None: continue
+            na = 1 - yb  # buying NO costs 1 minus the YES bid
+            target = f(m.get("floor_strike")) or closes[at.get(start, j)]
+            p_up, _ = model(closes[:j + 1], target, 15 - minute)
+            options = [("yes", p_up, ya), ("no", 1 - p_up, na)]
+            pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
+            if prob - ask - fee(ask) < EDGE_MIN or not 0.02 <= ask <= 0.98: continue
+            r = (1.0 if m["result"] == pick else 0.0) - ask - fee(ask)
+            pnl.append(r); allp.append(r)
+            out["bets"].append({"ticker": m["ticker"], "pick": pick, "ask": ask, "model": round(prob, 3), "result": m["result"], "pnl": round(r, 4)})
+        out["by_asset"][sym] = summarize(pnl) | {"windows_seen": len(markets)}
+    out["all"] = summarize(allp)
+    a = out["all"]
+    out["passed"] = bool(a.get("bets", 0) >= 100 and a.get("pnl_per_contract", 0) > 0 and a.get("t_stat", 0) >= 2)
+    out["bets"] = out["bets"][-300:]
+    json.dump(out, open(os.path.join(HERE, "fifteen_kalshi_backtest.json"), "w"), indent=1)
+    print(json.dumps({k: v for k, v in out.items() if k != "bets"}, indent=1))
+
+
+def f(x):
+    try: return float(x)
+    except (TypeError, ValueError): return None
+
+
+def summarize(rs):
+    n = len(rs)
+    if not n: return {"bets": 0}
+    m = sum(rs) / n
+    sd = (sum((r - m) ** 2 for r in rs) / (n - 1)) ** 0.5 if n > 1 else 0
+    return {"bets": n, "win_rate": round(sum(r > 0 for r in rs) / n, 3), "pnl_per_contract": round(sum(rs), 2),
+            "avg_cents": round(m * 100, 2), "t_stat": round(m / sd * math.sqrt(n), 2) if sd else None}
+
+
 if __name__ == "__main__":
-    backtest() if "--backtest" in sys.argv else run()
+    if "--kalshi-backtest" in sys.argv: kalshi_backtest()
+    elif "--backtest" in sys.argv: backtest()
+    else: run()
