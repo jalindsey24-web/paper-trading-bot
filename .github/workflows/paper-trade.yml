@@ -1,8 +1,9 @@
 name: Paper trade (live prices)
 on:
   schedule:
-    - cron: "7 * * * *"    # full run: daily-chart strategies, Kalshi, 15-minute bets
-    - cron: "37 * * * *"   # light run: 15-minute bets only (two runs an hour fits the free minutes)
+    - cron: "7 * * * *"    # full run, plus the daily backtest at 00 UTC
+    - cron: "37 * * * *"   # full run again: trades, stops and the live account managed every 30 minutes
+                           # (two runs an hour, ~1 billed minute each, is the most that fits 2,000 free minutes a month)
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -16,21 +17,17 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install yfinance cryptography
       - name: Read Kalshi account (read-only, skipped if no key)
-        if: github.event.schedule != '37 * * * *'
         env:
           KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: python kalshi_account.py
       - name: Daily-chart strategies
-        if: github.event.schedule != '37 * * * *'
         run: python bot.py --live
       - name: Day-trade rules (paper; only rules that passed the backtest)
-        if: github.event.schedule != '37 * * * *'
         run: python daytrade.py
       - name: 15-minute crypto markets (paper)
         run: python fifteen.py
       - name: Mirror trend wallet to Kalshi DEMO (fake money; plan-only unless enabled)
-        if: github.event.schedule != '37 * * * *'
         env:
           KALSHI_DEMO_API_KEY_ID: ${{ secrets.KALSHI_DEMO_API_KEY_ID }}
           KALSHI_DEMO_PRIVATE_KEY: ${{ secrets.KALSHI_DEMO_PRIVATE_KEY }}
@@ -38,7 +35,6 @@ jobs:
           DEMO_STRATEGY: ${{ vars.DEMO_STRATEGY }}
         run: python demo_trader.py
       - name: Mirror trend wallet to the REAL Kalshi account (hard cap; plan-only unless enabled)
-        if: github.event.schedule != '37 * * * *'
         env:
           KALSHI_LIVE_API_KEY_ID: ${{ secrets.KALSHI_LIVE_API_KEY_ID }}
           KALSHI_LIVE_PRIVATE_KEY: ${{ secrets.KALSHI_LIVE_PRIVATE_KEY }}
