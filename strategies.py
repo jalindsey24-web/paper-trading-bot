@@ -232,4 +232,5 @@ class Tsmom:
         if g and g["side"] != p["side"]: return "momentum vote flipped"
 
 
-ALL = [Blend(), Trend(), RsiTrend(), TrendLev(), Tsmom()]
+# Blend and RsiTrend lost money in the backtest and were dropped at the owner's request (Dec 5 2026); the classes stay for reference.
+ALL = [Trend(), TrendLev(), Tsmom()]
