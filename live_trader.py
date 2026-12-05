@@ -9,6 +9,8 @@ Real money. Hard safety rules, enforced in code:
   * Daily loss limit: down DAILY_LOSS_LIMIT from the day's starting equity means close-only mode.
   * Kill switch: a file named KILL_SWITCH in the repo closes every position this bot manages and opens nothing.
   * Uses its own secrets, KALSHI_LIVE_API_KEY_ID / KALSHI_LIVE_PRIVATE_KEY, and only the endpoints in ALLOWED.
+  * Backtest gate (the owner's rule): only the trend strategy if it made money in the backtest, and only assets that were
+    profitable for it there. Anything else is closed and never opened with real money.
   * Only touches markets it mirrors. Positions you open by hand in other markets are left alone.
   * Orders are immediate-or-cancel limits within SLIPPAGE of the reference price, so nothing rests on the book.
 
@@ -132,6 +134,20 @@ def main():
     markets = find_markets(sign, log)
     log["markets"] = markets
 
+    # the owner's rule: nothing that failed the backtest trades real money. The strategy must have made money with a profit
+    # factor above 1, and each asset must have been profitable for it in the backtest; otherwise it is closed and skipped.
+    allowed_assets = set()
+    try:
+        bt = json.load(open(os.path.join(HERE, "backtest.json")))
+        st = next(s for s in bt["strategies"] if s["key"] == "trend")
+        if st["metrics"]["total_return"] > 0 and (st["metrics"].get("profit_factor") or 0) > 1:
+            names = {v: k for k, v in __import__("core").NAMES.items()}
+            allowed_assets = {names[a["asset"]] for a in st["by_asset"] if a["pnl"] > 0 and a["asset"] in names}
+        else:
+            log["notes"].append("Trend strategy failed the backtest gate: close-only.")
+    except Exception as e:
+        log["notes"].append(f"No backtest to check ({type(e).__name__}): close-only.")
+    log["backtest_passed_assets"] = sorted(allowed_assets)
     report = json.load(open(os.path.join(HERE, "report.json")))
     trend = next(s for s in report["strategies"] if s["key"] == "trend")
     prices = {a["symbol"]: a["price"] for a in report["assets"]}
@@ -141,6 +157,8 @@ def main():
         for p in trend["positions"]:  # same direction and stop as the paper trade
             m = markets.get(p["symbol"])
             if not m: continue
+            if p["symbol"] not in allowed_assets:
+                log["notes"].append(f"{p['symbol']}: not profitable for this strategy in the backtest, never traded with real money"); continue
             per_unit_risk = abs(p["entry"] - p["stop"]) or 1
             units = min(budget * RISK_PER_TRADE / per_unit_risk, budget * MAX_POSITION_FRAC / prices[p["symbol"]])
             contracts = units / unit(p["symbol"])
