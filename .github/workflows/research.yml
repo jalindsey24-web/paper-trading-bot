@@ -15,15 +15,17 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install yfinance cryptography
       - run: python fifteen.py --kalshi-backtest || true
-        if: ${{ inputs.only != 'daytrade' }}
+        if: ${{ inputs.only == '' }}
       - run: python fifteen.py --backtest || true
-        if: ${{ inputs.only != 'daytrade' }}
+        if: ${{ inputs.only == '' }}
       - run: python daytrade.py --backtest || true
+        if: ${{ inputs.only != 'research' }}
+      - run: python research.py || true
       - name: Commit results
         run: |
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
-          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json; do [ -f "$f" ] && git add "$f"; done
+          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Research backtests $(date -u +'%Y-%m-%d %H:%M UTC')"
           git pull --rebase -q || true
           git push
