@@ -138,7 +138,7 @@ def main():
 
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     day = now.strftime("%Y-%m-%d")
-    if state.get("day") != day: state = {"day": day, "start_equity": equity}
+    if state.get("day") != day or state.get("start_equity", 0) < 1: state = {"day": day, "start_equity": equity}  # also after first funding
     loss_stop = equity < state["start_equity"] * (1 - DAILY_LOSS_LIMIT)
     close_only = kill or loss_stop
     log["close_only"] = bool(close_only)
