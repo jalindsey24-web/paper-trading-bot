@@ -16,9 +16,9 @@ UNIVERSE = [
     ("CL=F", "WTI crude oil", "Energy", 4),
 ]
 NAMES = {s: n for s, n, _, _ in UNIVERSE}
-# the owner dropped metals and indices on Dec 5 2026 to focus on crypto. Their prices are still read (for the record), but nothing new is
-# opened in them, open paper positions are closed, the backtest leaves them out, and the real account closes them.
-DROPPED = {"GC=F", "SI=F", "HG=F"}
+# the owner's focus from Dec 5 2026: crypto and metals only (indices and oil dropped). Dropped markets' prices are still read, but nothing
+# new is opened in them, open paper positions are closed, the backtest leaves them out, and the real account never trades them.
+DROPPED = {"CL=F"}
 
 # ---------------------------------------------------------------- data
 
