@@ -53,6 +53,10 @@ def run(live=False, reset=False, today=None):
         c["tradeable"] = c["stale_days"] <= stale_max
         ctxs[sym] = c
 
+    import patterns
+    patterns.prepare(rows_by)
+    for sym, c in ctxs.items(): c["pattern"] = patterns.BOOK.lookup(sym, c["as_of"])
+
     def bars_since(sym, date_str):
         rows = rows_by[sym]
         # >= so the latest (still forming) daily bar is re-checked on every run that day: stops can fire within the day

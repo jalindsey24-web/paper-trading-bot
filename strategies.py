@@ -27,6 +27,7 @@ def common_text(c):
 # more families rates higher, and each family that points the other way costs strength (the owner's rule: confluence = strength).
 TREND_SAFE = False
 ENTRY_ON_OWN = True   # confluence changes size and leverage; the strategy's own rating decides whether to trade
+CONF_N = 7
 CONF_WEIGHT = 0.2   # final strength = 60% the strategy's own rating + 40% the confluence score
 
 
@@ -54,11 +55,19 @@ def confluence(c, side):
     # 6. weekly RSI not stretched against the trade
     if c.get("rsi_w") is not None: v["weekly RSI"] = (0 if 25 <= c["rsi_w"] <= 75 else -1 if c["rsi_w"] > 75 else 1) if not TREND_SAFE else \
         (-1 if (sgn > 0 and c["rsi_w"] > 80) or (sgn < 0 and c["rsi_w"] < 20) else 0) * sgn
+    # 8. chart pattern, only if its own walk-forward record beats chance (shrunk toward chance by n / (n + 30))
+    pt = c.get("pattern")
+    if pt and pt.get("hit_rate") is not None and pt["n"] >= 15:
+        import patterns as _pat
+        edge = (pt["hit_rate"] - _pat.BASE) * pt["n"] / (pt["n"] + 30)
+        if edge >= 0.05: v[f"chart pattern ({pt['label']}, {pt['hit_rate']:.0%} of {pt['n']})"] = 1 if pt["side"] == "long" else -1
     # 7. cycle and seasonality
     if c.get("cycle") is not None: v["cycle"] = 1 if c["cycle"] > 0.15 else -1 if c["cycle"] < -0.15 else 0
     agree = [k for k, x in v.items() if x * sgn > 0]
     against = [k for k, x in v.items() if x * sgn < 0]
     n = max(len(v), 1)
+    global CONF_N
+    CONF_N = len(v)
     score = max(0.0, min(100.0, 100 * len(agree) / n - 50 * len(against) / n + (10 if len(agree) >= 5 else 0)))
     return agree, against, score
 
@@ -77,7 +86,7 @@ def add_confluence(g, c):
     g["strength"] = round(clamp((1 - CONF_WEIGHT) * own + CONF_WEIGHT * score + nudge, 1, 100))
     g["confluence"] = {"agree": agree, "against": against, "score": round(score)}
     g["verdict"] = g["verdict"].replace(f"{g['side'].upper()} {own}/100.", f"{g['side'].upper()} {g['strength']}/100.", 1)
-    g["verdict"] += (f" Confluence {len(agree)} of 7 ({', '.join(agree) or 'none'})"
+    g["verdict"] += (f" Confluence {len(agree)} of {CONF_N} ({', '.join(agree) or 'none'})"
                      + (f"; against: {', '.join(against)}." if against else ".")
                      + (f" Track record nudge {nudge:+.0f}." if nudge else ""))
     return g

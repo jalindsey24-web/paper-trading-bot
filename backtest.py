@@ -38,6 +38,8 @@ def main():
     for sym, *_ in core.UNIVERSE:
         r = core.load_csv(sym)
         if r and len(r) > WARMUP + 60: rows_by[sym] = r
+    import patterns
+    patterns.prepare(rows_by)  # walk-forward: each day only sees pattern outcomes already decided
     dates_by = {s: [x[0] for x in r] for s, r in rows_by.items()}
     all_dates = sorted({d for s in rows_by for d in dates_by[s][WARMUP:]})
     wallets = {s.key: core.new_wallet() for s in ALL}

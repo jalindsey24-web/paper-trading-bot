@@ -178,6 +178,14 @@ if os.path.exists(jp_):
     dump("journal", [{"jid": f"{t['wallet']}-{t['opened']}-{t['symbol']}", **{k: t[k] for k in ("wallet", "asset", "side", "strength", "leverage", "pnl", "reason", "closed")},
                       "r": round(t["r"], 2), "confluence": ", ".join(t["confluence"])} for t in json.load(open(jp_))])
 
+# chart patterns and their measured record
+pp_ = os.path.join(HERE, "patterns.json")
+if os.path.exists(pp_):
+    PT = json.load(open(pp_))
+    dump("patterns", [{"pname": k, "pattern": v["pattern"], "direction": v["direction"], "n": v["n"], "hit_rate": v["hit_rate"],
+                       "vs_chance_pts": v.get("vs_chance_pts"), "used": bool(v["n"] >= 15 and v.get("vs_chance_pts") is not None and (v["hit_rate"] - PT.get("chance_rate", 0.4)) * v["n"] / (v["n"] + 30) >= 0.05)}
+                      for k, v in sorted(PT["stats"].items(), key=lambda kv: -kv[1]["n"])])
+
 # real-money mirror status (plan or orders)
 lp = os.path.join(HERE, "live_trades.json")
 if os.path.exists(lp):
