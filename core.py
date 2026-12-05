@@ -251,7 +251,7 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
         price = ctxs[s]["price"]
         risk_per_unit = abs(price - g["stop"])
         if risk_per_unit <= 0: continue
-        risk = eq * RISK_PER_TRADE * (0.5 + g["strength"] / 100)
+        risk = eq * RISK_PER_TRADE * (0.5 + g["strength"] / 100) * g.get("size_mult", 1.0)
         lev, lev_why, liq_move = 1.0, None, None
         if getattr(strategy, "lev_cap", None):  # strength-based leverage scales the whole position (and its risk)
             lev, lev_why, liq_move = risk_mod.auto_leverage(g["strength"], price, g["stop"], s)
