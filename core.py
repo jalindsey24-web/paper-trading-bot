@@ -253,7 +253,8 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
         p = {"id": w["next_id"], "symbol": s, "name": ctxs[s]["name"], "side": g["side"], "entry": price, "qty": qty,
              "notional": qty * price, "margin": qty * price / lev, "leverage": lev, "stop": g["stop"], "target": g.get("target"),
              "trail_atr": g.get("trail_atr"), "strength": g["strength"], "opened_at": str(now), "last_checked": str(ctxs[s]["as_of"]),
-             "analysis": g["analysis"], "verdict": g["verdict"] + (f" Leverage {lev:.1f}x ({lev_why})." if lev_why else "")}
+             "analysis": g["analysis"], "verdict": g["verdict"] + (f" Leverage {lev:.1f}x ({lev_why})." if lev_why else ""),
+             "confluence": g.get("confluence")}
         if liq_move is not None:
             p["liquidation"] = price * (1 - liq_move) if g["side"] == "long" else price * (1 + liq_move)
         w["next_id"] += 1; w["cash"] -= p["margin"]; w["positions"].append(p); opened.append(p["id"])

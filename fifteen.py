@@ -30,6 +30,16 @@ if os.path.exists(PARAMS):
     _p = json.load(open(PARAMS)); TILT_MOM, TILT_RSI = _p.get("tilt_mom", 0.0), _p.get("tilt_rsi", 0.0)
 
 
+_LP = os.path.join(HERE, "learned.json")
+_PN = (json.load(open(_LP)).get("prob_nudge") or {}) if os.path.exists(_LP) and not os.environ.get("NO_LEARNING") else {}
+
+
+def learned_nudge(p):
+    """Shift toward how often bets in this probability band actually won (from learn.py; zero until 20+ bets)."""
+    k = f"{int(p * 10) * 10}-{int(p * 10) * 10 + 10}%"
+    return _PN.get(k, 0.0)
+
+
 def fee(price):  # Kalshi taker fee per contract, approx 0.07 * P * (1 - P)
     return math.ceil(0.07 * price * (1 - price) * 100) / 100
 
@@ -58,6 +68,7 @@ def model(closes, target, minutes_left):
     tilt = TILT_MOM * ((m15 > 0) - (m15 < 0) + (m60 > 0) - (m60 < 0)) / 2
     tilt += -TILT_RSI if r > 80 else TILT_RSI if r < 20 else 0
     p_up = min(max(phi(dist + tilt), 0.01), 0.99)
+    p_up = min(max(p_up + learned_nudge(p_up), 0.01), 0.99)
     notes = (f"Price {p:,.2f} vs target {target:,.2f} ({(p / target - 1) * 100:+.2f}%), {minutes_left:.0f} min left, "
              f"typical 1-min move {sigma * 100:.3f}%. 15-min momentum {m15 * 100:+.2f}%, 60-min {m60 * 100:+.2f}%, 1-min RSI {r:.0f}.")
     return p_up, notes
@@ -282,8 +293,9 @@ def backtest():
     """Calibration check on the last 7 days of 1-minute bars: at minutes 2, 7 and 11 of every window, compare the model's
     chance of UP with what happened. If "70%" calls come true about 70% of the time, the model is calibrated, and only then
     can its gaps with Kalshi's prices be edge rather than error. Kalshi's own past quotes aren't used here."""
-    global TILT_MOM, TILT_RSI
-    TILT_MOM = TILT_RSI = 0.0  # judge the plain model first, then ask whether momentum or RSI explain what it misses
+    global TILT_MOM, TILT_RSI, _PN
+    TILT_MOM = TILT_RSI = 0.0
+    _PN = {}  # judge the plain model first, then ask whether momentum or RSI explain what it misses
     res, resid = {}, {"mom": [], "rsi": []}
     for sym in SERIES:
         bars = yahoo_1m(sym, "7d")
@@ -334,6 +346,8 @@ def kalshi_backtest(days=6, minute=7):
     7 minutes into a window), run the same model and the same 5-cent rule, and settle on Kalshi's result. Fees included.
     Writes fifteen_kalshi_backtest.json with a pass/fail gate: at least 100 bets, profit after fees, t-stat 2 or more."""
     import time
+    global _PN
+    _PN = {}
     now = dt.datetime.now(dt.timezone.utc)
     out = {"generated": now.strftime("%Y-%m-%d %H:%M UTC"), "minute": minute, "by_asset": {}, "bets": []}
     allp = []

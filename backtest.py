@@ -6,6 +6,8 @@ bars. No fees, slippage or funding, so live results will be worse. PAPER ONLY. N
 """
 import bisect, json, math, os, sys, datetime as dt
 import core
+import os as _os
+_os.environ["NO_LEARNING"] = "1"  # no peeking: learned nudges come from live results after the backtest period
 from strategies import ALL
 
 OUT = os.path.join(core.HERE, "backtest.json")

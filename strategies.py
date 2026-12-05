@@ -63,16 +63,23 @@ def confluence(c, side):
     return agree, against, score
 
 
+import json as _json, os as _os
+_LP = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "learned.json")
+LEARNED = _json.load(open(_LP)) if _os.path.exists(_LP) and not _os.environ.get("NO_LEARNING") else {}
+
+
 def add_confluence(g, c):
     if not g or g.get("side") is None: return g
     agree, against, score = confluence(c, g["side"])
     own = g["strength"]
+    nudge = (LEARNED.get("asset_nudge") or {}).get(c.get("symbol"), 0.0)  # learned from this asset's closed trades
     if ENTRY_ON_OWN: g["entry_strength"] = own
-    g["strength"] = round(clamp((1 - CONF_WEIGHT) * own + CONF_WEIGHT * score, 1, 100))
+    g["strength"] = round(clamp((1 - CONF_WEIGHT) * own + CONF_WEIGHT * score + nudge, 1, 100))
     g["confluence"] = {"agree": agree, "against": against, "score": round(score)}
     g["verdict"] = g["verdict"].replace(f"{g['side'].upper()} {own}/100.", f"{g['side'].upper()} {g['strength']}/100.", 1)
     g["verdict"] += (f" Confluence {len(agree)} of 7 ({', '.join(agree) or 'none'})"
-                     + (f"; against: {', '.join(against)}." if against else "."))
+                     + (f"; against: {', '.join(against)}." if against else ".")
+                     + (f" Track record nudge {nudge:+.0f}." if nudge else ""))
     return g
 
 

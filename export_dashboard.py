@@ -14,6 +14,7 @@ meta = [{"label": "bot.py", "value": code("bot.py"), "type": "code", "lang": "py
         {"label": "Input", "value": "Daily high, low, close from Yahoo Finance via yfinance (5 years)"}]
 bt_meta = meta[:3] + [{"label": "backtest.py", "value": code("backtest.py"), "type": "code", "lang": "python"},
                       {"label": "Backtest run", "value": bt["generated"] if bt else "not run"}]
+NAMES_ = {"BTC-USD": "Bitcoin", "ETH-USD": "Ether", "SOL-USD": "Solana", "GC=F": "Gold", "SI=F": "Silver", "HG=F": "Copper", "CL=F": "WTI crude oil"}
 R = lambda x, n=2: None if x is None else round(float(x), n)
 
 
@@ -161,6 +162,21 @@ if os.path.exists(fills_p):
                          "side": "buy" if x.get("side") == "bid" else "sell", "contracts": x.get("count"), "price": R(x.get("price"), 4),
                          "fees": R(x.get("fees"), 4), "realized_pnl": R(x.get("realized_pnl"), 4), "by": x.get("order_source")}
                         for x in reversed(json.load(open(fills_p)))])
+
+# what the bot has learned from closed trades
+lp_ = os.path.join(HERE, "learned.json")
+if os.path.exists(lp_):
+    LN = json.load(open(lp_))
+    rows = []
+    for b, v in (LN["swing"].get("by_strength") or {}).items(): rows.append({"lid": f"s-{b}", "group": "Swing trades by strength", "item": b, "n": v["n"], "win_rate": v["win_rate"], "avg_r": v["avg_r"], "effect": None})
+    for a, v in (LN["swing"].get("by_asset") or {}).items(): rows.append({"lid": f"a-{a}", "group": "Swing trades by asset", "item": NAMES_.get(a, a), "n": v["n"], "win_rate": v["win_rate"], "avg_r": v["avg_r"], "effect": f"strength {v['nudge']:+.1f}" if v["nudge"] else "none yet"})
+    for k, v in (LN["swing"].get("by_confluence") or {}).items(): rows.append({"lid": f"c-{k}", "group": "When this signal agreed", "item": k, "n": v["n"], "win_rate": v["win_rate"], "avg_r": None, "effect": None})
+    for k, v in (LN["fifteen"].get("calibration") or {}).items(): rows.append({"lid": f"f-{k}", "group": "15-minute bets: model said vs won", "item": f"model {k}", "n": v["n"], "win_rate": v["actually_won"], "avg_r": None, "effect": f"chance {v['nudge'] * 100:+.1f} pts" if v["nudge"] else "none yet"})
+    dump("learned", rows)
+jp_ = os.path.join(HERE, "journal.json")
+if os.path.exists(jp_):
+    dump("journal", [{"jid": f"{t['wallet']}-{t['opened']}-{t['symbol']}", **{k: t[k] for k in ("wallet", "asset", "side", "strength", "leverage", "pnl", "reason", "closed")},
+                      "r": round(t["r"], 2), "confluence": ", ".join(t["confluence"])} for t in json.load(open(jp_))])
 
 # real-money mirror status (plan or orders)
 lp = os.path.join(HERE, "live_trades.json")
