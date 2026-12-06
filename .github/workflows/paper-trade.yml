@@ -65,5 +65,10 @@ jobs:
           git add -A data wallets report.json backtest.json dashboard/*.json
           for f in kalshi_account.json demo_trades.json demo_state.json live_trades.json live_state.json live_fills.json fifteen.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json patterns.json daytrade.json daytrade_backtest.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Paper trade run $(date -u +'%Y-%m-%d %H:%M UTC')"
-          git pull --rebase -q || true
-          git push
+          # retry: another run (or a code push) may land first; on a clash this run's fresh data wins
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs -q && git push && break
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          git push  # no-op if already pushed; fails the run if every retry failed

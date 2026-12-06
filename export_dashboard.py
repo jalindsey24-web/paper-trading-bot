@@ -170,10 +170,11 @@ if os.path.exists(os.path.join(HERE, "live_trades.json")):
                              "margin": R(p.get("margin_used"), 4), "roe_pct": R(float(p["roe"]) * 100 if p.get("roe") not in (None, "") else None)}
                             for p in L0.get("positions", [])])
 fills_p = os.path.join(HERE, "live_fills.json")
+_BOT_IDS = json.load(open(os.path.join(HERE, "wallets", "live_orders.json"))) if os.path.exists(os.path.join(HERE, "wallets", "live_orders.json")) else {}
 if os.path.exists(fills_p):
     dump("live_fills", [{"fid": x["fill_id"], "time": (x.get("created_time") or "")[:16].replace("T", " "), "market": x.get("ticker"),
                          "side": "buy" if x.get("side") == "bid" else "sell", "contracts": x.get("count"), "price": R(x.get("price"), 4),
-                         "fees": R(x.get("fees"), 4), "realized_pnl": R(x.get("realized_pnl"), 4), "by": x.get("order_source")}
+                         "fees": R(x.get("fees"), 4), "realized_pnl": R(x.get("realized_pnl"), 4), "by": "bot" if x.get("order_id") in _BOT_IDS else "you (manual)"}
                         for x in reversed(json.load(open(fills_p)))])
 
 # what the bot has learned from closed trades
