@@ -125,3 +125,10 @@ costs; a rule passes with t >= 2.5, Sharpe >= 0.5 and profit in both halves.
   profits in the 4-year strategy backtest come mostly from the 2024-26 bull market.
 - Adopted: the Bitcoin-lead rule in all trend wallets (alt trades against Bitcoin's trend are skipped, with it +10 strength), and
   1.5x risk on coins in the leveraged wallet. Leveraged wallet backtest after 0.1% costs: Sharpe 0.73 -> 1.00, Ether turned profitable.
+
+## When trades close (Dec 6 2026)
+
+The owner's rule: a trade is closed only when its setup is no longer valid, meaning the strategy's own trend votes turn
+against it, or when its protective stop (or the quick wallet's profit target) is hit. Neutral days, small strength dips and
+Bitcoin-filter skips no longer close trades (`core.EXIT_MODE = "invalid"`). With trading costs charged in the backtest, this
+cut trades from about 980 to 400 (median hold 1 day to 17) and raised Trend + auto leverage from +313% to +434%.

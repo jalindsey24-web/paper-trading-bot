@@ -11,6 +11,8 @@ _os.environ["NO_LEARNING"] = "1"  # no peeking: learned nudges come from live re
 from strategies import ALL
 
 OUT = os.path.join(core.HERE, "backtest.json")
+# Trading costs per side (fees plus slippage), charged on every open and close since Dec 6 2026 so churn shows up.
+core.FEES = {"BTC-USD": 0.001, "ETH-USD": 0.001, "SOL-USD": 0.001, "GC=F": 0.0004, "SI=F": 0.0004, "HG=F": 0.0004, "CL=F": 0.0004}
 WARMUP = 210
 
 

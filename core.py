@@ -185,6 +185,13 @@ MAX_NOTIONAL = 0.30     # one position uses at most 30% of equity
 MIN_STRENGTH = 30
 INVALIDATE = True      # close a trade early when its re-scored setup disappears, flips, or strength drops below INVALID_BELOW
 INVALID_BELOW = 15
+# EXIT_MODE "wobble": close on any of: strategy exit rule, no signal now, flip, strength < INVALID_BELOW (the Dec 5 rule).
+# EXIT_MODE "invalid": the owner's Dec 6 rule, "only get rid of the trade if the setup is no longer valid": close only when
+#   the strategy's own trend votes turn against the position (core signal flipped), plus the protective stop (and the
+#   quick wallet's profit target). Neutral days, small strength dips and Bitcoin-filter skips no longer close a trade.
+# EXIT_MODE "invalid_plus": "invalid" plus the strategy's exit rule (for trend: price under the 50-day AND 3-month momentum down).
+EXIT_MODE = "invalid"  # the owner chose this on Dec 6; it beat "wobble" after fees (trend_lev +434% vs +313%)
+FEES = {}  # per-side cost as a fraction of notional, by symbol; the backtest sets it so churn is charged
 
 
 def new_wallet(cash=10_000.0):
@@ -208,6 +215,7 @@ def close(w, p, price, reason, when):
     if liq and ((p["side"] == "long" and price <= liq) or (p["side"] == "short" and price >= liq)):
         reason = f"liquidated (gapped past {reason})"
     r = max(pnl(p, price), -margin(p))  # an isolated-margin position can't lose more than its margin
+    r -= FEES.get(p["symbol"], 0.0) * p["qty"] * price
     w["cash"] += margin(p) + r
     w["positions"].remove(p)
     w["closed"].append({**p, "exit": price, "exit_reason": reason, "closed_at": str(when), "pnl": r})
@@ -236,7 +244,14 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
                 p["stop"] = max(p["stop"], h - k) if p["side"] == "long" else min(p["stop"], l + k)
         if done: continue
         p["last_checked"] = str(c["as_of"])
-        why = strategy.exit(p, c)
+        why = strategy.exit(p, c) if EXIT_MODE != "invalid" else None
+        if EXIT_MODE != "wobble":
+            if not why:
+                g = getattr(strategy, "_signal", strategy.signal)(c)
+                if g and g.get("side") and g["side"] != p["side"]:
+                    why = f"setup no longer valid (trend votes turned {g['side']})"
+            if why: close(w, p, c["price"], why, now)
+            continue
         if not why and p.get("max_days"):  # time limit for quicker trades
             try:
                 held_days = (dt.date.fromisoformat(str(c["as_of"])[:10]) - dt.date.fromisoformat(str(p["opened_at"])[:10])).days
@@ -276,7 +291,7 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
              "confluence": g.get("confluence")}
         if liq_move is not None:
             p["liquidation"] = price * (1 - liq_move) if g["side"] == "long" else price * (1 + liq_move)
-        w["next_id"] += 1; w["cash"] -= p["margin"]; w["positions"].append(p); opened.append(p["id"])
+        w["next_id"] += 1; w["cash"] -= p["margin"] + FEES.get(s, 0.0) * p["notional"]; w["positions"].append(p); opened.append(p["id"])
     if record:
         w["equity_history"].append([str(now), round(equity(w, prices), 2)])
     return sigs, opened
