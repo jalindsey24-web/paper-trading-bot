@@ -52,6 +52,12 @@ def load(instr):
     t0 = time.time()
     with ThreadPoolExecutor(16) as ex: got = list(ex.map(lambda d: fetch_day(instr, d), days))
     print(f"{instr}: {len(days)} days in {time.time() - t0:.0f}s, {sum(1 for _, r in got if r)} with data", flush=True)
+    for attempt in range(2):  # the feed throttles; retry failed days more slowly
+        bad = [d for d, r in got if r is None]
+        if not bad: break
+        with ThreadPoolExecutor(4) as ex: redo = dict(ex.map(lambda d: fetch_day(instr, d), bad))
+        got = [(d, redo.get(d, r) if r is None else r) for d, r in got]
+        print(f"{instr}: retry {attempt + 1}: {len(bad)} failed days, {sum(1 for d in bad if redo.get(d))} recovered", flush=True)
     missing = sum(1 for _, r in got if r is None)
     rows = []
     for day, recs in got:
