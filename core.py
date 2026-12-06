@@ -167,6 +167,11 @@ def context(sym, rows, today):
     try:
         import market_structure
         c["structure"], c["structure_txt"] = market_structure.read(rows, a, fmt)
+        if sym.endswith("-USD"):  # crypto bottom/top-zone readings, information only (the owner, Dec 6)
+            import onchain
+            z, zt = onchain.reading(sym, price, c["sma200"])
+            c["structure"].update(z)
+            if zt: c["structure_txt"] = (c["structure_txt"] + " " + zt).strip()
     except Exception as e:  # description only; never block a run
         c["structure"], c["structure_txt"] = {}, ""
     import patterns

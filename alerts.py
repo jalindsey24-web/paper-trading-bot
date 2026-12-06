@@ -26,6 +26,11 @@ def check(rows_by, today):
         ms, _ = market_structure.read(done, c["atr"], core.fmt)
         cur = {"trend": g.get("side") or "none", "structure": ms.get("structure", "unknown"), "bos": ms.get("last_bos", "none"),
                "close": round(c["price"], 4), "as_of": str(c["as_of"])}
+        if sym.endswith("-USD"):  # bottom/top zones (information only)
+            import onchain
+            z, _ = onchain.reading(sym, c["price"], c["sma200"])
+            if "mayer" in z: cur["mayer_zone"] = "bottom" if z["mayer"] < 0.65 else "top" if z["mayer"] > 2.4 else "normal"
+            if "mvrv" in z: cur["mvrv_zone"] = "bottom" if z["mvrv"] < 1 else "top" if z["mvrv"] > 3.5 else "normal"
         state[sym] = cur
         prev = old.get(sym)
         if not prev: continue
@@ -34,6 +39,9 @@ def check(rows_by, today):
             new.append(f"{name}: break of structure {'UP (bullish)' if cur['bos'] == 'up' else 'DOWN (bearish)'} on the {cur['as_of']} daily close at {core.fmt(c['price'])}.")
         if prev.get("structure") != cur["structure"]:
             new.append(f"{name}: market structure changed from {prev.get('structure')} to {cur['structure']} ({cur['as_of']} close).")
+        for k, label in (("mayer_zone", "Mayer multiple (price / 200-day)"), ("mvrv_zone", "MVRV")):
+            if k in cur and k in prev and prev[k] != cur[k]:
+                new.append(f"{name}: {label} moved from the {prev[k]} zone to the {cur[k]} zone ({cur['as_of']} close). Information only.")
         if prev.get("trend") != cur["trend"]:
             new.append(f"{name}: trend signal changed from {prev.get('trend')} to {cur['trend']} ({cur['as_of']} close, {core.fmt(c['price'])}).")
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
