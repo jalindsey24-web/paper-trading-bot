@@ -2,7 +2,7 @@ name: Research backtests (no trading)
 on:
   workflow_dispatch:
     inputs:
-      only: { description: "daytrade to skip the 15-minute tests", required: false, default: "" }  # "", daytrade, research or structure
+      only: { description: "daytrade to skip the 15-minute tests", required: false, default: "" }  # "", daytrade, research, structure or mtf
 permissions:
   contents: write
 concurrency: research
@@ -19,16 +19,18 @@ jobs:
       - run: python fifteen.py --backtest || true
         if: ${{ inputs.only == '' }}
       - run: python daytrade.py --backtest || true
-        if: ${{ inputs.only != 'research' && inputs.only != 'structure' }}
+        if: ${{ inputs.only == '' || inputs.only == 'daytrade' }}
       - run: python research.py || true
-        if: ${{ inputs.only != 'structure' }}
+        if: ${{ inputs.only == '' || inputs.only == 'daytrade' || inputs.only == 'research' }}
       - run: python structure.py || true
         if: ${{ inputs.only == '' || inputs.only == 'structure' }}
+      - run: python mtf.py || true
+        if: ${{ inputs.only == '' || inputs.only == 'mtf' }}
       - name: Commit results
         run: |
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
-          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json; do [ -f "$f" ] && git add "$f"; done
+          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Research backtests $(date -u +'%Y-%m-%d %H:%M UTC')"
           # retry: another run (or a code push) may land first; on a clash this run's fresh data wins
           for i in 1 2 3 4 5; do
