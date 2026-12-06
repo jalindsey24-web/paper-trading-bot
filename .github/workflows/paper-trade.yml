@@ -1,9 +1,9 @@
 name: Paper trade (live prices)
 on:
   schedule:
-    - cron: "7 * * * *"    # full run, plus the daily backtest at 00 UTC
-    - cron: "37 * * * *"   # full run again: trades, stops and the live account managed every 30 minutes
-                           # (two runs an hour, ~1 billed minute each, is the most that fits 2,000 free minutes a month)
+    # Every 15 minutes (the owner, Dec 6 2026, paying for minutes past the free 2,000). :07 and :37 are full runs; :22 and :52 are
+    # light runs (prices, strategies, 15-minute markets and the real account only) to keep the bill down.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -14,17 +14,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install yfinance cryptography
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Light or full run
+        run: |
+          m=$(date -u +%M); m=${m#0}
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ $m -ge 15 ] && [ $m -lt 30 ] || [ $m -ge 45 ]; }; then echo "LIGHT=1" >> $GITHUB_ENV; else echo "LIGHT=" >> $GITHUB_ENV; fi
       - run: python news.py || true
+        if: env.LIGHT != '1'
       - name: Read Kalshi account (read-only, skipped if no key)
         env:
           KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        if: env.LIGHT != '1'
         run: python kalshi_account.py
       - name: Daily-chart strategies
         run: python bot.py --live
       - name: Day-trade rules (paper; only rules that passed the backtest)
+        if: env.LIGHT != '1'
         run: python daytrade.py
       - name: 15-minute crypto markets (paper; small real bets when LIVE_TRADING_ENABLED, the owner's exception)
         env:
@@ -38,6 +45,7 @@ jobs:
           KALSHI_DEMO_PRIVATE_KEY: ${{ secrets.KALSHI_DEMO_PRIVATE_KEY }}
           DEMO_TRADING_ENABLED: ${{ vars.DEMO_TRADING_ENABLED }}
           DEMO_STRATEGY: ${{ vars.DEMO_STRATEGY }}
+        if: env.LIGHT != '1'
         run: python demo_trader.py
       - name: Mirror trend wallet to the REAL Kalshi account (hard cap; plan-only unless enabled)
         env:
@@ -47,16 +55,19 @@ jobs:
           LIVE_MAX_CAPITAL: ${{ vars.LIVE_MAX_CAPITAL }}
         run: python live_trader.py
       - name: Backtest (daily, or when run by hand)
-        if: github.event.schedule != '37 * * * *'
         run: |
-          if [ "$(date -u +%H)" = "00" ] || [ ! -f backtest.json ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          # once a day: the first run after midnight UTC, or any run by hand
+          last=$(python -c "import json;print(json.load(open('backtest.json'))['generated'][:10])" 2>/dev/null || echo none)
+          if [ "$last" != "$(date -u +%Y-%m-%d)" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python backtest.py
             python fifteen.py --backtest || true
             python fifteen.py --kalshi-backtest || true
             python daytrade.py --backtest || true
           fi
       - run: python learn.py || true
+        if: env.LIGHT != '1'
       - run: python patterns.py || true
+        if: env.LIGHT != '1'
       - run: python export_dashboard.py
       - name: Commit results
         run: |
