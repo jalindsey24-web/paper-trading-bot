@@ -45,33 +45,62 @@ def fetch_day(instr, day):
     return day, None
 
 
+CACHE = os.path.join(HERE, "data", "minute")
+BUDGET_S = float(os.environ.get("ORB_BUDGET_MIN", "300")) * 60  # the free feed throttles hard: fetch what fits, keep it, resume next run
+T_START = time.time()
+
+
+def _cache_path(instr, ym):
+    return os.path.join(CACHE, instr, f"{ym}.json.gz")
+
+
+def _read_cache(instr):
+    import gzip, glob
+    out = {}
+    for f in glob.glob(os.path.join(CACHE, instr, "*.json.gz")):
+        for k, v in json.load(gzip.open(f, "rt")).items(): out[dt.date.fromisoformat(k)] = v
+    return out
+
+
+def _write_cache(instr, cache):
+    import gzip
+    by_month = {}
+    for d, v in cache.items(): by_month.setdefault(d.strftime("%Y-%m"), {})[d.isoformat()] = v
+    os.makedirs(os.path.join(CACHE, instr), exist_ok=True)
+    for ym, m in by_month.items():
+        with gzip.open(_cache_path(instr, ym), "wt") as f: json.dump(m, f, separators=(",", ":"))
+
+
 def load(instr):
     end = dt.date.today() - dt.timedelta(days=1); start = end - dt.timedelta(days=365 * YEARS)
     days = [start + dt.timedelta(days=i) for i in range((end - start).days + 1)]
     days = [d for d in days if d.weekday() < 5]
-    t0 = time.time()
-    with ThreadPoolExecutor(16) as ex: got = list(ex.map(lambda d: fetch_day(instr, d), days))
-    print(f"{instr}: {len(days)} days in {time.time() - t0:.0f}s, {sum(1 for _, r in got if r)} with data", flush=True)
-    for attempt in range(2):  # the feed throttles; retry failed days more slowly
-        bad = [d for d, r in got if r is None]
-        if not bad: break
-        with ThreadPoolExecutor(4) as ex: redo = dict(ex.map(lambda d: fetch_day(instr, d), bad))
-        got = [(d, redo.get(d, r) if r is None else r) for d, r in got]
-        print(f"{instr}: retry {attempt + 1}: {len(bad)} failed days, {sum(1 for d in bad if redo.get(d))} recovered", flush=True)
-    missing = sum(1 for _, r in got if r is None)
+    cache = _read_cache(instr)
+    todo = [d for d in days if d not in cache]
+    t0 = time.time(); done = 0
+    for i in range(0, len(todo), 40):
+        if time.time() - T_START > BUDGET_S: break
+        with ThreadPoolExecutor(6) as ex: got = list(ex.map(lambda d: fetch_day(instr, d), todo[i:i + 40]))
+        for d, recs in got:
+            if recs is not None: cache[d] = [list(r) for r in recs if 13 * 3600 <= r[0] < 21 * 3600 + 1800]; done += 1  # US session only
+        if i % 400 == 0: _write_cache(instr, cache)
+    _write_cache(instr, cache)
+    have = sum(1 for d in days if d in cache)
+    print(f"{instr}: fetched {done} new days in {time.time() - t0:.0f}s; cached {have} of {len(days)} weekdays", flush=True)
+    coverage = have / len(days)
     rows = []
-    for day, recs in got:
+    for day in days:
+        recs = cache.get(day)
         if not recs: continue
         base = dt.datetime(day.year, day.month, day.day, tzinfo=dt.timezone.utc)
         for t, a, b, c, d, v in recs:
             if v <= 0: continue
             rows.append((base + dt.timedelta(seconds=t), a, b, c, d))
-    if not rows: return [], missing
-    # field order: Dukascopy candles are open, close, low, high; check it and fall back to the order that fits
-    o, cl, lo, hi = 1, 2, 3, 4
+    if not rows: return [], coverage
+    o, cl, lo, hi = 1, 2, 3, 4  # Dukascopy candles: open, close, low, high; check and fall back if not
     if sum(1 for r in rows[:2000] if r[4] >= max(r[1], r[2]) and r[3] <= min(r[1], r[2])) < 1800:
         o, hi, lo, cl = 1, 2, 3, 4
-    return [(r[0], r[o], r[hi], r[lo], r[cl]) for r in rows], missing
+    return [(r[0], r[o], r[hi], r[lo], r[cl]) for r in rows], coverage
 
 
 def scale(rows, ref_sym):
@@ -152,9 +181,9 @@ def main():
            "cost_per_side": COST, "pass_rule": "t >= 2.5, Sharpe >= 0.5, both halves profitable after costs"}
     for instr, (name, ref) in INSTR.items():
         try:
-            rows, missing = load(instr)
-            if missing: res["errors"].append(f"{name}: {missing} days failed to download")
-            if len(rows) < 50000: res["errors"].append(f"{name}: only {len(rows)} minute bars"); continue
+            rows, coverage = load(instr)
+            res.setdefault("coverage", {})[name] = round(coverage, 3)
+            if coverage < 0.9: res["errors"].append(f"{name}: only {coverage:.0%} of days downloaded so far; the next run continues"); continue
             rows, div = scale(rows, ref)
             days = sessions(rows)
         except Exception as e:
