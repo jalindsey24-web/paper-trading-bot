@@ -251,7 +251,7 @@ def main():
     json.dump(state, open(STATE, "w"))
     json.dump(BOT_ORDERS, open(ORDERS, "w"), indent=1)
     json.dump(log, open(OUT, "w"), indent=1)
-    print(f"live: equity {equity}, budget {budget}, {len(log['plan'])} planned, {len(log['sent'])} sent, {len(log['errors'])} errors")
+    print(f"live: {len(log['plan'])} planned, {len(log['sent'])} sent, {len(log['errors'])} errors")  # no amounts: logs are public
 
 
 if __name__ == "__main__":

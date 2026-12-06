@@ -220,8 +220,8 @@ if os.path.exists(lp):
     _mk = {m["ticker"] for m in (L.get("markets") or {}).values()}
     BOT_PNL_ = round(sum(float(x.get("realized_pnl") or 0) - float(x.get("fees") or 0) for x in _bf)
                      + sum(float(p.get("unrealized_pnl") or 0) for p in L.get("positions", []) if p.get("market_ticker") in _mk), 2)
-    _fj = json.load(open(os.path.join(HERE, "fifteen.json"))) if os.path.exists(os.path.join(HERE, "fifteen.json")) else {}
-    EC_ = ((_fj.get("real") or {}).get("cash"))
+    _fj = json.load(open(os.path.join(HERE, "fifteen_real.json"))) if os.path.exists(os.path.join(HERE, "fifteen_real.json")) else {}
+    EC_ = _fj.get("cash")
     if EC_ is None: EC_ = L.get("event_cash")
     dump("live", [{"lid": "status", "run_at": L.get("run_at"), "enabled": bool(L.get("enabled")), "connected": "equity" in L,
                    "perps_balance": R(L.get("equity")), "event_cash": R(EC_),

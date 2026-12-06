@@ -288,7 +288,7 @@ def run():
                     look["decision"] = b["verdict"]
                     if live and look.get("ticker"):
                         look["real"] = live_bet(L, {**look, "window_end": end.isoformat()}, pick, ask, log)
-                        look["decision"] += " " + look["real"] + "."
+                        pass  # the real-money note stays in fifteen_real.json (encrypted), not in the public log
         log["looks"].append(look)
     eq = w["cash"] + sum(b["cost"] for b in w["open"])
     done = w["closed"]
@@ -302,8 +302,10 @@ def run():
     done_l = L["closed"]
     log["real"] = {"on": live, "cash": real_cash, "checked_at": log["run_at"], "open": L["open"], "recent": done_l[-50:][::-1], "settled": len(done_l),
                    "pnl": round(sum(b["pnl"] for b in done_l), 2), "in_play": round(sum(b["cost"] for b in L["open"]), 2)}
+    real = log.pop("real", {}); real["looks"] = [{"ticker": l.get("ticker"), "real": l.pop("real", None)} for l in log["looks"]]
+    json.dump(real, open(os.path.join(HERE, "fifteen_real.json"), "w"), indent=1)  # real-account details: kept encrypted
     json.dump(log, open(OUT, "w"), indent=1)
-    print(f"15m: {len(log['placed'])} bets placed, equity ${eq:,.2f}, {len(log['errors'])} errors")
+    print(f"15m: {len(log['placed'])} paper bets placed, {len(log['errors'])} errors")
 
 
 def backtest():

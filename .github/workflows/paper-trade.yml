@@ -16,6 +16,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
+      - name: Unlock real-account data (encrypted in the repo)
+        env:
+          LIVE_DATA_KEY: ${{ secrets.LIVE_DATA_KEY }}
+        run: |
+          if [ -f secure/live.enc ] && [ -n "$LIVE_DATA_KEY" ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:LIVE_DATA_KEY -in secure/live.enc | tar xzf -
+          fi
       - name: Light or full run
         run: |
           m=$(date -u +%M); m=${m#0}
@@ -69,12 +76,30 @@ jobs:
       - run: python patterns.py || true
         if: env.LIGHT != '1'
       - run: python export_dashboard.py
-      - name: Commit results
+      - name: Lock real-account data
+        env:
+          LIVE_DATA_KEY: ${{ secrets.LIVE_DATA_KEY }}
         run: |
+          if [ -z "$LIVE_DATA_KEY" ]; then echo "LIVE_DATA_KEY is not set: real-account data is not saved this run"; exit 0; fi
+          mkdir -p secure
+          files=$(for f in $(cat secure_files.txt); do [ -f "$f" ] && echo "$f"; done)
+          tar czf - $files | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:LIVE_DATA_KEY -out secure/live.enc
+      - name: Commit results
+        env:
+          LIVE_DATA_KEY: ${{ secrets.LIVE_DATA_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REPO_PRIVATE=$(gh api "repos/$GITHUB_REPOSITORY" --jq .private 2>/dev/null || echo unknown)
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
-          git add -A data wallets report.json backtest.json dashboard/*.json
-          for f in kalshi_account.json demo_trades.json demo_state.json live_trades.json live_state.json live_fills.json fifteen.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json patterns.json daytrade.json daytrade_backtest.json; do [ -f "$f" ] && git add "$f"; done
+          git add -A data wallets dashboard secure report.json backtest.json  # .gitignore keeps the real-account files out
+          for f in demo_trades.json demo_state.json fifteen.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json patterns.json daytrade.json daytrade_backtest.json news.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          # safety net: once the key exists (or if the repo is ever public), never commit a real-account file in plain text
+          if [ -n "$LIVE_DATA_KEY" ] || [ "$REPO_PRIVATE" != "true" ]; then
+            for f in $(cat secure_files.txt); do if git diff --cached --name-only | grep -qx "$f"; then echo "refusing to commit $f"; git reset -q "$f"; fi; done
+          else
+            for f in $(cat secure_files.txt); do if [ -f "$f" ]; then git add -f "$f"; fi; done  # private repo, no key yet: keep state as before
+          fi
           git diff --cached --quiet || git commit -m "Paper trade run $(date -u +'%Y-%m-%d %H:%M UTC')"
           # retry: another run (or a code push) may land first; on a clash this run's fresh data wins
           for i in 1 2 3 4 5; do
