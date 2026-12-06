@@ -87,6 +87,12 @@ def find_markets(sign, log):
     res, err = call("GET", "/margin/markets", sign, "limit=200")
     if err: log["errors"].append(err); return {}
     markets = res.get("markets", []) or []
+    try:  # public market list (no account data), so research can see which perpetuals Kalshi lists
+        json.dump([{"ticker": m.get("ticker"), "title": m.get("title"), "underlying": m.get("underlying"),
+                    "max_leverage": m.get("max_leverage"), "status": m.get("status")} for m in markets],
+                  open(os.path.join(HERE, "kalshi_perp_markets.json"), "w"), indent=1)
+    except Exception:
+        pass
     out = {}
     for sym, words in MATCH.items():
         hits = [m for m in markets if any(w in (str(m.get("ticker", "")) + " " + str(m.get("title", "")) + " " + str(m.get("underlying", ""))).upper() for w in words)]
