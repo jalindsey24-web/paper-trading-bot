@@ -22,9 +22,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "orb.json")
 NY = ZoneInfo("America/New_York")
 INSTR = {"USA500IDXUSD": ("S&P 500", "^GSPC"), "USATECHIDXUSD": ("Nasdaq 100", "^NDX"),
-         "USA30IDXUSD": ("Dow", "^DJI"), "USSC2000IDXUSD": ("Russell 2000", "^RUT")}
+         "USSC2000IDXUSD": ("Russell 2000", "^RUT")}  # the three Kalshi lists as perpetuals (US500, US Tech 100, US 2000)
 COST = 0.0002   # per side: about 1 bp spread plus fees on an index perpetual or future
-YEARS = 5
+YEARS = 3
 
 
 def fetch_day(instr, day):
@@ -32,16 +32,16 @@ def fetch_day(instr, day):
     for k in range(4):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "orb-research/1.0"})
-            with urllib.request.urlopen(req, timeout=30) as r: raw = r.read()
+            with urllib.request.urlopen(req, timeout=15) as r: raw = r.read()
             if not raw: return day, []
             data = lzma.decompress(raw)
             recs = [struct.unpack(">IIIIIf", data[i:i + 24]) for i in range(0, len(data) - 23, 24)]
             return day, recs
         except urllib.error.HTTPError as e:
             if e.code == 404: return day, []
-            time.sleep(1 + k)
+            time.sleep(0.5 + k)
         except Exception:
-            time.sleep(1 + k)
+            time.sleep(0.5 + k)
     return day, None
 
 
@@ -49,7 +49,9 @@ def load(instr):
     end = dt.date.today() - dt.timedelta(days=1); start = end - dt.timedelta(days=365 * YEARS)
     days = [start + dt.timedelta(days=i) for i in range((end - start).days + 1)]
     days = [d for d in days if d.weekday() < 5]
-    with ThreadPoolExecutor(8) as ex: got = list(ex.map(lambda d: fetch_day(instr, d), days))
+    t0 = time.time()
+    with ThreadPoolExecutor(16) as ex: got = list(ex.map(lambda d: fetch_day(instr, d), days))
+    print(f"{instr}: {len(days)} days in {time.time() - t0:.0f}s, {sum(1 for _, r in got if r)} with data", flush=True)
     missing = sum(1 for _, r in got if r is None)
     rows = []
     for day, recs in got:
