@@ -11,6 +11,13 @@ fi
 step "News" python news.py
 step "Kalshi account (read-only)" python kalshi_account.py
 step "Daily-chart strategies" python bot.py --live
+# alerts (break of structure / structure / trend changes on daily closes) -> a GitHub issue, which notifies the repo owner
+if [ -s alerts_new.json ] && [ "$(python -c 'import json;print(len(json.load(open("alerts_new.json"))))')" != "0" ]; then
+  body=$(python -c 'import json;print("\n".join("- "+a for a in json.load(open("alerts_new.json")))+"\n\nFrom the trading bot (daily closes). Not financial advice.")')
+  title="Market alert $(date -u +'%Y-%m-%d %H:%M UTC'): $(python -c 'import json;a=json.load(open("alerts_new.json"));print(a[0][:80]+(" (+%d more)"%(len(a)-1) if len(a)>1 else ""))')"
+  if gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$body" >/dev/null; then echo "alert issue opened"; echo "[]" > alerts_new.json
+  else echo "alert issue failed; kept for the next cycle"; fi
+fi
 step "Day-trade rules (paper)" python daytrade.py
 step "15-minute markets" python fifteen.py
 step "Kalshi DEMO mirror" python demo_trader.py
@@ -55,7 +62,7 @@ fi
 
 git add -A data wallets dashboard report.json backtest.json
 if [ -d secure ]; then git add -A secure; fi
-for f in demo_trades.json demo_state.json fifteen.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json patterns.json daytrade.json daytrade_backtest.json news.json kalshi_perp_markets.json; do
+for f in demo_trades.json demo_state.json fifteen.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json patterns.json daytrade.json daytrade_backtest.json news.json kalshi_perp_markets.json alerts.json alerts_state.json alerts_new.json; do
   if [ -f "$f" ]; then git add "$f"; fi
 done
 # safety net: the repo is public, so never commit a real-account file in plain text

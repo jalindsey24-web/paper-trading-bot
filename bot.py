@@ -87,6 +87,12 @@ def run(live=False, reset=False, today=None):
     report = {"generated": now, "today": str(today), "strategies": out, "assets": assets, "skipped": skipped,
               "settings": {"min_strength": core.MIN_STRENGTH, "risk_per_trade": core.RISK_PER_TRADE, "max_notional": core.MAX_NOTIONAL}}
     json.dump(report, open(REPORT, "w"), indent=1, default=str)
+    if live:
+        try:
+            import alerts
+            for a in alerts.check(rows_by, today): print("ALERT:", a)
+        except Exception as e:
+            print(f"alerts failed: {type(e).__name__}: {e}")
     return report
 
 

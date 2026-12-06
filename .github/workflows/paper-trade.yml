@@ -8,6 +8,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  issues: write
 concurrency: paper-trade
 jobs:
   run:
@@ -26,6 +27,7 @@ jobs:
       KALSHI_DEMO_PRIVATE_KEY: ${{ secrets.KALSHI_DEMO_PRIVATE_KEY }}
       DEMO_TRADING_ENABLED: ${{ vars.DEMO_TRADING_ENABLED }}
       DEMO_STRATEGY: ${{ vars.DEMO_STRATEGY }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -2,10 +2,10 @@ name: Research backtests (no trading)
 on:
   workflow_dispatch:
     inputs:
-      only: { description: "daytrade to skip the 15-minute tests", required: false, default: "" }  # "", daytrade, research, structure, mtf, orb, sentiment (comma-separate to combine)
+      only: { description: "daytrade to skip the 15-minute tests", required: false, default: "" }  # "", daytrade, research, structure, mtf, orb, sentiment, reversals (comma-separate to combine)
 permissions:
   contents: write
-concurrency: research
+concurrency: research-${{ inputs.only }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -31,11 +31,13 @@ jobs:
         if: ${{ inputs.only == '' || contains(inputs.only, 'orb') }}
       - run: python sentiment.py || true
         if: ${{ inputs.only == '' || contains(inputs.only, 'sentiment') }}
+      - run: python reversals.py || true
+        if: ${{ inputs.only == '' || contains(inputs.only, 'reversals') }}
       - name: Commit results
         run: |
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
-          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json orb.json sentiment.json; do [ -f "$f" ] && git add "$f"; done
+          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json orb.json sentiment.json reversals.json; do [ -f "$f" ] && git add "$f"; done
           [ -d data/minute ] && git add data/minute
           git diff --cached --quiet || git commit -m "Research backtests $(date -u +'%Y-%m-%d %H:%M UTC')"
           # retry: another run (or a code push) may land first; on a clash this run's fresh data wins
