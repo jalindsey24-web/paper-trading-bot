@@ -1,15 +1,15 @@
 name: Paper trade (live prices)
 on:
   schedule:
-    # GitHub drops many scheduled runs, so each run loops by itself: a full cycle every 5 minutes for about
-    # 5 h 45 min (public repo, so minutes are free). The schedule only restarts the loop; the concurrency
-    # group keeps one loop at a time (a trigger that arrives while one runs waits and starts when it ends).
+    # GitHub drops many scheduled runs, so each run loops by itself: a full cycle every 5 minutes for about 5 h 45 min
+    # (public repo, so minutes are free). The schedule only restarts the loop: a run that finds an older loop still going
+    # exits at once (no concurrency group, so no pile of cancelled runs).
     - cron: "3-59/10 * * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
   issues: write
-concurrency: paper-trade
+  actions: read
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -29,11 +29,20 @@ jobs:
       DEMO_STRATEGY: ${{ vars.DEMO_STRATEGY }}
       GH_TOKEN: ${{ github.token }}
     steps:
+      - name: Skip if a trade loop is already running
+        id: guard
+        run: |
+          older=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/paper-trade.yml/runs?status=in_progress&per_page=20" --jq "[.workflow_runs[] | select(.id < $GITHUB_RUN_ID)] | length")
+          if [ "${older:-0}" != "0" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "A loop is already running; nothing to do."; fi
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != '1'
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != '1'
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
+        if: steps.guard.outputs.skip != '1'
       - name: Trade loop (full cycle every 5 minutes)
+        if: steps.guard.outputs.skip != '1'
         env:
           FIRST_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: |
