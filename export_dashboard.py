@@ -77,7 +77,7 @@ dump("signals", sig)
 dump("assets", [{"asset": a["name"], "class": a["class"], "price": R(a["price"]), "as_of": a["as_of"], "rsi_daily": R(a["rsi"], 1),
                  "rsi_weekly": R(a["rsi_w"], 1), "rsi_2day": R(a["rsi2"], 1), "sma50": R(a["sma50"]), "sma200": R(a["sma200"]),
                  "support": R(a["support"]), "resistance": R(a["resistance"]), "momentum_3m_pct": R((a["ret63"] or 0) * 100, 1),
-                 "cycle": a["cycle_txt"]} for a in r["assets"]])
+                 "cycle": a["cycle_txt"], "structure": a.get("structure_txt", "")} for a in r["assets"]])
 dump("prices", [{"asset": a["name"], "date": d, "close": R(c)} for a in r["assets"] for d, c in a["series"]])
 
 # ---- Kalshi account (read-only) and sizing on the real balance when connected

@@ -164,6 +164,11 @@ def context(sym, rows, today):
     c["support"] = max(sup) if sup else None
     c["resistance"] = min(res) if res else None
     c["cycle"], c["cycle_txt"] = cycle_context(sym, today, price)
+    try:
+        import market_structure
+        c["structure"], c["structure_txt"] = market_structure.read(rows, a, fmt)
+    except Exception as e:  # description only; never block a run
+        c["structure"], c["structure_txt"] = {}, ""
     import patterns
     c["pattern"] = patterns.BOOK.lookup(sym, rows[-1][0]) if patterns.BOOK else None
     return c

@@ -82,7 +82,7 @@ def run(live=False, reset=False, today=None):
         assets.append({"symbol": sym, "name": c["name"], "class": c["class"], "price": c["price"], "as_of": str(c["as_of"]),
                        "stale_days": c["stale_days"], "tradeable": c["tradeable"], "rsi": c["rsi"], "rsi_w": c["rsi_w"], "rsi2": c["rsi2"],
                        "sma50": c["sma50"], "sma200": c["sma200"], "support": c["support"][0] if c["support"] else None,
-                       "resistance": c["resistance"][0] if c["resistance"] else None, "ret63": c["ret63"], "cycle_txt": c["cycle_txt"],
+                       "resistance": c["resistance"][0] if c["resistance"] else None, "ret63": c["ret63"], "cycle_txt": c["cycle_txt"], "structure_txt": c.get("structure_txt", ""),
                        "series": [[str(r[0]), r[3]] for r in rows_by[sym][-180:]]})
     report = {"generated": now, "today": str(today), "strategies": out, "assets": assets, "skipped": skipped,
               "settings": {"min_strength": core.MIN_STRENGTH, "risk_per_trade": core.RISK_PER_TRADE, "max_notional": core.MAX_NOTIONAL}}

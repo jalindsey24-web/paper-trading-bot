@@ -19,6 +19,7 @@ def common_text(c):
         t += f" and {'above' if p > c['sma200'] else 'below'} its 200-day ({fmt(c['sma200'], p)})." if c["sma200"] else "."
     if c["support"] and c["resistance"]:
         t += f" Nearest support {fmt(c['support'][0], p)}, resistance {fmt(c['resistance'][0], p)}."
+    if c.get("structure_txt"): t += " " + c["structure_txt"]
     return t
 
 
