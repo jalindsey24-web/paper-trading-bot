@@ -1,8 +1,9 @@
 name: Paper trade (live prices)
 on:
   schedule:
-    # Every 10 minutes, every run a full run (the repo is public, so GitHub Actions minutes are free). Starts at :03 to
-    # avoid the top-of-hour rush that delays scheduled runs.
+    # GitHub drops many scheduled runs, so each run loops by itself: a full cycle every 5 minutes for about
+    # 5 h 45 min (public repo, so minutes are free). The schedule only restarts the loop; the concurrency
+    # group keeps one loop at a time (a trigger that arrives while one runs waits and starts when it ends).
     - cron: "3-59/10 * * * *"
   workflow_dispatch: {}
 permissions:
@@ -11,99 +12,39 @@ concurrency: paper-trade
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      LIVE_DATA_KEY: ${{ secrets.LIVE_DATA_KEY }}
+      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      KALSHI_LIVE_API_KEY_ID: ${{ secrets.KALSHI_LIVE_API_KEY_ID }}
+      KALSHI_LIVE_PRIVATE_KEY: ${{ secrets.KALSHI_LIVE_PRIVATE_KEY }}
+      LIVE_TRADING_ENABLED: ${{ vars.LIVE_TRADING_ENABLED }}
+      LIVE_MAX_CAPITAL: ${{ vars.LIVE_MAX_CAPITAL }}
+      KALSHI_DEMO_API_KEY_ID: ${{ secrets.KALSHI_DEMO_API_KEY_ID }}
+      KALSHI_DEMO_PRIVATE_KEY: ${{ secrets.KALSHI_DEMO_PRIVATE_KEY }}
+      DEMO_TRADING_ENABLED: ${{ vars.DEMO_TRADING_ENABLED }}
+      DEMO_STRATEGY: ${{ vars.DEMO_STRATEGY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
-      - name: Unlock real-account data (encrypted in the repo)
+      - name: Trade loop (full cycle every 5 minutes)
         env:
-          LIVE_DATA_KEY: ${{ secrets.LIVE_DATA_KEY }}
+          FIRST_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: |
-          if [ -f secure/live.enc ] && [ -n "$LIVE_DATA_KEY" ]; then
-            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:LIVE_DATA_KEY -in secure/live.enc | tar xzf -
-          fi
-      - name: Light or full run
-        run: echo "LIGHT=" >> $GITHUB_ENV  # every run is full now; light runs kept as an option for a private repo
-      - run: python news.py || true
-        if: env.LIGHT != '1'
-      - name: Read Kalshi account (read-only, skipped if no key)
-        env:
-          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
-          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-        if: env.LIGHT != '1'
-        run: python kalshi_account.py
-      - name: Daily-chart strategies
-        run: python bot.py --live
-      - name: Day-trade rules (paper; only rules that passed the backtest)
-        if: env.LIGHT != '1'
-        run: python daytrade.py
-      - name: 15-minute crypto markets (paper; small real bets when LIVE_TRADING_ENABLED, the owner's exception)
-        env:
-          KALSHI_LIVE_API_KEY_ID: ${{ secrets.KALSHI_LIVE_API_KEY_ID }}
-          KALSHI_LIVE_PRIVATE_KEY: ${{ secrets.KALSHI_LIVE_PRIVATE_KEY }}
-          LIVE_TRADING_ENABLED: ${{ vars.LIVE_TRADING_ENABLED }}
-        run: python fifteen.py
-      - name: Mirror trend wallet to Kalshi DEMO (fake money; plan-only unless enabled)
-        env:
-          KALSHI_DEMO_API_KEY_ID: ${{ secrets.KALSHI_DEMO_API_KEY_ID }}
-          KALSHI_DEMO_PRIVATE_KEY: ${{ secrets.KALSHI_DEMO_PRIVATE_KEY }}
-          DEMO_TRADING_ENABLED: ${{ vars.DEMO_TRADING_ENABLED }}
-          DEMO_STRATEGY: ${{ vars.DEMO_STRATEGY }}
-        if: env.LIGHT != '1'
-        run: python demo_trader.py
-      - name: Mirror trend wallet to the REAL Kalshi account (hard cap; plan-only unless enabled)
-        env:
-          KALSHI_LIVE_API_KEY_ID: ${{ secrets.KALSHI_LIVE_API_KEY_ID }}
-          KALSHI_LIVE_PRIVATE_KEY: ${{ secrets.KALSHI_LIVE_PRIVATE_KEY }}
-          LIVE_TRADING_ENABLED: ${{ vars.LIVE_TRADING_ENABLED }}
-          LIVE_MAX_CAPITAL: ${{ vars.LIVE_MAX_CAPITAL }}
-        run: python live_trader.py
-      - name: Backtest (daily, or when run by hand)
-        run: |
-          # once a day: the first run after midnight UTC, or any run by hand
-          last=$(python -c "import json;print(json.load(open('backtest.json'))['generated'][:10])" 2>/dev/null || echo none)
-          if [ "$last" != "$(date -u +%Y-%m-%d)" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python backtest.py
-            python fifteen.py --backtest || true
-            python fifteen.py --kalshi-backtest || true
-            python daytrade.py --backtest || true
-          fi
-      - run: python learn.py || true
-        if: env.LIGHT != '1'
-      - run: python patterns.py || true
-        if: env.LIGHT != '1'
-      - run: python export_dashboard.py
-      - name: Lock real-account data
-        env:
-          LIVE_DATA_KEY: ${{ secrets.LIVE_DATA_KEY }}
-        run: |
-          if [ -z "$LIVE_DATA_KEY" ]; then echo "LIVE_DATA_KEY is not set: real-account data is not saved this run"; exit 0; fi
-          mkdir -p secure
-          files=$(for f in $(cat secure_files.txt); do [ -f "$f" ] && echo "$f"; done)
-          tar czf - $files | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:LIVE_DATA_KEY -out secure/live.enc
-      - name: Commit results
-        env:
-          LIVE_DATA_KEY: ${{ secrets.LIVE_DATA_KEY }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          REPO_PRIVATE=$(gh api "repos/$GITHUB_REPOSITORY" --jq .private 2>/dev/null || echo unknown)
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
-          git add -A data wallets dashboard report.json backtest.json  # .gitignore keeps the real-account files out
-          if [ -d secure ]; then git add -A secure; fi
-          for f in demo_trades.json demo_state.json fifteen.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json patterns.json daytrade.json daytrade_backtest.json news.json; do if [ -f "$f" ]; then git add "$f"; fi; done
-          # safety net: once the key exists (or if the repo is ever public), never commit a real-account file in plain text
-          if [ -n "$LIVE_DATA_KEY" ] || [ "$REPO_PRIVATE" != "true" ]; then
-            for f in $(cat secure_files.txt); do if git diff --cached --name-only | grep -qx "$f"; then echo "refusing to commit $f"; git reset -q "$f"; fi; done
-          else
-            for f in $(cat secure_files.txt); do if [ -f "$f" ]; then git add -f "$f"; fi; done  # private repo, no key yet: keep state as before
-          fi
-          git diff --cached --quiet || git commit -m "Paper trade run $(date -u +'%Y-%m-%d %H:%M UTC')"
-          # retry: another run (or a code push) may land first; on a clash this run's fresh data wins
-          for i in 1 2 3 4 5; do
-            git pull --rebase -X theirs -q && git push && break
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 5))
+          end=$(( $(date +%s) + 345*60 ))
+          n=0
+          while [ "$(date +%s)" -lt "$end" ]; do
+            start=$(date +%s); n=$((n+1))
+            echo "=== cycle $n at $(date -u +%H:%M) UTC ==="
+            git pull -q --rebase -X theirs || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
+            pip install -q -r requirements.txt
+            FORCE_BACKTEST=$([ "$n" = 1 ] && echo "$FIRST_FORCE") bash run_cycle.sh || echo "cycle $n failed"
+            # sleep to the next 5-minute mark after this cycle started
+            wait=$(( 300 - ( $(date +%s) - start ) ))
+            [ "$wait" -gt 0 ] && sleep "$wait"
           done
-          git push  # no-op if already pushed; fails the run if every retry failed

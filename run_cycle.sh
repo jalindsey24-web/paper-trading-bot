@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# One full bot cycle: unlock real-account data, run every step, lock it again, commit and push.
+# Called in a loop by .github/workflows/paper-trade.yml. A failing step is logged and the cycle goes on.
+set -u
+step() { echo "::group::$1"; shift; "$@" || echo "step failed: $*"; echo "::endgroup::"; }
+
+if [ -f secure/live.enc ] && [ -n "${LIVE_DATA_KEY:-}" ]; then
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:LIVE_DATA_KEY -in secure/live.enc | tar xzf -
+fi
+
+step "News" python news.py
+step "Kalshi account (read-only)" python kalshi_account.py
+step "Daily-chart strategies" python bot.py --live
+step "Day-trade rules (paper)" python daytrade.py
+step "15-minute markets" python fifteen.py
+step "Kalshi DEMO mirror" python demo_trader.py
+step "REAL Kalshi account (hard cap; only if enabled)" python live_trader.py
+
+last=$(python -c "import json;print(json.load(open('backtest.json'))['generated'][:10])" 2>/dev/null || echo none)
+if [ "$last" != "$(date -u +%Y-%m-%d)" ] || [ "${FORCE_BACKTEST:-}" = "1" ]; then
+  step "Backtest" python backtest.py
+  step "15m backtest" python fifteen.py --backtest
+  step "15m Kalshi backtest" python fifteen.py --kalshi-backtest
+  step "Day-trade backtest" python daytrade.py --backtest
+fi
+step "Learn" python learn.py
+step "Patterns" python patterns.py
+step "Dashboard export" python export_dashboard.py
+
+if [ -n "${LIVE_DATA_KEY:-}" ]; then
+  mkdir -p secure
+  files=$(for f in $(cat secure_files.txt); do [ -f "$f" ] && echo "$f"; done)
+  tar czf - $files | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:LIVE_DATA_KEY -out secure/live.enc
+else
+  echo "LIVE_DATA_KEY is not set: real-account data is not saved this cycle"
+fi
+
+git add -A data wallets dashboard report.json backtest.json
+if [ -d secure ]; then git add -A secure; fi
+for f in demo_trades.json demo_state.json fifteen.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json patterns.json daytrade.json daytrade_backtest.json news.json; do
+  if [ -f "$f" ]; then git add "$f"; fi
+done
+# safety net: the repo is public, so never commit a real-account file in plain text
+for f in $(cat secure_files.txt); do
+  if git diff --cached --name-only | grep -qx "$f"; then echo "refusing to commit $f"; git reset -q "$f"; fi
+done
+git diff --cached --quiet || git commit -q -m "Paper trade run $(date -u +'%Y-%m-%d %H:%M UTC')"
+for i in 1 2 3 4 5; do
+  git pull --rebase -X theirs -q && git push -q && break
+  git rebase --abort 2>/dev/null || true
+  sleep $((i * 5))
+done

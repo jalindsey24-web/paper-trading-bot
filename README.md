@@ -18,7 +18,7 @@ Trades open at strength 30 or more (1 to 100).
     python export_dashboard.py    # dashboard/*.json for the dashboard page
     python bot.py --reset         # restart all wallets at $10,000
 
-GitHub Actions runs the bot hourly and the backtest daily (.github/workflows/paper-trade.yml).
+GitHub Actions runs a full bot cycle every 5 minutes (one looping job, restarted by the schedule; `run_cycle.sh`) and the backtest daily (.github/workflows/paper-trade.yml).
 Backtests ignore fees, slippage and funding, so real results would be worse.
 
 ## Risk sizing and your Kalshi account (read-only)
