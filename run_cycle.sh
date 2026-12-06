@@ -27,6 +27,24 @@ step "Learn" python learn.py
 step "Patterns" python patterns.py
 step "Dashboard export" python export_dashboard.py
 
+# Real-money tab of the dashboard: one bundle, encrypted with DASHBOARD_PASSWORD (else LIVE_DATA_KEY), unlocked in the
+# browser by whoever knows that password. Only the encrypted text is committed.
+DPW="${DASHBOARD_PASSWORD:-${LIVE_DATA_KEY:-}}"
+if [ -n "$DPW" ]; then
+  python - <<'PY' > /tmp/live_bundle.json
+import json, os, datetime
+out = {"generated": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")}
+for n in ["live", "live_positions", "live_fills", "live_bets", "account", "kalshi_positions"]:
+    p = f"dashboard/{n}.json"
+    if os.path.exists(p):
+        d = json.load(open(p)); out[n] = d.get("rows", d) if isinstance(d, dict) else d
+print(json.dumps(out, separators=(",", ":")))
+PY
+  enc=$(DPW="$DPW" openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -salt -pass env:DPW -in /tmp/live_bundle.json | base64 -w0)
+  rm -f /tmp/live_bundle.json
+  printf '{"rows":[{"id":"bundle","cipher":"aes-256-cbc pbkdf2-sha256","iter":200000,"generated":"%s","data":"%s"}]}\n' "$(date -u +'%Y-%m-%d %H:%M UTC')" "$enc" > dashboard/live_locked.json
+fi
+
 if [ -n "${LIVE_DATA_KEY:-}" ]; then
   mkdir -p secure
   files=$(for f in $(cat secure_files.txt); do [ -f "$f" ] && echo "$f"; done)
