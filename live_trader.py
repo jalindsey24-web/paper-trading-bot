@@ -156,10 +156,6 @@ def main():
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     day = now.strftime("%Y-%m-%d")
     if state.get("day") != day or state.get("start_equity", 0) < 1: state = {"day": day, "start_equity": equity}  # also after first funding
-    loss_stop = equity < state["start_equity"] * (1 - DAILY_LOSS_LIMIT)
-    close_only = kill or loss_stop
-    log["close_only"] = bool(close_only)
-    if loss_stop: log["notes"].append(f"Down more than {DAILY_LOSS_LIMIT:.0%} today: close-only until tomorrow (UTC).")
 
     pos, err = call("GET", "/margin/positions", sign)
     if err:
@@ -172,7 +168,26 @@ def main():
     log["positions_raw"] = (pos or {}).get("positions", [])
     log["positions"] = [{k: p.get(k) for k in ("market_ticker", "position", "entry_price", "unrealized_pnl", "margin_used", "roe")}
                         for p in (pos or {}).get("positions", []) or [] if f(p.get("position"))]
+    n_fills_before = len(json.load(open(os.path.join(HERE, "live_fills.json")))) if os.path.exists(os.path.join(HERE, "live_fills.json")) else 0
     record_fills(sign, log)
+    n_fills_after = len(json.load(open(os.path.join(HERE, "live_fills.json")))) if os.path.exists(os.path.join(HERE, "live_fills.json")) else 0
+    # deposits and withdrawals are not trading losses: cash (equity minus open profit/loss) can only move by more than a dollar
+    # between runs through a fill or a transfer. With no new fills, treat the move as a transfer and shift today's baseline
+    # (the owner withdrew $20 on Dec 6 2026, which would otherwise have tripped the daily-loss stop).
+    upnl = sum(f(p.get("unrealized_pnl")) or 0 for p in (pos or {}).get("positions", []) or [])
+    cash = equity - upnl
+    if "last_cash" not in state:
+        state["start_equity"] = equity  # first run with transfer tracking: start a clean baseline
+    elif n_fills_after == n_fills_before and abs(cash - state["last_cash"]) > 1.0:
+        moved = cash - state["last_cash"]
+        state["start_equity"] += moved
+        state.setdefault("transfers", []).append({"at": log["run_at"], "usd": round(moved, 2)})
+        log["notes"].append(f"Balance moved by {moved:+.2f} with no trades: treated as a deposit or withdrawal, not a loss.")
+    state["last_cash"] = cash
+    loss_stop = equity < state["start_equity"] * (1 - DAILY_LOSS_LIMIT)
+    close_only = kill or loss_stop
+    log["close_only"] = bool(close_only)
+    if loss_stop: log["notes"].append(f"Down more than {DAILY_LOSS_LIMIT:.0%} today: close-only until tomorrow (UTC).")
     markets = find_markets(sign, log)
     log["markets"] = markets
 
