@@ -93,7 +93,7 @@ That setting was the best of eight tried, so the backtest flatters it a little.
 
 ## Real-money 15-minute bets (the owner's one-time exception, Dec 5 2026)
 
-the owner chose to let the 15-minute strategy trade a small real budget before it passed a backtest; every other strategy still
+The owner chose to let the 15-minute strategy trade a small real budget before it passed a backtest; every other strategy still
 needs a backtest pass. It uses the same switch (`LIVE_TRADING_ENABLED`). Limits in `fifteen.py`: at most $15 in open bets,
 $1.50 per bet including fees, stop for the day after a $7.50 loss, IOC limit orders at Kalshi's ask, and the same 5-cent
 edge rule as the paper bets. `KILL_SWITCH` stops it too. The real-price backtest (`fifteen.py --kalshi-backtest`) runs daily.
@@ -106,14 +106,14 @@ short straddle passed (t 4.3); it paper-trades daily. It is a proxy built from i
 prices, so it does not trade real money until it also passes on Kalshi's own S&P range-market prices.
 
 ## Quick trades alongside swings (Dec 5 2026)
-the owner asked for quicker trades alongside the swings. Tested on the leveraged trend trades: profit targets at 1R/2R/3R, tighter
+The owner asked for quicker trades alongside the swings. Tested on the leveraged trend trades: profit targets at 1R/2R/3R, tighter
 trailing stops (2 and 1.5 ATR) and time limits (3/5/7/10/20 days), with 0, 0.1% and 0.2% round-trip costs. Time limits were fragile
 (5 days looked great, 3 and 7 days lost money after costs) and were rejected. Taking profit at 2x the stop distance held up in both
 halves and at every cost level (+227% at 0.1% costs vs +121% for the leveraged trend; worst drop -46% vs -37%), so it runs as the
 "quick" wallet. The real account splits its capital 50/50 between trend_lev and quick, each gated by its own backtest, netted per market.
 
 ## Crypto and metals research (Dec 5 2026)
-the owner narrowed the bot to crypto and metals (indices and oil dropped) and asked for deep research on both. `research.py` (run by the
+The owner narrowed the bot to crypto and metals (indices and oil dropped) and asked for deep research on both. `research.py` (run by the
 Research workflow) tests ~100 rules over the longest free history (Bitcoin since 2014, Ether 2017, Solana 2020, metals 2000), after
 costs; a rule passes with t >= 2.5, Sharpe >= 0.5 and profit in both halves.
 - Passed (crypto): momentum at 14 to 250 days on Bitcoin and Solana; Ether and Solana traded in Bitcoin's 50-day trend direction
