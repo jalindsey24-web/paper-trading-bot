@@ -92,7 +92,8 @@ jobs:
           REPO_PRIVATE=$(gh api "repos/$GITHUB_REPOSITORY" --jq .private 2>/dev/null || echo unknown)
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
-          git add -A data wallets dashboard secure report.json backtest.json  # .gitignore keeps the real-account files out
+          git add -A data wallets dashboard report.json backtest.json  # .gitignore keeps the real-account files out
+          if [ -d secure ]; then git add -A secure; fi
           for f in demo_trades.json demo_state.json fifteen.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json patterns.json daytrade.json daytrade_backtest.json news.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           # safety net: once the key exists (or if the repo is ever public), never commit a real-account file in plain text
           if [ -n "$LIVE_DATA_KEY" ] || [ "$REPO_PRIVATE" != "true" ]; then
