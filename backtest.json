@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06 02:09 UTC",
+ "generated": "2026-12-06 08:35 UTC",
  "start": "2022-07-04",
  "end": "2026-12-06",
  "years": 4.424366872005476,
@@ -17,16 +17,16 @@
    "name": "Trend following",
    "about": "Follows the direction of travel: 3- and 6-month momentum, price against the 200-day average, 50-day against 200-day, and 55-day breakouts. Uses a 3 ATR trailing stop and no fixed target, so winners can run.",
    "metrics": {
-    "total_return": 1.1201796854362547,
-    "cagr": 0.18513299654001836,
+    "total_return": 1.11057190944465,
+    "cagr": 0.18391700893961582,
     "max_drawdown": -0.1304711177390897,
-    "sharpe": 1.1791668143866851,
-    "trades": 989,
-    "win_rate": 0.3862487360970677,
-    "profit_factor": 1.5223276043920253,
-    "avg_win": 76.5947387044592,
+    "sharpe": 1.1725507364835572,
+    "trades": 990,
+    "win_rate": 0.38686868686868686,
+    "profit_factor": 1.534373793771414,
+    "avg_win": 76.99926467190461,
     "avg_loss": -31.663978958956516,
-    "end_equity": 21201.79685436255,
+    "end_equity": 21105.719094446504,
     "avg_leverage": 1.0,
     "liquidations": 0
    },
@@ -63,9 +63,9 @@
     },
     {
      "asset": "Copper",
-     "trades": 172,
-     "pnl": -643.3145235284981,
-     "wins": 57
+     "trades": 173,
+     "pnl": -411.78633929244586,
+     "wins": 58
     }
    ],
    "equity": [
@@ -995,7 +995,7 @@
     ],
     [
      "2026-12-06",
-     21201.8
+     21105.72
     ]
    ]
   },
@@ -1004,17 +1004,17 @@
    "name": "Trend + auto leverage",
    "about": "Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x the stop distance away. More leverage means more risk per trade, not just less margin.",
    "metrics": {
-    "total_return": 4.525779032645354,
-    "cagr": 0.47162295616796035,
+    "total_return": 4.496006735737415,
+    "cagr": 0.4698270992780391,
     "max_drawdown": -0.35570625540582257,
-    "sharpe": 1.1290136952346839,
-    "trades": 978,
-    "win_rate": 0.38752556237218816,
-    "profit_factor": 1.5371642871728335,
-    "avg_win": 312.10772500456164,
+    "sharpe": 1.1258054351312106,
+    "trades": 979,
+    "win_rate": 0.3881511746680286,
+    "profit_factor": 1.5446136617126058,
+    "avg_win": 312.7949387004174,
     "avg_loss": -128.4684900418911,
-    "end_equity": 55257.79032645354,
-    "avg_leverage": 1.47159509202454,
+    "end_equity": 54960.06735737415,
+    "avg_leverage": 1.4711133810010215,
     "liquidations": 0
    },
    "by_asset": [
@@ -1050,9 +1050,9 @@
     },
     {
      "asset": "Copper",
-     "trades": 168,
-     "pnl": -1067.7135780443166,
-     "wins": 57
+     "trades": 169,
+     "pnl": -494.4646486145567,
+     "wins": 58
     }
    ],
    "equity": [
@@ -1982,7 +1982,7 @@
     ],
     [
      "2026-12-06",
-     55257.79
+     54960.07
     ]
    ]
   },
@@ -1991,17 +1991,17 @@
    "name": "Quick trend (profit at 2x risk)",
    "about": "The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.",
    "metrics": {
-    "total_return": 5.024357148145319,
-    "cagr": 0.5006390017873716,
+    "total_return": 4.975926362676418,
+    "cagr": 0.49790378746204556,
     "max_drawdown": -0.365138037508868,
-    "sharpe": 1.135070415571016,
-    "trades": 1070,
-    "win_rate": 0.3925233644859813,
-    "profit_factor": 1.4451364871983532,
+    "sharpe": 1.1305948814929057,
+    "trades": 1071,
+    "win_rate": 0.39215686274509803,
+    "profit_factor": 1.4380830908097837,
     "avg_win": 385.05452666718975,
-    "avg_loss": -172.16675766543256,
-    "end_equity": 60243.571481453204,
-    "avg_leverage": 1.6782990654205607,
+    "avg_loss": -172.74542539073195,
+    "end_equity": 59759.263626764194,
+    "avg_leverage": 1.6779925303454717,
     "liquidations": 0
    },
    "by_asset": [
@@ -2037,8 +2037,8 @@
     },
     {
      "asset": "Copper",
-     "trades": 180,
-     "pnl": -955.840058348614,
+     "trades": 181,
+     "pnl": -1504.7195051839544,
      "wins": 61
     }
    ],
@@ -2969,7 +2969,7 @@
     ],
     [
      "2026-12-06",
-     60243.57
+     59759.26
     ]
    ]
   },
@@ -2978,16 +2978,16 @@
    "name": "Multi-horizon trend (AQR-style)",
    "about": "Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.",
    "metrics": {
-    "total_return": 0.7113794680305123,
-    "cagr": 0.12912280044649527,
+    "total_return": 0.7036719024752969,
+    "cagr": 0.12797141895802056,
     "max_drawdown": -0.25585216507248765,
-    "sharpe": 0.7929751724754042,
+    "sharpe": 0.7869677319848751,
     "trades": 926,
     "win_rate": 0.36069114470842334,
     "profit_factor": 1.2321540488888765,
     "avg_win": 103.85004988937995,
     "avg_loss": -47.55174525229372,
-    "end_equity": 17113.794680305124,
+    "end_equity": 17036.71902475297,
     "avg_leverage": 1.0,
     "liquidations": 0
    },
@@ -3956,7 +3956,7 @@
     ],
     [
      "2026-12-06",
-     17113.79
+     17036.72
     ]
    ]
   }
@@ -3964,16 +3964,16 @@
  "benchmark": {
   "name": "Buy and hold, equal weight",
   "metrics": {
-   "total_return": 0.8189704779498888,
-   "cagr": 0.15428245319263723,
-   "max_drawdown": -0.5159580205349881,
-   "sharpe": 0.558225031216955,
+   "total_return": 0.8332135563185228,
+   "cagr": 0.15644363884140455,
+   "max_drawdown": -0.5198293829965043,
+   "sharpe": 0.5626797979280167,
    "trades": 0,
    "win_rate": null,
    "profit_factor": null,
    "avg_win": null,
    "avg_loss": null,
-   "end_equity": 18189.704779498887
+   "end_equity": 18332.135563185228
   },
   "equity": [
    [
@@ -4850,7 +4850,7 @@
    ],
    [
     "2026-12-06",
-    18189.7
+    18332.14
    ]
   ]
  }
