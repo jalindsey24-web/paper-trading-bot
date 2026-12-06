@@ -34,7 +34,9 @@ def mvrv():
             cache = {"fetched_ts": time.time(), "values": _fetch()}
             json.dump(cache, open(CACHE, "w"), indent=1)
         except Exception:
-            pass
+            cache = {**cache, "fetched_ts": time.time()}  # don't retry on every call; try again in 12 hours
+            try: json.dump(cache, open(CACHE, "w"), indent=1)
+            except Exception: pass
     return cache.get("values", {})
 
 
@@ -43,7 +45,7 @@ def reading(sym, price, sma200, fmt=None):
     out, txt = {}, []
     if sma200:
         m = price / sma200; out["mayer"] = round(m, 2)
-        if m < 0.65: txt.append(f"Mayer multiple {m:.2f} (price under 0.65x its 200-day average: a deep discount seen near past bear-market lows).")
+        if m < 0.65: txt.append(f"Mayer multiple {m:.3f} (price under 0.65x its 200-day average: a deep discount seen near past bear-market lows).")
         elif m > 2.4: txt.append(f"Mayer multiple {m:.2f} (over 2.4x its 200-day: overheated, seen near past tops).")
     v = mvrv().get(sym)
     if v:
