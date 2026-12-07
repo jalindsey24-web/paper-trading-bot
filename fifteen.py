@@ -148,8 +148,14 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 # perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
-LIVE_MAX_BET = 1.75     # most per bet, fees included (Mel, Dec 7 13:30: $1.75; the $4 window limit stays)
-LIVE_WINDOW_MAX = 4.00  # most real money in one 15-minute market (all versions together)
+LIVE_MAX_BET = 2.50     # most per bet, fees included (Mel, Dec 7 15:51)
+LIVE_WINDOW_MAX = 5.00  # most real money in one 15-minute market, all versions together (Mel, Dec 7 15:51: raised with the $2.50 max)
+LIVE_MIN_EDGE = 0.10    # Mel, Dec 7 15:50: real bets only on a 10c+ edge (paper wallets keep 5c, for comparison)
+LIVE_MIN_BET = 1.00     # bet size scales with the edge: $1 at 10c, rising to LIVE_MAX_BET at 20c or more
+
+
+def live_size(edge):
+    return round(min(LIVE_MAX_BET, LIVE_MIN_BET + max(0.0, edge - LIVE_MIN_EDGE) / 0.10 * (LIVE_MAX_BET - LIVE_MIN_BET)), 2)
 LIVE_DAY_LOSS = 7.50    # stop for the day (UTC) after losing this much
 LIVE_STATE = os.path.join(HERE, "wallets", "fifteen_live.json")
 LIVE_ALLOWED = {("GET", "/portfolio/balance"), ("POST", "/portfolio/events/orders"), ("GET", "/portfolio/fills")}
@@ -206,14 +212,15 @@ def live_settle(L, log):
         L.setdefault("days", {}).setdefault(day, 0.0); L["days"][day] = round(L["days"][day] + b["pnl"], 2)
 
 
-def live_bet(L, look, pick, ask, log, strategy="fifteen"):
+def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     """Place one small real bet mirroring a paper bet. Returns a note."""
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     if L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS: return f"real: skipped, down ${-L['days'][today]:.2f} today"
+    if edge is not None and edge < LIVE_MIN_EDGE: return f"real: skipped, edge under {LIVE_MIN_EDGE * 100:.0f}c"
     in_play = sum(b["cost"] for b in L["open"])
     per = ask + fee(ask)
     in_window = sum(b["cost"] for b in L["open"] if b.get("ticker") == look["ticker"])
-    room = min(LIVE_MAX_BET, LIVE_BUDGET - in_play, LIVE_WINDOW_MAX - in_window)
+    room = min(live_size(edge if edge is not None else LIVE_MIN_EDGE), LIVE_BUDGET - in_play, LIVE_WINDOW_MAX - in_window)
     import time
     bal, err = None, None
     for i in range(4):  # Kalshi can briefly refuse when the swing bot is busy on the same account: retry
@@ -228,7 +235,7 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen"):
     n = math.floor(room / per)
     if n < 1:
         why = ("predictions balance" if cash < min(LIVE_MAX_BET, LIVE_BUDGET - in_play, LIVE_WINDOW_MAX - in_window)
-               else "the $4 window limit" if LIVE_WINDOW_MAX - in_window < LIVE_BUDGET - in_play else "budget left after open bets")
+               else "the window limit" if LIVE_WINDOW_MAX - in_window < LIVE_BUDGET - in_play else "budget left after open bets")
         return f"real: skipped, ${room:.2f} room is under one contract (${per:.2f}); limited by {why}"
     cents = min(99, math.ceil(ask * 100) + LIVE_SLIP_CENTS)  # a little room so the order fills when the ask moves (edge is 5c+)
     # V2 order endpoint: side refers to the YES leg only. Buying NO at c cents = selling YES at (100 - c) cents.
@@ -378,7 +385,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     vw["next_id"] += 1; vw["cash"] -= cost; vw["open"].append(b)
     note = b["verdict"]
     if live and look.get("ticker") and live_enabled(key):
-        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key)
+        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key, edge=edge)
         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": f"{key} {r}"}])[-20:]
         look.setdefault("real_variants", []).append(r)
     return note
@@ -486,7 +493,7 @@ def run():
                     w["next_id"] += 1; w["cash"] -= cost; w["open"].append(b); log["placed"].append(b)
                     look["decision"] = b["verdict"]
                     if live_main and look.get("ticker"):
-                        look["real"] = live_bet(L, {**look, "window_end": end.isoformat()}, pick, ask, log)
+                        look["real"] = live_bet(L, {**look, "window_end": end.isoformat()}, pick, ask, log, edge=edge)
                         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": look["real"]}])[-20:]
                         pass  # the real-money note stays in fifteen_real.json (encrypted), not in the public log
         if not blackout and left >= MIN_MINUTES_LEFT and yes_ask is not None and no_ask is not None:
@@ -522,7 +529,7 @@ def run():
         return str((d.get("code") if isinstance(d, dict) else None) or e.get("status") or e.get("error"))
     errs = sorted({_code(r["error"]) for r in (L.get("log", [])[-len(notes):] if notes else []) if r.get("error")})
     # counts and error codes only: the log is public, so no amounts
-    why = sorted({("daily loss stop" if "down $" in n else "balance unreadable" if "unreadable" in n else
+    why = sorted({("edge under 10c" if "edge under" in n else "daily loss stop" if "down $" in n else "balance unreadable" if "unreadable" in n else
                    n.split("limited by ")[-1] if "limited by" in n else "under one contract") for n in notes if "skipped" in n})
     print(f"15m: skip reasons {why}" if why else "", end="\n" if why else "")
     print(f"15m: {len(log['placed'])} paper bets placed, {len(log['errors'])} errors; real on={live}, real tries {len(notes)}, "
