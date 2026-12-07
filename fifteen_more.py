@@ -16,7 +16,7 @@ def stats(xs):
 
 def run():
     now = dt.datetime.now(dt.timezone.utc)
-    base, addon, per_dollar, filt = [], {}, {}, {}
+    base, addon, per_dollar, filt, patient = [], {}, {}, {}, {}
     for sym, series in F.SERIES.items():
         try: bars = F.coinbase_hist(sym, DAYS + 1)
         except Exception as e: print(sym, e); continue
@@ -60,6 +60,37 @@ def run():
                 opts = [(s, L["p"] if s == "yes" else 1 - L["p"], L["ask"][s]) for s in ("yes", "no")]
                 side, prob, ask = max(opts, key=lambda o: o[1] - o[2] - F.fee(o[2]))
                 if prob - ask - F.fee(ask) >= F.EDGE_MIN and 0.02 <= ask <= 0.98: entry = (mm, side, prob, ask); break
+            # (4) patience (Mel, Dec 7: "look for the best edge not the first"): other entry rules on the same window
+            def pick_at(mm):
+                L = looks.get(mm)
+                if not L: return None
+                opts = [(s, L["p"] if s == "yes" else 1 - L["p"], L["ask"][s]) for s in ("yes", "no")]
+                sd, pr, ak = max(opts, key=lambda o: o[1] - o[2] - F.fee(o[2]))
+                return (mm, sd, pr, ak, pr - ak - F.fee(ak)) if 0.02 <= ak <= 0.98 else None
+            picks = {mm: pick_at(mm) for mm in range(2, 13)}
+            def first(cond):
+                for mm in range(2, 13):
+                    x = picks[mm]
+                    if x and cond(x): return x
+            hist = []
+            def record_high(x):
+                ok = x[4] >= F.EDGE_MIN and x[1] and all(x[4] >= h for h in hist) and x[0] >= 4
+                hist.append(x[4]); return ok
+            hist2 = []
+            def peaked(x):  # edge was 5c+ last minute and is now no bigger: the edge has stopped growing, take it
+                ok = bool(hist2) and hist2[-1] >= F.EDGE_MIN and F.EDGE_MIN <= x[4] <= hist2[-1]
+                hist2.append(x[4]); return ok
+            rules = {"now: first 5c edge": first(lambda x: x[4] >= F.EDGE_MIN),
+                     "first 8c edge": first(lambda x: x[4] >= 0.08), "first 10c edge": first(lambda x: x[4] >= 0.10),
+                     "first 15c edge": first(lambda x: x[4] >= 0.15),
+                     "wait to minute 5, then first 5c edge": first(lambda x: x[0] >= 5 and x[4] >= F.EDGE_MIN),
+                     "wait to minute 7, then first 5c edge": first(lambda x: x[0] >= 7 and x[4] >= F.EDGE_MIN),
+                     "wait to minute 5, then first 10c edge": first(lambda x: x[0] >= 5 and x[4] >= 0.10),
+                     "5c edge that is the biggest seen so far (from minute 4)": first(record_high),
+                     "wait for the edge to stop growing (5c+)": first(peaked),
+                     "hindsight: biggest edge of the window (not tradable, upper bound)": max((x for x in picks.values() if x and x[4] >= F.EDGE_MIN), key=lambda x: x[4], default=None)}
+            for k, x in rules.items():
+                if x: patient.setdefault(k, []).append((1.0 if m["result"] == x[1] else 0.0) - x[3] - F.fee(x[3]))
             if not entry: continue
             mm0, side, prob, ask = entry
             L = looks[mm0]; won = m["result"] == side
@@ -98,6 +129,7 @@ def run():
         filt["busy minute (volatility above median)"] = {"kept": [p for v, p in filt["_vol"] if v >= med], "dropped": [p for v, p in filt["_vol"] if v < med]}
     filt.pop("_vol", None)
     out = {"generated": now.strftime("%Y-%m-%d %H:%M UTC"), "days": DAYS, "base": stats(base),
+           "patience": {k: stats(v) for k, v in patient.items()},
            "add_to_winner": {k: stats(v) for k, v in addon.items()},
            "filters": {k: {"kept": stats(v["kept"]), "dropped": stats(v["dropped"])} for k, v in filt.items()},
            "return_per_dollar_by_confidence": {k: stats(v) for k, v in per_dollar.items()}}
