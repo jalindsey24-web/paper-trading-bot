@@ -124,6 +124,77 @@ if dt_:
                 None, None, t.get("t_stat"), t.get("max_drawdown_pct"), t.get("trades"), "Paper", "")
     summary.append({"study": "Day-trade rules", "tests": len(dt_["results"]), "passed": sum(1 for t in dt_["results"] if t.get("passed"))})
 
+# Dec 7 studies (15-minute markets and others), each with a plain-English result for the dashboard's research tabs
+def _n(d, k): return len((d or {}).get(k) or [])
+k15 = J("fifteen_kalshi_backtest.json")
+if k15:
+    a = k15.get("all") or {}
+    summary.append({"study": "15-min markets: real-price backtest (crypto)", "tests": len(k15.get("by_minute") or {}), "passed": int(bool(k15.get("passed"))),
+                    "result": f"No edge at any entry minute on Kalshi's real prices ({a.get('bets', 0)} bets at the main minute)" if not k15.get("passed") else "Passed"})
+fl = J("fifteen_flip.json")
+if fl:
+    v = fl.get("variants") or {}
+    hold = (v.get("hold to the end") or {}).get("cents_per_contract")
+    better = [k for k, x in v.items() if k != "hold to the end" and hold is not None and (x.get("cents_per_contract") or -99) > hold]
+    summary.append({"study": "15-min: sell early, flip, strict exits, re-entry, trims at 2x/3x", "tests": len(v), "passed": 0,
+                    "result": f"Over {fl.get('days')} days nothing beat holding to the end ({hold}c per contract); "
+                              + (f"only '{better[0]}' was slightly less bad, still losing" if better else "every variant was worse")})
+mo = J("fifteen_more.json")
+if mo:
+    pa = mo.get("patience") or {}
+    summary.append({"study": "15-min: patient entries (best edge, not first)", "tests": len(pa), "passed": 0,
+                    "result": "Waiting (minute 5/7, edge peak, 10c+) lost less than taking the first 5c edge, but none made money; three run as paper wallets under the promoter"})
+    summary.append({"study": "15-min: add to winners late in the window", "tests": len(mo.get("add_to_winner") or {}), "passed": 0,
+                    "result": "No version was significant after fees"})
+    summary.append({"study": "15-min: indicator filters (momentum, RSI, spread, volatility, Kalshi price move)", "tests": len(mo.get("filters") or {}), "passed": 0,
+                    "result": "No filter turned the bets profitable"})
+    summary.append({"study": "15-min: bigger bets on high confidence ($2)", "tests": len(mo.get("return_per_dollar_by_confidence") or {}), "passed": 0,
+                    "result": "High-confidence bets did not earn more per dollar, so the $2 size was not added"})
+    if mo.get("price_filters"):
+        summary.append({"study": "15-min: price bands (e.g. skip or only 45-55c)", "tests": len(mo["price_filters"]) + len(mo.get("price_bands") or {}), "passed": 0,
+                        "result": "No price band or skip rule was significant after fees"})
+me = J("fifteen_metals.json")
+if me:
+    am = me.get("all_metals") or {}
+    b = am.get("first 5c edge (crypto bot's rule)") or {}
+    summary.append({"study": "15-min metals and oil (gold, silver, platinum, palladium, Brent)", "tests": len(am), "passed": int(bool(me.get("passed"))),
+                    "result": f"All rules lost money on real prices ({b.get('avg')}c per bet over {b.get('n')} bets); 45-55c only also lost"})
+kr = J("kronos15.json")
+if kr:
+    rr = kr.get("rules") or {}
+    best = max(rr.items(), key=lambda kv: kv[1].get("avg", -99), default=(None, {}))
+    summary.append({"study": "15-min: Kronos candle forecast (alone, with the bot's model, with patience)", "tests": len(rr),
+                    "passed": sum(1 for x in rr.values() if x.get("n", 0) >= 100 and (x.get("t") or 0) >= 2),
+                    "result": f"Best: {best[0]} ({best[1].get('avg')}c per bet, t {best[1].get('t')}, {best[1].get('n')} bets)" if best[0] else "No results yet"})
+for f, study, key, res in (("vwap.json", "VWAP rules", "tests", "All failed"),
+                           ("ema_tests.json", "EMA filters and exits", "tests", "200 EMA filter and 5/20 EMA exit adopted in the quick wallet"),
+                           ("trim_study.json", "Trimming and trailing stops (3 years)", "rows", "Leaving trades as they are was best or near best; break-even stop adopted where it helped"),
+                           ("bos_assets.json", "Break of structure on each asset", "tests", "Added for quick SOL and copper, tsmom copper; failed elsewhere")):
+    d = J(f)
+    if d: summary.append({"study": study, "tests": _n(d, key), "passed": sum(1 for t in (d.get(key) or []) if isinstance(t, dict) and t.get("passed")), "result": res})
+for study, n, res in (("YouTube futures traders' rules (15m-4h, max leverage)", 114, "None passed out of sample"),
+                      ("Top-down day trades (daily/4h/1h bias, 5m trigger)", 81, "None passed"),
+                      ("Mean reversion, volume breakout, range trading", 756, "None passed; closest was a daily BTC volume breakout at 6.5% a year"),
+                      ("Scalping (3-90 minute holds)", 72, "None profitable after costs")):
+    summary.append({"study": study, "tests": n, "passed": 0, "result": res})
+for r in summary:
+    r.setdefault("result", f"{r.get('passed', 0)} of {r.get('tests', 0)} passed")
+
+# promoter status for the dashboard
+pr = J("promoter.json")
+if pr:
+    try:
+        import fifteen as _f; _v = _f.VARIANTS
+    except Exception: _v = {}
+    names = {"trend_lev": "Trend + auto leverage", "quick": "Quick trend", "tsmom": "Multi-horizon (AQR)", "fifteen": "15-min bets",
+             **{k: f"15-min variant: {v}" for k, v in _v.items()}}
+    prow = []
+    for k, v in (pr.get("strategies") or {}).items():
+        rec = v.get("record") or {}
+        prow.append({"key": k, "name": names.get(k, k), "status": v.get("status"), "since": v.get("since"), "reason": v.get("reason"),
+                     "days": rec.get("days"), "annualized": rec.get("annualized")})
+    json.dump({"rows": prow, "meta": [{"label": "Updated", "value": pr.get("updated")}]}, open(os.path.join(OUT, "promoter.json"), "w"))
+
 meta = [{"label": "Minimum return", "value": "Mel's rule (Dec 7): under 10% a year on average in the backtest is not used"},
         {"label": "Pass rule (single rules)", "value": "t-stat >= 2.5, Sharpe >= 0.5, profitable in both halves, after costs"},
         {"label": "Pass rule (wallets)", "value": "Profitable with profit factor above 1 after fees; real money only on assets that were profitable"},
