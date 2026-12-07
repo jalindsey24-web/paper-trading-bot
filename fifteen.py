@@ -506,6 +506,15 @@ def check_real():
     import re
     for x in L.get("last_notes", [])[-10:]:  # amounts masked: the log is public
         print("recent real try:", x["at"], re.sub(r"\$\d+(\.\d+)?", "$#", x["note"]))
+    fl, fe = live_call("GET", "/portfolio/fills", query="limit=50")
+    fills = (fl or {}).get("fills", []) if fl else []
+    today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    f15 = [x for x in fills if str(x.get("ticker", "")).startswith(("KXBTC15M", "KXETH15M", "KXSOL15M"))]
+    print("Kalshi fill records: 15-minute fills today:", sum(1 for x in f15 if str(x.get("created_time", "")).startswith(today)),
+          "| ever (last 50 fills):", len(f15), "| fills read error:", (fe or {}).get("status"))
+    ids = {r.get("order_id") for r in lg if r.get("order_id")}
+    print("bot order ids that appear in Kalshi fills:", sum(1 for x in fills if x.get("order_id") in ids), "| bot orders with an id:", len(ids))
+    if f15: print("fill record fields:", sorted(f15[0].keys()))
     print("error codes in last 10 orders:", [((r.get("error") or {}).get("detail") or {}).get("error", {}).get("code") if isinstance((r.get("error") or {}).get("detail"), dict) else (r.get("error") or {}).get("status") for r in lg[-10:] if r.get("error")])
 
 
