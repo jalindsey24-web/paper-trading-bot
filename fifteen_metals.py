@@ -8,7 +8,7 @@ import json, math, os, time, datetime as dt
 import fifteen as F
 
 DAYS = int(os.environ.get("STUDY_DAYS", "28"))
-MARKETS = {"GC=F": ["KXGOLD15M"], "SI=F": ["KXSILVER15M", "KXSILV15M"], "HG=F": ["KXCOPPER15M"]}
+MARKETS = {"GC=F": ["KXGOLD15M"], "SI=F": ["KXSILVER15M", "KXSILV15M"], "HG=F": ["KXCOPPER15M"], "PL=F": ["KXPLATINUM15M"], "PA=F": ["KXPALLADIUM15M"]}
 
 
 def stats(xs):
