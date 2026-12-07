@@ -151,7 +151,7 @@ LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
 LIVE_MAX_BET = 1.50     # most per bet (Mel, Dec 7 23:23: money settings back to this morning)
 LIVE_WINDOW_MAX = 99.0  # no per-window cap (back to this morning, Mel Dec 7 23:23; was $5.50)
 LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 99.0, 0.20  # off (back to this morning)
-LIVE_DAY_STOP_OFF_UNTIL = "2026-12-08T05:00:00+00:00"  # Mel, Dec 7 23:24-23:25 UTC: daily stop lifted until midnight ET tonight, then back on
+LIVE_DAY_STOP_OFF_UNTIL = "2026-12-08T09:00:00+00:00"  # Mel, Dec 7 23:25 UTC: daily stop lifted until 4 AM ET Dec 8, then back on
 LIVE_MIN_EDGE = 0.05    # back to any 5c+ edge (Mel, Dec 7 23:23; was 10c)
 LIVE_MIN_BET = 1.50     # flat $1.50 per bet (back to this morning)
 
