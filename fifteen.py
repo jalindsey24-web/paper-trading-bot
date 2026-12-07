@@ -35,7 +35,7 @@ _BET_CLOCK = "/tmp/fifteen_bet_clock"
 # Mel, Dec 7 12:20 UTC: scan every 15 s, bet from minute 5, except from minute 3 when strength is over 85 AND a win pays
 # 5x the stake or more (contract plus fee at most 1/6 of a dollar, about 16c).
 EARLY_MINUTES_IN, EARLY_STRENGTH, EARLY_PAYOFF = 0, 101, 5  # Mel, Dec 7 15:39: no wait at the window start
-GAP_BETWEEN_BETS_S = 30  # Mel, Dec 7 15:39: just a 30-second gap between new trades in the same window
+GAP_BETWEEN_BETS_S = 0  # Mel, Dec 7 15:41: no timing rules
 TILT_MOM, TILT_RSI = 0.0, 0.0  # in z-score units; set from data by --backtest (fifteen_params.json), zero until then
 PARAMS = os.path.join(HERE, "fifteen_params.json")
 if os.path.exists(PARAMS):
