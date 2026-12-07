@@ -184,7 +184,7 @@ def context(sym, rows, today):
          "sma5": sma(closes, 5), "sma20": sma(closes, 20), "sma50": sma(closes, 50), "sma200": sma(closes, 200),
          "sma50_prev": sum(closes[-60:-10]) / 50 if len(closes) >= 60 else None,
          "close3": closes[-4] if len(closes) > 4 else None, "weekly_trend": weekly,
-         "ema5": ema(closes, 5), "ema20": ema(closes, 20), "ema200": ema(closes, 200),
+         "ema5": ema(closes, 5), "ema9": ema(closes, 9), "ema20": ema(closes, 20), "ema200": ema(closes, 200),
          **dict(zip(("st_dir", "st_line", "st_age"), supertrend(rows))),
          "ret20": price / closes[-21] - 1 if len(closes) > 21 else 0,
          "ret21": price / closes[-22] - 1 if len(closes) > 22 else 0,

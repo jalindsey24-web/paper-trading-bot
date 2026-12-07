@@ -381,5 +381,34 @@ class SolFng:
 # Mel's rule (Dec 7 2026): under 10% a year in the backtest is not used. Gold seasonal (~6%/yr) and Solana Fear & Greed
 # (~9%/yr) fell short and were retired the day they were added; the classes stay for reference and re-testing.
 MIN_CAGR = 0.10
-ALL = [TrendLev(), Quick(), Tsmom()]  # plain (unleveraged-style) trend following retired by Mel, Dec 7: trend runs only with auto leverage
+class FastEma:
+    """Mel, Dec 7 15:46: a faster bot on short daily averages to catch quick moves. fast_ema.py (daily, BTC/ETH/SOL, auto
+    leverage, 0.1%/side): price vs 9 EMA with the 20 EMA agreeing won among 5 fast versions: +189% over 4.4 years (27%/yr),
+    worst drop -26%, Sharpe 1.05, profitable in both halves (Quick on the same coins: +308%, Sharpe 1.09). Paper first;
+    the promoter moves it to real money on its own paper record."""
+    key, name = "fast9", "Fast trend (price vs 9/20 EMA)"
+    lev_cap = True
+    manage = {}
+    about = ("Daily: long when price is above both its 9-day and 20-day EMAs, short when below both, flat in between. "
+             "Leverage scales with how far apart the 9 and 20 EMAs are (strength). Crypto only. 2.5 ATR stop; exits when the setup no longer holds.")
+
+    def signal(self, c):
+        if c["symbol"] not in CRYPTO or not c.get("ema20") or not c.get("ema9"): return None
+        p, a = c["price"], c["atr"]
+        d = 1 if p > c["ema9"] else -1
+        if (p - c["ema20"]) * d <= 0:
+            return {"side": None, "strength": 0, "stop": None, "target": None, "rr": None, "analysis": common_text(c),
+                    "verdict": "No setup: price is between its 9-day and 20-day EMAs."}
+        strength = round(clamp(50 + 20 * abs(c["ema9"] - c["ema20"]) / a, 1, 95)) if a else 50
+        side = "long" if d > 0 else "short"
+        stop = p - 2.5 * a if d > 0 else p + 2.5 * a
+        return {"side": side, "strength": strength, "stop": stop, "target": None, "rr": None, "analysis": common_text(c),
+                "verdict": f"{side.upper()} {strength}/100. Price {fmt(p)} is {'above' if d > 0 else 'below'} the 9 EMA ({fmt(c['ema9'], p)}) "
+                           f"and 20 EMA ({fmt(c['ema20'], p)}). Stop {fmt(stop, p)}; exits when price closes back across the 9 or 20 EMA."}
+
+    def exit(self, p, c):
+        return None
+
+
+ALL = [TrendLev(), Quick(), Tsmom(), FastEma()]  # plain (unleveraged-style) trend following retired by Mel, Dec 7: trend runs only with auto leverage
 CANDIDATES = [GoldSeason(), SolFng()]  # re-tested by research; added to ALL only if they reach MIN_CAGR
