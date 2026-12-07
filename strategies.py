@@ -167,6 +167,7 @@ def btc_lead(g, c):
 
 class Trend:
     key, name = "trend", "Trend following"
+    lev_cap = True  # Mel, Dec 7 2026: auto leverage on high-confidence trades in every strategy (1x at <=50, Kalshi max above 90)
     manage = {"trail": 1.5, "asset_filters": {"SOL-USD": ["bos_agree"]}}  # passed manage.py Dec 7 2026 (SOL filter: per-asset test, Solana only): tighter 1.5 ATR trail beat 3 ATR (+108% vs +82%, Sharpe 1.25 vs 0.94)
     about = ("Follows the direction of travel: 3- and 6-month momentum, price against the 200-day average, 50-day against 200-day, "
              "and 55-day breakouts. Uses a 3 ATR trailing stop and no fixed target, so winners can run.")
@@ -282,6 +283,7 @@ class Quick(TrendLev):
 
 class Tsmom:
     key, name = "tsmom", "Multi-horizon trend (AQR-style)"
+    lev_cap = True  # Mel, Dec 7 2026: auto leverage on high-confidence trades in every strategy (1x at <=50, Kalshi max above 90)
     manage = {"fast_ma": "sma20", "asset_filters": {"BTC-USD": ["bos_agree"]}}  # passed manage.py Dec 7 2026 (small gain; BTC filter from the per-asset test): exit on a close back through the 20-day average
     about = ("Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from "
              "the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR "
@@ -312,6 +314,7 @@ class Tsmom:
 class GoldSeason:
     """Passed research.py (t 2.68 over 2000-2026, both halves profitable); Mel added it straight to paper and live on Dec 7 2026."""
     key, name = "gold_season", "Gold seasonal (Jan-Feb long)"
+    lev_cap = True  # Mel, Dec 7 2026: auto leverage on high-confidence trades in every strategy
     manage = {}
     about = ("Long gold only in January and February, when demand from Indian festivals and weddings and Chinese New Year has "
              "historically lifted prices. Flat the rest of the year. A 3 ATR protective stop; closes at the end of February.")
@@ -339,6 +342,7 @@ class GoldSeason:
 class SolFng:
     """Passed research.py on Solana (t 2.87, both halves profitable); Mel added it straight to paper and live on Dec 7 2026."""
     key, name = "sol_fng", "Solana Fear & Greed (with the crowd)"
+    lev_cap = True  # Mel, Dec 7 2026: auto leverage on high-confidence trades in every strategy
     manage = {}
     about = ("Trades Solana with crypto sentiment: long while the Fear & Greed index is above 55, short below 45, flat in between. "
              "A 3 ATR protective stop. Sentiment acting as momentum, not a contrarian signal.")
