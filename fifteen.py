@@ -335,7 +335,18 @@ VARIANTS = {
     "fifteen_m7": "waits until minute 7, then takes the first 5c edge",
     "fifteen_e10": "only bets on a 10c+ edge",
     "fifteen_mid": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
+    "fifteen_kronos": "uses the Kronos candle forecast's odds instead of the bot's model (5c+ edge)",
 }
+
+
+def kronos_p(sym, end, now):
+    """Kronos odds from the background forecaster (kronos_live.py), if fresh and for this window."""
+    try:
+        k = json.load(open("/tmp/kronos_live.json")).get(sym) or {}
+        if k.get("window_end") == end.isoformat() and (now - dt.datetime.fromisoformat(k["at"])).total_seconds() < 150: return k["p_up"]
+    except Exception:
+        pass
+    return None
 
 
 MAX_BETS_PER_WINDOW = 5  # Mel, Dec 7 16:24: more same-side positions per window are fine while the window total stays under its cap
@@ -359,6 +370,9 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     if 15 - left < EARLY_MINUTES_IN: return f"wait: first {EARLY_MINUTES_IN * 60:.0f} s of the window"
     prior = [b for b in vw["open"] if b["window_end"] == wend and b["symbol"] == sym]
     if len(prior) >= MAX_BETS_PER_WINDOW: return f"already bet {len(prior)} times this window"
+    if key == "fifteen_kronos":
+        p_up = kronos_p(sym, end, now)
+        if p_up is None: return "skip: no fresh Kronos forecast"
     options = [("yes", p_up, yes_ask), ("no", 1 - p_up, no_ask)]
     pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
     edge = prob - ask - fee(ask)

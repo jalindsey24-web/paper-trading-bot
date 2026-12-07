@@ -40,8 +40,17 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
         if: steps.guard.outputs.skip != '1'
+      - name: Kronos forecaster setup (paper wallet fifteen_kronos; the bot runs without it if this fails)
+        if: steps.guard.outputs.skip != '1'
+        continue-on-error: true
+        run: |
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -q einops==0.8.1 huggingface_hub==0.33.1 safetensors==0.6.2 pandas tqdm
+          git clone -q --depth 1 https://github.com/shiyu-coder/Kronos /tmp/kronos
       - name: 15-minute bot loop (a look about every 15 seconds)
         if: steps.guard.outputs.skip != '1'
         env:
           FIRST_FORCE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.handoff != '1' && '1' || '' }}
-        run: cp bot_loop.sh /tmp/bot_loop.sh && bash /tmp/bot_loop.sh fifteen fifteen.yml
+        run: |
+          if [ -d /tmp/kronos ]; then KRONOS_DIR=/tmp/kronos nohup python kronos_live.py > /tmp/kronos.log 2>&1 & fi
+          cp bot_loop.sh /tmp/bot_loop.sh && bash /tmp/bot_loop.sh fifteen fifteen.yml
