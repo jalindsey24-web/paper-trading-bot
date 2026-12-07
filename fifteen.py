@@ -326,13 +326,30 @@ VARIANTS = {
 }
 
 
+MAX_BETS_PER_WINDOW = 2  # Mel, Dec 7 13:05: a strategy may bet again in the same window when it sees a new edge
+
+
+def second_bet_ok(prior, pick, ask, edge):
+    """A new edge after a first bet in this window: same side at least 5c cheaper than the last entry, or the other side
+    with a 10c+ edge (the model has clearly flipped). Not just the same signal again."""
+    if not prior: return True, ""
+    if len(prior) >= MAX_BETS_PER_WINDOW: return False, f"already bet {len(prior)} times this window"
+    last = prior[-1]
+    if pick == last["pick"] and ask <= last["price"] - 0.05 and edge >= EDGE_MIN: return True, "second bet: same side, 5c+ cheaper"
+    if pick != last["pick"] and edge >= 0.10: return True, "second bet: other side, 10c+ edge"
+    return False, "already bet this window (no new edge)"
+
+
 def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log):
     """One look for one paper variant: settle-free (run() settles), returns a short decision string."""
     wend = end.isoformat()
-    if any(b["window_end"] == wend and b["symbol"] == sym for b in vw["open"]): return "already bet this window"
+    prior = [b for b in vw["open"] if b["window_end"] == wend and b["symbol"] == sym]
+    if len(prior) >= MAX_BETS_PER_WINDOW: return f"already bet {len(prior)} times this window"
     options = [("yes", p_up, yes_ask), ("no", 1 - p_up, no_ask)]
     pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
     edge = prob - ask - fee(ask)
+    ok2, why2 = second_bet_ok(prior, pick, ask, edge)
+    if not ok2: return why2
     hist = vw.setdefault("edge_hist", {}).setdefault(sym, [])
     hist[:] = [h for h in hist if h[0] >= start.timestamp()] + [[now.timestamp(), edge]]
     if not 0.02 <= ask <= 0.98: return "pass: price out of range"
@@ -424,8 +441,9 @@ def run():
         if look.get("ticker"):
             try: record_l2(sym, look, now)
             except Exception as e: log["errors"].append(f"l2 {sym}: {type(e).__name__}")
-        if any(b["window_end"] == end.isoformat() and b["symbol"] == sym for b in w["open"]):
-            look["decision"] = "already bet this window"
+        prior = [b for b in w["open"] if b["window_end"] == end.isoformat() and b["symbol"] == sym]
+        if len(prior) >= MAX_BETS_PER_WINDOW:
+            look["decision"] = f"already bet {len(prior)} times this window"
         elif blackout:
             look["decision"] = f"skip: {blackout[0]['name']} release, no bets from 15 minutes before to 45 after"
         elif 15 - left < EARLY_MINUTES_IN:
@@ -442,6 +460,8 @@ def run():
             early_ok = (min(100, max(1, 30 + edge * 400)) > EARLY_STRENGTH and (1 - ask - fee(ask)) >= EARLY_PAYOFF * (ask + fee(ask)))
             if not bet_look:
                 look["decision"] = f"watching: bets are decided every {BET_EVERY_S // 60} minutes (best now {pick.upper()} at {ask * 100:.0f}c, edge {edge * 100:+.1f}c)"
+            elif prior and not second_bet_ok(prior, pick, ask, edge)[0]:
+                look["decision"] = second_bet_ok(prior, pick, ask, edge)[1]
             elif edge < EDGE_MIN or not 0.02 <= ask <= 0.98:
                 look["decision"] = f"pass: best edge {edge * 100:+.1f} cents ({pick.upper()} at {ask * 100:.0f}c), need {EDGE_MIN * 100:.0f}"
             else:
