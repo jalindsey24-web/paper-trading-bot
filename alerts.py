@@ -51,3 +51,49 @@ def check(rows_by, today):
     pending = json.load(open(NEW)) if os.path.exists(NEW) else []  # alerts not yet sent (e.g. GitHub was unreachable)
     json.dump(pending + new, open(NEW, "w"), indent=1)
     return new
+
+
+INTRA = os.path.join(HERE, "intraday.json")
+INTRA_SYMS = ["BTC-USD", "ETH-USD", "SOL-USD"]
+
+
+def intraday():
+    """Same-day alerts for crypto (Mel, Dec 7 2026: a 10% Bitcoin day went unnoticed because alerts waited for the daily
+    close). Every run: Coinbase hourly candles -> Supertrend (10, 3) on 1h and 4h, break of structure on 4h, and the
+    24-hour move. Alerts on a 4h Supertrend flip, a new 4h break of structure, and a 24-hour move of 7% or more.
+    Writes intraday.json (also shown in the chart read). Information only: no trades come from these alerts."""
+    import active, mtf
+    old = json.load(open(INTRA)) if os.path.exists(INTRA) else {}
+    out, new = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}, []
+    for sym in INTRA_SYMS:
+        try: h1 = active.coinbase_1h(sym, days=25)
+        except Exception as e: print(f"intraday {sym}: {e}"); continue
+        if len(h1) < 200: continue
+        h4 = mtf.resample(h1 + [h1[-1]], 240)
+        st1, st4 = active.st_series(h1)[-1], active.st_series(h4)[-1]
+        rows4 = [(b[0], b[2], b[3], b[4]) for b in h4]
+        a4 = core.atr(rows4)
+        ms, _ = market_structure.read(rows4, a4, core.fmt)
+        price = h1[-1][4]; mv24 = price / h1[-25][4] - 1
+        cur = {"price": price, "st_1h": "up" if st1 > 0 else "down", "st_4h": "up" if st4 > 0 else "down",
+               "bos_4h": ms.get("last_bos", "none"), "bos_4h_txt": ms.get("last_bos_txt"), "move_24h": round(mv24, 4),
+               "as_of": str(h1[-1][0])[:16] + " UTC", "big_move_day": (old.get(sym) or {}).get("big_move_day")}
+        name, prev = core.NAMES.get(sym, sym), old.get(sym)
+        if prev:
+            if prev.get("st_4h") != cur["st_4h"]:
+                new.append(f"{name}: 4-hour Supertrend flipped {cur['st_4h'].upper()} at {core.fmt(price)} ({cur['as_of']}). Information only.")
+            if prev.get("bos_4h") != cur["bos_4h"] and cur["bos_4h"] != "none":
+                new.append(f"{name}: 4-hour break of structure {'UP (bullish)' if cur['bos_4h'] == 'up' else 'DOWN (bearish)'} at {core.fmt(price)} ({cur['as_of']}).")
+        day = cur["as_of"][:10]
+        if abs(mv24) >= 0.07 and cur["big_move_day"] != day:
+            new.append(f"{name}: {mv24:+.1%} in the last 24 hours, now {core.fmt(price)}. 1h Supertrend {cur['st_1h']}, 4h {cur['st_4h']}.")
+            cur["big_move_day"] = day
+        out[sym] = cur
+    json.dump(out, open(INTRA, "w"), indent=1)
+    if new:
+        stamp = out["updated"]
+        log = json.load(open(LOG)) if os.path.exists(LOG) else []
+        json.dump(([{"at": stamp, "alert": a} for a in new] + log)[:200], open(LOG, "w"), indent=1)
+        pending = json.load(open(NEW)) if os.path.exists(NEW) else []
+        json.dump(pending + new, open(NEW, "w"), indent=1)
+    return new

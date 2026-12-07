@@ -192,6 +192,15 @@ def context(sym, rows, today):
             z, zt = onchain.reading(sym, price, c["sma200"])
             c["structure"].update(z)
             if zt: c["structure_txt"] = (c["structure_txt"] + " " + zt).strip()
+        if c.get("st_dir"):  # Supertrend (10, 3) on the daily chart (Mel, Dec 7)
+            c["structure"]["supertrend_1d"] = "up" if c["st_dir"] > 0 else "down"
+            c["structure_txt"] += (f" Daily Supertrend: {'up' if c['st_dir'] > 0 else 'down'} for {c['st_age'] + 1} days, line at {fmt(c['st_line'], price)}.")
+        if os.environ.get("NO_LEARNING") != "1" and os.path.exists(os.path.join(HERE, "intraday.json")):  # live runs only
+            it = json.load(open(os.path.join(HERE, "intraday.json"))).get(sym)
+            if it:
+                c["structure"].update({"supertrend_4h": it["st_4h"], "supertrend_1h": it["st_1h"], "move_24h": it["move_24h"]})
+                c["structure_txt"] += (f" Lower timeframes ({it['as_of']}): 4h Supertrend {it['st_4h']}, 1h {it['st_1h']}, "
+                                       f"{it['move_24h']:+.1%} in 24h" + (f", last 4h break of structure {it['bos_4h']}" if it.get("bos_4h") not in (None, "none") else "") + ".")
     except Exception as e:  # description only; never block a run
         c["structure"], c["structure_txt"] = {}, ""
     import patterns

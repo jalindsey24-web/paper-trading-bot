@@ -38,6 +38,12 @@ def run(live=False, reset=False, today=None):
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     os.makedirs(WALLETS, exist_ok=True)
     rows_by, ctxs, skipped = {}, {}, []
+    if live:  # same-day crypto readings and alerts (4h/1h Supertrend, 4h break of structure, big 24h moves)
+        try:
+            import alerts
+            for a in alerts.intraday(): print("ALERT:", a)
+        except Exception as e:
+            print(f"intraday alerts failed: {type(e).__name__}: {e}")
     for sym, name, klass, stale_max in core.UNIVERSE:
         rows = None
         if live:
