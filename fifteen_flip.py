@@ -8,7 +8,9 @@ import fifteen as F
 
 DAYS = 6
 VARIANTS = ["hold to the end", "take profit at +15c", "take profit at +25c", "sell when the edge turns against (-5c)",
-            "flip when in profit and the other side has a 5c edge", "flip whenever the other side has a 5c edge"]
+            "flip when in profit and the other side has a 5c edge", "flip whenever the other side has a 5c edge",
+            "close on a strong reversal (-15c)", "close on a very strong reversal (-25c)",
+            "close on a strong reversal (-15c), re-enter on a fresh 5c edge", "close on a very strong reversal (-25c), re-enter on a fresh 5c edge"]
 
 
 def run():
@@ -75,6 +77,17 @@ def run():
                         pnl = sell - cost0; break
                     if v.startswith("flip") and oth_edge >= F.EDGE_MIN and (bid > ask0 or "whenever" in v):
                         pnl = sell - cost0 + settle(other) - a_oth - F.fee(a_oth); break
+                    if v.startswith("close on") and p_mine - bid < -(0.25 if "-25c" in v else 0.15):
+                        pnl = sell - cost0
+                        if "re-enter" in v:  # Mel: after closing, it may trade again in the same window on a fresh edge
+                            for mm2 in range(mm + 1, 13):
+                                L2 = looks.get(mm2)
+                                if not L2: continue
+                                o2 = [(s, L2["p_yes"] if s == "yes" else 1 - L2["p_yes"], L2["ask"][s]) for s in ("yes", "no")]
+                                s2, p2, a2 = max(o2, key=lambda o: o[1] - o[2] - F.fee(o[2]))
+                                if p2 - a2 - F.fee(a2) >= F.EDGE_MIN and 0.02 <= a2 <= 0.98:
+                                    pnl += settle(s2) - a2 - F.fee(a2); break
+                        break
                 res[v].append(pnl)
     out = {"generated": now.strftime("%Y-%m-%d %H:%M UTC"), "days": DAYS, "variants": {}}
     for v, xs in res.items():
