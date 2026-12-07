@@ -1,74 +1,54 @@
 {
- "run_at": "2026-12-07 14:48 UTC",
+ "run_at": "2026-12-07 14:50 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "14:45-15:00 UTC",
-   "minutes_left": 11.7,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 9.5,
+   "ticker": "KXBTC15M-26DEC071000-00",
+   "target": 46593.59,
+   "p_up": 0.084,
+   "yes_ask": 0.26,
+   "no_ask": 0.75,
+   "analysis": "Price 46,331.31 vs target 46,593.59 (-0.56%), 10 min left, typical 1-min move 0.133%. 15-min momentum +0.25%, 60-min -0.73%, 1-min RSI 54.",
+   "decision": "already bet 2 times this window",
+   "variants": {
+    "fifteen_peak": "already bet this window (no new edge)",
+    "fifteen_m7": "pass: edge +14.6c",
+    "fifteen_e10": "already bet 2 times this window",
+    "fifteen_mid": "pass: edge +14.6c"
+   }
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "14:45-15:00 UTC",
-   "minutes_left": 11.7,
+   "minutes_left": 9.5,
    "ticker": "KXETH15M-26DEC071000-00",
    "target": 1453.74,
-   "p_up": 0.389,
-   "yes_ask": 0.24,
-   "no_ask": 0.77,
-   "analysis": "Price 1,451.94 vs target 1,453.74 (-0.12%), 12 min left, typical 1-min move 0.128%. 15-min momentum +0.08%, 60-min -0.31%, 1-min RSI 59.",
-   "edge": 0.129,
+   "p_up": 0.15,
+   "yes_ask": 0.23,
+   "no_ask": 0.78,
+   "analysis": "Price 1,447.59 vs target 1,453.74 (-0.42%), 10 min left, typical 1-min move 0.133%. 15-min momentum +0.20%, 60-min -0.57%, 1-min RSI 48.",
+   "edge": 0.05,
    "decision": "already bet this window (no new edge)",
    "variants": {
     "fifteen_peak": "already bet this window (no new edge)",
-    "fifteen_m7": "pass: edge +12.9c",
+    "fifteen_m7": "pass: edge +5.0c",
     "fifteen_e10": "already bet this window (no new edge)",
-    "fifteen_mid": "pass: edge +12.9c"
+    "fifteen_mid": "pass: edge +5.0c"
    }
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "14:45-15:00 UTC",
-   "minutes_left": 11.7,
-   "ticker": "KXSOL15M-26DEC071000-00",
-   "target": 60.7662,
-   "p_up": 0.598,
-   "yes_ask": 0.4,
-   "no_ask": 0.61,
-   "analysis": "Price 60.83 vs target 60.77 (+0.10%), 12 min left, typical 1-min move 0.122%. 15-min momentum +0.58%, 60-min -0.13%, 1-min RSI 65.",
-   "edge": 0.178,
-   "decision": "YES 100/100: model says 60%, Kalshi asks 40c plus 2c fee, so about 18 cents of edge per contract. 99 contracts for $41.58, pays $99.00 if right.",
-   "variants": {
-    "fifteen_peak": "pass: edge +17.8c",
-    "fifteen_m7": "pass: edge +17.8c",
-    "fifteen_e10": "YES 100/100 (only bets on a 10c+ edge): model 60% vs 40c + fee, edge 18c, 52 contracts for $21.84.",
-    "fifteen_mid": "pass: edge +17.8c"
-   }
+   "minutes_left": 9.5,
+   "decision": "skip: no fresh 1-minute prices"
   }
  ],
- "placed": [
-  {
-   "id": 269,
-   "symbol": "SOL-USD",
-   "ticker": "KXSOL15M-26DEC071000-00",
-   "pick": "yes",
-   "price": 0.4,
-   "contracts": 99,
-   "cost": 41.58,
-   "target": 60.7662,
-   "p_model": 0.598,
-   "edge": 0.178,
-   "strength": 100,
-   "opened_at": "2026-12-07T14:48:20.836658+00:00",
-   "window_end": "2026-12-07T15:00:00+00:00",
-   "closes_at": "2026-12-07T15:00:00+00:00",
-   "analysis": "Price 60.83 vs target 60.77 (+0.10%), 12 min left, typical 1-min move 0.122%. 15-min momentum +0.58%, 60-min -0.13%, 1-min RSI 65.",
-   "verdict": "YES 100/100: model says 60%, Kalshi asks 40c plus 2c fee, so about 18 cents of edge per contract. 99 contracts for $41.58, pays $99.00 if right."
-  }
- ],
+ "placed": [],
  "errors": [],
  "real_money": true,
  "bet_look": true,
@@ -1418,7 +1398,7 @@
   "fifteen_peak": {
    "rule": "waits until the 5c+ edge stops growing (compared with about a minute earlier)",
    "bets": 19,
-   "open": 6,
+   "open": 7,
    "pnl": 328.8,
    "won": 14
   },
