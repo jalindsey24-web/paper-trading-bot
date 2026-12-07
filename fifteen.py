@@ -148,11 +148,11 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 # perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
-LIVE_MAX_BET = 2.75     # target per bet at the ask (Mel, Dec 7 16:04-16:05: $1-$2.75; fills may run slightly over)
-LIVE_WINDOW_MAX = 5.50  # most real money in one 15-minute market, all versions together (Mel, Dec 7 16:20)
-LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 7.00, 0.20  # Mel, Dec 7 16:25: on a very strong edge (20c+) the window may creep over, never past $7
-LIVE_MIN_EDGE = 0.10    # Mel, Dec 7 15:50: real bets only on a 10c+ edge (paper wallets keep 5c, for comparison)
-LIVE_MIN_BET = 1.00     # bet size scales with the edge: $1 at 10c, rising to LIVE_MAX_BET at 20c or more
+LIVE_MAX_BET = 1.50     # most per bet (Mel, Dec 7 23:23: money settings back to this morning)
+LIVE_WINDOW_MAX = 99.0  # no per-window cap (back to this morning, Mel Dec 7 23:23; was $5.50)
+LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 99.0, 0.20  # off (back to this morning)
+LIVE_MIN_EDGE = 0.05    # back to any 5c+ edge (Mel, Dec 7 23:23; was 10c)
+LIVE_MIN_BET = 1.50     # flat $1.50 per bet (back to this morning)
 
 
 def live_size(edge):
@@ -349,7 +349,7 @@ def kronos_p(sym, end, now):
     return None
 
 
-MAX_BETS_PER_WINDOW = 5  # Mel, Dec 7 16:24: more same-side positions per window are fine while the window total stays under its cap
+MAX_BETS_PER_WINDOW = 1  # back to one bet per window per system (Mel, Dec 7 23:23)
 
 
 def second_bet_ok(prior, pick, ask, edge, now=None):
