@@ -1,46 +1,38 @@
 {
- "run_at": "2026-12-07 10:46 UTC",
+ "run_at": "2026-12-07 10:48 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "10:45-11:00 UTC",
-   "minutes_left": 13.7,
-   "ticker": "KXBTC15M-26DEC070600-00",
-   "target": 47610.19,
-   "p_up": 0.55,
-   "yes_ask": 0.45,
-   "no_ask": 0.56,
-   "analysis": "Price 47,629.20 vs target 47,610.19 (+0.04%), 14 min left, typical 1-min move 0.098%. 15-min momentum -0.45%, 60-min -1.14%, 1-min RSI 31.",
-   "decision": "already bet this window"
+   "minutes_left": 11.6,
+   "decision": "skip: no fresh 1-minute prices"
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "10:45-11:00 UTC",
-   "minutes_left": 13.7,
+   "minutes_left": 11.6,
    "ticker": "KXETH15M-26DEC070600-00",
    "target": 1485.36,
-   "p_up": 0.553,
-   "yes_ask": 0.5,
-   "no_ask": 0.51,
-   "analysis": "Price 1,486.00 vs target 1,485.36 (+0.04%), 14 min left, typical 1-min move 0.099%. 15-min momentum -0.47%, 60-min -1.21%, 1-min RSI 32.",
-   "edge": 0.033,
-   "decision": "pass: best edge +3.3 cents (YES at 50c), need 5"
+   "p_up": 0.557,
+   "yes_ask": 0.6,
+   "no_ask": 0.41,
+   "analysis": "Price 1,486.00 vs target 1,485.36 (+0.04%), 12 min left, typical 1-min move 0.099%. 15-min momentum -0.47%, 60-min -1.21%, 1-min RSI 32.",
+   "decision": "already bet this window"
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "10:45-11:00 UTC",
-   "minutes_left": 13.7,
+   "minutes_left": 11.6,
    "ticker": "KXSOL15M-26DEC070600-00",
    "target": 62.0928,
-   "p_up": 0.519,
+   "p_up": 0.52,
    "yes_ask": 0.55,
    "no_ask": 0.46,
-   "analysis": "Price 62.10 vs target 62.09 (+0.01%), 14 min left, typical 1-min move 0.095%. 15-min momentum -0.51%, 60-min -1.10%, 1-min RSI 36.",
-   "edge": 0.001,
-   "decision": "pass: best edge +0.1 cents (NO at 46c), need 5"
+   "analysis": "Price 62.10 vs target 62.09 (+0.01%), 12 min left, typical 1-min move 0.095%. 15-min momentum -0.51%, 60-min -1.10%, 1-min RSI 36.",
+   "decision": "already bet this window"
   }
  ],
  "placed": [],
@@ -50,7 +42,7 @@
   "equity": 1961.8,
   "start_cash": 1000.0,
   "bets": 199,
-  "open": 4,
+  "open": 6,
   "win_rate": 0.623,
   "pnl": 961.81
  },
@@ -1278,6 +1270,42 @@
    "closes_at": "2026-12-07T11:00:00+00:00",
    "analysis": "Price 47,629.20 vs target 47,610.19 (+0.04%), 15 min left, typical 1-min move 0.098%. 15-min momentum -0.45%, 60-min -1.14%, 1-min RSI 31.",
    "verdict": "YES 61/100: model says 55%, Kalshi asks 45c plus 2c fee, so about 8 cents of edge per contract. 78 contracts for $36.66, pays $78.00 if right."
+  },
+  {
+   "id": 204,
+   "symbol": "SOL-USD",
+   "ticker": "KXSOL15M-26DEC070600-00",
+   "pick": "no",
+   "price": 0.39,
+   "contracts": 88,
+   "cost": 36.08,
+   "target": 62.0928,
+   "p_model": 0.481,
+   "edge": 0.071,
+   "strength": 58,
+   "opened_at": "2026-12-07T10:46:30.826999+00:00",
+   "window_end": "2026-12-07T11:00:00+00:00",
+   "closes_at": "2026-12-07T11:00:00+00:00",
+   "analysis": "Price 62.10 vs target 62.09 (+0.01%), 13 min left, typical 1-min move 0.095%. 15-min momentum -0.51%, 60-min -1.10%, 1-min RSI 36.",
+   "verdict": "NO 58/100: model says 48%, Kalshi asks 39c plus 2c fee, so about 7 cents of edge per contract. 88 contracts for $36.08, pays $88.00 if right."
+  },
+  {
+   "id": 205,
+   "symbol": "ETH-USD",
+   "ticker": "KXETH15M-26DEC070600-00",
+   "pick": "yes",
+   "price": 0.41,
+   "contracts": 82,
+   "cost": 35.26,
+   "target": 1485.36,
+   "p_model": 0.554,
+   "edge": 0.124,
+   "strength": 80,
+   "opened_at": "2026-12-07T10:47:19.288724+00:00",
+   "window_end": "2026-12-07T11:00:00+00:00",
+   "closes_at": "2026-12-07T11:00:00+00:00",
+   "analysis": "Price 1,486.00 vs target 1,485.36 (+0.04%), 13 min left, typical 1-min move 0.099%. 15-min momentum -0.47%, 60-min -1.21%, 1-min RSI 32.",
+   "verdict": "YES 80/100: model says 55%, Kalshi asks 41c plus 2c fee, so about 12 cents of edge per contract. 82 contracts for $35.26, pays $82.00 if right."
   }
  ]
 }
