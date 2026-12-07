@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07 10:14 UTC",
+ "generated": "2026-12-07 10:28 UTC",
  "start": "2022-07-05",
  "end": "2026-12-07",
  "years": 4.424366872005476,
@@ -17,16 +17,16 @@
    "name": "Trend + auto leverage",
    "about": "Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x the stop distance away. More leverage means more risk per trade, not just less margin.",
    "metrics": {
-    "total_return": 5.9239347005260505,
-    "cagr": 0.54859356553844,
+    "total_return": 5.9213480187420116,
+    "cagr": 0.5484627861937799,
     "max_drawdown": -0.38471908314930436,
-    "sharpe": 1.1939689581432162,
+    "sharpe": 1.193776892632219,
     "trades": 382,
     "win_rate": 0.4005235602094241,
     "profit_factor": 1.651705942607937,
     "avg_win": 930.5254373079385,
     "avg_loss": -376.4016052252461,
-    "end_equity": 69197.09006242448,
+    "end_equity": 69171.23903116629,
     "avg_leverage": 1.9737434554973823,
     "liquidations": 0
    },
@@ -995,7 +995,7 @@
     ],
     [
      "2026-12-07",
-     69197.09
+     69171.24
     ]
    ]
   },
@@ -1004,16 +1004,16 @@
    "name": "Quick trend (profit at 2x risk)",
    "about": "The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.",
    "metrics": {
-    "total_return": 17.55846448764891,
-    "cagr": 0.9351613910386889,
+    "total_return": 17.572460472801776,
+    "cagr": 0.9354911531694867,
     "max_drawdown": -0.3770807248099992,
-    "sharpe": 1.5524619409840552,
+    "sharpe": 1.5528196790690192,
     "trades": 890,
     "win_rate": 0.37303370786516854,
     "profit_factor": 2.195147761054284,
     "avg_win": 959.5069267537044,
     "avg_loss": -260.06879176080184,
-    "end_equity": 185502.42700670805,
+    "end_equity": 185642.32485310233,
     "avg_leverage": 1.9951011235955056,
     "liquidations": 0
    },
@@ -1982,7 +1982,7 @@
     ],
     [
      "2026-12-07",
-     185502.43
+     185642.32
     ]
    ]
   },
@@ -1991,16 +1991,16 @@
    "name": "Multi-horizon trend (AQR-style)",
    "about": "Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.",
    "metrics": {
-    "total_return": 1.7807610818896604,
-    "cagr": 0.26005741960433326,
+    "total_return": 1.7832350003042179,
+    "cagr": 0.2603107057478753,
     "max_drawdown": -0.30577783488462973,
-    "sharpe": 0.9766692334870997,
+    "sharpe": 0.9774353141695479,
     "trades": 821,
     "win_rate": 0.2984165651644336,
     "profit_factor": 1.3845492891412239,
     "avg_win": 276.029670013288,
     "avg_loss": -84.79904205063877,
-    "end_equity": 27807.610818896603,
+    "end_equity": 27832.35000304218,
     "avg_leverage": 1.508246041412911,
     "liquidations": 0
    },
@@ -2969,7 +2969,7 @@
     ],
     [
      "2026-12-07",
-     27807.61
+     27832.35
     ]
    ]
   }
@@ -2977,16 +2977,16 @@
  "benchmark": {
   "name": "Buy and hold, equal weight",
   "metrics": {
-   "total_return": 0.9092880454073424,
-   "cagr": 0.16777548910479134,
+   "total_return": 0.9079211779997001,
+   "cagr": 0.16757493903399756,
    "max_drawdown": -0.5233145469827846,
-   "sharpe": 0.5861004025966666,
+   "sharpe": 0.5856786748629635,
    "trades": 0,
    "win_rate": null,
    "profit_factor": null,
    "avg_win": null,
    "avg_loss": null,
-   "end_equity": 19092.880454073424
+   "end_equity": 19079.211779997
   },
   "equity": [
    [
@@ -3863,7 +3863,7 @@
    ],
    [
     "2026-12-07",
-    19092.88
+    19079.21
    ]
   ]
  }
