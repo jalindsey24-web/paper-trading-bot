@@ -319,6 +319,7 @@ VARIANTS = {
     "fifteen_peak": "waits until the 5c+ edge stops growing (compared with about a minute earlier)",
     "fifteen_m7": "waits until minute 7, then takes the first 5c edge",
     "fifteen_e10": "only bets on a 10c+ edge",
+    "fifteen_mid": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
 }
 
 
@@ -337,6 +338,8 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         ok = bool(prev) and prev[-1] >= EDGE_MIN and EDGE_MIN <= edge <= prev[-1]
     elif key == "fifteen_m7":
         ok = 15 - left >= 7 and edge >= EDGE_MIN
+    elif key == "fifteen_mid":
+        ok = edge >= EDGE_MIN and 0.45 <= ask < 0.55
     else:
         ok = edge >= 0.10
     if not ok: return f"pass: edge {edge * 100:+.1f}c"

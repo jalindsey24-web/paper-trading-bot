@@ -13,5 +13,5 @@ if [ "${1:-look}" = "look" ]; then
   grep -E "^15m:" /tmp/fifteen_out.log | grep -v "real tries 0, filled 0, skipped 0" || true  # files are committed by "push" every 2 minutes
 else
   lock secure/fifteen.enc $(cat secure_fifteen.txt)
-  push "15-minute bot $(date -u +'%Y-%m-%d %H:%M UTC')" secure/fifteen.enc fifteen.json wallets/fifteen.json wallets/fifteen_peak.json wallets/fifteen_m7.json wallets/fifteen_e10.json data/fifteen_l2
+  push "15-minute bot $(date -u +'%Y-%m-%d %H:%M UTC')" secure/fifteen.enc fifteen.json wallets/fifteen.json wallets/fifteen_peak.json wallets/fifteen_m7.json wallets/fifteen_e10.json wallets/fifteen_mid.json data/fifteen_l2
 fi
