@@ -24,6 +24,9 @@ OUT = os.path.join(HERE, "fifteen.json")
 API = "https://api.elections.kalshi.com/trade-api/v2"
 SERIES = {"BTC-USD": "KXBTC15M", "ETH-USD": "KXETH15M", "SOL-USD": "KXSOL15M"}
 EDGE_MIN, MAX_STAKE, KELLY_FRAC, MIN_MINUTES_LEFT, START_CASH = 0.05, 0.02, 0.25, 4, 1_000.0
+# Dec 7 12:20 UTC: once the bot looked every 15 s it always bet at the first 5c edge, about minute 2, and lost (18 bets, 28% won).
+# Before that, paper entries 5-8 minutes in did best (70 bets, +35c per $1 vs +11c for minutes 0-5). Wait until minute 5.
+MIN_MINUTES_IN = 5
 TILT_MOM, TILT_RSI = 0.0, 0.0  # in z-score units; set from data by --backtest (fifteen_params.json), zero until then
 PARAMS = os.path.join(HERE, "fifteen_params.json")
 if os.path.exists(PARAMS):
@@ -354,6 +357,8 @@ def run():
             look["decision"] = "already bet this window"
         elif blackout:
             look["decision"] = f"skip: {blackout[0]['name']} release, no bets from 15 minutes before to 45 after"
+        elif 15 - left < MIN_MINUTES_IN:
+            look["decision"] = f"wait: under {MIN_MINUTES_IN} minutes into the window"
         elif left < MIN_MINUTES_LEFT:
             look["decision"] = f"skip: under {MIN_MINUTES_LEFT} minutes left"
         elif yes_ask is None or no_ask is None:
