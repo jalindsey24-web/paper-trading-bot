@@ -151,6 +151,7 @@ LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
 LIVE_MAX_BET = 1.50     # most per bet (Mel, Dec 7 23:23: money settings back to this morning)
 LIVE_WINDOW_MAX = 99.0  # no per-window cap (back to this morning, Mel Dec 7 23:23; was $5.50)
 LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 99.0, 0.20  # off (back to this morning)
+LIVE_DAY_STOP_OFF = {"2026-12-07"}  # Mel, Dec 7 23:24 UTC: daily stop lifted for today only (UTC day); applies again from Dec 8
 LIVE_MIN_EDGE = 0.05    # back to any 5c+ edge (Mel, Dec 7 23:23; was 10c)
 LIVE_MIN_BET = 1.50     # flat $1.50 per bet (back to this morning)
 
@@ -216,7 +217,7 @@ def live_settle(L, log):
 def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     """Place one small real bet mirroring a paper bet. Returns a note."""
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    if L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS: return f"real: skipped, down ${-L['days'][today]:.2f} today"
+    if L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS and today not in LIVE_DAY_STOP_OFF: return f"real: skipped, down ${-L['days'][today]:.2f} today"
     if edge is not None and edge < LIVE_MIN_EDGE: return f"real: skipped, edge under {LIVE_MIN_EDGE * 100:.0f}c"
     in_play = sum(b["cost"] for b in L["open"])
     # the order allows LIVE_SLIP_CENTS over the ask, so a fill can cost a few cents per contract more than the target
