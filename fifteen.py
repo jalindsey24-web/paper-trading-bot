@@ -482,7 +482,22 @@ def summarize(rs):
             "avg_cents": round(m * 100, 2), "t_stat": round(m / sd * math.sqrt(n), 2) if sd else None}
 
 
+def check_real():
+    """Read-only health check of real 15-minute betting. Prints yes/no answers and counts only (the log is public)."""
+    print("live switch and keys present:", bool(live_enabled()), "| paused in code:", LIVE_PAUSED)
+    L = json.load(open(LIVE_STATE)) if os.path.exists(LIVE_STATE) else {"open": [], "closed": [], "log": []}
+    b, e = live_call("GET", "/portfolio/balance")
+    cash = float(b["balance"]) / 100 if b and b.get("balance") is not None else None
+    print("balance readable:", cash is not None, "| error:", (e or {}).get("status"))
+    if cash is not None: print("predictions balance covers one $1.50 bet:", cash >= 1.5, "| covers one 50c contract:", cash >= 0.52)
+    lg = L.get("log", [])
+    print("real orders sent ever:", len(lg), "| filled:", sum(1 for r in lg if r.get("filled")), "| open now:", len(L.get("open", [])),
+          "| settled:", len(L.get("closed", [])), "| last order at:", (lg[-1].get("placed_at") or "")[:16] if lg else None)
+    print("error codes in last 10 orders:", [((r.get("error") or {}).get("detail") or {}).get("error", {}).get("code") if isinstance((r.get("error") or {}).get("detail"), dict) else (r.get("error") or {}).get("status") for r in lg[-10:] if r.get("error")])
+
+
 if __name__ == "__main__":
+    if "--check-real" in sys.argv: check_real(); sys.exit()
     if "--kalshi-backtest" in sys.argv: kalshi_backtest()
     elif "--backtest" in sys.argv: backtest()
     else: run()
