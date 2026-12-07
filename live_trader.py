@@ -176,13 +176,21 @@ def main():
     # (the owner withdrew $20 on Dec 6 2026, which would otherwise have tripped the daily-loss stop).
     upnl = sum(f(p.get("unrealized_pnl")) or 0 for p in (pos or {}).get("positions", []) or [])
     cash = equity - upnl
+    expected, moved = None, 0.0
     if "last_cash" not in state:
         state["start_equity"] = equity  # first run with transfer tracking: start a clean baseline
-    elif n_fills_after == n_fills_before and abs(cash - state["last_cash"]) > 1.0:
-        moved = cash - state["last_cash"]
+    else:
+        # cash moves through fills only by their realized profit/loss minus fees; anything beyond that is a transfer, even
+        # when the owner's own manual trades filled in the same window (Dec 7 2026: a manual trade and a $25 deposit together)
+        new_fills = json.load(open(os.path.join(HERE, "live_fills.json")))[n_fills_before:] if n_fills_after > n_fills_before else []
+        expected = sum((f(x.get("realized_pnl")) or 0) - abs(f(x.get("fees")) or 0) for x in new_fills)
+        if abs(expected) > max(equity, 1): expected = None  # units not as assumed: fall back to the no-fills rule
+        moved = cash - state["last_cash"] - (expected or 0)
+    # with fills in the window, only a rise counts as a transfer (a deposit): a loss is never explained away as a withdrawal
+    if "last_cash" in state and abs(moved) > 1.0 and (n_fills_after == n_fills_before or (expected is not None and moved > 0)):
         state["start_equity"] += moved
         state.setdefault("transfers", []).append({"at": log["run_at"], "usd": round(moved, 2)})
-        log["notes"].append(f"Balance moved by {moved:+.2f} with no trades: treated as a deposit or withdrawal, not a loss.")
+        log["notes"].append(f"Balance moved by {moved:+.2f} beyond what trades explain: treated as a deposit or withdrawal, not profit or loss.")
     state["last_cash"] = cash
     loss_stop = equity < state["start_equity"] * (1 - DAILY_LOSS_LIMIT)
     close_only = kill or loss_stop
