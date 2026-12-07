@@ -262,7 +262,11 @@ MANAGE = {"daily_reopen": False,  # close every trade each day and re-open it fr
           "st_filter": False,     # only enter when the daily Supertrend agrees
           "asset_filters": {},
           "ema_filter": None,     # entry only when EMAs agree: "200" price vs 200 EMA, "20", "5x20" 5 EMA vs 20 EMA, "stack" 5>20>200 (Mel, Dec 7)
-          "ema_exit": None}       # exit on "5x20" cross against or a close through the "20" EMA    # per-asset entry filters {symbol: [weekly | structure_agree | bos_agree | structure_against]} (Mel, Dec 7: use a pass only on the asset it helped)
+          "ema_exit": None,       # exit on "5x20" cross against or a close through the "20" EMA
+          "be_r": None,           # move the stop to break-even once the trade has been this many R in profit (Mel, Dec 7)
+          "lock_r": None,         # (at_R, lock_R): once at_R in profit, stop locks lock_R of profit
+          "tight_r": None,        # (at_R, atr): once at_R in profit, trail tighter at this many ATRs
+          "trim_r": None}         # ((R1, R2, ...), frac): take frac of the original size off at each R level (scale out)        # (at_R, atr): once at_R in profit, trail tighter at this many ATRs       # exit on "5x20" cross against or a close through the "20" EMA    # per-asset entry filters {symbol: [weekly | structure_agree | bos_agree | structure_against]} (Mel, Dec 7: use a pass only on the asset it helped)
 FEES = {}  # per-side cost as a fraction of notional, by symbol; the backtest sets it so churn is charged
 
 
@@ -355,11 +359,41 @@ def _step(w, strategy, ctxs, bars_since, now, record=True):
                     w["positions"].append(half); close(w, half, tp, f"partial profit at {MANAGE['partial_r']}R", d)
                     p["partial_done"] = True
                     p["stop"] = max(p["stop"], p["entry"]) if p["side"] == "long" else min(p["stop"], p["entry"])
+            if MANAGE["trim_r"] and not recheck:
+                levels, frac = MANAGE["trim_r"]
+                r0 = p.get("risk0") or abs(p["entry"] - p["stop"])
+                p.setdefault("qty0", p["qty"])
+                while r0 > 0 and p.get("trims", 0) < len(levels):
+                    lvl = levels[p.get("trims", 0)]
+                    tp = p["entry"] + lvl * r0 if p["side"] == "long" else p["entry"] - lvl * r0
+                    if not ((p["side"] == "long" and h >= tp) or (p["side"] == "short" and l <= tp)): break
+                    p["trims"] = p.get("trims", 0) + 1
+                    cut = p["qty0"] * frac
+                    if cut >= p["qty"] * 0.999:
+                        close(w, p, tp, f"last trim at {lvl}R", d); done = True; break
+                    f_ = cut / p["qty"]
+                    part = {**p, "qty": cut, "notional": p["notional"] * f_, "margin": margin(p) * f_}
+                    p["qty"] -= cut; p["notional"] *= (1 - f_); p["margin"] = margin(p) * (1 - f_)
+                    w["positions"].append(part); close(w, part, tp, f"trim at {lvl}R", d)
+                if done: break
             trail = p.get("trail_atr")
             if MANAGE["trail"]: trail = min(trail or 99, MANAGE["trail"])
             if trail and not recheck:  # trailing stop for trend trades
                 k = trail * c["atr"]
                 p["stop"] = max(p["stop"], h - k) if p["side"] == "long" else min(p["stop"], l + k)
+            if (MANAGE["be_r"] or MANAGE["lock_r"] or MANAGE["tight_r"]) and not recheck:  # profit-triggered stops
+                r0 = p.get("risk0") or abs(p["entry"] - p.get("stop0", p["stop"])) or 0
+                if r0 > 0:
+                    sd = 1 if p["side"] == "long" else -1
+                    fav = ((h - p["entry"]) if sd > 0 else (p["entry"] - l)) / r0
+                    p["best_r"] = max(p.get("best_r", 0), fav)
+                    lv = None
+                    if MANAGE["be_r"] and p["best_r"] >= MANAGE["be_r"]: lv = p["entry"]
+                    if MANAGE["lock_r"] and p["best_r"] >= MANAGE["lock_r"][0]: lv = p["entry"] + sd * MANAGE["lock_r"][1] * r0
+                    if lv is not None: p["stop"] = max(p["stop"], lv) if sd > 0 else min(p["stop"], lv)
+                    if MANAGE["tight_r"] and p["best_r"] >= MANAGE["tight_r"][0] and c.get("atr"):
+                        k2 = MANAGE["tight_r"][1] * c["atr"]
+                        p["stop"] = max(p["stop"], h - k2) if sd > 0 else min(p["stop"], l + k2)
         if done: continue
         p["last_checked"] = str(c["as_of"])
         why = strategy.exit(p, c) if EXIT_MODE != "invalid" else None

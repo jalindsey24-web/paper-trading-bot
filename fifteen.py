@@ -80,6 +80,24 @@ def yahoo_1m(sym, period="1d"):
     return [(ts.to_pydatetime().astimezone(dt.timezone.utc), float(c)) for ts, c in zip(h.index, h["Close"]) if c == c]
 
 
+def coinbase_1m(sym):
+    """Last 300 one-minute closes from Coinbase's public API (no key). Lighter than Yahoo, so the bot can look constantly."""
+    req = urllib.request.Request(f"https://api.exchange.coinbase.com/products/{sym}/candles?granularity=60",
+                                 headers={"Accept": "application/json", "User-Agent": "paper-trading-bot"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        rows = json.load(r)
+    return sorted((dt.datetime.fromtimestamp(int(t), dt.timezone.utc), float(c)) for t, _l, _h, _o, c, *_ in rows)
+
+
+def prices_1m(sym):
+    try:
+        bars = coinbase_1m(sym)
+        if len(bars) >= 30: return bars
+    except Exception:
+        pass
+    return yahoo_1m(sym)
+
+
 def get(path):
     with urllib.request.urlopen(urllib.request.Request(API + path, headers={"Accept": "application/json"}), timeout=15) as r:
         return json.load(r)
@@ -235,7 +253,7 @@ def run():
     for sym, series in SERIES.items():
         look = {"symbol": sym, "series": series, "window": f"{start:%H:%M}-{end:%H:%M} UTC", "minutes_left": round(left, 1)}
         try:
-            bars = yahoo_1m(sym)
+            bars = prices_1m(sym)
         except Exception as e:
             log["errors"].append(f"{sym} prices: {type(e).__name__}"); continue
         if len(bars) < 30 or (now - bars[-1][0]).total_seconds() > 300:

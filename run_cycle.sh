@@ -4,8 +4,19 @@
 set -u
 step() { echo "::group::$1"; shift; "$@" || echo "step failed: $*"; echo "::endgroup::"; }
 
-if [ -f secure/live.enc ] && [ -n "${LIVE_DATA_KEY:-}" ]; then
-  openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:LIVE_DATA_KEY -in secure/live.enc | tar xzf -
+# Unlock once per job: after that the plain files on this runner are newer than the last encrypted copy
+# (the constant 15-minute watcher updates them between pushes), so unlocking again would roll them back.
+if [ -f secure/live.enc ] && [ -n "${LIVE_DATA_KEY:-}" ] && [ ! -f /tmp/live_unlocked ]; then
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:LIVE_DATA_KEY -in secure/live.enc | tar xzf - && touch /tmp/live_unlocked
+fi
+
+if [ "${FIFTEEN_FAST:-}" = "1" ]; then
+  # constant watch of the 15-minute markets (Mel, Dec 7: "Run it constantly so it can find an edge any time"):
+  # look, bet if there is an edge, commit on this runner only; the next 3-minute pass encrypts and pushes
+  python fifteen.py || echo "15-minute look failed"
+  git add fifteen.json wallets/fifteen.json 2>/dev/null
+  git diff --cached --quiet || git commit -q -m "15-minute look $(date -u +'%H:%M:%S UTC')"
+  exit 0
 fi
 
 if [ "${FIFTEEN_ONLY:-}" = "1" ]; then

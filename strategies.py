@@ -253,7 +253,10 @@ class RsiTrend:
 
 class TrendLev(Trend):
     key, name = "trend_lev", "Trend + auto leverage"
-    manage = {}  # no management variant beat the current rules for the leveraged wallet (manage.py, Dec 7 2026)
+    # Mel, Dec 7: trade Solana only when its break of structure agrees (backtest: wallet +582% vs +426%, Sharpe 1.19 vs 1.05,
+    # Solana P/L $12.8k vs $7.3k, worst drop -38% vs -39%); Mel chose it although the split-halves check was not met
+    # plus stop to break-even once +1R in profit (profit-trail study, Dec 7: +433% vs +428%, Sharpe 1.06 vs 1.05)
+    manage = {"asset_filters": {"SOL-USD": ["bos_agree"]}, "be_r": 1.0}
     about = ("Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's "
              "max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x "
              "the stop distance away. More leverage means more risk per trade, not just less margin.")
@@ -289,7 +292,7 @@ class Quick(TrendLev):
 class Tsmom:
     key, name = "tsmom", "Multi-horizon trend (AQR-style)"
     lev_cap = True  # Mel, Dec 7 2026: auto leverage on high-confidence trades in every strategy (1x at <=50, Kalshi max above 90)
-    manage = {"fast_ma": "sma20", "asset_filters": {"BTC-USD": ["bos_agree"]}}  # passed manage.py Dec 7 2026 (small gain; BTC filter from the per-asset test): exit on a close back through the 20-day average
+    manage = {"fast_ma": "sma20", "asset_filters": {"BTC-USD": ["bos_agree"]}, "be_r": 1.0, "tight_r": (2.0, 2.0)}  # passed manage.py Dec 7 2026 (small gain; BTC filter from the per-asset test): exit on a close back through the 20-day average; Dec 7 profit-trail study: stop to break-even at +1R, then 2 ATR trail after +2R (+178% vs +141%)
     about = ("Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from "
              "the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR "
              "stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.")
@@ -378,5 +381,5 @@ class SolFng:
 # Mel's rule (Dec 7 2026): under 10% a year in the backtest is not used. Gold seasonal (~6%/yr) and Solana Fear & Greed
 # (~9%/yr) fell short and were retired the day they were added; the classes stay for reference and re-testing.
 MIN_CAGR = 0.10
-ALL = [Trend(), TrendLev(), Quick(), Tsmom()]
+ALL = [TrendLev(), Quick(), Tsmom()]  # plain (unleveraged-style) trend following retired by Mel, Dec 7: trend runs only with auto leverage
 CANDIDATES = [GoldSeason(), SolFng()]  # re-tested by research; added to ALL only if they reach MIN_CAGR

@@ -118,7 +118,27 @@ EMA_VARIANTS = {"EMA filter: price vs 200 EMA": {"ema_filter": "200"}, "EMA filt
                 "EMA trend votes instead of averages": {"early": "ema"}, "EMA votes added": {"early": "ema_add"}}
 
 
-def ema_tests():
+PROFIT_VARIANTS = {"break-even at +1R": {"be_r": 1.0}, "break-even at +1.5R": {"be_r": 1.5}, "break-even at +2R": {"be_r": 2.0},
+                   "lock +1R at +2R": {"lock_r": (2.0, 1.0)}, "trail 2 ATR after +2R": {"tight_r": (2.0, 2.0)},
+                   "trail 1.5 ATR after +2R": {"tight_r": (2.0, 1.5)}, "trail 2 ATR after +3R": {"tight_r": (3.0, 2.0)},
+                   "break-even +1R, then trail 2 ATR after +2R": {"be_r": 1.0, "tight_r": (2.0, 2.0)},
+                   "break-even +1R, then trail 1.5 ATR after +2R": {"be_r": 1.0, "tight_r": (2.0, 1.5)},
+                   "break-even +1.5R, lock +1R at +2.5R": {"be_r": 1.5, "lock_r": (2.5, 1.0)}}
+
+
+def profit_tests():
+    """Trailing stops that start only after a set profit (Mel, Dec 7: "trailing stops after a certain % of profit?"),
+    layered on each wallet's current rules, same adoption test as the EMA study."""
+    global EMA_VARIANTS
+    saved = EMA_VARIANTS; EMA_VARIANTS = PROFIT_VARIANTS
+    try:
+        out = ema_tests(out_name="profit_trail.json")
+    finally:
+        EMA_VARIANTS = saved
+    return out
+
+
+def ema_tests(out_name="ema_tests.json"):
     """Each EMA idea layered on each wallet's current rules (Mel, Dec 7). Adopt only if return and Sharpe both improve,
     worst drop no more than 5 points worse, both halves no worse, and the wallet stays above 10% a year."""
     import strategies
@@ -143,5 +163,5 @@ def ema_tests():
                                  **{f"base_{a}": b[a] for a in ("return", "sharpe", "max_dd", "cagr")}, "passed": ok})
             if ok: out["adopt"].setdefault(k, []).append(name)
             print(k, name, f"{x['return']:+.0%} vs {b['return']:+.0%}", f"sh {x['sharpe']:.2f} vs {b['sharpe']:.2f}", f"dd {x['max_dd']:.0%} vs {b['max_dd']:.0%}", ok, flush=True)
-    json.dump(out, open(os.path.join(core.HERE, "ema_tests.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(core.HERE, out_name), "w"), indent=1)
     return out
