@@ -52,13 +52,15 @@ jobs:
           pip install -q einops==0.8.1 huggingface_hub==0.33.1 safetensors==0.6.2 pandas tqdm
           git clone -q --depth 1 https://github.com/shiyu-coder/Kronos /tmp/kronos
           KRONOS_DIR=/tmp/kronos python kronos15.py || true
+      - run: python kalshi_series.py || true
+        if: ${{ contains(inputs.only, 'series') }}
       - run: python reversals.py || true
         if: ${{ inputs.only == '' || contains(inputs.only, 'reversals') }}
       - name: Commit results
         run: |
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
-          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json orb.json manage.json active.json bos_rr.json fng_sr.json vwap.json fifteen_flip.json fifteen_more.json sentiment.json reversals.json kronos15.json; do [ -f "$f" ] && git add "$f"; done
+          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json orb.json manage.json active.json bos_rr.json fng_sr.json vwap.json fifteen_flip.json fifteen_more.json sentiment.json reversals.json kronos15.json kalshi_series.json; do [ -f "$f" ] && git add "$f"; done
           [ -d data/minute ] && git add data/minute
           git diff --cached --quiet || git commit -m "Research backtests $(date -u +'%Y-%m-%d %H:%M UTC')"
           # retry: another run (or a code push) may land first; on a clash this run's fresh data wins
