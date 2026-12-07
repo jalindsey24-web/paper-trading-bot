@@ -6,18 +6,19 @@ constant watcher does. Every buy and sell pays Kalshi's taker fee and crosses th
 import json, math, os, time, datetime as dt
 import fifteen as F
 
-DAYS = 6
+DAYS = int(os.environ.get("STUDY_DAYS", "30"))  # Coinbase 1-minute history goes back further than Yahoo
 VARIANTS = ["hold to the end", "take profit at +15c", "take profit at +25c", "sell when the edge turns against (-5c)",
             "flip when in profit and the other side has a 5c edge", "flip whenever the other side has a 5c edge",
             "close on a strong reversal (-15c)", "close on a very strong reversal (-25c)",
-            "close on a strong reversal (-15c), re-enter on a fresh 5c edge", "close on a very strong reversal (-25c), re-enter on a fresh 5c edge"]
+            "close on a strong reversal (-15c), re-enter on a fresh 5c edge", "close on a very strong reversal (-25c), re-enter on a fresh 5c edge",
+            "trim half at 2x the entry price", "trim half at 3x the entry price", "trim a third at 2x and a third at 3x"]
 
 
 def run():
     now = dt.datetime.now(dt.timezone.utc)
     res = {v: [] for v in VARIANTS}
     for sym, series in F.SERIES.items():
-        try: bars = F.yahoo_1m(sym, "7d")
+        try: bars = F.coinbase_hist(sym, DAYS + 1)
         except Exception as e: print(sym, "prices", e); continue
         at = {t.replace(second=0, microsecond=0): i for i, (t, _) in enumerate(bars)}
         closes = [c for _, c in bars]
@@ -62,6 +63,14 @@ def run():
             cost0 = ask0 + F.fee(ask0)
             for v in VARIANTS:
                 pnl = settle(side) - cost0
+                if v.startswith("trim"):  # Mel, Dec 7: sell part once the contract is worth 2x or 3x what it cost
+                    steps = [(2, 0.5)] if "half at 2x" in v else [(3, 0.5)] if "half at 3x" in v else [(2, 1 / 3), (3, 1 / 3)]
+                    left, got, k = 1.0, 0.0, 0
+                    for mm in range(mm0 + 1, 14):
+                        L = looks.get(mm)
+                        while L and k < len(steps) and L["bid"][side] >= steps[k][0] * ask0:
+                            b = L["bid"][side]; got += steps[k][1] * (b - F.fee(b)); left -= steps[k][1]; k += 1
+                    res[v].append(got + left * settle(side) - cost0); continue
                 for mm in range(mm0 + 1, 14):
                     L = looks.get(mm)
                     if not L: continue

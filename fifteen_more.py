@@ -5,7 +5,7 @@ return per dollar by confidence. Same entries as the live bot: the first minute 
 import json, math, os, time, datetime as dt
 import fifteen as F
 
-DAYS = 6
+DAYS = int(os.environ.get("STUDY_DAYS", "30"))  # Coinbase 1-minute history goes back further than Yahoo
 
 
 def stats(xs):
@@ -18,7 +18,7 @@ def run():
     now = dt.datetime.now(dt.timezone.utc)
     base, addon, per_dollar, filt = [], {}, {}, {}
     for sym, series in F.SERIES.items():
-        try: bars = F.yahoo_1m(sym, "7d")
+        try: bars = F.coinbase_hist(sym, DAYS + 1)
         except Exception as e: print(sym, e); continue
         at = {t.replace(second=0, microsecond=0): i for i, (t, _) in enumerate(bars)}
         closes = [c for _, c in bars]

@@ -89,6 +89,27 @@ def coinbase_1m(sym):
     return sorted((dt.datetime.fromtimestamp(int(t), dt.timezone.utc), float(c)) for t, _l, _h, _o, c, *_ in rows)
 
 
+def coinbase_hist(sym, days):
+    """Coinbase 1-minute closes for the last `days` days (paged, 300 a call), for the longer 15-minute studies."""
+    import time as _t
+    end = dt.datetime.now(dt.timezone.utc).replace(second=0, microsecond=0)
+    out = {}
+    t = end
+    while t > end - dt.timedelta(days=days):
+        s = t - dt.timedelta(minutes=300)
+        req = urllib.request.Request(f"https://api.exchange.coinbase.com/products/{sym}/candles?granularity=60&start={s.isoformat()}&end={t.isoformat()}",
+                                     headers={"Accept": "application/json", "User-Agent": "paper-trading-bot"})
+        rows = []
+        for k in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=15) as r: rows = json.load(r); break
+            except Exception:
+                _t.sleep(1 + k)
+        for ts, _l, _h, _o, c, *_ in rows: out[int(ts)] = float(c)
+        t = s; _t.sleep(0.12)
+    return [(dt.datetime.fromtimestamp(k, dt.timezone.utc), out[k]) for k in sorted(out)]
+
+
 def prices_1m(sym):
     try:
         bars = coinbase_1m(sym)
