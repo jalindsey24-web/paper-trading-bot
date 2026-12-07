@@ -41,7 +41,7 @@ LIVE_STRATEGY = "trend_lev"
 # its own backtest; targets in the same market are netted into one position.
 LIVE_STRATEGIES = {"trend_lev": 0.4, "quick": 0.4, "tsmom": 0.2}  # tsmom added Dec 7 (Mel: "turn back on the multi horizon AQR strategy"); 40/40/20 by Sharpe  # gold_season and sol_fng were added Dec 7, then removed the same day: under 10% a year
 MIN_CAGR = 0.10  # Mel's standing rule (Dec 7 2026): a strategy averaging under 10% a year in the backtest is not used
-MAX_GROSS_LEV = 5.0
+MAX_GROSS_LEV = None  # Mel, Dec 7 10:49 UTC: "Don't cap the leverage at anything" (was 5x). Each trade still follows the strength rule up to Kalshi's max, liquidation stays 1.5x past the stop, risk tiers and the $100 cap stay
 
 
 def risk_budget_frac(equity):
@@ -277,13 +277,14 @@ def main():
         if contracts <= 0: log["notes"].append(f"{sym}: cap too small for one contract, skipped"); continue
         want[m["ticker"]] = (contracts if u > 0 else -contracts, sym)
     gross = sum(abs(c) * unit(s) * prices[s] for c, s in want.values())
-    max_gross = budget * MAX_GROSS_LEV
+    max_gross = budget * MAX_GROSS_LEV if MAX_GROSS_LEV else float("inf")
     if gross > max_gross:  # scale down so total exposure stays within the leverage ceiling
         k = max_gross / gross
         want = {t: ((int(c * k * 100) / 100) if markets[s]["fractional"] else float(int(c * k)), s) for t, (c, s) in want.items()}
     log["target_notional_usd"] = round(sum(abs(c) * unit(s) * prices[s] for c, s in want.values()), 2)
     assert log["target_notional_usd"] <= max_gross + 0.01, "cap check failed"
-    log["strategy"], log["strategies"], log["max_gross_usd"] = "+".join(shares), shares, round(max_gross, 2)
+    log["strategy"], log["strategies"], log["max_gross_usd"] = "+".join(shares), shares, (round(max_gross, 2) if MAX_GROSS_LEV else None)
+    log["budget_usd"] = round(budget, 2)
 
     # The owner also trades this account by hand (e.g. a manual BTC trade on Dec 7 2026) and Kalshi nets every market into
     # one position, so the bot keeps its own ledger: bot_held is what the bot itself holds. Anything else in the account
