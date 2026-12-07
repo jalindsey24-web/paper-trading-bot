@@ -698,6 +698,18 @@ def check_real():
     for k, r in by.items():
         print(f"real 15m by strategy: {k} | settled {r['settled']} | won {r['won']} ({r['won'] / r['settled']:.0%}) | "
               f"return per $1 staked {r['pnl'] / r['cost']:+.0%}" if r["cost"] else f"real 15m by strategy: {k} | settled {r['settled']}")
+    # timing groups (Mel, Dec 7 15:38): bets in the first 45 s of a window, second bets under 60 s after the previous one, the rest
+    grp, last = {}, {}
+    for b in sorted(L.get("closed", []), key=lambda b: b.get("placed_at", "")):
+        try:
+            t = dt.datetime.fromisoformat(b["placed_at"]); e = dt.datetime.fromisoformat(b["window_end"])
+        except Exception: continue
+        k = (b["window_end"], b.get("ticker")); g = "rest"
+        if 900 - (e - t).total_seconds() < 45: g = "first 45 s"
+        elif k in last and (t - last[k]).total_seconds() < 60: g = "under 60 s after a bet"
+        last[k] = t; r = grp.setdefault(g, [0, 0, 0.0, 0.0]); r[0] += 1; r[1] += bool(b.get("won")); r[2] += b.get("pnl", 0); r[3] += b.get("cost", 0)
+    for g, r in grp.items():
+        print(f"real 15m timing: {g} | settled {r[0]} | won {r[1]} ({r[1] / r[0]:.0%}) | return per $1 {r[2] / r[3]:+.0%}" if r[3] else f"real 15m timing: {g} | settled {r[0]}")
     lg = L.get("log", [])
     print("real orders sent ever:", len(lg), "| filled:", sum(1 for r in lg if r.get("filled")), "| open now:", len(L.get("open", [])),
           "| settled:", len(L.get("closed", [])), "| last order at:", (lg[-1].get("placed_at") or "")[:16] if lg else None)
