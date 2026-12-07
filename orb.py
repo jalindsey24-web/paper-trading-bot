@@ -183,7 +183,7 @@ def main():
         try:
             rows, coverage = load(instr)
             res.setdefault("coverage", {})[name] = round(coverage, 3)
-            if coverage < 0.9: res["errors"].append(f"{name}: only {coverage:.0%} of days downloaded so far; the next run continues"); continue
+            if coverage < 0.65: res["errors"].append(f"{name}: only {coverage:.0%} of days downloaded so far; the next run continues"); continue
             rows, div = scale(rows, ref)
             days = sessions(rows)
         except Exception as e:
