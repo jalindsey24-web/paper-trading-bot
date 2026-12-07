@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""15-minute markets: hold vs sell early vs flip (Mel, Dec 7: "if the signal flips strongly enough and there is an edge and
+the trade is in profit, could it sell and flip?"). Kalshi's own settled markets of the last DAYS days and the bid/ask it quoted
+each minute; the same model and 5-cent entry rule as fifteen.py, entering at the first minute (2-12) with an edge, as the
+constant watcher does. Every buy and sell pays Kalshi's taker fee and crosses the spread. Per contract, in cents. PAPER research."""
+import json, math, os, time, datetime as dt
+import fifteen as F
+
+DAYS = 6
+VARIANTS = ["hold to the end", "take profit at +15c", "take profit at +25c", "sell when the edge turns against (-5c)",
+            "flip when in profit and the other side has a 5c edge", "flip whenever the other side has a 5c edge"]
+
+
+def run():
+    now = dt.datetime.now(dt.timezone.utc)
+    res = {v: [] for v in VARIANTS}
+    for sym, series in F.SERIES.items():
+        try: bars = F.yahoo_1m(sym, "7d")
+        except Exception as e: print(sym, "prices", e); continue
+        at = {t.replace(second=0, microsecond=0): i for i, (t, _) in enumerate(bars)}
+        closes = [c for _, c in bars]
+        markets, cursor = [], ""
+        while True:
+            r = F.get(f"/markets?series_ticker={series}&status=settled&limit=1000" + (f"&cursor={cursor}" if cursor else ""))
+            markets += r.get("markets", []); cursor = r.get("cursor") or ""
+            oldest = min((m.get("close_time") or "9") for m in r.get("markets", [])) if r.get("markets") else ""
+            if not cursor or oldest < (now - dt.timedelta(days=DAYS)).isoformat(): break
+        for m in markets:
+            try: end = dt.datetime.fromisoformat(m["close_time"].replace("Z", "+00:00"))
+            except Exception: continue
+            start = end - dt.timedelta(minutes=15)
+            if start < now - dt.timedelta(days=DAYS) or m.get("result") not in ("yes", "no"): continue
+            try:
+                cs = F.get(f"/series/{series}/markets/{m['ticker']}/candlesticks?start_ts={int(start.timestamp())}&end_ts={int(end.timestamp())}&period_interval=1").get("candlesticks", [])
+                time.sleep(0.08)
+            except Exception:
+                continue
+            by = {x.get("end_period_ts"): x for x in cs}
+            i0 = at.get(start - dt.timedelta(minutes=1))
+            target = F.f(m.get("floor_strike")) or (closes[i0] if i0 is not None else None)
+            if not target: continue
+            def look(mm):
+                t = start + dt.timedelta(minutes=mm); j = at.get(t - dt.timedelta(minutes=1)); c = by.get(int(t.timestamp()))
+                if j is None or j < 121 or not c: return None
+                ya = F.f((c.get("yes_ask") or {}).get("close_dollars")); yb = F.f((c.get("yes_bid") or {}).get("close_dollars"))
+                if ya is None or yb is None: return None
+                p, _ = F.model(closes[:j + 1], target, 15 - mm)
+                return {"p_yes": p, "ask": {"yes": ya, "no": 1 - yb}, "bid": {"yes": yb, "no": 1 - ya}}
+            looks = {mm: look(mm) for mm in range(2, 14)}
+            entry = None
+            for mm in range(2, 13):
+                L = looks[mm]
+                if not L: continue
+                opts = [(s, L["p_yes"] if s == "yes" else 1 - L["p_yes"], L["ask"][s]) for s in ("yes", "no")]
+                side, prob, ask = max(opts, key=lambda o: o[1] - o[2] - F.fee(o[2]))
+                if prob - ask - F.fee(ask) >= F.EDGE_MIN and 0.02 <= ask <= 0.98: entry = (mm, side, ask); break
+            if not entry: continue
+            mm0, side, ask0 = entry
+            settle = lambda s: 1.0 if m["result"] == s else 0.0
+            cost0 = ask0 + F.fee(ask0)
+            for v in VARIANTS:
+                pnl = settle(side) - cost0
+                for mm in range(mm0 + 1, 14):
+                    L = looks.get(mm)
+                    if not L: continue
+                    bid = L["bid"][side]; other = "no" if side == "yes" else "yes"
+                    p_mine = L["p_yes"] if side == "yes" else 1 - L["p_yes"]
+                    p_oth, a_oth = 1 - p_mine, L["ask"][other]
+                    oth_edge = p_oth - a_oth - F.fee(a_oth) if 0.02 <= a_oth <= 0.98 else -1
+                    sell = bid - F.fee(bid) if bid > 0.01 else None
+                    if sell is None: continue
+                    if v.startswith("take profit") and bid - ask0 >= (0.15 if "15c" in v else 0.25):
+                        pnl = sell - cost0; break
+                    if v.startswith("sell when") and p_mine - bid < -0.05:
+                        pnl = sell - cost0; break
+                    if v.startswith("flip") and oth_edge >= F.EDGE_MIN and (bid > ask0 or "whenever" in v):
+                        pnl = sell - cost0 + settle(other) - a_oth - F.fee(a_oth); break
+                res[v].append(pnl)
+    out = {"generated": now.strftime("%Y-%m-%d %H:%M UTC"), "days": DAYS, "variants": {}}
+    for v, xs in res.items():
+        n = len(xs); mu = sum(xs) / n if n else 0
+        sd = (sum((x - mu) ** 2 for x in xs) / (n - 1)) ** 0.5 if n > 1 else 0
+        out["variants"][v] = {"bets": n, "cents_per_contract": round(mu * 100, 2), "t_stat": round(mu / sd * math.sqrt(n), 2) if sd else None,
+                              "win_rate": round(sum(1 for x in xs if x > 0) / n, 3) if n else None}
+        print(v, out["variants"][v])
+    json.dump(out, open(os.path.join(F.HERE, "fifteen_flip.json"), "w"), indent=1)
+
+
+if __name__ == "__main__":
+    run()
