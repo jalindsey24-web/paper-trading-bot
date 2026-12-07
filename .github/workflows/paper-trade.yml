@@ -1,9 +1,7 @@
-name: Paper trade (live prices)
+name: Swing bot (trend strategies, paper and real)
 on:
   schedule:
-    # GitHub drops many scheduled runs, so each run loops by itself: a full cycle every 5 minutes for about 5 h 45 min
-    # (public repo, so minutes are free). The schedule only restarts the loop: a run that finds an older loop still going
-    # exits at once (no concurrency group, so no pile of cancelled runs).
+    # backup only: each run loops for about 5 h 45 min and then starts the next run itself
     - cron: "3-59/10 * * * *"
   workflow_dispatch:
     inputs:
@@ -34,7 +32,7 @@ jobs:
       DEMO_STRATEGY: ${{ vars.DEMO_STRATEGY }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Skip if a trade loop is already running
+      - name: Skip if this bot is already running
         id: guard
         run: |
           q="repos/$GITHUB_REPOSITORY/actions/workflows/paper-trade.yml/runs?status=in_progress&per_page=20"
@@ -42,7 +40,7 @@ jobs:
           if [ "${{ github.event.inputs.handoff }}" = "1" ]; then
             # the old loop started this run on its way out: wait for it to finish its last push, then take over
             for i in $(seq 1 30); do [ "${older:-0}" = "0" ] && break; sleep 10; older=$(gh api "$q" --jq "[.workflow_runs[] | select(.id < $GITHUB_RUN_ID)] | length"); done
-          elif [ "${older:-0}" != "0" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "A loop is already running; nothing to do."; fi
+          elif [ "${older:-0}" != "0" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Already running; nothing to do."; fi
       - uses: actions/checkout@v4
         if: steps.guard.outputs.skip != '1'
       - uses: actions/setup-python@v5
@@ -50,34 +48,8 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
         if: steps.guard.outputs.skip != '1'
-      - name: Trade loop (full cycle every 5 minutes, 15-minute markets watched constantly)
+      - name: Swing bot loop (full cycle every 5 minutes)
         if: steps.guard.outputs.skip != '1'
         env:
           FIRST_FORCE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.handoff != '1' && '1' || '' }}
-        run: |
-          git config user.name "paper-trade-bot"
-          git config user.email "paper-trade-bot@users.noreply.github.com"
-          end=$(( $(date +%s) + 345*60 ))
-          n=0; last_full=0; last_15=0
-          while [ "$(date +%s)" -lt "$end" ]; do
-            now=$(date +%s)
-            if [ $(( now - last_full )) -ge 300 ]; then
-              n=$((n+1)); last_full=$now; last_15=$now
-              echo "=== cycle $n at $(date -u +%H:%M) UTC ==="
-              git pull -q --rebase -X theirs || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
-              pip install -q -r requirements.txt
-              FORCE_BACKTEST=$([ "$n" = 1 ] && echo "$FIRST_FORCE") bash run_cycle.sh || echo "cycle $n failed"
-            elif [ $(( now - last_15 )) -ge 180 ]; then
-              last_15=$now
-              echo "=== 15-minute pass at $(date -u +%H:%M) UTC ==="
-              git pull -q --rebase -X theirs || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
-              FIFTEEN_ONLY=1 bash run_cycle.sh || echo "15-minute pass failed"
-            else
-              # between passes the 15-minute markets are watched constantly (a look every ~15 s; Kalshi allows 20 reads a second)
-              FIFTEEN_FAST=1 bash run_cycle.sh > /tmp/fast.log 2>&1 || tail -3 /tmp/fast.log
-            fi
-            sleep 5
-          done
-          # hand over to a fresh run right away so the watch never stops for long (the cron is only a backup)
-          FIFTEEN_ONLY=1 bash run_cycle.sh || true
-          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/paper-trade.yml/dispatches" -f ref=main -f "inputs[handoff]=1" && echo "handed over to a new run"
+        run: cp bot_loop.sh /tmp/bot_loop.sh && bash /tmp/bot_loop.sh swing paper-trade.yml

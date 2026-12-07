@@ -1,0 +1,44 @@
+name: Promoter bot (paper <-> real money)
+on:
+  schedule:
+    # backup only: each run loops for about 5 h 45 min and then starts the next run itself
+    - cron: "9 * * * *"
+  workflow_dispatch:
+    inputs:
+      handoff:
+        description: "Set by the loop itself when it hands over to the next run"
+        required: false
+        default: ""
+permissions:
+  contents: write
+  issues: write
+  actions: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      LIVE_DATA_KEY: ${{ secrets.LIVE_DATA_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Skip if this bot is already running
+        id: guard
+        run: |
+          q="repos/$GITHUB_REPOSITORY/actions/workflows/promoter.yml/runs?status=in_progress&per_page=20"
+          older=$(gh api "$q" --jq "[.workflow_runs[] | select(.id < $GITHUB_RUN_ID)] | length")
+          if [ "${{ github.event.inputs.handoff }}" = "1" ]; then
+            # the old loop started this run on its way out: wait for it to finish its last push, then take over
+            for i in $(seq 1 30); do [ "${older:-0}" = "0" ] && break; sleep 10; older=$(gh api "$q" --jq "[.workflow_runs[] | select(.id < $GITHUB_RUN_ID)] | length"); done
+          elif [ "${older:-0}" != "0" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Already running; nothing to do."; fi
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != '1'
+      - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != '1'
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+        if: steps.guard.outputs.skip != '1'
+      - name: Promoter loop (every 30 minutes)
+        if: steps.guard.outputs.skip != '1'
+        env:
+          FIRST_FORCE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.handoff != '1' && '1' || '' }}
+        run: cp bot_loop.sh /tmp/bot_loop.sh && bash /tmp/bot_loop.sh promoter promoter.yml

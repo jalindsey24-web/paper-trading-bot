@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# 15-minute bot (Mel, Dec 7 2026: "Run it constantly so it can find an edge any time"). Called by bot_loop.sh fifteen:
+#   fifteen_cycle.sh look   one look at BTC/ETH/SOL 15-minute markets (paper bet, and real bet if promoted), commit here only
+#   fifteen_cycle.sh push   encrypt the real-bet files and push
+source bot_common.sh
+if [ ! -f /tmp/fifteen_unlocked ]; then
+  if [ -f secure/fifteen.enc ]; then unlock secure/fifteen.enc
+  else unlock secure/live.enc $(cat secure_fifteen.txt); fi  # first run: take them over from the swing bot's file
+  touch /tmp/fifteen_unlocked
+fi
+if [ "${1:-look}" = "look" ]; then
+  python fifteen.py > /tmp/fifteen_out.log 2>&1 || echo "15-minute look failed"
+  grep -E "^15m:" /tmp/fifteen_out.log | grep -v "real tries 0" || true
+  git add fifteen.json wallets/fifteen.json 2>/dev/null
+  git diff --cached --quiet || git commit -q -m "15-minute look $(date -u +'%H:%M:%S UTC')"
+else
+  lock secure/fifteen.enc $(cat secure_fifteen.txt)
+  push "15-minute bot $(date -u +'%Y-%m-%d %H:%M UTC')" secure/fifteen.enc fifteen.json wallets/fifteen.json
+fi

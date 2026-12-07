@@ -230,7 +230,11 @@ def main():
     risk_tier = risk_budget_frac(equity)
     log["risk_tier"] = risk_tier
     log["backtest_passed_assets"] = {}
-    for key, share in LIVE_STRATEGIES.items():
+    import promoter  # Mel, Dec 7: strategies move to real money and back on their running paper record
+    shares = {k: LIVE_STRATEGIES.get(k, 0.2) for k in [x.key for x in __import__("strategies").ALL] if promoter.is_real(k)}
+    if sum(shares.values()) > 1: shares = {k: v / sum(shares.values()) for k, v in shares.items()}
+    log["promoted"] = shares
+    for key, share in shares.items():
         st = next((x for x in bt["strategies"] if x["key"] == key), None)
         allowed = set()
         # Mel's rules: profitable with profit factor > 1, and at least 10% a year on average (Dec 7 2026)
@@ -276,7 +280,7 @@ def main():
         want = {t: ((int(c * k * 100) / 100) if markets[s]["fractional"] else float(int(c * k)), s) for t, (c, s) in want.items()}
     log["target_notional_usd"] = round(sum(abs(c) * unit(s) * prices[s] for c, s in want.values()), 2)
     assert log["target_notional_usd"] <= max_gross + 0.01, "cap check failed"
-    log["strategy"], log["strategies"], log["max_gross_usd"] = "+".join(LIVE_STRATEGIES), LIVE_STRATEGIES, round(max_gross, 2)
+    log["strategy"], log["strategies"], log["max_gross_usd"] = "+".join(shares), shares, round(max_gross, 2)
 
     # The owner also trades this account by hand (e.g. a manual BTC trade on Dec 7 2026) and Kalshi nets every market into
     # one position, so the bot keeps its own ledger: bot_held is what the bot itself holds. Anything else in the account

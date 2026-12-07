@@ -150,7 +150,8 @@ LIVE_PAUSED = False
 
 
 def live_enabled():
-    return (not LIVE_PAUSED and os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
+    import promoter  # moved back to paper if the paper 15-minute bets start losing (Mel, Dec 7)
+    return (not LIVE_PAUSED and promoter.is_real("fifteen") and os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
             and os.environ.get("KALSHI_LIVE_PRIVATE_KEY") and not os.path.exists(os.path.join(HERE, "KILL_SWITCH")))
 
 
@@ -325,7 +326,15 @@ def run():
     real = log.pop("real", {}); real["looks"] = [{"ticker": l.get("ticker"), "real": l.pop("real", None)} for l in log["looks"]]
     json.dump(real, open(os.path.join(HERE, "fifteen_real.json"), "w"), indent=1)  # real-account details: kept encrypted
     json.dump(log, open(OUT, "w"), indent=1)
-    print(f"15m: {len(log['placed'])} paper bets placed, {len(log['errors'])} errors")
+    notes = [l.get("real") for l in real["looks"] if l.get("real")]
+    def _code(e):
+        d = e.get("detail") if isinstance(e, dict) else None
+        d = d.get("error") if isinstance(d, dict) else None
+        return str((d.get("code") if isinstance(d, dict) else None) or e.get("status") or e.get("error"))
+    errs = sorted({_code(r["error"]) for r in (L.get("log", [])[-len(notes):] if notes else []) if r.get("error")})
+    # counts and error codes only: the log is public, so no amounts
+    print(f"15m: {len(log['placed'])} paper bets placed, {len(log['errors'])} errors; real on={live}, real tries {len(notes)}, "
+          f"filled {sum(1 for n in notes if ' filled' in n and not n.startswith('real: 0 of'))}, skipped {sum(1 for n in notes if 'skipped' in n)}, errors {errs}")
 
 
 def backtest():

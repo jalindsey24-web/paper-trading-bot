@@ -38,7 +38,7 @@ def run(live=False, reset=False, today=None):
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     os.makedirs(WALLETS, exist_ok=True)
     rows_by, ctxs, skipped = {}, {}, []
-    if live:  # same-day crypto readings and alerts (4h/1h Supertrend, 4h break of structure, big 24h moves)
+    if live and os.environ.get("SEPARATE_ALERTS") != "1":  # same-day crypto readings and alerts (4h/1h Supertrend, 4h break of structure, big 24h moves)
         try:
             import alerts
             for a in alerts.intraday(): print("ALERT:", a)
@@ -93,7 +93,7 @@ def run(live=False, reset=False, today=None):
     report = {"generated": now, "today": str(today), "strategies": out, "assets": assets, "skipped": skipped,
               "settings": {"min_strength": core.MIN_STRENGTH, "risk_per_trade": core.RISK_PER_TRADE, "max_notional": core.MAX_NOTIONAL}}
     json.dump(report, open(REPORT, "w"), indent=1, default=str)
-    if live:
+    if live and os.environ.get("SEPARATE_ALERTS") != "1":  # the alerts bot does this when the bots run separately
         try:
             import alerts
             for a in alerts.check(rows_by, today): print("ALERT:", a)

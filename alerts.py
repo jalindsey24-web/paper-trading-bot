@@ -117,3 +117,15 @@ def intraday():
         pending = json.load(open(NEW)) if os.path.exists(NEW) else []
         json.dump(pending + new, open(NEW, "w"), indent=1)
     return new
+
+
+if __name__ == "__main__":
+    # the alerts bot (Mel, Dec 7: separate bots for each part): same-day crypto alerts every run, and the daily-close
+    # alerts from the price files the swing bot saves in data/. Information only: no trades come from here.
+    for a in intraday(): print("ALERT:", a)
+    today = dt.date.today()
+    rows_by = {}
+    for sym, _n, _k, _s in core.UNIVERSE:
+        try: rows_by[sym] = core.load_csv(sym)
+        except Exception as e: print(f"{sym}: {type(e).__name__}")
+    for a in check({k: v for k, v in rows_by.items() if v}, today): print("ALERT:", a)
