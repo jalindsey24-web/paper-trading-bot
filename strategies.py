@@ -272,7 +272,7 @@ class TrendLev(Trend):
 
 class Quick(TrendLev):
     key, name = "quick", "Quick trend (profit at 2x risk)"
-    manage = {"early": "fast", "ema_exit": "5x20", "ema_filter": "200"}  # passed manage.py Dec 7 2026: faster trend readings (+638% vs +366%); then Mel's EMA test: enter only on the right side of the 200 EMA, exit on a 5/20 EMA cross against (+1752% vs +638%, Sharpe 1.55 vs 1.18, worst drop -38% vs -43%)
+    manage = {"early": "fast", "ema_exit": "5x20", "ema_filter": "200", "asset_filters": {"SOL-USD": ["bos_agree"], "HG=F": ["bos_agree"]}}  # BOS on SOL + copper: bos_assets.py Dec 7  # passed manage.py Dec 7 2026: faster trend readings (+638% vs +366%); then Mel's EMA test: enter only on the right side of the 200 EMA, exit on a 5/20 EMA cross against (+1752% vs +638%, Sharpe 1.55 vs 1.18, worst drop -38% vs -43%)
     about = ("The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, "
              "instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 "
              "at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.")
@@ -292,7 +292,7 @@ class Quick(TrendLev):
 class Tsmom:
     key, name = "tsmom", "Multi-horizon trend (AQR-style)"
     lev_cap = True  # Mel, Dec 7 2026: auto leverage on high-confidence trades in every strategy (1x at <=50, Kalshi max above 90)
-    manage = {"fast_ma": "sma20", "asset_filters": {"BTC-USD": ["bos_agree"]}, "be_r": 1.0, "tight_r": (2.0, 2.0)}  # passed manage.py Dec 7 2026 (small gain; BTC filter from the per-asset test): exit on a close back through the 20-day average; Dec 7 profit-trail study: stop to break-even at +1R, then 2 ATR trail after +2R (+178% vs +141%)
+    manage = {"fast_ma": "sma20", "asset_filters": {"BTC-USD": ["bos_agree"], "HG=F": ["bos_agree"]}, "be_r": 1.0, "tight_r": (2.0, 2.0)}  # passed manage.py Dec 7 2026 (small gain; BTC filter from the per-asset test): exit on a close back through the 20-day average; Dec 7 profit-trail study: stop to break-even at +1R, then 2 ATR trail after +2R (+178% vs +141%)
     about = ("Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from "
              "the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR "
              "stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.")

@@ -1,4 +1,4 @@
-name: Check real 15-minute betting (read-only)
+name: Check real account (read-only)
 on: { workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
@@ -15,4 +15,6 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
       - run: source bot_common.sh && unlock secure/fifteen.enc && python fifteen.py --check-real
+        shell: bash
+      - run: source bot_common.sh && unlock secure/live.enc && python check_live.py
         shell: bash
