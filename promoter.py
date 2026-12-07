@@ -44,19 +44,27 @@ def swing_record(key, now):
     return {"days": round(days, 1), "window_days": round(span, 1), "window_return": round(ret, 4), "annualized": round(ann, 3) if ann is not None else None}
 
 
-def fifteen_record(now):
-    p = os.path.join(HERE, "wallets", "fifteen.json")
+def fifteen_record(now, key="fifteen"):
+    p = os.path.join(HERE, "wallets", f"{key}.json")
     if not os.path.exists(p): return None
     w = json.load(open(p))
     since = now - dt.timedelta(days=FIFTEEN_DAYS)
     closed = [b for b in w.get("closed", []) if b.get("closes_at") and dt.datetime.fromisoformat(b["closes_at"]) >= since]
     first = min((dt.datetime.fromisoformat(b["closes_at"]) for b in w.get("closed", []) if b.get("closes_at")), default=now)
     return {"days": round((now - first).total_seconds() / 86400, 1), "bets": len(closed), "pnl": round(sum(b.get("pnl", 0) for b in closed), 2),
-            "won": sum(1 for b in closed if b.get("won"))}
+            "won": sum(1 for b in closed if b.get("won")),
+            "per_dollar": round(sum(b.get("pnl", 0) for b in closed) / max(sum(b.get("cost", 0) for b in closed), 1e-9), 4)}
 
 
-def decide(key, status, rec):
+def decide(key, status, rec, base=None):
     if not rec: return status, "no paper wallet"
+    if key.startswith("fifteen_"):  # 15-minute variants: must make money AND beat the original 15-minute bot per dollar (Mel, Dec 7)
+        if rec["bets"] < FIFTEEN_MIN_BETS: return status, f"only {rec['bets']} settled bets in {FIFTEEN_DAYS} days (need {FIFTEEN_MIN_BETS})"
+        better = base is not None and rec.get("per_dollar", 0) > base.get("per_dollar", 0)
+        if status == "paper" and rec["pnl"] > 0 and better:
+            return "real", f"paper made ${rec['pnl']:.2f} on {rec['bets']} bets, {rec['per_dollar']:+.1%} per $ vs the original's {base['per_dollar']:+.1%}"
+        if status == "real" and (rec["pnl"] < 0 or not better): return "paper", f"paper ${rec['pnl']:+.2f} on {rec['bets']} bets, no longer beating the original"
+        return status, f"paper ${rec['pnl']:+.2f} on {rec['bets']} bets ({rec.get('per_dollar', 0):+.1%} per $ vs original {(base or {}).get('per_dollar', 0):+.1%})"
     if key == "fifteen":
         if rec["bets"] < FIFTEEN_MIN_BETS: return status, f"only {rec['bets']} settled bets in {FIFTEEN_DAYS} days (need {FIFTEEN_MIN_BETS})"
         if status == "paper" and rec["pnl"] > 0: return "real", f"paper made ${rec['pnl']:.2f} on {rec['bets']} bets in {FIFTEEN_DAYS} days"
@@ -74,12 +82,14 @@ def run():
     import strategies
     now = dt.datetime.now(dt.timezone.utc)
     st = json.load(open(STATE)) if os.path.exists(STATE) else {"strategies": {}}
-    keys = [s.key for s in strategies.ALL] + ["fifteen"]
+    import fifteen
+    keys = [s.key for s in strategies.ALL] + ["fifteen"] + list(fifteen.VARIANTS)
+    base15 = fifteen_record(now)
     changes = []
     for k in keys:
         cur = st["strategies"].get(k) or {"status": "real" if k in START_REAL else "paper", "since": now.strftime("%Y-%m-%d %H:%M UTC")}
-        rec = fifteen_record(now) if k == "fifteen" else swing_record(k, now)
-        new, why = decide(k, cur["status"], rec)
+        rec = fifteen_record(now, k) if k.startswith("fifteen") else swing_record(k, now)
+        new, why = decide(k, cur["status"], rec, base15)
         if new != cur["status"]:
             changes.append(f"{k}: {'moved to REAL money' if new == 'real' else 'moved back to paper only'} ({why}).")
             cur = {"status": new, "since": now.strftime("%Y-%m-%d %H:%M UTC")}

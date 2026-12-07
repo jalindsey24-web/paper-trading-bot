@@ -182,9 +182,9 @@ LIVE_PAUSED = False
 LIVE_SLIP_CENTS = 2  # Dec 7: the first real try (3 contracts at 45c, fill-or-cancel at the ask) missed by moving price
 
 
-def live_enabled():
+def live_enabled(key="fifteen"):
     import promoter  # moved back to paper if the paper 15-minute bets start losing (Mel, Dec 7)
-    return (not LIVE_PAUSED and promoter.is_real("fifteen") and os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
+    return (not LIVE_PAUSED and promoter.is_real(key) and os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
             and os.environ.get("KALSHI_LIVE_PRIVATE_KEY") and not os.path.exists(os.path.join(HERE, "KILL_SWITCH")))
 
 
@@ -312,13 +312,65 @@ def settle(w, log):
         w["open"].remove(b); w["closed"].append(b)
 
 
+# Paper variants (Mel, Dec 7 12:03 UTC: if none beats the current bot right away, paper trade them like the other strategies and
+# use one with the original once it does better). Each has its own paper wallet; the promoter moves one to real money when
+# its paper record over the last 14 days is profitable AND beats the original 15-minute bot's per-dollar return.
+VARIANTS = {
+    "fifteen_peak": "waits until the 5c+ edge stops growing (compared with about a minute earlier)",
+    "fifteen_m7": "waits until minute 7, then takes the first 5c edge",
+    "fifteen_e10": "only bets on a 10c+ edge",
+}
+
+
+def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log):
+    """One look for one paper variant: settle-free (run() settles), returns a short decision string."""
+    wend = end.isoformat()
+    if any(b["window_end"] == wend and b["symbol"] == sym for b in vw["open"]): return "already bet this window"
+    options = [("yes", p_up, yes_ask), ("no", 1 - p_up, no_ask)]
+    pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
+    edge = prob - ask - fee(ask)
+    hist = vw.setdefault("edge_hist", {}).setdefault(sym, [])
+    hist[:] = [h for h in hist if h[0] >= start.timestamp()] + [[now.timestamp(), edge]]
+    if not 0.02 <= ask <= 0.98: return "pass: price out of range"
+    if key == "fifteen_peak":
+        prev = [h[1] for h in hist if now.timestamp() - 90 <= h[0] <= now.timestamp() - 50]
+        ok = bool(prev) and prev[-1] >= EDGE_MIN and EDGE_MIN <= edge <= prev[-1]
+    elif key == "fifteen_m7":
+        ok = 15 - left >= 7 and edge >= EDGE_MIN
+    else:
+        ok = edge >= 0.10
+    if not ok: return f"pass: edge {edge * 100:+.1f}c"
+    kelly = edge / (1 - ask)
+    stake = min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
+    contracts = math.floor(stake / (ask + fee(ask)))
+    if contracts < 1: return "pass: stake under one contract"
+    cost = contracts * (ask + fee(ask)); strength = round(min(100, max(1, 30 + edge * 400)))
+    b = {"id": vw["next_id"], "symbol": sym, "ticker": look.get("ticker"), "pick": pick, "price": ask, "contracts": contracts,
+         "cost": round(cost, 2), "target": float(target), "p_model": round(prob, 3), "edge": round(edge, 3), "strength": strength,
+         "opened_at": now.isoformat(), "window_end": wend, "closes_at": wend, "variant": key, "analysis": notes,
+         "verdict": f"{pick.upper()} {strength}/100 ({VARIANTS[key]}): model {prob:.0%} vs {ask * 100:.0f}c + fee, edge {edge * 100:.0f}c, {contracts} contracts for ${cost:.2f}."}
+    vw["next_id"] += 1; vw["cash"] -= cost; vw["open"].append(b)
+    note = b["verdict"]
+    if live and look.get("ticker") and live_enabled(key):
+        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log)
+        L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": f"{key} {r}"}])[-20:]
+        look.setdefault("real_variants", []).append(r)
+    return note
+
+
 def run():
     now = dt.datetime.now(dt.timezone.utc)
     os.makedirs(os.path.dirname(WALLET), exist_ok=True)
     w = json.load(open(WALLET)) if os.path.exists(WALLET) else {"start_cash": START_CASH, "cash": START_CASH, "open": [], "closed": [], "next_id": 1}
     log = {"run_at": now.strftime("%Y-%m-%d %H:%M UTC"), "looks": [], "placed": [], "errors": []}
     settle(w, log)
-    live = bool(live_enabled())
+    vws = {}
+    for k in VARIANTS:
+        vp = os.path.join(HERE, "wallets", f"{k}.json")
+        vws[k] = json.load(open(vp)) if os.path.exists(vp) else {"start_cash": START_CASH, "cash": START_CASH, "open": [], "closed": [], "next_id": 1, "rule": VARIANTS[k]}
+        settle(vws[k], log)
+    live = bool(live_enabled()) or any(live_enabled(k) for k in VARIANTS)
+    live_main = bool(live_enabled())
     L = json.load(open(LIVE_STATE)) if os.path.exists(LIVE_STATE) else {"open": [], "closed": [], "days": {}}
     real_cash = None
     if live:
@@ -404,10 +456,16 @@ def run():
                                     f"{contracts} contracts for ${cost:.2f}, pays ${contracts:.2f} if right."}
                     w["next_id"] += 1; w["cash"] -= cost; w["open"].append(b); log["placed"].append(b)
                     look["decision"] = b["verdict"]
-                    if live and look.get("ticker"):
+                    if live_main and look.get("ticker"):
                         look["real"] = live_bet(L, {**look, "window_end": end.isoformat()}, pick, ask, log)
                         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": look["real"]}])[-20:]
                         pass  # the real-money note stays in fifteen_real.json (encrypted), not in the public log
+        if not blackout and left >= MIN_MINUTES_LEFT and yes_ask is not None and no_ask is not None:
+            for k, vw in vws.items():
+                try: look.setdefault("variants", {})[k] = variant_step(k, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log)
+                except Exception as e: log["errors"].append(f"variant {k}: {type(e).__name__}")
+        rv = look.pop("real_variants", None)
+        if rv: look["real"] = "; ".join(([look["real"]] if look.get("real") else []) + rv)
         log["looks"].append(look)
     eq = w["cash"] + sum(b["cost"] for b in w["open"])
     done = w["closed"]
@@ -417,6 +475,10 @@ def run():
     log["recent"] = done[-50:][::-1]
     log["open"] = w["open"]
     json.dump(w, open(WALLET, "w"), indent=1)
+    for k, vw in vws.items():
+        json.dump(vw, open(os.path.join(HERE, "wallets", f"{k}.json"), "w"), indent=1)
+    log["variants"] = {k: {"rule": VARIANTS[k], "bets": len(vw["closed"]), "open": len(vw["open"]), "pnl": round(sum(b["pnl"] for b in vw["closed"]), 2),
+                           "won": sum(1 for b in vw["closed"] if b["won"])} for k, vw in vws.items()}
     json.dump(L, open(LIVE_STATE, "w"), indent=1)
     done_l = L["closed"]
     log["real"] = {"on": live, "cash": real_cash, "checked_at": log["run_at"], "open": L["open"], "recent": done_l[-50:][::-1], "settled": len(done_l),
