@@ -36,7 +36,7 @@ MAX_ORDERS, DAILY_LOSS_LIMIT, SLIPPAGE, RISK_PER_TRADE = 4, 0.10, 0.005, 0.02
 LIVE_STRATEGY = "trend_lev"
 # Dec 5 2026: the owner asked for quicker trades alongside the swings. Capital is split between the strategies below, each one gated by
 # its own backtest; targets in the same market are netted into one position.
-LIVE_STRATEGIES = {"trend_lev": 0.5, "quick": 0.5}
+LIVE_STRATEGIES = {"trend_lev": 0.5, "quick": 0.5, "gold_season": 0.15, "sol_fng": 0.15}  # Mel added the last two straight in (Dec 7); each still needs a profitable backtest on its asset
 MAX_GROSS_LEV = 5.0
 MATCH = {"BTC-USD": ["BTC"], "ETH-USD": ["ETH"], "SOL-USD": ["SOL"], "GC=F": ["GOLD", "XAU"], "SI=F": ["SILVER", "XAG"], "HG=F": ["COPPER"], "CL=F": ["WTI", "CRUDE", "OIL"]}
 ALLOWED = {("GET", "/portfolio/balance"), ("GET", "/margin/balance"), ("GET", "/margin/positions"), ("GET", "/margin/markets"), ("GET", "/margin/fills"), ("POST", "/margin/orders")}

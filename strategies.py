@@ -309,5 +309,61 @@ class Tsmom:
         if g and g["side"] != p["side"]: return "momentum vote flipped"
 
 
+class GoldSeason:
+    """Passed research.py (t 2.68 over 2000-2026, both halves profitable); Mel added it straight to paper and live on Dec 7 2026."""
+    key, name = "gold_season", "Gold seasonal (Jan-Feb long)"
+    manage = {}
+    about = ("Long gold only in January and February, when demand from Indian festivals and weddings and Chinese New Year has "
+             "historically lifted prices. Flat the rest of the year. A 3 ATR protective stop; closes at the end of February.")
+
+    def signal(self, c):
+        return self._signal(c)
+
+    def _signal(self, c):
+        if c["symbol"] != "GC=F": return None
+        p, a = c["price"], c["atr"]
+        m = int(str(c["as_of"])[5:7])
+        if m not in (1, 2):
+            return {"side": None, "strength": 0, "stop": None, "target": None, "rr": None, "analysis": common_text(c),
+                    "exit_now": "season over (long only in January and February)",
+                    "verdict": "Out of season: this strategy holds gold only in January and February."}
+        stop = p - 3 * a
+        return {"side": "long", "strength": 60, "stop": stop, "target": None, "rr": None, "analysis": common_text(c),
+                "verdict": f"LONG 60/100. Gold's January-February seasonal (passed a 26-year backtest). Stop {fmt(stop, p)} (3 ATR); closes when February ends."}
+
+    def exit(self, p, c):
+        g = self._signal(c)
+        return g.get("exit_now") if g else None
+
+
+class SolFng:
+    """Passed research.py on Solana (t 2.87, both halves profitable); Mel added it straight to paper and live on Dec 7 2026."""
+    key, name = "sol_fng", "Solana Fear & Greed (with the crowd)"
+    manage = {}
+    about = ("Trades Solana with crypto sentiment: long while the Fear & Greed index is above 55, short below 45, flat in between. "
+             "A 3 ATR protective stop. Sentiment acting as momentum, not a contrarian signal.")
+
+    def signal(self, c):
+        return self._signal(c)
+
+    def _signal(self, c):
+        if c["symbol"] != "SOL-USD": return None
+        v, p, a = c.get("fng"), c["price"], c["atr"]
+        if v is None: return None
+        if 45 <= v <= 55:
+            return {"side": None, "strength": 0, "stop": None, "target": None, "rr": None, "analysis": common_text(c),
+                    "exit_now": f"Fear & Greed neutral ({v})", "verdict": f"Fear & Greed is {v}, neutral (45 to 55): no trade."}
+        side = "long" if v > 55 else "short"
+        strength = min(90, 50 + abs(v - 50))
+        stop = p - 3 * a if side == "long" else p + 3 * a
+        return {"side": side, "strength": strength, "stop": stop, "target": None, "rr": None, "analysis": common_text(c),
+                "verdict": f"{side.upper()} {strength}/100. Crypto Fear & Greed is {v} ({'greed' if v > 55 else 'fear'}); this rule trades with the crowd. Stop {fmt(stop, p)} (3 ATR)."}
+
+    def exit(self, p, c):
+        g = self._signal(c)
+        if g and g.get("exit_now"): return g["exit_now"]
+        if g and g.get("side") and g["side"] != p["side"]: return "sentiment flipped"
+
+
 # Blend and RsiTrend lost money in the backtest and were dropped at the owner's request (Dec 5 2026); the classes stay for reference.
-ALL = [Trend(), TrendLev(), Quick(), Tsmom()]
+ALL = [Trend(), TrendLev(), Quick(), Tsmom(), GoldSeason(), SolFng()]

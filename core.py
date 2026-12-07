@@ -184,6 +184,12 @@ def context(sym, rows, today):
     c["support"] = max(sup) if sup else None
     c["resistance"] = min(res) if res else None
     c["cycle"], c["cycle_txt"] = cycle_context(sym, today, price)
+    if sym.endswith("-USD"):  # crypto Fear & Greed (Solana sentiment strategy, Dec 7)
+        try:
+            import fear_greed
+            c["fng"] = fear_greed.on(rows[-1][0])
+        except Exception:
+            c["fng"] = None
     try:
         import market_structure
         c["structure"], c["structure_txt"] = market_structure.read(rows, a, fmt)
@@ -334,6 +340,8 @@ def _step(w, strategy, ctxs, bars_since, now, record=True):
                 g = getattr(strategy, "_signal", strategy.signal)(c)
                 if g and g.get("side") and g["side"] != p["side"]:
                     why = f"setup no longer valid (trend votes turned {g['side']})"
+                elif g and g.get("exit_now"):  # rule-based strategies whose setup simply ends (e.g. a season)
+                    why = g["exit_now"]
             if why: close(w, p, c["price"], why, now)
             continue
         if not why and p.get("max_days"):  # time limit for quicker trades

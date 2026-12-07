@@ -17,7 +17,7 @@ def add(study, rule, asset, tf, period, total, ann, sharpe, t, dd, trades, statu
 
 # 1. strategy wallets (full backtest with fees) and the assets each passed on
 bt = J("backtest.json")
-live = {"trend_lev", "quick"}
+live = {"trend_lev", "quick", "gold_season", "sol_fng"}
 if bt:
     for s in bt["strategies"]:
         m = s["metrics"]
@@ -53,6 +53,10 @@ if rs:
     for t in rs["tests"]:
         if t.get("passed"):
             st, note = STATUS.get(t["family"], ("Not added", "Passed on one asset only and overlaps the trend wallets"))
+            if t["idea"].startswith("Long only in January-February") and t["symbol"] == "GC=F":
+                st, note = "Paper + real money", "Added Dec 7 as the Gold seasonal wallet (real money only while its own backtest stays profitable)"
+            if t["idea"].startswith("Fear & Greed with the crowd") and t["symbol"] == "SOL-USD":
+                st, note = "Paper + real money", "Added Dec 7 as the Solana Fear & Greed wallet (real money only while its own backtest stays profitable)"
             add("Rule research (long history)", t["idea"], t["asset"], "1d", f"{t['from']} to {t['to']}", None, t.get("ann_return_pct"),
                 t.get("sharpe"), t.get("t_stat"), t.get("max_drawdown_pct"), None, st, note)
     summary.append({"study": "Rule research", "tests": len(rs["tests"]), "passed": sum(1 for t in rs["tests"] if t.get("passed"))})
@@ -71,7 +75,8 @@ for f, study, lists in (("structure.json", "Market structure (HH/HL, BOS, FVG, s
                         ("reversals.json", "Reversal rules", ["tests"]),
                         ("sentiment.json", "News and sentiment", ["tests"]),
                         ("active.json", "Active 1h/4h Supertrend sleeve", ["tests"]),
-                        ("bos_rr.json", "Break-of-structure day trades with ICT filters", ["tests"])):
+                        ("bos_rr.json", "Break-of-structure day trades with ICT filters", ["tests"]),
+                        ("fng_sr.json", "Fear & Greed with support and resistance", ["tests"])):
     d = J(f)
     if not d: continue
     n = p = 0

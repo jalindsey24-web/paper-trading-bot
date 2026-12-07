@@ -24,7 +24,8 @@ step "Kalshi DEMO mirror" python demo_trader.py
 step "REAL Kalshi account (hard cap; only if enabled)" python live_trader.py
 
 last=$(python -c "import json;print(json.load(open('backtest.json'))['generated'][:10])" 2>/dev/null || echo none)
-if [ "$last" != "$(date -u +%Y-%m-%d)" ] || [ "${FORCE_BACKTEST:-}" = "1" ]; then
+missing=$(python -c "import json,strategies;have={s['key'] for s in json.load(open('backtest.json'))['strategies']};print(int(any(s.key not in have for s in strategies.ALL)))" 2>/dev/null || echo 1)
+if [ "$last" != "$(date -u +%Y-%m-%d)" ] || [ "${FORCE_BACKTEST:-}" = "1" ] || [ "$missing" = "1" ]; then
   step "Backtest" python backtest.py
   step "15m backtest" python fifteen.py --backtest
   step "15m Kalshi backtest" python fifteen.py --kalshi-backtest
@@ -63,7 +64,7 @@ fi
 
 git add -A data wallets dashboard report.json backtest.json
 if [ -d secure ]; then git add -A secure; fi
-for f in demo_trades.json demo_state.json fifteen.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json patterns.json daytrade.json daytrade_backtest.json news.json kalshi_perp_markets.json alerts.json alerts_state.json alerts_new.json onchain.json intraday.json active.json manage.json; do
+for f in demo_trades.json demo_state.json fifteen.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json patterns.json daytrade.json daytrade_backtest.json news.json kalshi_perp_markets.json alerts.json alerts_state.json alerts_new.json onchain.json intraday.json active.json manage.json fear_greed.json; do
   if [ -f "$f" ]; then git add "$f"; fi
 done
 # safety net: the repo is public, so never commit a real-account file in plain text
