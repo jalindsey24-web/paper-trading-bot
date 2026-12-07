@@ -178,8 +178,15 @@ def live_bet(L, look, pick, ask, log):
     in_play = sum(b["cost"] for b in L["open"])
     per = ask + fee(ask)
     room = min(LIVE_MAX_BET, LIVE_BUDGET - in_play)
-    bal, err = live_call("GET", "/portfolio/balance")
-    if err: log["errors"].append(f"real balance: {err}"); return "real: skipped, balance unreadable"
+    import time
+    bal, err = None, None
+    for i in range(3):  # Kalshi can briefly refuse when the swing bot is busy on the same account: retry
+        bal, err = live_call("GET", "/portfolio/balance")
+        if not err and bal and bal.get("balance") is not None: break
+        time.sleep(1 + i)
+    if err or not bal or bal.get("balance") is None:
+        log["errors"].append(f"real balance: {err}")
+        return f"real: skipped, balance unreadable (status {(err or {}).get('status') or (err or {}).get('error')})"
     cash = float(bal.get("balance", 0)) / 100
     room = min(room, cash)
     n = math.floor(room / per)
@@ -243,6 +250,7 @@ def run():
     if live:
         live_settle(L, log)
         b_, e_ = live_call("GET", "/portfolio/balance")
+        if e_: __import__("time").sleep(1); b_, e_ = live_call("GET", "/portfolio/balance")
         if b_ and b_.get("balance") is not None: real_cash = round(float(b_["balance"]) / 100, 2)
         elif e_: log["errors"].append(f"real balance: {e_}")
     log["real_money"] = live
