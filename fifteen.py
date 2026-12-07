@@ -147,6 +147,7 @@ def live_call(method, path, body=None, query=""):
 # on Dec 7 2026 ("Turn on the real trades for 15 min markets ... use whatever is being done in the paper wallet"), after adding
 # money to the predictions balance. Real bets mirror the paper bets, within the limits above. Not backtest-approved.
 LIVE_PAUSED = False
+LIVE_SLIP_CENTS = 2  # Dec 7: the first real try (3 contracts at 45c, fill-or-cancel at the ask) missed by moving price
 
 
 def live_enabled():
@@ -193,7 +194,7 @@ def live_bet(L, look, pick, ask, log):
     if n < 1:
         why = "predictions balance" if cash < min(LIVE_MAX_BET, LIVE_BUDGET - in_play) else "budget left after open bets"
         return f"real: skipped, ${room:.2f} room is under one contract (${per:.2f}); limited by {why}"
-    cents = min(99, math.ceil(ask * 100))
+    cents = min(99, math.ceil(ask * 100) + LIVE_SLIP_CENTS)  # a little room so the order fills when the ask moves (edge is 5c+)
     # V2 order endpoint: side refers to the YES leg only. Buying NO at c cents = selling YES at (100 - c) cents.
     body = {"ticker": look["ticker"], "side": "bid" if pick == "yes" else "ask", "count": f"{n}.00",
             "price": f"{(cents if pick == 'yes' else 100 - cents) / 100:.2f}", "time_in_force": "immediate_or_cancel",

@@ -28,3 +28,4 @@ for s in lg.get("sent", []):
     print("sent:", (s.get("order") or {}).get("ticker"), "ok" if not e else f"error {e.get('status')} {(d.get('error') or {}).get('code') if isinstance(d.get('error'), dict) else d.get('code')}")
 for n in lg.get("notes", []):
     if "ETH" in n or "Ether" in n or "skipped" in n: print("note:", __import__("re").sub(r"\d+\.\d+", "#", n)[:200])
+print("bot's own target exposure vs balance it sized on:", round((lg.get("target_notional_usd") or 0) / max(float(lg.get("max_gross_usd") or 0) / lt.MAX_GROSS_LEV, 1e-9), 2), "x (cap", lt.MAX_GROSS_LEV, "x)")
