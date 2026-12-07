@@ -517,6 +517,10 @@ def check_real():
     if f15: print("fill record fields:", sorted(f15[0].keys()))
     print("subaccounts/exchange of earlier 15m fills:", sorted({(x.get("subaccount_number"), x.get("exchange_index")) for x in f15}, key=str))
     print("balance response fields:", sorted((b or {}).keys()))
+    import re as _re
+    print("balance breakdown (amounts masked):", _re.sub(r"\d+(\.\d+)?", "#", json.dumps((b or {}).get("balance_breakdown"))[:400]),
+          "| has funds per entry:", [bool(float(v or 0)) if not isinstance(v, (dict, list)) else None for v in ((b or {}).get("balance_breakdown") or {}).values()] if isinstance((b or {}).get("balance_breakdown"), dict) else
+          [{k: (bool(float(v or 0)) if isinstance(v, (int, float, str)) and str(v).replace('.', '', 1).isdigit() else v) for k, v in x.items()} for x in ((b or {}).get("balance_breakdown") or []) if isinstance(x, dict)])
     import re
     for r in lg[-3:]:
         e = r.get("error") or {}
