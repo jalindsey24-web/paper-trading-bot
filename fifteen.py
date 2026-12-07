@@ -147,7 +147,8 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 # perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
-LIVE_MAX_BET = 1.50     # most per bet, fees included
+LIVE_MAX_BET = 2.00     # most per bet, fees included (Mel, Dec 7 13:00: up to $4 a window, so $2 each for the original and the 45-55c version)
+LIVE_WINDOW_MAX = 4.00  # most real money in one 15-minute market (all versions together)
 LIVE_DAY_LOSS = 7.50    # stop for the day (UTC) after losing this much
 LIVE_STATE = os.path.join(HERE, "wallets", "fifteen_live.json")
 LIVE_ALLOWED = {("GET", "/portfolio/balance"), ("POST", "/portfolio/events/orders"), ("GET", "/portfolio/fills")}
@@ -210,7 +211,8 @@ def live_bet(L, look, pick, ask, log):
     if L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS: return f"real: skipped, down ${-L['days'][today]:.2f} today"
     in_play = sum(b["cost"] for b in L["open"])
     per = ask + fee(ask)
-    room = min(LIVE_MAX_BET, LIVE_BUDGET - in_play)
+    in_window = sum(b["cost"] for b in L["open"] if b.get("ticker") == look["ticker"])
+    room = min(LIVE_MAX_BET, LIVE_BUDGET - in_play, LIVE_WINDOW_MAX - in_window)
     import time
     bal, err = None, None
     for i in range(4):  # Kalshi can briefly refuse when the swing bot is busy on the same account: retry
@@ -224,7 +226,8 @@ def live_bet(L, look, pick, ask, log):
     room = min(room, cash)
     n = math.floor(room / per)
     if n < 1:
-        why = "predictions balance" if cash < min(LIVE_MAX_BET, LIVE_BUDGET - in_play) else "budget left after open bets"
+        why = ("predictions balance" if cash < min(LIVE_MAX_BET, LIVE_BUDGET - in_play, LIVE_WINDOW_MAX - in_window)
+               else "the $4 window limit" if LIVE_WINDOW_MAX - in_window < LIVE_BUDGET - in_play else "budget left after open bets")
         return f"real: skipped, ${room:.2f} room is under one contract (${per:.2f}); limited by {why}"
     cents = min(99, math.ceil(ask * 100) + LIVE_SLIP_CENTS)  # a little room so the order fills when the ask moves (edge is 5c+)
     # V2 order endpoint: side refers to the YES leg only. Buying NO at c cents = selling YES at (100 - c) cents.
