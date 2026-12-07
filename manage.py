@@ -110,3 +110,38 @@ def per_asset():
             print(k, name, f, f"{x['return']:+.0%} vs {b['return']:+.0%}", f"sh {x['sharpe']:.2f} vs {b['sharpe']:.2f}", round(x['by_asset'].get(name, 0)), round(b['by_asset'].get(name, 0)), ok, flush=True)
     json.dump(out, open(os.path.join(core.HERE, "manage_assets.json"), "w"), indent=1)
     return out
+
+
+EMA_VARIANTS = {"EMA filter: price vs 200 EMA": {"ema_filter": "200"}, "EMA filter: price vs 20 EMA": {"ema_filter": "20"},
+                "EMA filter: 5 above/below 20 EMA": {"ema_filter": "5x20"}, "EMA filter: 5>20>200 stacked": {"ema_filter": "stack"},
+                "EMA exit: 5/20 cross against": {"ema_exit": "5x20"}, "EMA exit: close through 20 EMA": {"ema_exit": "20"},
+                "EMA trend votes instead of averages": {"early": "ema"}, "EMA votes added": {"early": "ema_add"}}
+
+
+def ema_tests():
+    """Each EMA idea layered on each wallet's current rules (Mel, Dec 7). Adopt only if return and Sharpe both improve,
+    worst drop no more than 5 points worse, both halves no worse, and the wallet stays above 10% a year."""
+    import strategies
+    keys = ["trend", "trend_lev", "quick", "tsmom"]
+    def go(extra):
+        core.USE_STRATEGY_MANAGE = True
+        saved = {st.key: dict(getattr(st, "manage", {}) or {}) for st in strategies.ALL}
+        for st in strategies.ALL: st.manage = {**saved[st.key], **extra}
+        backtest.OUT = "/tmp/_ema_bt.json"; backtest.main()
+        for st in strategies.ALL: st.manage = saved[st.key]
+        r = json.load(open(backtest.OUT))
+        return {s["key"]: {"return": s["metrics"]["total_return"], "sharpe": s["metrics"]["sharpe"], "max_dd": s["metrics"]["max_drawdown"],
+                           "cagr": s["metrics"]["cagr"], "half": half_returns(s["equity"])} for s in r["strategies"] if s["key"] in keys}
+    base = go({}); out = {"base": base, "tests": [], "adopt": {}}
+    for name, cfg in EMA_VARIANTS.items():
+        x_all = go(cfg)
+        for k in keys:
+            b, x = base[k], x_all[k]
+            ok = (x["return"] > b["return"] and (x["sharpe"] or 0) > (b["sharpe"] or 0) and x["max_dd"] >= b["max_dd"] - 0.05
+                  and x["half"][0] >= b["half"][0] and x["half"][1] >= b["half"][1] and (x["cagr"] or 0) >= 0.10)
+            out["tests"].append({"wallet": k, "variant": name, **{f"new_{a}": x[a] for a in ("return", "sharpe", "max_dd", "cagr")},
+                                 **{f"base_{a}": b[a] for a in ("return", "sharpe", "max_dd", "cagr")}, "passed": ok})
+            if ok: out["adopt"].setdefault(k, []).append(name)
+            print(k, name, f"{x['return']:+.0%} vs {b['return']:+.0%}", f"sh {x['sharpe']:.2f} vs {b['sharpe']:.2f}", f"dd {x['max_dd']:.0%} vs {b['max_dd']:.0%}", ok, flush=True)
+    json.dump(out, open(os.path.join(core.HERE, "ema_tests.json"), "w"), indent=1)
+    return out

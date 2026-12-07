@@ -79,6 +79,14 @@ def atr(rows, n=14):
     return sum(trs) / len(trs)
 
 
+def ema(vals, n):
+    """Exponential moving average of the last value (seeded with the first n-bar simple average)."""
+    if len(vals) < n: return None
+    k = 2 / (n + 1); e = sum(vals[:n]) / n
+    for v in vals[n:]: e = v * k + e * (1 - k)
+    return e
+
+
 def supertrend(rows, n=10, mult=3.0):
     """Supertrend: an ATR band that trails price and flips side when price closes through it (Mel, Dec 7 2026).
     rows: (date, high, low, close). Returns (direction +1/-1, line, bars since the last flip) for the last row."""
@@ -176,6 +184,7 @@ def context(sym, rows, today):
          "sma5": sma(closes, 5), "sma20": sma(closes, 20), "sma50": sma(closes, 50), "sma200": sma(closes, 200),
          "sma50_prev": sum(closes[-60:-10]) / 50 if len(closes) >= 60 else None,
          "close3": closes[-4] if len(closes) > 4 else None, "weekly_trend": weekly,
+         "ema5": ema(closes, 5), "ema20": ema(closes, 20), "ema200": ema(closes, 200),
          **dict(zip(("st_dir", "st_line", "st_age"), supertrend(rows))),
          "ret20": price / closes[-21] - 1 if len(closes) > 21 else 0,
          "ret21": price / closes[-22] - 1 if len(closes) > 22 else 0,
@@ -251,7 +260,9 @@ MANAGE = {"daily_reopen": False,  # close every trade each day and re-open it fr
           "early": None,          # earlier trend detection in the trend votes: "fast" (faster set) or "mix" (both sets)
           "st_exit": False,       # exit when the daily Supertrend flips against the trade
           "st_filter": False,     # only enter when the daily Supertrend agrees
-          "asset_filters": {}}    # per-asset entry filters {symbol: [weekly | structure_agree | bos_agree | structure_against]} (Mel, Dec 7: use a pass only on the asset it helped)
+          "asset_filters": {},
+          "ema_filter": None,     # entry only when EMAs agree: "200" price vs 200 EMA, "20", "5x20" 5 EMA vs 20 EMA, "stack" 5>20>200 (Mel, Dec 7)
+          "ema_exit": None}       # exit on "5x20" cross against or a close through the "20" EMA    # per-asset entry filters {symbol: [weekly | structure_agree | bos_agree | structure_against]} (Mel, Dec 7: use a pass only on the asset it helped)
 FEES = {}  # per-side cost as a fraction of notional, by symbol; the backtest sets it so churn is charged
 
 
@@ -280,6 +291,16 @@ def close(w, p, price, reason, when):
     w["cash"] += margin(p) + r
     w["positions"] = [x for x in w["positions"] if x is not p]  # by identity: a split-off half can equal its parent
     w["closed"].append({**p, "exit": price, "exit_reason": reason, "closed_at": str(when), "pnl": r})
+
+
+def ema_ok(c, d, mode):
+    e5, e20, e200, p = c.get("ema5"), c.get("ema20"), c.get("ema200"), c["price"]
+    if None in (e5, e20, e200): return True
+    if mode == "200": return (p - e200) * d > 0
+    if mode == "20": return (p - e20) * d > 0
+    if mode == "5x20": return (e5 - e20) * d > 0
+    if mode == "stack": return (e5 - e20) * d > 0 and (e20 - e200) * d > 0
+    return True
 
 
 def asset_filter_ok(c, side, filters):
@@ -348,6 +369,10 @@ def _step(w, strategy, ctxs, bars_since, now, record=True):
                 why = f"price closed back through the {MANAGE['fast_ma']} (fast exit)"
         if not why and MANAGE["st_exit"] and c.get("st_dir") and c["st_dir"] != (1 if p["side"] == "long" else -1):
             why = "daily Supertrend flipped against the trade"
+        if not why and MANAGE["ema_exit"] and c.get("ema20") and c.get("ema5"):
+            d = 1 if p["side"] == "long" else -1
+            if MANAGE["ema_exit"] == "5x20" and (c["ema5"] - c["ema20"]) * d < 0: why = "5 EMA crossed the 20 EMA against the trade"
+            if MANAGE["ema_exit"] == "20" and (c["price"] - c["ema20"]) * d < 0: why = "closed through the 20 EMA"
         if not why and MANAGE["shock_atr"] and c.get("close3") and c.get("atr"):
             mv = (c["price"] - c["close3"]) / c["atr"]
             if (p["side"] == "short" and mv >= MANAGE["shock_atr"]) or (p["side"] == "long" and -mv >= MANAGE["shock_atr"]):
@@ -408,6 +433,7 @@ def _step(w, strategy, ctxs, bars_since, now, record=True):
             if (g["side"] == "short" and ctxs[s]["price"] > ma) or (g["side"] == "long" and ctxs[s]["price"] < ma): continue
         if g and g.get("side") and MANAGE["st_filter"] and ctxs[s].get("st_dir") and ctxs[s]["st_dir"] != (1 if g["side"] == "long" else -1): continue
         if g and g.get("side") and not asset_filter_ok(ctxs[s], g["side"], MANAGE["asset_filters"].get(s, [])): continue
+        if g and g.get("side") and MANAGE["ema_filter"] and not ema_ok(ctxs[s], 1 if g["side"] == "long" else -1, MANAGE["ema_filter"]): continue
         cd = w.get("cooldown", {}).get(s)
         if g and cd and g.get("side") == cd[0]:
             try:

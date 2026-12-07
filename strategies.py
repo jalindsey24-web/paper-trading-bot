@@ -192,6 +192,11 @@ class Trend:
                     "20-day vs 50-day": 1 if c["sma20"] > c["sma50"] else -1,
                     "20-day breakout": 1 if p > c["hi20"] else (-1 if p < c["lo20"] else 0)}
             if early == "fast": parts = {"3-month momentum": parts["3-month momentum"], **fast}
+            elif early == "ema":  # EMA votes in place of the simple-average ones (Mel, Dec 7)
+                parts = {"3-month momentum": parts["3-month momentum"], "6-month momentum": parts["6-month momentum"],
+                         "price vs 200 EMA": 1 if c.get("ema200") and p > c["ema200"] else -1, "20 vs 200 EMA": 1 if c.get("ema200") and c["ema20"] > c["ema200"] else -1,
+                         "5 vs 20 EMA": 1 if c["ema5"] > c["ema20"] else -1, "55-day breakout": parts["55-day breakout"]}
+            elif early == "ema_add": parts.update({"5 vs 20 EMA": 1 if c["ema5"] > c["ema20"] else -1, "20 vs 200 EMA": 1 if c.get("ema200") and c["ema20"] > c["ema200"] else -1})
             else: parts.update(fast)
         score = sum(parts.values()) / len(parts)
         if abs(score) < 0.2: return {"side": None, "strength": round(abs(score) * 100), "analysis": common_text(c),
@@ -264,7 +269,7 @@ class TrendLev(Trend):
 
 class Quick(TrendLev):
     key, name = "quick", "Quick trend (profit at 2x risk)"
-    manage = {"early": "fast"}  # passed manage.py Dec 7 2026: faster trend readings (+638% vs +366%, Sharpe 1.18 vs 0.98)
+    manage = {"early": "fast", "ema_exit": "5x20", "ema_filter": "200"}  # passed manage.py Dec 7 2026: faster trend readings (+638% vs +366%); then Mel's EMA test: enter only on the right side of the 200 EMA, exit on a 5/20 EMA cross against (+1752% vs +638%, Sharpe 1.55 vs 1.18, worst drop -38% vs -43%)
     about = ("The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, "
              "instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 "
              "at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.")

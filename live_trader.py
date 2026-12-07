@@ -39,6 +39,20 @@ LIVE_STRATEGY = "trend_lev"
 LIVE_STRATEGIES = {"trend_lev": 0.5, "quick": 0.5}  # gold_season and sol_fng were added Dec 7, then removed the same day: under 10% a year
 MIN_CAGR = 0.10  # Mel's standing rule (Dec 7 2026): a strategy averaging under 10% a year in the backtest is not used
 MAX_GROSS_LEV = 5.0
+
+
+def risk_budget_frac(equity):
+    """Mel's rule (Dec 7 2026): most of the balance that may be at risk at once (summed loss if every stop is hit), across all
+    bot positions. Under $50: all of it. $50 to $75: 75%. Above $75: the normal sizing (2% per trade, no extra ceiling)."""
+    if equity < 50: return 1.00
+    if equity < 75: return 0.75
+    return None
+
+
+def trade_risk_frac(strength):
+    """Bot's own discretion inside Mel's ceiling: 5% of the balance at strength 30, rising to 25% at 90 and above."""
+    s = max(30.0, min(90.0, float(strength or 30)))
+    return 0.05 + 0.20 * (s - 30) / 60
 MATCH = {"BTC-USD": ["BTC"], "ETH-USD": ["ETH"], "SOL-USD": ["SOL"], "GC=F": ["GOLD", "XAU"], "SI=F": ["SILVER", "XAG"], "HG=F": ["COPPER"], "CL=F": ["WTI", "CRUDE", "OIL"]}
 ALLOWED = {("GET", "/portfolio/balance"), ("GET", "/margin/balance"), ("GET", "/margin/positions"), ("GET", "/margin/markets"), ("GET", "/margin/fills"), ("POST", "/margin/orders")}
 
@@ -212,6 +226,9 @@ def main():
     prices = {a["symbol"]: a["price"] for a in report["assets"]}
     unit = lambda s: markets[s]["contract_size"] * markets[s]["multiplier"]
     units_by = {}  # symbol -> signed units, summed over strategies
+    stop_dist = {}  # symbol -> widest stop distance among the strategies trading it (for the total-risk ceiling)
+    risk_tier = risk_budget_frac(equity)
+    log["risk_tier"] = risk_tier
     log["backtest_passed_assets"] = {}
     for key, share in LIVE_STRATEGIES.items():
         st = next((x for x in bt["strategies"] if x["key"] == key), None)
@@ -232,8 +249,20 @@ def main():
             per_unit_risk = abs(p["entry"] - p["stop"]) or 1
             lev = max(1.0, float(p.get("leverage") or 1.0))  # set by strength in the paper wallet (risk.auto_leverage)
             sm = float(p.get("size_mult") or 1.0)  # e.g. 1.5x on coins in the leveraged wallet (the owner's crypto focus)
-            u = min(part * RISK_PER_TRADE * sm / per_unit_risk, part * MAX_POSITION_FRAC / prices[p["symbol"]]) * lev
+            if risk_tier is not None:  # small account: size by dollars at risk to the stop (leverage only sets the margin)
+                u = min(part * trade_risk_frac(p.get("strength")) * sm / per_unit_risk, part * lev / prices[p["symbol"]])
+            else:
+                u = min(part * RISK_PER_TRADE * sm / per_unit_risk, part * MAX_POSITION_FRAC / prices[p["symbol"]]) * lev
             units_by[p["symbol"]] = units_by.get(p["symbol"], 0.0) + (u if p["side"] == "long" else -u)
+            stop_dist[p["symbol"]] = max(stop_dist.get(p["symbol"], 0.0), per_unit_risk)
+    if risk_tier is not None and units_by:  # scale everything down so the summed loss at the stops stays within Mel's ceiling
+        total_risk = sum(abs(u) * stop_dist.get(sym, 0.0) for sym, u in units_by.items())
+        ceiling = equity * risk_tier
+        log["risk_at_stops_usd"], log["risk_ceiling_usd"] = round(total_risk, 2), round(ceiling, 2)
+        if total_risk > ceiling > 0:
+            k = ceiling / total_risk
+            units_by = {sym: u * k for sym, u in units_by.items()}
+            log["notes"].append(f"Scaled positions to {k:.0%} so the loss if every stop is hit stays within {risk_tier:.0%} of the balance.")
     want = {}
     for sym, u in units_by.items():
         m = markets[sym]; contracts = abs(u) / unit(sym)
