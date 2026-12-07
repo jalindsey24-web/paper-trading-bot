@@ -147,7 +147,7 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 # perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
-LIVE_MAX_BET = 1.50     # most per bet, fees included (Mel, Dec 7 13:03: back to $1.50; the $4 window limit stays)
+LIVE_MAX_BET = 1.75     # most per bet, fees included (Mel, Dec 7 13:30: $1.75; the $4 window limit stays)
 LIVE_WINDOW_MAX = 4.00  # most real money in one 15-minute market (all versions together)
 LIVE_DAY_LOSS = 7.50    # stop for the day (UTC) after losing this much
 LIVE_STATE = os.path.join(HERE, "wallets", "fifteen_live.json")
