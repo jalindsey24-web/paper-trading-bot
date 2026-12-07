@@ -1,134 +1,255 @@
 {
- "generated": "2026-12-07 11:47 UTC",
- "days": 6,
+ "generated": "2026-12-07 12:33 UTC",
+ "days": 30,
  "base": {
-  "n": 331,
-  "avg": 0.87,
-  "t": 0.39
+  "n": 1157,
+  "avg": -1.15,
+  "t": -0.95
+ },
+ "patience": {
+  "now: first 5c edge": {
+   "n": 1157,
+   "avg": -1.15,
+   "t": -0.95
+  },
+  "hindsight: biggest edge of the window (not tradable, upper bound)": {
+   "n": 1157,
+   "avg": 1.05,
+   "t": 0.92
+  },
+  "wait to minute 5, then first 5c edge": {
+   "n": 1051,
+   "avg": -0.75,
+   "t": -0.61
+  },
+  "5c edge that is the biggest seen so far (from minute 4)": {
+   "n": 983,
+   "avg": -0.75,
+   "t": -0.58
+  },
+  "wait for the edge to stop growing (5c+)": {
+   "n": 504,
+   "avg": 0.01,
+   "t": 0.0
+  },
+  "wait to minute 7, then first 5c edge": {
+   "n": 941,
+   "avg": -1.48,
+   "t": -1.18
+  },
+  "first 8c edge": {
+   "n": 586,
+   "avg": -2.09,
+   "t": -1.25
+  },
+  "first 10c edge": {
+   "n": 335,
+   "avg": 0.27,
+   "t": 0.12
+  },
+  "wait to minute 5, then first 10c edge": {
+   "n": 281,
+   "avg": 0.24,
+   "t": 0.1
+  },
+  "first 15c edge": {
+   "n": 77,
+   "avg": 1.93,
+   "t": 0.41
+  }
+ },
+ "price_bands": {
+  "55-70c": {
+   "n": 131,
+   "avg": 2.89,
+   "t": 0.72
+  },
+  "70-85c": {
+   "n": 173,
+   "avg": -0.76,
+   "t": -0.24
+  },
+  "85-101c": {
+   "n": 40,
+   "avg": -11.51,
+   "t": -1.72
+  },
+  "15-30c": {
+   "n": 301,
+   "avg": -3.69,
+   "t": -1.6
+  },
+  "0-15c": {
+   "n": 247,
+   "avg": -0.24,
+   "t": -0.14
+  },
+  "30-45c": {
+   "n": 180,
+   "avg": 1.44,
+   "t": 0.39
+  },
+  "45-55c": {
+   "n": 85,
+   "avg": -2.49,
+   "t": -0.46
+  }
+ },
+ "price_filters": {
+  "skip 45-55c": {
+   "n": 1072,
+   "avg": -1.05,
+   "t": -0.85
+  },
+  "skip 40-60c": {
+   "n": 986,
+   "avg": -0.63,
+   "t": -0.5
+  },
+  "skip under 15c": {
+   "n": 910,
+   "avg": -1.4,
+   "t": -0.96
+  },
+  "skip over 85c": {
+   "n": 1117,
+   "avg": -0.78,
+   "t": -0.64
+  },
+  "skip under 15c and over 85c": {
+   "n": 870,
+   "avg": -0.94,
+   "t": -0.63
+  },
+  "only 30-70c": {
+   "n": 396,
+   "avg": 1.08,
+   "t": 0.44
+  }
  },
  "add_to_winner": {
   "add at 10-13 min if 85%+ sure": {
-   "n": 65,
-   "avg": 3.04,
-   "t": 1.41
+   "n": 263,
+   "avg": -0.21,
+   "t": -0.12
   },
   "add at 12-13 min if 90%+ sure": {
-   "n": 25,
-   "avg": 4.93,
-   "t": 5.79
+   "n": 128,
+   "avg": 0.6,
+   "t": 0.32
   },
   "add at 10-13 min if 85%+ sure and still a 5c edge": {
-   "n": 7,
-   "avg": 13.2,
-   "t": 7.41
+   "n": 47,
+   "avg": -3.86,
+   "t": -0.66
   }
  },
  "filters": {
   "15-min momentum agrees": {
    "kept": {
-    "n": 181,
-    "avg": 2.85,
-    "t": 0.89
+    "n": 541,
+    "avg": -4.65,
+    "t": -2.55
    },
    "dropped": {
-    "n": 150,
-    "avg": -1.53,
-    "t": -0.49
+    "n": 616,
+    "avg": 1.91,
+    "t": 1.19
    }
   },
   "Kalshi price moved toward the pick (last 2 min)": {
    "kept": {
-    "n": 86,
-    "avg": 2.91,
-    "t": 0.58
+    "n": 286,
+    "avg": -3.29,
+    "t": -1.31
    },
    "dropped": {
-    "n": 245,
-    "avg": 0.15,
-    "t": 0.06
+    "n": 871,
+    "avg": -0.45,
+    "t": -0.33
    }
   },
   "Kalshi spread 3c or less": {
    "kept": {
-    "n": 331,
-    "avg": 0.87,
-    "t": 0.39
+    "n": 1151,
+    "avg": -1.19,
+    "t": -0.98
    },
    "dropped": {
-    "n": 0,
-    "avg": 0,
-    "t": null
+    "n": 6,
+    "avg": 6.5,
+    "t": 0.35
    }
   },
   "1-min RSI not stretched toward the pick (no chasing)": {
    "kept": {
-    "n": 283,
-    "avg": -0.27,
-    "t": -0.11
+    "n": 1012,
+    "avg": -1.13,
+    "t": -0.88
    },
    "dropped": {
-    "n": 48,
-    "avg": 7.58,
-    "t": 1.33
+    "n": 145,
+    "avg": -1.31,
+    "t": -0.35
    }
   },
   "model confidence 75%+": {
    "kept": {
-    "n": 82,
-    "avg": -0.17,
-    "t": -0.04
+    "n": 260,
+    "avg": -0.45,
+    "t": -0.17
    },
    "dropped": {
-    "n": 249,
-    "avg": 1.21,
-    "t": 0.47
+    "n": 897,
+    "avg": -1.36,
+    "t": -0.99
    }
   },
   "calm minute (1-min volatility below median)": {
    "kept": {
-    "n": 165,
-    "avg": 0.56,
-    "t": 0.17
+    "n": 578,
+    "avg": -1.12,
+    "t": -0.62
    },
    "dropped": {
-    "n": 166,
-    "avg": 1.17,
-    "t": 0.38
+    "n": 579,
+    "avg": -1.19,
+    "t": -0.73
    }
   },
   "busy minute (volatility above median)": {
    "kept": {
-    "n": 166,
-    "avg": 1.17,
-    "t": 0.38
+    "n": 579,
+    "avg": -1.19,
+    "t": -0.73
    },
    "dropped": {
-    "n": 165,
-    "avg": 0.56,
-    "t": 0.17
+    "n": 578,
+    "avg": -1.12,
+    "t": -0.62
    }
   }
  },
  "return_per_dollar_by_confidence": {
-  "60-75%": {
-   "n": 25,
-   "avg": 25.52,
-   "t": 1.73
-  },
   "75-90%": {
-   "n": 64,
-   "avg": -1.52,
-   "t": -0.2
-  },
-  "under 60%": {
-   "n": 224,
-   "avg": -13.24,
-   "t": -1.05
+   "n": 174,
+   "avg": 2.06,
+   "t": 0.47
   },
   "90%+": {
-   "n": 18,
-   "avg": 5.18,
-   "t": 0.57
+   "n": 86,
+   "avg": -4.15,
+   "t": -0.83
+  },
+  "under 60%": {
+   "n": 780,
+   "avg": -10.37,
+   "t": -1.41
+  },
+  "60-75%": {
+   "n": 117,
+   "avg": -2.0,
+   "t": -0.27
   }
  }
 }
