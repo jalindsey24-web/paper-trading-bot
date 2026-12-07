@@ -56,6 +56,8 @@ jobs:
         if: ${{ contains(inputs.only, 'metals15') }}
       - run: python fifteen_calib.py || true
         if: ${{ contains(inputs.only, 'calib') }}
+      - run: python fast_ema.py || true
+        if: ${{ contains(inputs.only, 'fastema') }}
       - run: python kalshi_series.py || true
         if: ${{ contains(inputs.only, 'series') }}
       - run: python reversals.py || true
@@ -64,7 +66,7 @@ jobs:
         run: |
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
-          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json orb.json manage.json active.json bos_rr.json fng_sr.json vwap.json fifteen_flip.json fifteen_more.json sentiment.json reversals.json kronos15.json kalshi_series.json fifteen_metals.json fifteen_calib.json; do [ -f "$f" ] && git add "$f"; done
+          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json orb.json manage.json active.json bos_rr.json fng_sr.json vwap.json fifteen_flip.json fifteen_more.json sentiment.json reversals.json kronos15.json kalshi_series.json fifteen_metals.json fifteen_calib.json fast_ema.json; do [ -f "$f" ] && git add "$f"; done
           [ -d data/minute ] && git add data/minute
           git diff --cached --quiet || git commit -m "Research backtests $(date -u +'%Y-%m-%d %H:%M UTC')"
           # retry: another run (or a code push) may land first; on a clash this run's fresh data wins

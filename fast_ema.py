@@ -65,6 +65,67 @@ class Cross920Trail(Cross920):
     manage = {"trail": 2.0}
 
 
+# ---- VWAP versions (Mel, Dec 7 15:47: "Use VWAP too on that so it can trade off of that as well"). Daily VWAP needs volume,
+# which data/*.csv lacks: fetched once from Yahoo (daily high/low/close/volume). VW[sym][date] = {"v20": rolling 20-day VWAP,
+# "av": VWAP anchored at the last 9/20 EMA cross}. Typical price (H+L+C)/3.
+VW = {}
+
+
+def load_vwap():
+    import yfinance as yf
+    for sym in COINS:
+        h = yf.Ticker(sym).history(period="max", interval="1d")
+        rows = [(ts.date(), float(H), float(L), float(C), float(V)) for ts, H, L, C, V in zip(h.index, h["High"], h["Low"], h["Close"], h["Volume"]) if V == V and V > 0]
+        out, e9, e20, anchor, pv, vv = {}, None, None, None, 0.0, 0.0
+        for i, (d, H, L, C, V) in enumerate(rows):
+            tp = (H + L + C) / 3
+            e9 = C if e9 is None else e9 + (C - e9) * 2 / 10; e20 = C if e20 is None else e20 + (C - e20) * 2 / 21
+            side = e9 > e20
+            if anchor is None or side != anchor: anchor, pv, vv = side, 0.0, 0.0
+            pv += tp * V; vv += V
+            w = rows[max(0, i - 19):i + 1]
+            v20 = sum((x[1] + x[2] + x[3]) / 3 * x[4] for x in w) / sum(x[4] for x in w)
+            out[d] = {"v20": v20, "av": pv / vv}
+        VW[sym] = out
+
+
+def vw(c):
+    d = c["as_of"]; d = d if isinstance(d, dt.date) else dt.date.fromisoformat(str(d)[:10])
+    return VW.get(c["symbol"], {}).get(d)
+
+
+class PxEma9Vwap(PriceEma9):
+    key, name = "px_ema9_vwap20", "price vs 9/20 EMA + same side of 20-day VWAP"
+    def rule(self, c):
+        d = super().rule(c); v = vw(c)
+        return d if d and v and (c["price"] - v["v20"]) * d > 0 else 0
+
+
+class PxEma9Avwap(PriceEma9):
+    key, name = "px_ema9_avwap", "price vs 9/20 EMA + same side of anchored VWAP"
+    def rule(self, c):
+        d = super().rule(c); v = vw(c)
+        return d if d and v and (c["price"] - v["av"]) * d > 0 else 0
+
+
+class Vwap20(FastBase):
+    key, name = "vwap20", "price vs 20-day VWAP (9 EMA agrees)"
+    def rule(self, c):
+        v = vw(c)
+        if not v: return 0
+        d = 1 if c["price"] > v["v20"] else -1
+        return d if (c["price"] - c["ema9"]) * d > 0 else 0
+
+
+class VwapOr(PriceEma9):
+    key, name = "px_ema9_or_vwap", "9/20 EMA signal, or price vs 20-day VWAP when EMAs are mixed"
+    def rule(self, c):
+        d = super().rule(c)
+        if d: return d
+        v = vw(c)
+        return (1 if c["price"] > v["v20"] else -1) if v else 0
+
+
 class QuickCoins(S.Quick):
     key, name = "quick_coins", "Quick trend (same coins)"
     def signal(self, c):
@@ -78,6 +139,10 @@ def half(eq):
 
 def main():
     variants = [Cross920(), Cross920Filter(), PriceEma9(), PriceSma20(), Cross920Trail(), QuickCoins()]
+    try:
+        load_vwap(); variants += [PxEma9Vwap(), PxEma9Avwap(), Vwap20(), VwapOr()]
+    except Exception as e:
+        print("VWAP data unavailable:", type(e).__name__, e)
     backtest.ALL[:] = variants
     backtest.OUT = "/tmp/_fast_bt.json"
     backtest.main()
