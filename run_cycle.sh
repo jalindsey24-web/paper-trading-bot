@@ -8,6 +8,10 @@ if [ -f secure/live.enc ] && [ -n "${LIVE_DATA_KEY:-}" ]; then
   openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:LIVE_DATA_KEY -in secure/live.enc | tar xzf -
 fi
 
+if [ "${FIFTEEN_ONLY:-}" = "1" ]; then
+  # quick pass between full cycles (Mel, Dec 7: check the 15-minute markets every 3 minutes)
+  step "15-minute markets" python fifteen.py
+else
 step "News" python news.py
 step "Kalshi account (read-only)" python kalshi_account.py
 step "Daily-chart strategies" python bot.py --live
@@ -35,6 +39,7 @@ step "Learn" python learn.py
 step "Patterns" python patterns.py
 step "Dashboard export" python export_dashboard.py
 step "Passed tests export" python export_passed.py
+fi
 
 # Real-money tab of the dashboard: one bundle, encrypted with DASHBOARD_PASSWORD (else LIVE_DATA_KEY), unlocked in the
 # browser by whoever knows that password. Only the encrypted text is committed.

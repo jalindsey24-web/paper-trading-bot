@@ -125,8 +125,10 @@ def live_call(method, path, body=None, query=""):
         return None, {"path": path, "error": type(e).__name__}
 
 
-# the owner paused real 15-minute bets on Dec 5 2026 (the fixed real-price backtest shows no edge). Paper bets continue.
-LIVE_PAUSED = True
+# the owner paused real 15-minute bets on Dec 5 2026 (the fixed real-price backtest shows no edge), then turned them back on
+# on Dec 7 2026 ("Turn on the real trades for 15 min markets ... use whatever is being done in the paper wallet"), after adding
+# money to the predictions balance. Real bets mirror the paper bets, within the limits above. Not backtest-approved.
+LIVE_PAUSED = False
 
 
 def live_enabled():

@@ -160,6 +160,13 @@ def cycle_context(sym, today, price):
 
 def context(sym, rows, today):
     """Everything a strategy might read about one asset as of the last row."""
+    wk = {}
+    for r in rows[-420:]: wk[(r[0].isocalendar()[0], r[0].isocalendar()[1]) if hasattr(r[0], "isocalendar") else str(r[0])[:7]] = r[3]
+    wcl = [wk[k] for k in sorted(wk)][:-1]  # completed weeks only
+    weekly = None
+    if len(wcl) >= 40:
+        s10, s40 = sum(wcl[-10:]) / 10, sum(wcl[-40:]) / 40
+        weekly = 1 if wcl[-1] > s40 and wcl[-1] > s10 else -1 if wcl[-1] < s40 and wcl[-1] < s10 else 0
     rows = rows[-260:]
     closes = [r[3] for r in rows]
     price = closes[-1]
@@ -168,7 +175,7 @@ def context(sym, rows, today):
          "rsi": rsi(closes[-120:]), "rsi2": rsi(closes[-30:], 2), "rsi_w": rsi(weekly_closes(rows)),
          "sma5": sma(closes, 5), "sma20": sma(closes, 20), "sma50": sma(closes, 50), "sma200": sma(closes, 200),
          "sma50_prev": sum(closes[-60:-10]) / 50 if len(closes) >= 60 else None,
-         "close3": closes[-4] if len(closes) > 4 else None,
+         "close3": closes[-4] if len(closes) > 4 else None, "weekly_trend": weekly,
          **dict(zip(("st_dir", "st_line", "st_age"), supertrend(rows))),
          "ret20": price / closes[-21] - 1 if len(closes) > 21 else 0,
          "ret21": price / closes[-22] - 1 if len(closes) > 22 else 0,
@@ -243,7 +250,8 @@ MANAGE = {"daily_reopen": False,  # close every trade each day and re-open it fr
           "shock_atr": None,      # exit when the last 3 days moved this many ATRs against the trade
           "early": None,          # earlier trend detection in the trend votes: "fast" (faster set) or "mix" (both sets)
           "st_exit": False,       # exit when the daily Supertrend flips against the trade
-          "st_filter": False}     # only enter when the daily Supertrend agrees
+          "st_filter": False,     # only enter when the daily Supertrend agrees
+          "asset_filters": {}}    # per-asset entry filters {symbol: [weekly | structure_agree | bos_agree | structure_against]} (Mel, Dec 7: use a pass only on the asset it helped)
 FEES = {}  # per-side cost as a fraction of notional, by symbol; the backtest sets it so churn is charged
 
 
@@ -272,6 +280,18 @@ def close(w, p, price, reason, when):
     w["cash"] += margin(p) + r
     w["positions"] = [x for x in w["positions"] if x is not p]  # by identity: a split-off half can equal its parent
     w["closed"].append({**p, "exit": price, "exit_reason": reason, "closed_at": str(when), "pnl": r})
+
+
+def asset_filter_ok(c, side, filters):
+    d = 1 if side == "long" else -1
+    st = c.get("structure") or {}
+    smap = {"bullish": 1, "bearish": -1}
+    for f in filters:
+        if f == "weekly" and c.get("weekly_trend") != d: return False
+        if f == "structure_agree" and smap.get(st.get("structure")) != d: return False
+        if f == "bos_agree" and {"up": 1, "down": -1}.get(st.get("last_bos")) != d: return False
+        if f == "structure_against" and smap.get(st.get("structure")) != -d: return False
+    return True
 
 
 USE_STRATEGY_MANAGE = True  # research turns this off to test one switch on every strategy
@@ -387,6 +407,7 @@ def _step(w, strategy, ctxs, bars_since, now, record=True):
             ma = ctxs[s][MANAGE["fast_ma"]]
             if (g["side"] == "short" and ctxs[s]["price"] > ma) or (g["side"] == "long" and ctxs[s]["price"] < ma): continue
         if g and g.get("side") and MANAGE["st_filter"] and ctxs[s].get("st_dir") and ctxs[s]["st_dir"] != (1 if g["side"] == "long" else -1): continue
+        if g and g.get("side") and not asset_filter_ok(ctxs[s], g["side"], MANAGE["asset_filters"].get(s, [])): continue
         cd = w.get("cooldown", {}).get(s)
         if g and cd and g.get("side") == cd[0]:
             try:

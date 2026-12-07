@@ -75,3 +75,38 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---- per-asset filters (Mel, Dec 7 2026: "tests that passed for one thing like BTC ... traded for just the 1 it helped")
+ASSET_CANDIDATES = [("BTC-USD", "weekly"), ("BTC-USD", "structure_agree"), ("BTC-USD", "bos_agree"),
+                    ("SOL-USD", "bos_agree"), ("SOL-USD", "structure_agree"), ("GC=F", "structure_against")]
+NAMES_ = {"BTC-USD": "Bitcoin", "SOL-USD": "Solana", "GC=F": "Gold"}
+
+
+def per_asset():
+    import strategies
+    keys = ["trend", "trend_lev", "quick", "tsmom"]
+    def go(extra):
+        core.USE_STRATEGY_MANAGE = True
+        saved = {st.key: dict(getattr(st, "manage", {}) or {}) for st in strategies.ALL}
+        for st in strategies.ALL:
+            if st.key in extra: st.manage = {**saved[st.key], "asset_filters": extra[st.key]}
+        backtest.OUT = "/tmp/_manage_bt.json"; backtest.main()
+        for st in strategies.ALL: st.manage = saved[st.key]
+        r = json.load(open(backtest.OUT))
+        return {s["key"]: {"return": s["metrics"]["total_return"], "sharpe": s["metrics"]["sharpe"], "max_dd": s["metrics"]["max_drawdown"],
+                           "by_asset": {a["asset"]: a["pnl"] for a in s["by_asset"]}, "half": half_returns(s["equity"])} for s in r["strategies"] if s["key"] in keys}
+    base = go({}); out = {"base": base, "tests": [], "adopt": {}}
+    for sym, f in ASSET_CANDIDATES:
+        res = go({k: {sym: [f]} for k in keys})
+        for k in keys:
+            b, x = base[k], res[k]; name = NAMES_[sym]
+            ok = (x["by_asset"].get(name, 0) > b["by_asset"].get(name, 0) and x["return"] >= b["return"] and (x["sharpe"] or 0) >= (b["sharpe"] or 0)
+                  and x["max_dd"] >= b["max_dd"] - 0.05 and x["half"][0] >= b["half"][0] - 0.02 and x["half"][1] >= b["half"][1] - 0.02)
+            t = {"wallet": k, "asset": name, "symbol": sym, "filter": f, "return": x["return"], "base_return": b["return"], "sharpe": x["sharpe"],
+                 "base_sharpe": b["sharpe"], "asset_pnl": x["by_asset"].get(name), "base_asset_pnl": b["by_asset"].get(name), "max_dd": x["max_dd"], "passed": ok}
+            out["tests"].append(t)
+            if ok: out["adopt"].setdefault(k, {}).setdefault(sym, []).append(f)
+            print(k, name, f, f"{x['return']:+.0%} vs {b['return']:+.0%}", f"sh {x['sharpe']:.2f} vs {b['sharpe']:.2f}", round(x['by_asset'].get(name, 0)), round(b['by_asset'].get(name, 0)), ok, flush=True)
+    json.dump(out, open(os.path.join(core.HERE, "manage_assets.json"), "w"), indent=1)
+    return out

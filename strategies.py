@@ -167,7 +167,7 @@ def btc_lead(g, c):
 
 class Trend:
     key, name = "trend", "Trend following"
-    manage = {"trail": 1.5}  # passed manage.py Dec 7 2026: tighter 1.5 ATR trail beat 3 ATR (+108% vs +82%, Sharpe 1.25 vs 0.94)
+    manage = {"trail": 1.5, "asset_filters": {"SOL-USD": ["bos_agree"]}}  # passed manage.py Dec 7 2026 (SOL filter: per-asset test, Solana only): tighter 1.5 ATR trail beat 3 ATR (+108% vs +82%, Sharpe 1.25 vs 0.94)
     about = ("Follows the direction of travel: 3- and 6-month momentum, price against the 200-day average, 50-day against 200-day, "
              "and 55-day breakouts. Uses a 3 ATR trailing stop and no fixed target, so winners can run.")
 
@@ -282,7 +282,7 @@ class Quick(TrendLev):
 
 class Tsmom:
     key, name = "tsmom", "Multi-horizon trend (AQR-style)"
-    manage = {"fast_ma": "sma20"}  # passed manage.py Dec 7 2026 (small gain): exit on a close back through the 20-day average
+    manage = {"fast_ma": "sma20", "asset_filters": {"BTC-USD": ["bos_agree"]}}  # passed manage.py Dec 7 2026 (small gain; BTC filter from the per-asset test): exit on a close back through the 20-day average
     about = ("Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from "
              "the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR "
              "stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.")
