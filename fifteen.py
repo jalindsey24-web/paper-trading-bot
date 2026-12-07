@@ -149,7 +149,7 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
 LIVE_MAX_BET = 2.75     # target per bet at the ask (Mel, Dec 7 16:04-16:05: $1-$2.75; fills may run slightly over)
-LIVE_WINDOW_MAX = 5.00  # most real money in one 15-minute market, all versions together (Mel, Dec 7 15:51: raised with the $2.50 max)
+LIVE_WINDOW_MAX = 7.00  # most real money in one 15-minute market, all versions together (Mel, Dec 7 16:19)
 LIVE_MIN_EDGE = 0.10    # Mel, Dec 7 15:50: real bets only on a 10c+ edge (paper wallets keep 5c, for comparison)
 LIVE_MIN_BET = 1.00     # bet size scales with the edge: $1 at 10c, rising to LIVE_MAX_BET at 20c or more
 
