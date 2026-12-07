@@ -710,6 +710,24 @@ def check_real():
         last[k] = t; r = grp.setdefault(g, [0, 0, 0.0, 0.0]); r[0] += 1; r[1] += bool(b.get("won")); r[2] += b.get("pnl", 0); r[3] += b.get("cost", 0)
     for g, r in grp.items():
         print(f"real 15m timing: {g} | settled {r[0]} | won {r[1]} ({r[1] / r[0]:.0%}) | return per $1 {r[2] / r[3]:+.0%}" if r[3] else f"real 15m timing: {g} | settled {r[0]}")
+    # by the paper edge of the matching paper bet (same market, within 60 s) (Mel, Dec 7 15:41)
+    papers = []
+    for k in ["fifteen"] + list(VARIANTS):
+        vp = os.path.join(HERE, "wallets", f"{k}.json")
+        if os.path.exists(vp):
+            vw = json.load(open(vp)); papers += vw.get("open", []) + vw.get("closed", [])
+    eg = {}
+    for b in L.get("closed", []):
+        try: t = dt.datetime.fromisoformat(b["placed_at"])
+        except Exception: continue
+        m = [x for x in papers if x.get("ticker") == b.get("ticker") and abs((dt.datetime.fromisoformat(x["opened_at"]) - t).total_seconds()) < 60]
+        if not m: continue
+        e = m[0].get("edge", 0)
+        g = "5-7c" if e < 0.07 else "7-10c" if e < 0.10 else "10-15c" if e < 0.15 else "15c+"
+        r = eg.setdefault(g, [0, 0, 0.0, 0.0]); r[0] += 1; r[1] += bool(b.get("won")); r[2] += b.get("pnl", 0); r[3] += b.get("cost", 0)
+    for g in ("5-7c", "7-10c", "10-15c", "15c+"):
+        r = eg.get(g)
+        if r and r[3]: print(f"real 15m edge {g} | settled {r[0]} | won {r[1]} ({r[1] / r[0]:.0%}) | return per $1 {r[2] / r[3]:+.0%}")
     lg = L.get("log", [])
     print("real orders sent ever:", len(lg), "| filled:", sum(1 for r in lg if r.get("filled")), "| open now:", len(L.get("open", [])),
           "| settled:", len(L.get("closed", [])), "| last order at:", (lg[-1].get("placed_at") or "")[:16] if lg else None)
