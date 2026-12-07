@@ -1,0 +1,6727 @@
+{
+ "generated": "2026-12-07 09:48 UTC",
+ "settings": {
+  "fee_per_side_pct": 0.1,
+  "funding_longs_pct_per_8h": 0.01,
+  "risk_per_trade_pct": 2.0,
+  "max_leverage": {
+   "BTC-USD": 6.3,
+   "ETH-USD": 4.8,
+   "SOL-USD": 3.0
+  },
+  "pass": "best version per trader+coin picked on first half; second half t>=2.5, 30+ trades, profitable sized-leveraged, no liquidation, full period profitable, 10%+ a year (Mel)"
+ },
+ "tests": [
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "target=opposite",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 175,
+    "win_rate_pct": 21.7,
+    "avg_trade_pct": -0.356,
+    "t_stat": -2.95,
+    "profit_factor": 0.55
+   },
+   "first_half": {
+    "trades": 88,
+    "win_rate_pct": 23.9,
+    "avg_trade_pct": -0.456,
+    "t_stat": -2.48,
+    "profit_factor": 0.48
+   },
+   "second_half": {
+    "trades": 87,
+    "win_rate_pct": 19.5,
+    "avg_trade_pct": -0.255,
+    "t_stat": -1.62,
+    "profit_factor": 0.63
+   },
+   "lev_full": {
+    "sized_total_pct": -86.7,
+    "sized_cagr_pct": -49.0,
+    "sized_max_dd_pct": -87.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -58.0,
+    "sized_cagr_pct": -44.0,
+    "sized_max_dd_pct": -58.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -82.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 128,
+    "target": 27,
+    "exit rule": 20,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "target=mid",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 175,
+    "win_rate_pct": 33.7,
+    "avg_trade_pct": -0.22,
+    "t_stat": -2.53,
+    "profit_factor": 0.62
+   },
+   "first_half": {
+    "trades": 88,
+    "win_rate_pct": 35.2,
+    "avg_trade_pct": -0.229,
+    "t_stat": -1.75,
+    "profit_factor": 0.62
+   },
+   "second_half": {
+    "trades": 87,
+    "win_rate_pct": 32.2,
+    "avg_trade_pct": -0.211,
+    "t_stat": -1.83,
+    "profit_factor": 0.62
+   },
+   "lev_full": {
+    "sized_total_pct": -77.7,
+    "sized_cagr_pct": -39.4,
+    "sized_max_dd_pct": -77.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -44.6,
+    "sized_cagr_pct": -32.6,
+    "sized_max_dd_pct": -44.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -74.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 106,
+    "target": 60,
+    "exit rule": 9,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "target=opposite, daily 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 104,
+    "win_rate_pct": 22.1,
+    "avg_trade_pct": -0.358,
+    "t_stat": -2.37,
+    "profit_factor": 0.52
+   },
+   "first_half": {
+    "trades": 54,
+    "win_rate_pct": 25.9,
+    "avg_trade_pct": -0.305,
+    "t_stat": -1.2,
+    "profit_factor": 0.62
+   },
+   "second_half": {
+    "trades": 50,
+    "win_rate_pct": 18.0,
+    "avg_trade_pct": -0.414,
+    "t_stat": -2.67,
+    "profit_factor": 0.38
+   },
+   "lev_full": {
+    "sized_total_pct": -71.9,
+    "sized_cagr_pct": -34.5,
+    "sized_max_dd_pct": -72.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -51.8,
+    "sized_cagr_pct": -38.6,
+    "sized_max_dd_pct": -51.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -76.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 69,
+    "target": 20,
+    "exit rule": 14,
+    "time": 0,
+    "reverse": 1
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "target=mid, daily 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 104,
+    "win_rate_pct": 28.8,
+    "avg_trade_pct": -0.225,
+    "t_stat": -2.09,
+    "profit_factor": 0.58
+   },
+   "first_half": {
+    "trades": 54,
+    "win_rate_pct": 31.5,
+    "avg_trade_pct": -0.166,
+    "t_stat": -0.98,
+    "profit_factor": 0.7
+   },
+   "second_half": {
+    "trades": 50,
+    "win_rate_pct": 26.0,
+    "avg_trade_pct": -0.288,
+    "t_stat": -2.23,
+    "profit_factor": 0.44
+   },
+   "lev_full": {
+    "sized_total_pct": -63.9,
+    "sized_cagr_pct": -28.8,
+    "sized_max_dd_pct": -64.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -82.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -37.0,
+    "sized_cagr_pct": -26.5,
+    "sized_max_dd_pct": -37.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -63.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 58,
+    "target": 37,
+    "exit rule": 8,
+    "time": 0,
+    "reverse": 1
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "15m",
+   "version": "1.5R",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 381,
+    "win_rate_pct": 34.6,
+    "avg_trade_pct": -0.297,
+    "t_stat": -5.9,
+    "profit_factor": 0.47
+   },
+   "first_half": {
+    "trades": 194,
+    "win_rate_pct": 38.1,
+    "avg_trade_pct": -0.278,
+    "t_stat": -4.06,
+    "profit_factor": 0.5
+   },
+   "second_half": {
+    "trades": 187,
+    "win_rate_pct": 31.0,
+    "avg_trade_pct": -0.316,
+    "t_stat": -4.27,
+    "profit_factor": 0.44
+   },
+   "lev_full": {
+    "sized_total_pct": -97.4,
+    "sized_cagr_pct": -97.4,
+    "sized_max_dd_pct": -97.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -87.9,
+    "sized_cagr_pct": -98.5,
+    "sized_max_dd_pct": -88.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 220,
+    "target": 132,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 29
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "15m",
+   "version": "2R",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 371,
+    "win_rate_pct": 29.9,
+    "avg_trade_pct": -0.276,
+    "t_stat": -4.77,
+    "profit_factor": 0.54
+   },
+   "first_half": {
+    "trades": 188,
+    "win_rate_pct": 31.9,
+    "avg_trade_pct": -0.26,
+    "t_stat": -3.23,
+    "profit_factor": 0.57
+   },
+   "second_half": {
+    "trades": 183,
+    "win_rate_pct": 27.9,
+    "avg_trade_pct": -0.292,
+    "t_stat": -3.51,
+    "profit_factor": 0.51
+   },
+   "lev_full": {
+    "sized_total_pct": -96.5,
+    "sized_cagr_pct": -96.5,
+    "sized_max_dd_pct": -96.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -84.6,
+    "sized_cagr_pct": -97.7,
+    "sized_max_dd_pct": -85.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 230,
+    "target": 109,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 32
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "1.5R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 281,
+    "win_rate_pct": 38.4,
+    "avg_trade_pct": -0.326,
+    "t_stat": -2.62,
+    "profit_factor": 0.69
+   },
+   "first_half": {
+    "trades": 123,
+    "win_rate_pct": 43.1,
+    "avg_trade_pct": -0.152,
+    "t_stat": -0.7,
+    "profit_factor": 0.86
+   },
+   "second_half": {
+    "trades": 158,
+    "win_rate_pct": 34.8,
+    "avg_trade_pct": -0.461,
+    "t_stat": -3.25,
+    "profit_factor": 0.54
+   },
+   "lev_full": {
+    "sized_total_pct": -72.6,
+    "sized_cagr_pct": -35.1,
+    "sized_max_dd_pct": -74.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -63.1,
+    "sized_cagr_pct": -48.6,
+    "sized_max_dd_pct": -65.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 163,
+    "target": 108,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 10
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "2R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 268,
+    "win_rate_pct": 32.5,
+    "avg_trade_pct": -0.269,
+    "t_stat": -1.85,
+    "profit_factor": 0.76
+   },
+   "first_half": {
+    "trades": 116,
+    "win_rate_pct": 37.9,
+    "avg_trade_pct": -0.047,
+    "t_stat": -0.18,
+    "profit_factor": 0.96
+   },
+   "second_half": {
+    "trades": 152,
+    "win_rate_pct": 28.3,
+    "avg_trade_pct": -0.438,
+    "t_stat": -2.66,
+    "profit_factor": 0.59
+   },
+   "lev_full": {
+    "sized_total_pct": -69.7,
+    "sized_cagr_pct": -32.9,
+    "sized_max_dd_pct": -71.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -64.4,
+    "sized_cagr_pct": -49.8,
+    "sized_max_dd_pct": -67.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 170,
+    "target": 87,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 11
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "1.5R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 66,
+    "win_rate_pct": 43.9,
+    "avg_trade_pct": -0.162,
+    "t_stat": -0.29,
+    "profit_factor": 0.92
+   },
+   "first_half": {
+    "trades": 31,
+    "win_rate_pct": 41.9,
+    "avg_trade_pct": -0.72,
+    "t_stat": -0.79,
+    "profit_factor": 0.72
+   },
+   "second_half": {
+    "trades": 35,
+    "win_rate_pct": 45.7,
+    "avg_trade_pct": 0.332,
+    "t_stat": 0.5,
+    "profit_factor": 1.21
+   },
+   "lev_full": {
+    "sized_total_pct": 4.5,
+    "sized_cagr_pct": 1.5,
+    "sized_max_dd_pct": -14.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 5.7,
+    "sized_cagr_pct": 3.8,
+    "sized_max_dd_pct": -12.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -24.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 33,
+    "target": 29,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 4
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "2R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 62,
+    "win_rate_pct": 37.1,
+    "avg_trade_pct": -0.166,
+    "t_stat": -0.26,
+    "profit_factor": 0.93
+   },
+   "first_half": {
+    "trades": 29,
+    "win_rate_pct": 34.5,
+    "avg_trade_pct": -0.768,
+    "t_stat": -0.75,
+    "profit_factor": 0.73
+   },
+   "second_half": {
+    "trades": 33,
+    "win_rate_pct": 39.4,
+    "avg_trade_pct": 0.363,
+    "t_stat": 0.45,
+    "profit_factor": 1.2
+   },
+   "lev_full": {
+    "sized_total_pct": 5.4,
+    "sized_cagr_pct": 1.8,
+    "sized_max_dd_pct": -16.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 7.6,
+    "sized_cagr_pct": 5.0,
+    "sized_max_dd_pct": -12.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -38.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 35,
+    "target": 23,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 4
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "15m",
+   "version": "plain",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1452,
+    "win_rate_pct": 20.8,
+    "avg_trade_pct": -0.216,
+    "t_stat": -6.77,
+    "profit_factor": 0.56
+   },
+   "first_half": {
+    "trades": 694,
+    "win_rate_pct": 22.3,
+    "avg_trade_pct": -0.204,
+    "t_stat": -4.68,
+    "profit_factor": 0.59
+   },
+   "second_half": {
+    "trades": 758,
+    "win_rate_pct": 19.4,
+    "avg_trade_pct": -0.227,
+    "t_stat": -4.9,
+    "profit_factor": 0.52
+   },
+   "lev_full": {
+    "sized_total_pct": -100.0,
+    "sized_cagr_pct": -100.0,
+    "sized_max_dd_pct": -100.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -99.8,
+    "sized_cagr_pct": -100.0,
+    "sized_max_dd_pct": -99.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 268,
+    "target": 0,
+    "exit rule": 1184,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "15m",
+   "version": "daily 12/21 bias",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 727,
+    "win_rate_pct": 21.7,
+    "avg_trade_pct": -0.179,
+    "t_stat": -3.9,
+    "profit_factor": 0.63
+   },
+   "first_half": {
+    "trades": 348,
+    "win_rate_pct": 23.6,
+    "avg_trade_pct": -0.172,
+    "t_stat": -2.59,
+    "profit_factor": 0.65
+   },
+   "second_half": {
+    "trades": 379,
+    "win_rate_pct": 20.1,
+    "avg_trade_pct": -0.185,
+    "t_stat": -2.92,
+    "profit_factor": 0.6
+   },
+   "lev_full": {
+    "sized_total_pct": -98.8,
+    "sized_cagr_pct": -98.8,
+    "sized_max_dd_pct": -99.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -95.0,
+    "sized_cagr_pct": -99.8,
+    "sized_max_dd_pct": -96.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 143,
+    "target": 0,
+    "exit rule": 584,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1035,
+    "win_rate_pct": 25.6,
+    "avg_trade_pct": -0.158,
+    "t_stat": -2.1,
+    "profit_factor": 0.81
+   },
+   "first_half": {
+    "trades": 514,
+    "win_rate_pct": 25.5,
+    "avg_trade_pct": -0.132,
+    "t_stat": -1.21,
+    "profit_factor": 0.85
+   },
+   "second_half": {
+    "trades": 521,
+    "win_rate_pct": 25.7,
+    "avg_trade_pct": -0.184,
+    "t_stat": -1.77,
+    "profit_factor": 0.77
+   },
+   "lev_full": {
+    "sized_total_pct": -90.7,
+    "sized_cagr_pct": -54.8,
+    "sized_max_dd_pct": -93.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -75.8,
+    "sized_cagr_pct": -61.2,
+    "sized_max_dd_pct": -81.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 193,
+    "target": 0,
+    "exit rule": 842,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "daily 12/21 bias",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 498,
+    "win_rate_pct": 24.3,
+    "avg_trade_pct": -0.066,
+    "t_stat": -0.55,
+    "profit_factor": 0.92
+   },
+   "first_half": {
+    "trades": 242,
+    "win_rate_pct": 23.6,
+    "avg_trade_pct": -0.012,
+    "t_stat": -0.07,
+    "profit_factor": 0.99
+   },
+   "second_half": {
+    "trades": 256,
+    "win_rate_pct": 25.0,
+    "avg_trade_pct": -0.118,
+    "t_stat": -0.7,
+    "profit_factor": 0.85
+   },
+   "lev_full": {
+    "sized_total_pct": -40.0,
+    "sized_cagr_pct": -15.7,
+    "sized_max_dd_pct": -70.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -48.9,
+    "sized_cagr_pct": -36.1,
+    "sized_max_dd_pct": -66.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 102,
+    "target": 0,
+    "exit rule": 396,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 261,
+    "win_rate_pct": 28.0,
+    "avg_trade_pct": -0.15,
+    "t_stat": -0.5,
+    "profit_factor": 0.9
+   },
+   "first_half": {
+    "trades": 113,
+    "win_rate_pct": 32.7,
+    "avg_trade_pct": 0.203,
+    "t_stat": 0.38,
+    "profit_factor": 1.13
+   },
+   "second_half": {
+    "trades": 148,
+    "win_rate_pct": 24.3,
+    "avg_trade_pct": -0.42,
+    "t_stat": -1.21,
+    "profit_factor": 0.73
+   },
+   "lev_full": {
+    "sized_total_pct": -20.9,
+    "sized_cagr_pct": -7.5,
+    "sized_max_dd_pct": -45.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -23.0,
+    "sized_cagr_pct": -16.0,
+    "sized_max_dd_pct": -34.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 46,
+    "target": 0,
+    "exit rule": 215,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "daily 12/21 bias",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 106,
+    "win_rate_pct": 27.4,
+    "avg_trade_pct": 0.224,
+    "t_stat": 0.38,
+    "profit_factor": 1.14
+   },
+   "first_half": {
+    "trades": 45,
+    "win_rate_pct": 31.1,
+    "avg_trade_pct": 0.515,
+    "t_stat": 0.48,
+    "profit_factor": 1.31
+   },
+   "second_half": {
+    "trades": 61,
+    "win_rate_pct": 24.6,
+    "avg_trade_pct": 0.009,
+    "t_stat": 0.01,
+    "profit_factor": 1.01
+   },
+   "lev_full": {
+    "sized_total_pct": 15.6,
+    "sized_cagr_pct": 5.0,
+    "sized_max_dd_pct": -23.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -0.8,
+    "sized_cagr_pct": -0.5,
+    "sized_max_dd_pct": -15.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 22,
+    "target": 0,
+    "exit rule": 84,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "9/26/52",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1151,
+    "win_rate_pct": 20.2,
+    "avg_trade_pct": -0.156,
+    "t_stat": -2.63,
+    "profit_factor": 0.76
+   },
+   "first_half": {
+    "trades": 567,
+    "win_rate_pct": 21.7,
+    "avg_trade_pct": -0.184,
+    "t_stat": -2.22,
+    "profit_factor": 0.74
+   },
+   "second_half": {
+    "trades": 584,
+    "win_rate_pct": 18.7,
+    "avg_trade_pct": -0.128,
+    "t_stat": -1.51,
+    "profit_factor": 0.78
+   },
+   "lev_full": {
+    "sized_total_pct": -99.1,
+    "sized_cagr_pct": -79.6,
+    "sized_max_dd_pct": -99.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -89.7,
+    "sized_cagr_pct": -78.1,
+    "sized_max_dd_pct": -94.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 460,
+    "target": 0,
+    "exit rule": 691,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "20/60/120",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 649,
+    "win_rate_pct": 18.8,
+    "avg_trade_pct": -0.171,
+    "t_stat": -1.78,
+    "profit_factor": 0.78
+   },
+   "first_half": {
+    "trades": 324,
+    "win_rate_pct": 18.5,
+    "avg_trade_pct": -0.172,
+    "t_stat": -1.26,
+    "profit_factor": 0.79
+   },
+   "second_half": {
+    "trades": 325,
+    "win_rate_pct": 19.1,
+    "avg_trade_pct": -0.17,
+    "t_stat": -1.25,
+    "profit_factor": 0.77
+   },
+   "lev_full": {
+    "sized_total_pct": -92.3,
+    "sized_cagr_pct": -57.6,
+    "sized_max_dd_pct": -94.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -68.2,
+    "sized_cagr_pct": -53.5,
+    "sized_max_dd_pct": -75.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 195,
+    "target": 0,
+    "exit rule": 454,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "9/26/52",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 287,
+    "win_rate_pct": 22.0,
+    "avg_trade_pct": -0.024,
+    "t_stat": -0.11,
+    "profit_factor": 0.98
+   },
+   "first_half": {
+    "trades": 141,
+    "win_rate_pct": 21.3,
+    "avg_trade_pct": 0.024,
+    "t_stat": 0.07,
+    "profit_factor": 1.02
+   },
+   "second_half": {
+    "trades": 146,
+    "win_rate_pct": 22.6,
+    "avg_trade_pct": -0.07,
+    "t_stat": -0.22,
+    "profit_factor": 0.94
+   },
+   "lev_full": {
+    "sized_total_pct": -39.3,
+    "sized_cagr_pct": -15.4,
+    "sized_max_dd_pct": -56.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -26.6,
+    "sized_cagr_pct": -18.7,
+    "sized_max_dd_pct": -43.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 114,
+    "target": 0,
+    "exit rule": 173,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "20/60/120",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 145,
+    "win_rate_pct": 22.1,
+    "avg_trade_pct": -0.079,
+    "t_stat": -0.18,
+    "profit_factor": 0.95
+   },
+   "first_half": {
+    "trades": 72,
+    "win_rate_pct": 22.2,
+    "avg_trade_pct": -0.124,
+    "t_stat": -0.2,
+    "profit_factor": 0.93
+   },
+   "second_half": {
+    "trades": 73,
+    "win_rate_pct": 21.9,
+    "avg_trade_pct": -0.035,
+    "t_stat": -0.06,
+    "profit_factor": 0.98
+   },
+   "lev_full": {
+    "sized_total_pct": -36.2,
+    "sized_cagr_pct": -13.9,
+    "sized_max_dd_pct": -56.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -19.3,
+    "sized_cagr_pct": -13.4,
+    "sized_max_dd_pct": -34.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 48,
+    "target": 0,
+    "exit rule": 97,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "any 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 613,
+    "win_rate_pct": 33.8,
+    "avg_trade_pct": -0.252,
+    "t_stat": -7.59,
+    "profit_factor": 0.44
+   },
+   "first_half": {
+    "trades": 298,
+    "win_rate_pct": 35.6,
+    "avg_trade_pct": -0.224,
+    "t_stat": -4.27,
+    "profit_factor": 0.51
+   },
+   "second_half": {
+    "trades": 315,
+    "win_rate_pct": 32.1,
+    "avg_trade_pct": -0.279,
+    "t_stat": -6.72,
+    "profit_factor": 0.36
+   },
+   "lev_full": {
+    "sized_total_pct": -99.8,
+    "sized_cagr_pct": -87.8,
+    "sized_max_dd_pct": -99.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -96.6,
+    "sized_cagr_pct": -89.5,
+    "sized_max_dd_pct": -96.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 368,
+    "target": 202,
+    "exit rule": 0,
+    "time": 42,
+    "reverse": 1
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "perfected 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 451,
+    "win_rate_pct": 33.7,
+    "avg_trade_pct": -0.243,
+    "t_stat": -6.23,
+    "profit_factor": 0.44
+   },
+   "first_half": {
+    "trades": 222,
+    "win_rate_pct": 35.6,
+    "avg_trade_pct": -0.197,
+    "t_stat": -3.36,
+    "profit_factor": 0.53
+   },
+   "second_half": {
+    "trades": 229,
+    "win_rate_pct": 31.9,
+    "avg_trade_pct": -0.289,
+    "t_stat": -5.56,
+    "profit_factor": 0.36
+   },
+   "lev_full": {
+    "sized_total_pct": -99.0,
+    "sized_cagr_pct": -78.7,
+    "sized_max_dd_pct": -99.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -91.0,
+    "sized_cagr_pct": -79.9,
+    "sized_max_dd_pct": -91.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 273,
+    "target": 153,
+    "exit rule": 0,
+    "time": 25,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "any 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 160,
+    "win_rate_pct": 34.4,
+    "avg_trade_pct": -0.234,
+    "t_stat": -2.18,
+    "profit_factor": 0.66
+   },
+   "first_half": {
+    "trades": 71,
+    "win_rate_pct": 35.2,
+    "avg_trade_pct": -0.288,
+    "t_stat": -1.73,
+    "profit_factor": 0.61
+   },
+   "second_half": {
+    "trades": 89,
+    "win_rate_pct": 33.7,
+    "avg_trade_pct": -0.19,
+    "t_stat": -1.36,
+    "profit_factor": 0.7
+   },
+   "lev_full": {
+    "sized_total_pct": -75.6,
+    "sized_cagr_pct": -37.6,
+    "sized_max_dd_pct": -76.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -56.8,
+    "sized_cagr_pct": -42.9,
+    "sized_max_dd_pct": -56.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -74.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 98,
+    "target": 44,
+    "exit rule": 0,
+    "time": 16,
+    "reverse": 2
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "perfected 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 111,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": -0.189,
+    "t_stat": -1.62,
+    "profit_factor": 0.69
+   },
+   "first_half": {
+    "trades": 48,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": -0.312,
+    "t_stat": -1.67,
+    "profit_factor": 0.56
+   },
+   "second_half": {
+    "trades": 63,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": -0.095,
+    "t_stat": -0.64,
+    "profit_factor": 0.82
+   },
+   "lev_full": {
+    "sized_total_pct": -65.7,
+    "sized_cagr_pct": -30.1,
+    "sized_max_dd_pct": -67.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -80.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -46.2,
+    "sized_cagr_pct": -33.9,
+    "sized_max_dd_pct": -46.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -41.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 70,
+    "target": 32,
+    "exit rule": 0,
+    "time": 8,
+    "reverse": 1
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 288,
+    "win_rate_pct": 36.1,
+    "avg_trade_pct": -0.193,
+    "t_stat": -1.44,
+    "profit_factor": 0.81
+   },
+   "first_half": {
+    "trades": 136,
+    "win_rate_pct": 33.8,
+    "avg_trade_pct": -0.312,
+    "t_stat": -1.71,
+    "profit_factor": 0.71
+   },
+   "second_half": {
+    "trades": 152,
+    "win_rate_pct": 38.2,
+    "avg_trade_pct": -0.086,
+    "t_stat": -0.44,
+    "profit_factor": 0.91
+   },
+   "lev_full": {
+    "sized_total_pct": -69.2,
+    "sized_cagr_pct": -32.5,
+    "sized_max_dd_pct": -74.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -38.7,
+    "sized_cagr_pct": -27.9,
+    "sized_max_dd_pct": -42.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 183,
+    "target": 92,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 13
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "Stoch RSI confirm",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 261,
+    "win_rate_pct": 36.0,
+    "avg_trade_pct": -0.171,
+    "t_stat": -1.15,
+    "profit_factor": 0.84
+   },
+   "first_half": {
+    "trades": 124,
+    "win_rate_pct": 34.7,
+    "avg_trade_pct": -0.315,
+    "t_stat": -1.57,
+    "profit_factor": 0.72
+   },
+   "second_half": {
+    "trades": 137,
+    "win_rate_pct": 37.2,
+    "avg_trade_pct": -0.041,
+    "t_stat": -0.19,
+    "profit_factor": 0.96
+   },
+   "lev_full": {
+    "sized_total_pct": -59.0,
+    "sized_cagr_pct": -25.7,
+    "sized_max_dd_pct": -66.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -32.2,
+    "sized_cagr_pct": -22.8,
+    "sized_max_dd_pct": -36.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -85.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 166,
+    "target": 85,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 10
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 88,
+    "win_rate_pct": 37.5,
+    "avg_trade_pct": -0.371,
+    "t_stat": -0.88,
+    "profit_factor": 0.8
+   },
+   "first_half": {
+    "trades": 48,
+    "win_rate_pct": 35.4,
+    "avg_trade_pct": -0.566,
+    "t_stat": -0.96,
+    "profit_factor": 0.72
+   },
+   "second_half": {
+    "trades": 40,
+    "win_rate_pct": 40.0,
+    "avg_trade_pct": -0.136,
+    "t_stat": -0.23,
+    "profit_factor": 0.92
+   },
+   "lev_full": {
+    "sized_total_pct": -16.2,
+    "sized_cagr_pct": -5.7,
+    "sized_max_dd_pct": -26.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.3,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -5.0,
+    "sized_cagr_pct": -3.4,
+    "sized_max_dd_pct": -26.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -76.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 55,
+    "target": 27,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 6
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "Stoch RSI confirm",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 80,
+    "win_rate_pct": 41.2,
+    "avg_trade_pct": -0.249,
+    "t_stat": -0.54,
+    "profit_factor": 0.87
+   },
+   "first_half": {
+    "trades": 44,
+    "win_rate_pct": 38.6,
+    "avg_trade_pct": -0.502,
+    "t_stat": -0.78,
+    "profit_factor": 0.76
+   },
+   "second_half": {
+    "trades": 36,
+    "win_rate_pct": 44.4,
+    "avg_trade_pct": 0.06,
+    "t_stat": 0.09,
+    "profit_factor": 1.04
+   },
+   "lev_full": {
+    "sized_total_pct": 3.4,
+    "sized_cagr_pct": 1.1,
+    "sized_max_dd_pct": -19.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.3,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 6.3,
+    "sized_cagr_pct": 4.1,
+    "sized_max_dd_pct": -19.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -61.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 47,
+    "target": 28,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 5
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "15m",
+   "version": "plain",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 608,
+    "win_rate_pct": 23.7,
+    "avg_trade_pct": -0.194,
+    "t_stat": -6.6,
+    "profit_factor": 0.46
+   },
+   "first_half": {
+    "trades": 315,
+    "win_rate_pct": 23.8,
+    "avg_trade_pct": -0.224,
+    "t_stat": -5.68,
+    "profit_factor": 0.41
+   },
+   "second_half": {
+    "trades": 293,
+    "win_rate_pct": 23.5,
+    "avg_trade_pct": -0.163,
+    "t_stat": -3.69,
+    "profit_factor": 0.52
+   },
+   "lev_full": {
+    "sized_total_pct": -97.3,
+    "sized_cagr_pct": -97.4,
+    "sized_max_dd_pct": -97.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -81.1,
+    "sized_cagr_pct": -96.5,
+    "sized_max_dd_pct": -81.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 50,
+    "target": 0,
+    "exit rule": 558,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "15m",
+   "version": "8/21 EMA stack",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 601,
+    "win_rate_pct": 23.8,
+    "avg_trade_pct": -0.193,
+    "t_stat": -6.49,
+    "profit_factor": 0.46
+   },
+   "first_half": {
+    "trades": 313,
+    "win_rate_pct": 24.0,
+    "avg_trade_pct": -0.219,
+    "t_stat": -5.56,
+    "profit_factor": 0.41
+   },
+   "second_half": {
+    "trades": 288,
+    "win_rate_pct": 23.6,
+    "avg_trade_pct": -0.164,
+    "t_stat": -3.67,
+    "profit_factor": 0.52
+   },
+   "lev_full": {
+    "sized_total_pct": -97.2,
+    "sized_cagr_pct": -97.3,
+    "sized_max_dd_pct": -97.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -80.8,
+    "sized_cagr_pct": -96.3,
+    "sized_max_dd_pct": -81.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 50,
+    "target": 0,
+    "exit rule": 551,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 450,
+    "win_rate_pct": 31.3,
+    "avg_trade_pct": -0.221,
+    "t_stat": -3.56,
+    "profit_factor": 0.62
+   },
+   "first_half": {
+    "trades": 232,
+    "win_rate_pct": 34.5,
+    "avg_trade_pct": -0.186,
+    "t_stat": -1.91,
+    "profit_factor": 0.7
+   },
+   "second_half": {
+    "trades": 218,
+    "win_rate_pct": 28.0,
+    "avg_trade_pct": -0.257,
+    "t_stat": -3.43,
+    "profit_factor": 0.53
+   },
+   "lev_full": {
+    "sized_total_pct": -72.2,
+    "sized_cagr_pct": -34.8,
+    "sized_max_dd_pct": -74.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -53.8,
+    "sized_cagr_pct": -40.3,
+    "sized_max_dd_pct": -54.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 29,
+    "target": 0,
+    "exit rule": 421,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "8/21 EMA stack",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 447,
+    "win_rate_pct": 31.5,
+    "avg_trade_pct": -0.22,
+    "t_stat": -3.52,
+    "profit_factor": 0.62
+   },
+   "first_half": {
+    "trades": 231,
+    "win_rate_pct": 34.6,
+    "avg_trade_pct": -0.184,
+    "t_stat": -1.88,
+    "profit_factor": 0.7
+   },
+   "second_half": {
+    "trades": 216,
+    "win_rate_pct": 28.2,
+    "avg_trade_pct": -0.259,
+    "t_stat": -3.42,
+    "profit_factor": 0.53
+   },
+   "lev_full": {
+    "sized_total_pct": -71.4,
+    "sized_cagr_pct": -34.2,
+    "sized_max_dd_pct": -74.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -53.7,
+    "sized_cagr_pct": -40.2,
+    "sized_max_dd_pct": -54.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 28,
+    "target": 0,
+    "exit rule": 419,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 105,
+    "win_rate_pct": 39.0,
+    "avg_trade_pct": -0.009,
+    "t_stat": -0.02,
+    "profit_factor": 0.99
+   },
+   "first_half": {
+    "trades": 54,
+    "win_rate_pct": 46.3,
+    "avg_trade_pct": 0.181,
+    "t_stat": 0.34,
+    "profit_factor": 1.14
+   },
+   "second_half": {
+    "trades": 51,
+    "win_rate_pct": 31.4,
+    "avg_trade_pct": -0.21,
+    "t_stat": -0.38,
+    "profit_factor": 0.83
+   },
+   "lev_full": {
+    "sized_total_pct": -3.9,
+    "sized_cagr_pct": -1.3,
+    "sized_max_dd_pct": -20.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -14.7,
+    "sized_cagr_pct": -10.1,
+    "sized_max_dd_pct": -19.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -83.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 12,
+    "target": 0,
+    "exit rule": 93,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "4h",
+   "version": "8/21 EMA stack",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 105,
+    "win_rate_pct": 39.0,
+    "avg_trade_pct": -0.009,
+    "t_stat": -0.02,
+    "profit_factor": 0.99
+   },
+   "first_half": {
+    "trades": 54,
+    "win_rate_pct": 46.3,
+    "avg_trade_pct": 0.181,
+    "t_stat": 0.34,
+    "profit_factor": 1.14
+   },
+   "second_half": {
+    "trades": 51,
+    "win_rate_pct": 31.4,
+    "avg_trade_pct": -0.21,
+    "t_stat": -0.38,
+    "profit_factor": 0.83
+   },
+   "lev_full": {
+    "sized_total_pct": -3.9,
+    "sized_cagr_pct": -1.3,
+    "sized_max_dd_pct": -20.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -14.7,
+    "sized_cagr_pct": -10.1,
+    "sized_max_dd_pct": -19.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -83.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 12,
+    "target": 0,
+    "exit rule": 93,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "daily VWAP",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 5322,
+    "win_rate_pct": 19.6,
+    "avg_trade_pct": -0.187,
+    "t_stat": -12.6,
+    "profit_factor": 0.58
+   },
+   "first_half": {
+    "trades": 2721,
+    "win_rate_pct": 20.2,
+    "avg_trade_pct": -0.186,
+    "t_stat": -8.4,
+    "profit_factor": 0.6
+   },
+   "second_half": {
+    "trades": 2601,
+    "win_rate_pct": 19.0,
+    "avg_trade_pct": -0.188,
+    "t_stat": -9.58,
+    "profit_factor": 0.55
+   },
+   "lev_full": {
+    "sized_total_pct": -100.0,
+    "sized_cagr_pct": -100.0,
+    "sized_max_dd_pct": -100.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -100.0,
+    "sized_cagr_pct": -100.0,
+    "sized_max_dd_pct": -100.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 459,
+    "target": 0,
+    "exit rule": 4863,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "weekly VWAP",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1928,
+    "win_rate_pct": 16.1,
+    "avg_trade_pct": -0.151,
+    "t_stat": -3.48,
+    "profit_factor": 0.74
+   },
+   "first_half": {
+    "trades": 1029,
+    "win_rate_pct": 15.3,
+    "avg_trade_pct": -0.157,
+    "t_stat": -2.49,
+    "profit_factor": 0.74
+   },
+   "second_half": {
+    "trades": 899,
+    "win_rate_pct": 17.1,
+    "avg_trade_pct": -0.145,
+    "t_stat": -2.44,
+    "profit_factor": 0.73
+   },
+   "lev_full": {
+    "sized_total_pct": -99.7,
+    "sized_cagr_pct": -86.3,
+    "sized_max_dd_pct": -99.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -96.3,
+    "sized_cagr_pct": -89.0,
+    "sized_max_dd_pct": -97.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 204,
+    "target": 0,
+    "exit rule": 1724,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "daily VWAP, 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 2504,
+    "win_rate_pct": 20.4,
+    "avg_trade_pct": -0.158,
+    "t_stat": -6.8,
+    "profit_factor": 0.64
+   },
+   "first_half": {
+    "trades": 1219,
+    "win_rate_pct": 20.3,
+    "avg_trade_pct": -0.168,
+    "t_stat": -4.75,
+    "profit_factor": 0.65
+   },
+   "second_half": {
+    "trades": 1285,
+    "win_rate_pct": 20.6,
+    "avg_trade_pct": -0.149,
+    "t_stat": -4.88,
+    "profit_factor": 0.64
+   },
+   "lev_full": {
+    "sized_total_pct": -100.0,
+    "sized_cagr_pct": -96.8,
+    "sized_max_dd_pct": -100.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -99.6,
+    "sized_cagr_pct": -97.7,
+    "sized_max_dd_pct": -99.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 225,
+    "target": 0,
+    "exit rule": 2279,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "timeframe": "1h",
+   "version": "weekly VWAP, 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 884,
+    "win_rate_pct": 16.5,
+    "avg_trade_pct": -0.089,
+    "t_stat": -1.23,
+    "profit_factor": 0.85
+   },
+   "first_half": {
+    "trades": 446,
+    "win_rate_pct": 16.4,
+    "avg_trade_pct": -0.086,
+    "t_stat": -0.8,
+    "profit_factor": 0.86
+   },
+   "second_half": {
+    "trades": 438,
+    "win_rate_pct": 16.7,
+    "avg_trade_pct": -0.092,
+    "t_stat": -0.95,
+    "profit_factor": 0.83
+   },
+   "lev_full": {
+    "sized_total_pct": -80.6,
+    "sized_cagr_pct": -42.2,
+    "sized_max_dd_pct": -92.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -69.2,
+    "sized_cagr_pct": -54.5,
+    "sized_max_dd_pct": -84.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 101,
+    "target": 0,
+    "exit rule": 783,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "target=opposite",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 181,
+    "win_rate_pct": 23.2,
+    "avg_trade_pct": -0.361,
+    "t_stat": -1.81,
+    "profit_factor": 0.68
+   },
+   "first_half": {
+    "trades": 95,
+    "win_rate_pct": 26.3,
+    "avg_trade_pct": -0.23,
+    "t_stat": -0.81,
+    "profit_factor": 0.79
+   },
+   "second_half": {
+    "trades": 86,
+    "win_rate_pct": 19.8,
+    "avg_trade_pct": -0.506,
+    "t_stat": -1.81,
+    "profit_factor": 0.57
+   },
+   "lev_full": {
+    "sized_total_pct": -70.8,
+    "sized_cagr_pct": -33.7,
+    "sized_max_dd_pct": -71.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -40.3,
+    "sized_cagr_pct": -29.2,
+    "sized_max_dd_pct": -43.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 130,
+    "target": 30,
+    "exit rule": 21,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "target=mid",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 181,
+    "win_rate_pct": 37.0,
+    "avg_trade_pct": -0.15,
+    "t_stat": -0.99,
+    "profit_factor": 0.82
+   },
+   "first_half": {
+    "trades": 95,
+    "win_rate_pct": 38.9,
+    "avg_trade_pct": 0.047,
+    "t_stat": 0.22,
+    "profit_factor": 1.06
+   },
+   "second_half": {
+    "trades": 86,
+    "win_rate_pct": 34.9,
+    "avg_trade_pct": -0.368,
+    "t_stat": -1.72,
+    "profit_factor": 0.6
+   },
+   "lev_full": {
+    "sized_total_pct": -47.4,
+    "sized_cagr_pct": -19.3,
+    "sized_max_dd_pct": -49.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -89.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -30.8,
+    "sized_cagr_pct": -21.8,
+    "sized_max_dd_pct": -33.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -86.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 103,
+    "target": 69,
+    "exit rule": 9,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "target=opposite, daily 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 96,
+    "win_rate_pct": 16.7,
+    "avg_trade_pct": -0.548,
+    "t_stat": -2.79,
+    "profit_factor": 0.47
+   },
+   "first_half": {
+    "trades": 54,
+    "win_rate_pct": 22.2,
+    "avg_trade_pct": -0.416,
+    "t_stat": -1.37,
+    "profit_factor": 0.61
+   },
+   "second_half": {
+    "trades": 42,
+    "win_rate_pct": 9.5,
+    "avg_trade_pct": -0.718,
+    "t_stat": -3.22,
+    "profit_factor": 0.28
+   },
+   "lev_full": {
+    "sized_total_pct": -68.5,
+    "sized_cagr_pct": -32.0,
+    "sized_max_dd_pct": -69.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -42.8,
+    "sized_cagr_pct": -31.1,
+    "sized_max_dd_pct": -43.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -79.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 69,
+    "target": 21,
+    "exit rule": 6,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "target=mid, daily 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 96,
+    "win_rate_pct": 30.2,
+    "avg_trade_pct": -0.259,
+    "t_stat": -1.71,
+    "profit_factor": 0.64
+   },
+   "first_half": {
+    "trades": 54,
+    "win_rate_pct": 35.2,
+    "avg_trade_pct": -0.071,
+    "t_stat": -0.32,
+    "profit_factor": 0.89
+   },
+   "second_half": {
+    "trades": 42,
+    "win_rate_pct": 23.8,
+    "avg_trade_pct": -0.501,
+    "t_stat": -2.6,
+    "profit_factor": 0.37
+   },
+   "lev_full": {
+    "sized_total_pct": -43.0,
+    "sized_cagr_pct": -17.1,
+    "sized_max_dd_pct": -51.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -76.3,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -29.6,
+    "sized_cagr_pct": -20.9,
+    "sized_max_dd_pct": -29.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -66.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 53,
+    "target": 39,
+    "exit rule": 4,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "15m",
+   "version": "1.5R",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 416,
+    "win_rate_pct": 37.5,
+    "avg_trade_pct": -0.226,
+    "t_stat": -3.75,
+    "profit_factor": 0.64
+   },
+   "first_half": {
+    "trades": 189,
+    "win_rate_pct": 42.9,
+    "avg_trade_pct": -0.187,
+    "t_stat": -1.86,
+    "profit_factor": 0.72
+   },
+   "second_half": {
+    "trades": 227,
+    "win_rate_pct": 33.0,
+    "avg_trade_pct": -0.258,
+    "t_stat": -3.58,
+    "profit_factor": 0.57
+   },
+   "lev_full": {
+    "sized_total_pct": -91.8,
+    "sized_cagr_pct": -91.8,
+    "sized_max_dd_pct": -92.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -84.2,
+    "sized_cagr_pct": -97.5,
+    "sized_max_dd_pct": -85.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 217,
+    "target": 156,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 43
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "15m",
+   "version": "2R",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 402,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": -0.164,
+    "t_stat": -2.26,
+    "profit_factor": 0.76
+   },
+   "first_half": {
+    "trades": 185,
+    "win_rate_pct": 38.4,
+    "avg_trade_pct": -0.097,
+    "t_stat": -0.81,
+    "profit_factor": 0.86
+   },
+   "second_half": {
+    "trades": 217,
+    "win_rate_pct": 29.0,
+    "avg_trade_pct": -0.221,
+    "t_stat": -2.54,
+    "profit_factor": 0.66
+   },
+   "lev_full": {
+    "sized_total_pct": -85.2,
+    "sized_cagr_pct": -85.3,
+    "sized_max_dd_pct": -87.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -79.1,
+    "sized_cagr_pct": -95.7,
+    "sized_max_dd_pct": -81.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 224,
+    "target": 134,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 44
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "1.5R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 315,
+    "win_rate_pct": 40.0,
+    "avg_trade_pct": -0.173,
+    "t_stat": -1.07,
+    "profit_factor": 0.87
+   },
+   "first_half": {
+    "trades": 157,
+    "win_rate_pct": 40.8,
+    "avg_trade_pct": -0.21,
+    "t_stat": -0.89,
+    "profit_factor": 0.85
+   },
+   "second_half": {
+    "trades": 158,
+    "win_rate_pct": 39.2,
+    "avg_trade_pct": -0.137,
+    "t_stat": -0.62,
+    "profit_factor": 0.89
+   },
+   "lev_full": {
+    "sized_total_pct": -53.7,
+    "sized_cagr_pct": -22.7,
+    "sized_max_dd_pct": -64.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -38.7,
+    "sized_cagr_pct": -27.9,
+    "sized_max_dd_pct": -50.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 176,
+    "target": 126,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 13
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "2R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 286,
+    "win_rate_pct": 32.9,
+    "avg_trade_pct": -0.219,
+    "t_stat": -1.13,
+    "profit_factor": 0.85
+   },
+   "first_half": {
+    "trades": 139,
+    "win_rate_pct": 31.7,
+    "avg_trade_pct": -0.369,
+    "t_stat": -1.32,
+    "profit_factor": 0.77
+   },
+   "second_half": {
+    "trades": 147,
+    "win_rate_pct": 34.0,
+    "avg_trade_pct": -0.077,
+    "t_stat": -0.29,
+    "profit_factor": 0.94
+   },
+   "lev_full": {
+    "sized_total_pct": -51.4,
+    "sized_cagr_pct": -21.4,
+    "sized_max_dd_pct": -60.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -26.5,
+    "sized_cagr_pct": -18.6,
+    "sized_max_dd_pct": -42.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -88.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 175,
+    "target": 94,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 17
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "1.5R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 69,
+    "win_rate_pct": 44.9,
+    "avg_trade_pct": -0.112,
+    "t_stat": -0.16,
+    "profit_factor": 0.96
+   },
+   "first_half": {
+    "trades": 31,
+    "win_rate_pct": 41.9,
+    "avg_trade_pct": -0.183,
+    "t_stat": -0.17,
+    "profit_factor": 0.93
+   },
+   "second_half": {
+    "trades": 38,
+    "win_rate_pct": 47.4,
+    "avg_trade_pct": -0.054,
+    "t_stat": -0.06,
+    "profit_factor": 0.98
+   },
+   "lev_full": {
+    "sized_total_pct": 4.9,
+    "sized_cagr_pct": 1.6,
+    "sized_max_dd_pct": -13.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 7.1,
+    "sized_cagr_pct": 4.7,
+    "sized_max_dd_pct": -13.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -76.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 38,
+    "target": 31,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "2R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 63,
+    "win_rate_pct": 36.5,
+    "avg_trade_pct": -0.444,
+    "t_stat": -0.55,
+    "profit_factor": 0.86
+   },
+   "first_half": {
+    "trades": 30,
+    "win_rate_pct": 36.7,
+    "avg_trade_pct": -0.301,
+    "t_stat": -0.24,
+    "profit_factor": 0.9
+   },
+   "second_half": {
+    "trades": 33,
+    "win_rate_pct": 36.4,
+    "avg_trade_pct": -0.574,
+    "t_stat": -0.53,
+    "profit_factor": 0.81
+   },
+   "lev_full": {
+    "sized_total_pct": -0.3,
+    "sized_cagr_pct": -0.1,
+    "sized_max_dd_pct": -20.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -0.8,
+    "sized_cagr_pct": -0.5,
+    "sized_max_dd_pct": -20.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 40,
+    "target": 23,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "15m",
+   "version": "plain",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1392,
+    "win_rate_pct": 21.6,
+    "avg_trade_pct": -0.185,
+    "t_stat": -4.36,
+    "profit_factor": 0.69
+   },
+   "first_half": {
+    "trades": 702,
+    "win_rate_pct": 21.2,
+    "avg_trade_pct": -0.186,
+    "t_stat": -3.06,
+    "profit_factor": 0.7
+   },
+   "second_half": {
+    "trades": 690,
+    "win_rate_pct": 21.9,
+    "avg_trade_pct": -0.185,
+    "t_stat": -3.11,
+    "profit_factor": 0.67
+   },
+   "lev_full": {
+    "sized_total_pct": -99.7,
+    "sized_cagr_pct": -99.7,
+    "sized_max_dd_pct": -99.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -96.2,
+    "sized_cagr_pct": -99.9,
+    "sized_max_dd_pct": -97.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 247,
+    "target": 0,
+    "exit rule": 1145,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "15m",
+   "version": "daily 12/21 bias",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 693,
+    "win_rate_pct": 23.2,
+    "avg_trade_pct": -0.136,
+    "t_stat": -2.09,
+    "profit_factor": 0.76
+   },
+   "first_half": {
+    "trades": 348,
+    "win_rate_pct": 22.4,
+    "avg_trade_pct": -0.197,
+    "t_stat": -2.34,
+    "profit_factor": 0.67
+   },
+   "second_half": {
+    "trades": 345,
+    "win_rate_pct": 24.1,
+    "avg_trade_pct": -0.075,
+    "t_stat": -0.75,
+    "profit_factor": 0.86
+   },
+   "lev_full": {
+    "sized_total_pct": -90.7,
+    "sized_cagr_pct": -90.7,
+    "sized_max_dd_pct": -95.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -51.9,
+    "sized_cagr_pct": -77.0,
+    "sized_max_dd_pct": -74.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 125,
+    "target": 0,
+    "exit rule": 568,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1077,
+    "win_rate_pct": 24.8,
+    "avg_trade_pct": -0.135,
+    "t_stat": -1.28,
+    "profit_factor": 0.88
+   },
+   "first_half": {
+    "trades": 526,
+    "win_rate_pct": 26.0,
+    "avg_trade_pct": -0.189,
+    "t_stat": -1.18,
+    "profit_factor": 0.84
+   },
+   "second_half": {
+    "trades": 551,
+    "win_rate_pct": 23.6,
+    "avg_trade_pct": -0.082,
+    "t_stat": -0.6,
+    "profit_factor": 0.92
+   },
+   "lev_full": {
+    "sized_total_pct": -48.7,
+    "sized_cagr_pct": -20.0,
+    "sized_max_dd_pct": -62.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -19.2,
+    "sized_cagr_pct": -13.2,
+    "sized_max_dd_pct": -62.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 187,
+    "target": 0,
+    "exit rule": 890,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "daily 12/21 bias",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 519,
+    "win_rate_pct": 23.9,
+    "avg_trade_pct": -0.037,
+    "t_stat": -0.21,
+    "profit_factor": 0.97
+   },
+   "first_half": {
+    "trades": 249,
+    "win_rate_pct": 24.5,
+    "avg_trade_pct": -0.23,
+    "t_stat": -0.93,
+    "profit_factor": 0.81
+   },
+   "second_half": {
+    "trades": 270,
+    "win_rate_pct": 23.3,
+    "avg_trade_pct": 0.142,
+    "t_stat": 0.6,
+    "profit_factor": 1.14
+   },
+   "lev_full": {
+    "sized_total_pct": 25.3,
+    "sized_cagr_pct": 7.8,
+    "sized_max_dd_pct": -53.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 75.7,
+    "sized_cagr_pct": 45.7,
+    "sized_max_dd_pct": -34.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -79.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 103,
+    "target": 0,
+    "exit rule": 416,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 279,
+    "win_rate_pct": 24.7,
+    "avg_trade_pct": -0.205,
+    "t_stat": -0.46,
+    "profit_factor": 0.91
+   },
+   "first_half": {
+    "trades": 132,
+    "win_rate_pct": 28.0,
+    "avg_trade_pct": 0.092,
+    "t_stat": 0.13,
+    "profit_factor": 1.04
+   },
+   "second_half": {
+    "trades": 147,
+    "win_rate_pct": 21.8,
+    "avg_trade_pct": -0.472,
+    "t_stat": -0.86,
+    "profit_factor": 0.79
+   },
+   "lev_full": {
+    "sized_total_pct": -10.8,
+    "sized_cagr_pct": -3.7,
+    "sized_max_dd_pct": -46.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -21.2,
+    "sized_cagr_pct": -14.7,
+    "sized_max_dd_pct": -30.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 47,
+    "target": 0,
+    "exit rule": 232,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "daily 12/21 bias",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 118,
+    "win_rate_pct": 25.4,
+    "avg_trade_pct": 0.083,
+    "t_stat": 0.13,
+    "profit_factor": 1.04
+   },
+   "first_half": {
+    "trades": 52,
+    "win_rate_pct": 28.8,
+    "avg_trade_pct": 0.067,
+    "t_stat": 0.07,
+    "profit_factor": 1.03
+   },
+   "second_half": {
+    "trades": 66,
+    "win_rate_pct": 22.7,
+    "avg_trade_pct": 0.096,
+    "t_stat": 0.11,
+    "profit_factor": 1.04
+   },
+   "lev_full": {
+    "sized_total_pct": 6.3,
+    "sized_cagr_pct": 2.1,
+    "sized_max_dd_pct": -21.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 12.9,
+    "sized_cagr_pct": 8.4,
+    "sized_max_dd_pct": -16.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 20,
+    "target": 0,
+    "exit rule": 98,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "9/26/52",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1148,
+    "win_rate_pct": 21.3,
+    "avg_trade_pct": -0.092,
+    "t_stat": -1.1,
+    "profit_factor": 0.89
+   },
+   "first_half": {
+    "trades": 588,
+    "win_rate_pct": 19.6,
+    "avg_trade_pct": -0.227,
+    "t_stat": -1.96,
+    "profit_factor": 0.75
+   },
+   "second_half": {
+    "trades": 560,
+    "win_rate_pct": 23.2,
+    "avg_trade_pct": 0.051,
+    "t_stat": 0.43,
+    "profit_factor": 1.07
+   },
+   "lev_full": {
+    "sized_total_pct": -90.8,
+    "sized_cagr_pct": -55.0,
+    "sized_max_dd_pct": -92.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 11.4,
+    "sized_cagr_pct": 7.5,
+    "sized_max_dd_pct": -73.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 476,
+    "target": 0,
+    "exit rule": 672,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "20/60/120",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 675,
+    "win_rate_pct": 17.2,
+    "avg_trade_pct": -0.18,
+    "t_stat": -1.37,
+    "profit_factor": 0.82
+   },
+   "first_half": {
+    "trades": 337,
+    "win_rate_pct": 19.0,
+    "avg_trade_pct": -0.061,
+    "t_stat": -0.31,
+    "profit_factor": 0.94
+   },
+   "second_half": {
+    "trades": 338,
+    "win_rate_pct": 15.4,
+    "avg_trade_pct": -0.298,
+    "t_stat": -1.73,
+    "profit_factor": 0.7
+   },
+   "lev_full": {
+    "sized_total_pct": -53.9,
+    "sized_cagr_pct": -22.8,
+    "sized_max_dd_pct": -72.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -51.3,
+    "sized_cagr_pct": -38.1,
+    "sized_max_dd_pct": -72.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 217,
+    "target": 0,
+    "exit rule": 458,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "9/26/52",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 273,
+    "win_rate_pct": 21.6,
+    "avg_trade_pct": 0.2,
+    "t_stat": 0.56,
+    "profit_factor": 1.13
+   },
+   "first_half": {
+    "trades": 136,
+    "win_rate_pct": 22.1,
+    "avg_trade_pct": 0.208,
+    "t_stat": 0.44,
+    "profit_factor": 1.14
+   },
+   "second_half": {
+    "trades": 137,
+    "win_rate_pct": 21.2,
+    "avg_trade_pct": 0.192,
+    "t_stat": 0.36,
+    "profit_factor": 1.13
+   },
+   "lev_full": {
+    "sized_total_pct": 151.4,
+    "sized_cagr_pct": 36.0,
+    "sized_max_dd_pct": -48.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 136.9,
+    "sized_cagr_pct": 77.8,
+    "sized_max_dd_pct": -39.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 108,
+    "target": 0,
+    "exit rule": 165,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "20/60/120",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 151,
+    "win_rate_pct": 21.9,
+    "avg_trade_pct": 0.578,
+    "t_stat": 0.94,
+    "profit_factor": 1.35
+   },
+   "first_half": {
+    "trades": 72,
+    "win_rate_pct": 23.6,
+    "avg_trade_pct": 0.947,
+    "t_stat": 0.94,
+    "profit_factor": 1.55
+   },
+   "second_half": {
+    "trades": 79,
+    "win_rate_pct": 20.3,
+    "avg_trade_pct": 0.242,
+    "t_stat": 0.33,
+    "profit_factor": 1.15
+   },
+   "lev_full": {
+    "sized_total_pct": -13.1,
+    "sized_cagr_pct": -4.6,
+    "sized_max_dd_pct": -50.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -82.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -21.4,
+    "sized_cagr_pct": -14.9,
+    "sized_max_dd_pct": -43.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -80.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 56,
+    "target": 0,
+    "exit rule": 95,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "any 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 620,
+    "win_rate_pct": 38.2,
+    "avg_trade_pct": -0.233,
+    "t_stat": -5.24,
+    "profit_factor": 0.58
+   },
+   "first_half": {
+    "trades": 316,
+    "win_rate_pct": 39.6,
+    "avg_trade_pct": -0.24,
+    "t_stat": -3.47,
+    "profit_factor": 0.59
+   },
+   "second_half": {
+    "trades": 304,
+    "win_rate_pct": 36.8,
+    "avg_trade_pct": -0.225,
+    "t_stat": -4.07,
+    "profit_factor": 0.57
+   },
+   "lev_full": {
+    "sized_total_pct": -98.8,
+    "sized_cagr_pct": -76.9,
+    "sized_max_dd_pct": -98.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -89.2,
+    "sized_cagr_pct": -77.3,
+    "sized_max_dd_pct": -90.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 351,
+    "target": 206,
+    "exit rule": 0,
+    "time": 60,
+    "reverse": 3
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "perfected 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 424,
+    "win_rate_pct": 37.3,
+    "avg_trade_pct": -0.227,
+    "t_stat": -4.19,
+    "profit_factor": 0.58
+   },
+   "first_half": {
+    "trades": 219,
+    "win_rate_pct": 37.9,
+    "avg_trade_pct": -0.252,
+    "t_stat": -3.01,
+    "profit_factor": 0.56
+   },
+   "second_half": {
+    "trades": 205,
+    "win_rate_pct": 36.6,
+    "avg_trade_pct": -0.199,
+    "t_stat": -2.96,
+    "profit_factor": 0.6
+   },
+   "lev_full": {
+    "sized_total_pct": -95.7,
+    "sized_cagr_pct": -65.1,
+    "sized_max_dd_pct": -96.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -76.3,
+    "sized_cagr_pct": -61.8,
+    "sized_max_dd_pct": -78.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -88.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 248,
+    "target": 148,
+    "exit rule": 0,
+    "time": 27,
+    "reverse": 1
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "any 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 149,
+    "win_rate_pct": 38.9,
+    "avg_trade_pct": 0.01,
+    "t_stat": 0.05,
+    "profit_factor": 1.01
+   },
+   "first_half": {
+    "trades": 63,
+    "win_rate_pct": 38.1,
+    "avg_trade_pct": -0.208,
+    "t_stat": -0.78,
+    "profit_factor": 0.79
+   },
+   "second_half": {
+    "trades": 86,
+    "win_rate_pct": 39.5,
+    "avg_trade_pct": 0.171,
+    "t_stat": 0.63,
+    "profit_factor": 1.2
+   },
+   "lev_full": {
+    "sized_total_pct": -54.5,
+    "sized_cagr_pct": -23.1,
+    "sized_max_dd_pct": -60.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -57.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -34.5,
+    "sized_cagr_pct": -24.6,
+    "sized_max_dd_pct": -39.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 12.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 88,
+    "target": 49,
+    "exit rule": 0,
+    "time": 11,
+    "reverse": 1
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "perfected 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 102,
+    "win_rate_pct": 36.3,
+    "avg_trade_pct": 0.087,
+    "t_stat": 0.38,
+    "profit_factor": 1.11
+   },
+   "first_half": {
+    "trades": 41,
+    "win_rate_pct": 39.0,
+    "avg_trade_pct": -0.213,
+    "t_stat": -0.68,
+    "profit_factor": 0.76
+   },
+   "second_half": {
+    "trades": 61,
+    "win_rate_pct": 34.4,
+    "avg_trade_pct": 0.288,
+    "t_stat": 0.9,
+    "profit_factor": 1.39
+   },
+   "lev_full": {
+    "sized_total_pct": -49.7,
+    "sized_cagr_pct": -20.5,
+    "sized_max_dd_pct": -52.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -14.3,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -37.7,
+    "sized_cagr_pct": -27.1,
+    "sized_max_dd_pct": -39.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 58.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 63,
+    "target": 32,
+    "exit rule": 0,
+    "time": 6,
+    "reverse": 1
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 273,
+    "win_rate_pct": 30.8,
+    "avg_trade_pct": -0.526,
+    "t_stat": -3.03,
+    "profit_factor": 0.64
+   },
+   "first_half": {
+    "trades": 120,
+    "win_rate_pct": 36.7,
+    "avg_trade_pct": -0.278,
+    "t_stat": -1.0,
+    "profit_factor": 0.8
+   },
+   "second_half": {
+    "trades": 153,
+    "win_rate_pct": 26.1,
+    "avg_trade_pct": -0.72,
+    "t_stat": -3.28,
+    "profit_factor": 0.53
+   },
+   "lev_full": {
+    "sized_total_pct": -78.9,
+    "sized_cagr_pct": -40.5,
+    "sized_max_dd_pct": -82.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -71.8,
+    "sized_cagr_pct": -57.1,
+    "sized_max_dd_pct": -73.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 189,
+    "target": 78,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 6
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "Stoch RSI confirm",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 251,
+    "win_rate_pct": 28.7,
+    "avg_trade_pct": -0.607,
+    "t_stat": -3.29,
+    "profit_factor": 0.61
+   },
+   "first_half": {
+    "trades": 109,
+    "win_rate_pct": 33.0,
+    "avg_trade_pct": -0.4,
+    "t_stat": -1.34,
+    "profit_factor": 0.73
+   },
+   "second_half": {
+    "trades": 142,
+    "win_rate_pct": 25.4,
+    "avg_trade_pct": -0.766,
+    "t_stat": -3.3,
+    "profit_factor": 0.52
+   },
+   "lev_full": {
+    "sized_total_pct": -81.3,
+    "sized_cagr_pct": -42.8,
+    "sized_max_dd_pct": -83.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -70.7,
+    "sized_cagr_pct": -56.0,
+    "sized_max_dd_pct": -71.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 179,
+    "target": 66,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 6
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 78,
+    "win_rate_pct": 32.1,
+    "avg_trade_pct": -0.136,
+    "t_stat": -0.22,
+    "profit_factor": 0.94
+   },
+   "first_half": {
+    "trades": 37,
+    "win_rate_pct": 35.1,
+    "avg_trade_pct": -0.074,
+    "t_stat": -0.08,
+    "profit_factor": 0.97
+   },
+   "second_half": {
+    "trades": 41,
+    "win_rate_pct": 29.3,
+    "avg_trade_pct": -0.192,
+    "t_stat": -0.24,
+    "profit_factor": 0.91
+   },
+   "lev_full": {
+    "sized_total_pct": -28.5,
+    "sized_cagr_pct": -10.6,
+    "sized_max_dd_pct": -32.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -23.3,
+    "sized_cagr_pct": -16.3,
+    "sized_max_dd_pct": -26.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -79.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 53,
+    "target": 21,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 4
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "Stoch RSI confirm",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 71,
+    "win_rate_pct": 32.4,
+    "avg_trade_pct": -0.11,
+    "t_stat": -0.16,
+    "profit_factor": 0.96
+   },
+   "first_half": {
+    "trades": 34,
+    "win_rate_pct": 32.4,
+    "avg_trade_pct": -0.193,
+    "t_stat": -0.18,
+    "profit_factor": 0.93
+   },
+   "second_half": {
+    "trades": 37,
+    "win_rate_pct": 32.4,
+    "avg_trade_pct": -0.034,
+    "t_stat": -0.04,
+    "profit_factor": 0.99
+   },
+   "lev_full": {
+    "sized_total_pct": -25.5,
+    "sized_cagr_pct": -9.4,
+    "sized_max_dd_pct": -26.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -15.9,
+    "sized_cagr_pct": -10.9,
+    "sized_max_dd_pct": -21.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -71.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 48,
+    "target": 19,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 4
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "15m",
+   "version": "plain",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 597,
+    "win_rate_pct": 24.5,
+    "avg_trade_pct": -0.242,
+    "t_stat": -6.65,
+    "profit_factor": 0.44
+   },
+   "first_half": {
+    "trades": 295,
+    "win_rate_pct": 23.7,
+    "avg_trade_pct": -0.266,
+    "t_stat": -5.66,
+    "profit_factor": 0.39
+   },
+   "second_half": {
+    "trades": 302,
+    "win_rate_pct": 25.2,
+    "avg_trade_pct": -0.218,
+    "t_stat": -3.94,
+    "profit_factor": 0.49
+   },
+   "lev_full": {
+    "sized_total_pct": -95.9,
+    "sized_cagr_pct": -96.0,
+    "sized_max_dd_pct": -96.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -78.1,
+    "sized_cagr_pct": -95.3,
+    "sized_max_dd_pct": -79.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 35,
+    "target": 0,
+    "exit rule": 562,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "15m",
+   "version": "8/21 EMA stack",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 591,
+    "win_rate_pct": 24.7,
+    "avg_trade_pct": -0.241,
+    "t_stat": -6.58,
+    "profit_factor": 0.44
+   },
+   "first_half": {
+    "trades": 293,
+    "win_rate_pct": 23.9,
+    "avg_trade_pct": -0.265,
+    "t_stat": -5.6,
+    "profit_factor": 0.39
+   },
+   "second_half": {
+    "trades": 298,
+    "win_rate_pct": 25.5,
+    "avg_trade_pct": -0.218,
+    "t_stat": -3.89,
+    "profit_factor": 0.49
+   },
+   "lev_full": {
+    "sized_total_pct": -95.7,
+    "sized_cagr_pct": -95.7,
+    "sized_max_dd_pct": -95.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -77.5,
+    "sized_cagr_pct": -95.0,
+    "sized_max_dd_pct": -78.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 34,
+    "target": 0,
+    "exit rule": 557,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 463,
+    "win_rate_pct": 34.1,
+    "avg_trade_pct": -0.163,
+    "t_stat": -1.97,
+    "profit_factor": 0.78
+   },
+   "first_half": {
+    "trades": 239,
+    "win_rate_pct": 36.4,
+    "avg_trade_pct": -0.175,
+    "t_stat": -1.59,
+    "profit_factor": 0.76
+   },
+   "second_half": {
+    "trades": 224,
+    "win_rate_pct": 31.7,
+    "avg_trade_pct": -0.151,
+    "t_stat": -1.21,
+    "profit_factor": 0.79
+   },
+   "lev_full": {
+    "sized_total_pct": -47.8,
+    "sized_cagr_pct": -19.5,
+    "sized_max_dd_pct": -50.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -25.7,
+    "sized_cagr_pct": -18.0,
+    "sized_max_dd_pct": -29.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 29,
+    "target": 0,
+    "exit rule": 434,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "8/21 EMA stack",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 461,
+    "win_rate_pct": 34.3,
+    "avg_trade_pct": -0.163,
+    "t_stat": -1.96,
+    "profit_factor": 0.78
+   },
+   "first_half": {
+    "trades": 238,
+    "win_rate_pct": 36.6,
+    "avg_trade_pct": -0.174,
+    "t_stat": -1.57,
+    "profit_factor": 0.76
+   },
+   "second_half": {
+    "trades": 223,
+    "win_rate_pct": 31.8,
+    "avg_trade_pct": -0.151,
+    "t_stat": -1.2,
+    "profit_factor": 0.79
+   },
+   "lev_full": {
+    "sized_total_pct": -47.5,
+    "sized_cagr_pct": -19.4,
+    "sized_max_dd_pct": -50.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -25.7,
+    "sized_cagr_pct": -18.0,
+    "sized_max_dd_pct": -29.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 29,
+    "target": 0,
+    "exit rule": 432,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 117,
+    "win_rate_pct": 35.9,
+    "avg_trade_pct": 0.259,
+    "t_stat": 0.57,
+    "profit_factor": 1.19
+   },
+   "first_half": {
+    "trades": 60,
+    "win_rate_pct": 35.0,
+    "avg_trade_pct": 0.163,
+    "t_stat": 0.25,
+    "profit_factor": 1.13
+   },
+   "second_half": {
+    "trades": 57,
+    "win_rate_pct": 36.8,
+    "avg_trade_pct": 0.361,
+    "t_stat": 0.56,
+    "profit_factor": 1.25
+   },
+   "lev_full": {
+    "sized_total_pct": 5.4,
+    "sized_cagr_pct": 1.8,
+    "sized_max_dd_pct": -14.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -62.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 6.5,
+    "sized_cagr_pct": 4.3,
+    "sized_max_dd_pct": -14.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -24.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 10,
+    "target": 0,
+    "exit rule": 107,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "4h",
+   "version": "8/21 EMA stack",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 116,
+    "win_rate_pct": 36.2,
+    "avg_trade_pct": 0.293,
+    "t_stat": 0.64,
+    "profit_factor": 1.22
+   },
+   "first_half": {
+    "trades": 60,
+    "win_rate_pct": 35.0,
+    "avg_trade_pct": 0.163,
+    "t_stat": 0.25,
+    "profit_factor": 1.13
+   },
+   "second_half": {
+    "trades": 56,
+    "win_rate_pct": 37.5,
+    "avg_trade_pct": 0.433,
+    "t_stat": 0.67,
+    "profit_factor": 1.3
+   },
+   "lev_full": {
+    "sized_total_pct": 7.7,
+    "sized_cagr_pct": 2.5,
+    "sized_max_dd_pct": -12.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -54.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 8.8,
+    "sized_cagr_pct": 5.8,
+    "sized_max_dd_pct": -12.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -8.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 9,
+    "target": 0,
+    "exit rule": 107,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "daily VWAP",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 5162,
+    "win_rate_pct": 21.9,
+    "avg_trade_pct": -0.145,
+    "t_stat": -6.65,
+    "profit_factor": 0.73
+   },
+   "first_half": {
+    "trades": 2543,
+    "win_rate_pct": 22.3,
+    "avg_trade_pct": -0.131,
+    "t_stat": -3.93,
+    "profit_factor": 0.76
+   },
+   "second_half": {
+    "trades": 2619,
+    "win_rate_pct": 21.5,
+    "avg_trade_pct": -0.158,
+    "t_stat": -5.61,
+    "profit_factor": 0.69
+   },
+   "lev_full": {
+    "sized_total_pct": -100.0,
+    "sized_cagr_pct": -99.4,
+    "sized_max_dd_pct": -100.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -100.0,
+    "sized_cagr_pct": -99.7,
+    "sized_max_dd_pct": -100.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 452,
+    "target": 0,
+    "exit rule": 4710,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "weekly VWAP",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1904,
+    "win_rate_pct": 18.1,
+    "avg_trade_pct": -0.083,
+    "t_stat": -1.36,
+    "profit_factor": 0.88
+   },
+   "first_half": {
+    "trades": 950,
+    "win_rate_pct": 18.5,
+    "avg_trade_pct": -0.066,
+    "t_stat": -0.7,
+    "profit_factor": 0.91
+   },
+   "second_half": {
+    "trades": 954,
+    "win_rate_pct": 17.7,
+    "avg_trade_pct": -0.101,
+    "t_stat": -1.27,
+    "profit_factor": 0.85
+   },
+   "lev_full": {
+    "sized_total_pct": -94.3,
+    "sized_cagr_pct": -61.5,
+    "sized_max_dd_pct": -94.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -73.7,
+    "sized_cagr_pct": -59.0,
+    "sized_max_dd_pct": -85.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 200,
+    "target": 0,
+    "exit rule": 1704,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "daily VWAP, 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 2450,
+    "win_rate_pct": 22.1,
+    "avg_trade_pct": -0.103,
+    "t_stat": -2.97,
+    "profit_factor": 0.81
+   },
+   "first_half": {
+    "trades": 1147,
+    "win_rate_pct": 21.8,
+    "avg_trade_pct": -0.113,
+    "t_stat": -2.1,
+    "profit_factor": 0.8
+   },
+   "second_half": {
+    "trades": 1303,
+    "win_rate_pct": 22.3,
+    "avg_trade_pct": -0.093,
+    "t_stat": -2.1,
+    "profit_factor": 0.81
+   },
+   "lev_full": {
+    "sized_total_pct": -99.6,
+    "sized_cagr_pct": -84.0,
+    "sized_max_dd_pct": -99.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -94.0,
+    "sized_cagr_pct": -84.8,
+    "sized_max_dd_pct": -96.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 225,
+    "target": 0,
+    "exit rule": 2225,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "timeframe": "1h",
+   "version": "weekly VWAP, 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 891,
+    "win_rate_pct": 18.9,
+    "avg_trade_pct": 0.017,
+    "t_stat": 0.16,
+    "profit_factor": 1.02
+   },
+   "first_half": {
+    "trades": 421,
+    "win_rate_pct": 18.1,
+    "avg_trade_pct": -0.042,
+    "t_stat": -0.26,
+    "profit_factor": 0.95
+   },
+   "second_half": {
+    "trades": 470,
+    "win_rate_pct": 19.6,
+    "avg_trade_pct": 0.07,
+    "t_stat": 0.51,
+    "profit_factor": 1.11
+   },
+   "lev_full": {
+    "sized_total_pct": -15.9,
+    "sized_cagr_pct": -5.6,
+    "sized_max_dd_pct": -65.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 63.1,
+    "sized_cagr_pct": 38.6,
+    "sized_max_dd_pct": -43.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -84.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 97,
+    "target": 0,
+    "exit rule": 794,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "target=opposite",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 202,
+    "win_rate_pct": 23.8,
+    "avg_trade_pct": -0.291,
+    "t_stat": -1.42,
+    "profit_factor": 0.76
+   },
+   "first_half": {
+    "trades": 108,
+    "win_rate_pct": 27.8,
+    "avg_trade_pct": -0.17,
+    "t_stat": -0.5,
+    "profit_factor": 0.88
+   },
+   "second_half": {
+    "trades": 94,
+    "win_rate_pct": 19.1,
+    "avg_trade_pct": -0.43,
+    "t_stat": -2.06,
+    "profit_factor": 0.57
+   },
+   "lev_full": {
+    "sized_total_pct": -71.8,
+    "sized_cagr_pct": -34.5,
+    "sized_max_dd_pct": -76.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -92.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -59.6,
+    "sized_cagr_pct": -45.4,
+    "sized_max_dd_pct": -65.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -75.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 146,
+    "target": 36,
+    "exit rule": 20,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "target=mid",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 202,
+    "win_rate_pct": 38.1,
+    "avg_trade_pct": -0.143,
+    "t_stat": -0.91,
+    "profit_factor": 0.84
+   },
+   "first_half": {
+    "trades": 108,
+    "win_rate_pct": 45.4,
+    "avg_trade_pct": 0.09,
+    "t_stat": 0.35,
+    "profit_factor": 1.09
+   },
+   "second_half": {
+    "trades": 94,
+    "win_rate_pct": 29.8,
+    "avg_trade_pct": -0.41,
+    "t_stat": -2.59,
+    "profit_factor": 0.52
+   },
+   "lev_full": {
+    "sized_total_pct": -54.1,
+    "sized_cagr_pct": -22.9,
+    "sized_max_dd_pct": -63.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -73.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -56.7,
+    "sized_cagr_pct": -42.9,
+    "sized_max_dd_pct": -59.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -71.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 117,
+    "target": 76,
+    "exit rule": 9,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "target=opposite, daily 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 111,
+    "win_rate_pct": 25.2,
+    "avg_trade_pct": -0.154,
+    "t_stat": -0.51,
+    "profit_factor": 0.88
+   },
+   "first_half": {
+    "trades": 63,
+    "win_rate_pct": 30.2,
+    "avg_trade_pct": 0.007,
+    "t_stat": 0.01,
+    "profit_factor": 1.0
+   },
+   "second_half": {
+    "trades": 48,
+    "win_rate_pct": 18.8,
+    "avg_trade_pct": -0.365,
+    "t_stat": -1.19,
+    "profit_factor": 0.63
+   },
+   "lev_full": {
+    "sized_total_pct": -30.2,
+    "sized_cagr_pct": -11.3,
+    "sized_max_dd_pct": -41.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -63.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -30.5,
+    "sized_cagr_pct": -21.5,
+    "sized_max_dd_pct": -39.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -46.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 74,
+    "target": 27,
+    "exit rule": 10,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "key": "mayne_monday",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "target=mid, daily 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 111,
+    "win_rate_pct": 36.9,
+    "avg_trade_pct": -0.108,
+    "t_stat": -0.5,
+    "profit_factor": 0.88
+   },
+   "first_half": {
+    "trades": 63,
+    "win_rate_pct": 47.6,
+    "avg_trade_pct": 0.204,
+    "t_stat": 0.59,
+    "profit_factor": 1.22
+   },
+   "second_half": {
+    "trades": 48,
+    "win_rate_pct": 22.9,
+    "avg_trade_pct": -0.516,
+    "t_stat": -2.69,
+    "profit_factor": 0.37
+   },
+   "lev_full": {
+    "sized_total_pct": -27.4,
+    "sized_cagr_pct": -10.1,
+    "sized_max_dd_pct": -41.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -46.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -36.7,
+    "sized_cagr_pct": -26.3,
+    "sized_max_dd_pct": -41.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -54.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 59,
+    "target": 48,
+    "exit rule": 4,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "15m",
+   "version": "1.5R",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 410,
+    "win_rate_pct": 39.8,
+    "avg_trade_pct": -0.269,
+    "t_stat": -3.9,
+    "profit_factor": 0.64
+   },
+   "first_half": {
+    "trades": 219,
+    "win_rate_pct": 39.3,
+    "avg_trade_pct": -0.272,
+    "t_stat": -2.79,
+    "profit_factor": 0.64
+   },
+   "second_half": {
+    "trades": 191,
+    "win_rate_pct": 40.3,
+    "avg_trade_pct": -0.265,
+    "t_stat": -2.72,
+    "profit_factor": 0.63
+   },
+   "lev_full": {
+    "sized_total_pct": -86.5,
+    "sized_cagr_pct": -86.6,
+    "sized_max_dd_pct": -87.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -61.4,
+    "sized_cagr_pct": -85.2,
+    "sized_max_dd_pct": -65.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -81.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 228,
+    "target": 163,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 19
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "15m",
+   "version": "2R",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 392,
+    "win_rate_pct": 34.7,
+    "avg_trade_pct": -0.215,
+    "t_stat": -2.64,
+    "profit_factor": 0.73
+   },
+   "first_half": {
+    "trades": 207,
+    "win_rate_pct": 34.3,
+    "avg_trade_pct": -0.205,
+    "t_stat": -1.75,
+    "profit_factor": 0.75
+   },
+   "second_half": {
+    "trades": 185,
+    "win_rate_pct": 35.1,
+    "avg_trade_pct": -0.227,
+    "t_stat": -2.01,
+    "profit_factor": 0.7
+   },
+   "lev_full": {
+    "sized_total_pct": -79.7,
+    "sized_cagr_pct": -79.8,
+    "sized_max_dd_pct": -82.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -53.9,
+    "sized_cagr_pct": -78.9,
+    "sized_max_dd_pct": -58.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -76.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 235,
+    "target": 135,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 22
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "1.5R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 302,
+    "win_rate_pct": 39.4,
+    "avg_trade_pct": -0.261,
+    "t_stat": -1.2,
+    "profit_factor": 0.85
+   },
+   "first_half": {
+    "trades": 147,
+    "win_rate_pct": 36.7,
+    "avg_trade_pct": -0.309,
+    "t_stat": -0.81,
+    "profit_factor": 0.85
+   },
+   "second_half": {
+    "trades": 155,
+    "win_rate_pct": 41.9,
+    "avg_trade_pct": -0.215,
+    "t_stat": -0.96,
+    "profit_factor": 0.84
+   },
+   "lev_full": {
+    "sized_total_pct": -52.8,
+    "sized_cagr_pct": -22.1,
+    "sized_max_dd_pct": -60.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -23.3,
+    "sized_cagr_pct": -16.2,
+    "sized_max_dd_pct": -39.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -78.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 175,
+    "target": 119,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 8
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "2R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 288,
+    "win_rate_pct": 34.0,
+    "avg_trade_pct": -0.261,
+    "t_stat": -1.04,
+    "profit_factor": 0.86
+   },
+   "first_half": {
+    "trades": 137,
+    "win_rate_pct": 32.8,
+    "avg_trade_pct": -0.325,
+    "t_stat": -0.73,
+    "profit_factor": 0.86
+   },
+   "second_half": {
+    "trades": 151,
+    "win_rate_pct": 35.1,
+    "avg_trade_pct": -0.204,
+    "t_stat": -0.78,
+    "profit_factor": 0.86
+   },
+   "lev_full": {
+    "sized_total_pct": -41.1,
+    "sized_cagr_pct": -16.2,
+    "sized_max_dd_pct": -57.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -22.1,
+    "sized_cagr_pct": -15.4,
+    "sized_max_dd_pct": -41.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -79.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 182,
+    "target": 98,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 8
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "1.5R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 72,
+    "win_rate_pct": 38.9,
+    "avg_trade_pct": -0.447,
+    "t_stat": -0.58,
+    "profit_factor": 0.86
+   },
+   "first_half": {
+    "trades": 33,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": -1.749,
+    "t_stat": -1.49,
+    "profit_factor": 0.57
+   },
+   "second_half": {
+    "trades": 39,
+    "win_rate_pct": 43.6,
+    "avg_trade_pct": 0.655,
+    "t_stat": 0.65,
+    "profit_factor": 1.26
+   },
+   "lev_full": {
+    "sized_total_pct": -5.9,
+    "sized_cagr_pct": -2.0,
+    "sized_max_dd_pct": -15.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 5.9,
+    "sized_cagr_pct": 3.9,
+    "sized_max_dd_pct": -13.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 13.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 38,
+    "target": 28,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 6
+   }
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "key": "rush_macd",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "2R",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 67,
+    "win_rate_pct": 32.8,
+    "avg_trade_pct": -0.83,
+    "t_stat": -0.96,
+    "profit_factor": 0.77
+   },
+   "first_half": {
+    "trades": 31,
+    "win_rate_pct": 29.0,
+    "avg_trade_pct": -1.776,
+    "t_stat": -1.31,
+    "profit_factor": 0.6
+   },
+   "second_half": {
+    "trades": 36,
+    "win_rate_pct": 36.1,
+    "avg_trade_pct": -0.015,
+    "t_stat": -0.01,
+    "profit_factor": 0.99
+   },
+   "lev_full": {
+    "sized_total_pct": -4.2,
+    "sized_cagr_pct": -1.4,
+    "sized_max_dd_pct": -17.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 4.8,
+    "sized_cagr_pct": 3.2,
+    "sized_max_dd_pct": -17.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -50.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 39,
+    "target": 22,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 6
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "15m",
+   "version": "plain",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1392,
+    "win_rate_pct": 24.3,
+    "avg_trade_pct": -0.155,
+    "t_stat": -3.47,
+    "profit_factor": 0.75
+   },
+   "first_half": {
+    "trades": 680,
+    "win_rate_pct": 24.9,
+    "avg_trade_pct": -0.128,
+    "t_stat": -1.94,
+    "profit_factor": 0.8
+   },
+   "second_half": {
+    "trades": 712,
+    "win_rate_pct": 23.7,
+    "avg_trade_pct": -0.18,
+    "t_stat": -2.99,
+    "profit_factor": 0.7
+   },
+   "lev_full": {
+    "sized_total_pct": -99.6,
+    "sized_cagr_pct": -99.6,
+    "sized_max_dd_pct": -99.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -96.0,
+    "sized_cagr_pct": -99.8,
+    "sized_max_dd_pct": -97.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 260,
+    "target": 0,
+    "exit rule": 1132,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "15m",
+   "version": "daily 12/21 bias",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 694,
+    "win_rate_pct": 25.4,
+    "avg_trade_pct": -0.1,
+    "t_stat": -1.46,
+    "profit_factor": 0.83
+   },
+   "first_half": {
+    "trades": 339,
+    "win_rate_pct": 25.1,
+    "avg_trade_pct": -0.121,
+    "t_stat": -1.29,
+    "profit_factor": 0.81
+   },
+   "second_half": {
+    "trades": 355,
+    "win_rate_pct": 25.6,
+    "avg_trade_pct": -0.081,
+    "t_stat": -0.81,
+    "profit_factor": 0.86
+   },
+   "lev_full": {
+    "sized_total_pct": -90.9,
+    "sized_cagr_pct": -91.0,
+    "sized_max_dd_pct": -93.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -64.4,
+    "sized_cagr_pct": -87.4,
+    "sized_max_dd_pct": -76.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -74.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 141,
+    "target": 0,
+    "exit rule": 553,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 963,
+    "win_rate_pct": 30.0,
+    "avg_trade_pct": 0.01,
+    "t_stat": 0.07,
+    "profit_factor": 1.01
+   },
+   "first_half": {
+    "trades": 504,
+    "win_rate_pct": 29.4,
+    "avg_trade_pct": -0.027,
+    "t_stat": -0.12,
+    "profit_factor": 0.98
+   },
+   "second_half": {
+    "trades": 459,
+    "win_rate_pct": 30.7,
+    "avg_trade_pct": 0.05,
+    "t_stat": 0.29,
+    "profit_factor": 1.04
+   },
+   "lev_full": {
+    "sized_total_pct": 98.6,
+    "sized_cagr_pct": 25.7,
+    "sized_max_dd_pct": -48.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 74.4,
+    "sized_cagr_pct": 44.9,
+    "sized_max_dd_pct": -48.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -83.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 143,
+    "target": 0,
+    "exit rule": 820,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "daily 12/21 bias",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 460,
+    "win_rate_pct": 28.7,
+    "avg_trade_pct": 0.085,
+    "t_stat": 0.43,
+    "profit_factor": 1.06
+   },
+   "first_half": {
+    "trades": 236,
+    "win_rate_pct": 29.7,
+    "avg_trade_pct": -0.035,
+    "t_stat": -0.13,
+    "profit_factor": 0.98
+   },
+   "second_half": {
+    "trades": 224,
+    "win_rate_pct": 27.7,
+    "avg_trade_pct": 0.212,
+    "t_stat": 0.76,
+    "profit_factor": 1.18
+   },
+   "lev_full": {
+    "sized_total_pct": 34.5,
+    "sized_cagr_pct": 10.4,
+    "sized_max_dd_pct": -31.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -85.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 39.3,
+    "sized_cagr_pct": 24.8,
+    "sized_max_dd_pct": -31.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -4.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 72,
+    "target": 0,
+    "exit rule": 388,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 247,
+    "win_rate_pct": 28.3,
+    "avg_trade_pct": 0.097,
+    "t_stat": 0.19,
+    "profit_factor": 1.04
+   },
+   "first_half": {
+    "trades": 112,
+    "win_rate_pct": 29.5,
+    "avg_trade_pct": 0.701,
+    "t_stat": 0.82,
+    "profit_factor": 1.26
+   },
+   "second_half": {
+    "trades": 135,
+    "win_rate_pct": 27.4,
+    "avg_trade_pct": -0.404,
+    "t_stat": -0.69,
+    "profit_factor": 0.84
+   },
+   "lev_full": {
+    "sized_total_pct": 20.5,
+    "sized_cagr_pct": 6.4,
+    "sized_max_dd_pct": -25.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 6.0,
+    "sized_cagr_pct": 4.0,
+    "sized_max_dd_pct": -25.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 31,
+    "target": 0,
+    "exit rule": 216,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "key": "xo_ema",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "daily 12/21 bias",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 103,
+    "win_rate_pct": 26.2,
+    "avg_trade_pct": 0.301,
+    "t_stat": 0.36,
+    "profit_factor": 1.11
+   },
+   "first_half": {
+    "trades": 45,
+    "win_rate_pct": 20.0,
+    "avg_trade_pct": -0.27,
+    "t_stat": -0.22,
+    "profit_factor": 0.91
+   },
+   "second_half": {
+    "trades": 58,
+    "win_rate_pct": 31.0,
+    "avg_trade_pct": 0.744,
+    "t_stat": 0.64,
+    "profit_factor": 1.31
+   },
+   "lev_full": {
+    "sized_total_pct": 31.4,
+    "sized_cagr_pct": 9.5,
+    "sized_max_dd_pct": -19.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -81.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 46.5,
+    "sized_cagr_pct": 29.0,
+    "sized_max_dd_pct": -15.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -19.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 15,
+    "target": 0,
+    "exit rule": 88,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "9/26/52",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1175,
+    "win_rate_pct": 21.8,
+    "avg_trade_pct": -0.136,
+    "t_stat": -1.46,
+    "profit_factor": 0.87
+   },
+   "first_half": {
+    "trades": 593,
+    "win_rate_pct": 22.3,
+    "avg_trade_pct": -0.22,
+    "t_stat": -1.53,
+    "profit_factor": 0.81
+   },
+   "second_half": {
+    "trades": 582,
+    "win_rate_pct": 21.3,
+    "avg_trade_pct": -0.05,
+    "t_stat": -0.42,
+    "profit_factor": 0.94
+   },
+   "lev_full": {
+    "sized_total_pct": -79.8,
+    "sized_cagr_pct": -41.4,
+    "sized_max_dd_pct": -86.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -41.3,
+    "sized_cagr_pct": -29.9,
+    "sized_max_dd_pct": -73.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 442,
+    "target": 0,
+    "exit rule": 733,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "20/60/120",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 638,
+    "win_rate_pct": 18.3,
+    "avg_trade_pct": -0.107,
+    "t_stat": -0.62,
+    "profit_factor": 0.91
+   },
+   "first_half": {
+    "trades": 313,
+    "win_rate_pct": 19.5,
+    "avg_trade_pct": -0.065,
+    "t_stat": -0.22,
+    "profit_factor": 0.95
+   },
+   "second_half": {
+    "trades": 325,
+    "win_rate_pct": 17.2,
+    "avg_trade_pct": -0.148,
+    "t_stat": -0.76,
+    "profit_factor": 0.86
+   },
+   "lev_full": {
+    "sized_total_pct": 14.0,
+    "sized_cagr_pct": 4.5,
+    "sized_max_dd_pct": -57.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 40.2,
+    "sized_cagr_pct": 25.3,
+    "sized_max_dd_pct": -56.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 183,
+    "target": 0,
+    "exit rule": 455,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "9/26/52",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 274,
+    "win_rate_pct": 23.0,
+    "avg_trade_pct": 0.16,
+    "t_stat": 0.43,
+    "profit_factor": 1.09
+   },
+   "first_half": {
+    "trades": 134,
+    "win_rate_pct": 24.6,
+    "avg_trade_pct": 0.512,
+    "t_stat": 0.92,
+    "profit_factor": 1.28
+   },
+   "second_half": {
+    "trades": 140,
+    "win_rate_pct": 21.4,
+    "avg_trade_pct": -0.178,
+    "t_stat": -0.36,
+    "profit_factor": 0.9
+   },
+   "lev_full": {
+    "sized_total_pct": 53.6,
+    "sized_cagr_pct": 15.4,
+    "sized_max_dd_pct": -35.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 25.3,
+    "sized_cagr_pct": 16.3,
+    "sized_max_dd_pct": -35.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 111,
+    "target": 0,
+    "exit rule": 163,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "key": "josh_ichimoku",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "20/60/120",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 141,
+    "win_rate_pct": 24.8,
+    "avg_trade_pct": 0.509,
+    "t_stat": 0.76,
+    "profit_factor": 1.25
+   },
+   "first_half": {
+    "trades": 71,
+    "win_rate_pct": 21.1,
+    "avg_trade_pct": 0.297,
+    "t_stat": 0.29,
+    "profit_factor": 1.13
+   },
+   "second_half": {
+    "trades": 70,
+    "win_rate_pct": 28.6,
+    "avg_trade_pct": 0.724,
+    "t_stat": 0.83,
+    "profit_factor": 1.39
+   },
+   "lev_full": {
+    "sized_total_pct": 43.9,
+    "sized_cagr_pct": 12.9,
+    "sized_max_dd_pct": -20.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -49.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 12.5,
+    "sized_cagr_pct": 8.2,
+    "sized_max_dd_pct": -18.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 30.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 39,
+    "target": 0,
+    "exit rule": 102,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "any 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 675,
+    "win_rate_pct": 35.1,
+    "avg_trade_pct": -0.216,
+    "t_stat": -4.39,
+    "profit_factor": 0.65
+   },
+   "first_half": {
+    "trades": 340,
+    "win_rate_pct": 33.8,
+    "avg_trade_pct": -0.203,
+    "t_stat": -2.52,
+    "profit_factor": 0.7
+   },
+   "second_half": {
+    "trades": 335,
+    "win_rate_pct": 36.4,
+    "avg_trade_pct": -0.229,
+    "t_stat": -4.08,
+    "profit_factor": 0.59
+   },
+   "lev_full": {
+    "sized_total_pct": -98.0,
+    "sized_cagr_pct": -72.7,
+    "sized_max_dd_pct": -98.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -85.2,
+    "sized_cagr_pct": -72.1,
+    "sized_max_dd_pct": -86.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 417,
+    "target": 212,
+    "exit rule": 0,
+    "time": 44,
+    "reverse": 2
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "perfected 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 473,
+    "win_rate_pct": 32.1,
+    "avg_trade_pct": -0.245,
+    "t_stat": -4.18,
+    "profit_factor": 0.6
+   },
+   "first_half": {
+    "trades": 253,
+    "win_rate_pct": 30.4,
+    "avg_trade_pct": -0.238,
+    "t_stat": -2.57,
+    "profit_factor": 0.65
+   },
+   "second_half": {
+    "trades": 220,
+    "win_rate_pct": 34.1,
+    "avg_trade_pct": -0.254,
+    "t_stat": -3.75,
+    "profit_factor": 0.54
+   },
+   "lev_full": {
+    "sized_total_pct": -95.9,
+    "sized_cagr_pct": -65.5,
+    "sized_max_dd_pct": -96.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -74.2,
+    "sized_cagr_pct": -59.5,
+    "sized_max_dd_pct": -78.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -83.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 309,
+    "target": 143,
+    "exit rule": 0,
+    "time": 20,
+    "reverse": 1
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "any 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 170,
+    "win_rate_pct": 34.7,
+    "avg_trade_pct": -0.208,
+    "t_stat": -0.93,
+    "profit_factor": 0.83
+   },
+   "first_half": {
+    "trades": 90,
+    "win_rate_pct": 42.2,
+    "avg_trade_pct": 0.091,
+    "t_stat": 0.27,
+    "profit_factor": 1.08
+   },
+   "second_half": {
+    "trades": 80,
+    "win_rate_pct": 26.2,
+    "avg_trade_pct": -0.545,
+    "t_stat": -1.96,
+    "profit_factor": 0.57
+   },
+   "lev_full": {
+    "sized_total_pct": -64.4,
+    "sized_cagr_pct": -29.2,
+    "sized_max_dd_pct": -67.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -81.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -57.4,
+    "sized_cagr_pct": -43.4,
+    "sized_max_dd_pct": -57.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -78.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 109,
+    "target": 52,
+    "exit rule": 0,
+    "time": 7,
+    "reverse": 2
+   }
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "key": "vays_td9",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "perfected 9",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 125,
+    "win_rate_pct": 33.6,
+    "avg_trade_pct": -0.314,
+    "t_stat": -1.49,
+    "profit_factor": 0.72
+   },
+   "first_half": {
+    "trades": 64,
+    "win_rate_pct": 40.6,
+    "avg_trade_pct": -0.169,
+    "t_stat": -0.64,
+    "profit_factor": 0.83
+   },
+   "second_half": {
+    "trades": 61,
+    "win_rate_pct": 26.2,
+    "avg_trade_pct": -0.466,
+    "t_stat": -1.39,
+    "profit_factor": 0.62
+   },
+   "lev_full": {
+    "sized_total_pct": -57.0,
+    "sized_cagr_pct": -24.6,
+    "sized_max_dd_pct": -57.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -77.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -47.8,
+    "sized_cagr_pct": -35.2,
+    "sized_max_dd_pct": -48.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -64.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 83,
+    "target": 36,
+    "exit rule": 0,
+    "time": 5,
+    "reverse": 1
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 309,
+    "win_rate_pct": 34.6,
+    "avg_trade_pct": -0.275,
+    "t_stat": -1.5,
+    "profit_factor": 0.82
+   },
+   "first_half": {
+    "trades": 142,
+    "win_rate_pct": 31.7,
+    "avg_trade_pct": -0.33,
+    "t_stat": -1.14,
+    "profit_factor": 0.79
+   },
+   "second_half": {
+    "trades": 167,
+    "win_rate_pct": 37.1,
+    "avg_trade_pct": -0.228,
+    "t_stat": -0.97,
+    "profit_factor": 0.84
+   },
+   "lev_full": {
+    "sized_total_pct": -60.7,
+    "sized_cagr_pct": -26.8,
+    "sized_max_dd_pct": -73.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -27.0,
+    "sized_cagr_pct": -18.9,
+    "sized_max_dd_pct": -47.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -83.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 202,
+    "target": 96,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 11
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "Stoch RSI confirm",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 285,
+    "win_rate_pct": 34.0,
+    "avg_trade_pct": -0.269,
+    "t_stat": -1.37,
+    "profit_factor": 0.83
+   },
+   "first_half": {
+    "trades": 131,
+    "win_rate_pct": 32.8,
+    "avg_trade_pct": -0.258,
+    "t_stat": -0.83,
+    "profit_factor": 0.84
+   },
+   "second_half": {
+    "trades": 154,
+    "win_rate_pct": 35.1,
+    "avg_trade_pct": -0.278,
+    "t_stat": -1.11,
+    "profit_factor": 0.81
+   },
+   "lev_full": {
+    "sized_total_pct": -60.3,
+    "sized_cagr_pct": -26.6,
+    "sized_max_dd_pct": -72.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -36.9,
+    "sized_cagr_pct": -26.5,
+    "sized_max_dd_pct": -51.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -85.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 188,
+    "target": 86,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 11
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 66,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": -0.613,
+    "t_stat": -0.65,
+    "profit_factor": 0.82
+   },
+   "first_half": {
+    "trades": 29,
+    "win_rate_pct": 34.5,
+    "avg_trade_pct": -0.191,
+    "t_stat": -0.11,
+    "profit_factor": 0.95
+   },
+   "second_half": {
+    "trades": 37,
+    "win_rate_pct": 32.4,
+    "avg_trade_pct": -0.943,
+    "t_stat": -1.0,
+    "profit_factor": 0.68
+   },
+   "lev_full": {
+    "sized_total_pct": -14.0,
+    "sized_cagr_pct": -4.9,
+    "sized_max_dd_pct": -28.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -10.7,
+    "sized_cagr_pct": -7.3,
+    "sized_max_dd_pct": -17.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -79.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 44,
+    "target": 20,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 2
+   }
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "key": "krown_div",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "Stoch RSI confirm",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 63,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": -0.627,
+    "t_stat": -0.64,
+    "profit_factor": 0.83
+   },
+   "first_half": {
+    "trades": 29,
+    "win_rate_pct": 34.5,
+    "avg_trade_pct": -0.191,
+    "t_stat": -0.11,
+    "profit_factor": 0.95
+   },
+   "second_half": {
+    "trades": 34,
+    "win_rate_pct": 32.4,
+    "avg_trade_pct": -0.998,
+    "t_stat": -0.98,
+    "profit_factor": 0.68
+   },
+   "lev_full": {
+    "sized_total_pct": -13.0,
+    "sized_cagr_pct": -4.5,
+    "sized_max_dd_pct": -28.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -9.7,
+    "sized_cagr_pct": -6.6,
+    "sized_max_dd_pct": -16.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -79.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 42,
+    "target": 19,
+    "exit rule": 0,
+    "time": 0,
+    "reverse": 2
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "15m",
+   "version": "plain",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 617,
+    "win_rate_pct": 30.3,
+    "avg_trade_pct": -0.156,
+    "t_stat": -3.96,
+    "profit_factor": 0.63
+   },
+   "first_half": {
+    "trades": 323,
+    "win_rate_pct": 29.4,
+    "avg_trade_pct": -0.158,
+    "t_stat": -2.63,
+    "profit_factor": 0.64
+   },
+   "second_half": {
+    "trades": 294,
+    "win_rate_pct": 31.3,
+    "avg_trade_pct": -0.153,
+    "t_stat": -3.08,
+    "profit_factor": 0.62
+   },
+   "lev_full": {
+    "sized_total_pct": -87.1,
+    "sized_cagr_pct": -87.2,
+    "sized_max_dd_pct": -87.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -64.2,
+    "sized_cagr_pct": -87.3,
+    "sized_max_dd_pct": -64.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -76.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 35,
+    "target": 0,
+    "exit rule": 582,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "15m",
+   "version": "8/21 EMA stack",
+   "from": "2025-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 610,
+    "win_rate_pct": 30.5,
+    "avg_trade_pct": -0.154,
+    "t_stat": -3.88,
+    "profit_factor": 0.64
+   },
+   "first_half": {
+    "trades": 320,
+    "win_rate_pct": 29.7,
+    "avg_trade_pct": -0.157,
+    "t_stat": -2.59,
+    "profit_factor": 0.64
+   },
+   "second_half": {
+    "trades": 290,
+    "win_rate_pct": 31.4,
+    "avg_trade_pct": -0.15,
+    "t_stat": -3.01,
+    "profit_factor": 0.63
+   },
+   "lev_full": {
+    "sized_total_pct": -86.5,
+    "sized_cagr_pct": -86.6,
+    "sized_max_dd_pct": -87.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -63.1,
+    "sized_cagr_pct": -86.5,
+    "sized_max_dd_pct": -63.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -75.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 34,
+    "target": 0,
+    "exit rule": 576,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 441,
+    "win_rate_pct": 35.4,
+    "avg_trade_pct": -0.173,
+    "t_stat": -1.58,
+    "profit_factor": 0.81
+   },
+   "first_half": {
+    "trades": 218,
+    "win_rate_pct": 39.0,
+    "avg_trade_pct": -0.105,
+    "t_stat": -0.61,
+    "profit_factor": 0.89
+   },
+   "second_half": {
+    "trades": 223,
+    "win_rate_pct": 31.8,
+    "avg_trade_pct": -0.24,
+    "t_stat": -1.73,
+    "profit_factor": 0.72
+   },
+   "lev_full": {
+    "sized_total_pct": -42.9,
+    "sized_cagr_pct": -17.0,
+    "sized_max_dd_pct": -46.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -39.5,
+    "sized_cagr_pct": -28.5,
+    "sized_max_dd_pct": -42.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -86.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 24,
+    "target": 0,
+    "exit rule": 417,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "8/21 EMA stack",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 439,
+    "win_rate_pct": 35.5,
+    "avg_trade_pct": -0.169,
+    "t_stat": -1.53,
+    "profit_factor": 0.81
+   },
+   "first_half": {
+    "trades": 217,
+    "win_rate_pct": 39.2,
+    "avg_trade_pct": -0.1,
+    "t_stat": -0.58,
+    "profit_factor": 0.89
+   },
+   "second_half": {
+    "trades": 222,
+    "win_rate_pct": 32.0,
+    "avg_trade_pct": -0.237,
+    "t_stat": -1.69,
+    "profit_factor": 0.73
+   },
+   "lev_full": {
+    "sized_total_pct": -41.0,
+    "sized_cagr_pct": -16.2,
+    "sized_max_dd_pct": -44.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -39.1,
+    "sized_cagr_pct": -28.2,
+    "sized_max_dd_pct": -41.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -86.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 23,
+    "target": 0,
+    "exit rule": 416,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "plain",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 105,
+    "win_rate_pct": 38.1,
+    "avg_trade_pct": 0.624,
+    "t_stat": 1.25,
+    "profit_factor": 1.41
+   },
+   "first_half": {
+    "trades": 56,
+    "win_rate_pct": 50.0,
+    "avg_trade_pct": 1.738,
+    "t_stat": 2.56,
+    "profit_factor": 2.53
+   },
+   "second_half": {
+    "trades": 49,
+    "win_rate_pct": 24.5,
+    "avg_trade_pct": -0.649,
+    "t_stat": -0.93,
+    "profit_factor": 0.66
+   },
+   "lev_full": {
+    "sized_total_pct": 24.2,
+    "sized_cagr_pct": 7.5,
+    "sized_max_dd_pct": -15.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 140.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -1.4,
+    "sized_cagr_pct": -0.9,
+    "sized_max_dd_pct": -15.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -75.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 8,
+    "target": 0,
+    "exit rule": 97,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "key": "carter_squeeze",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "4h",
+   "version": "8/21 EMA stack",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 104,
+    "win_rate_pct": 38.5,
+    "avg_trade_pct": 0.65,
+    "t_stat": 1.29,
+    "profit_factor": 1.43
+   },
+   "first_half": {
+    "trades": 56,
+    "win_rate_pct": 50.0,
+    "avg_trade_pct": 1.738,
+    "t_stat": 2.56,
+    "profit_factor": 2.53
+   },
+   "second_half": {
+    "trades": 48,
+    "win_rate_pct": 25.0,
+    "avg_trade_pct": -0.619,
+    "t_stat": -0.87,
+    "profit_factor": 0.68
+   },
+   "lev_full": {
+    "sized_total_pct": 25.1,
+    "sized_cagr_pct": 7.8,
+    "sized_max_dd_pct": -15.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 156.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -0.7,
+    "sized_cagr_pct": -0.4,
+    "sized_max_dd_pct": -15.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -73.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 8,
+    "target": 0,
+    "exit rule": 96,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "daily VWAP",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 5229,
+    "win_rate_pct": 23.1,
+    "avg_trade_pct": -0.21,
+    "t_stat": -7.99,
+    "profit_factor": 0.7
+   },
+   "first_half": {
+    "trades": 2584,
+    "win_rate_pct": 23.8,
+    "avg_trade_pct": -0.224,
+    "t_stat": -5.34,
+    "profit_factor": 0.72
+   },
+   "second_half": {
+    "trades": 2645,
+    "win_rate_pct": 22.4,
+    "avg_trade_pct": -0.197,
+    "t_stat": -6.14,
+    "profit_factor": 0.68
+   },
+   "lev_full": {
+    "sized_total_pct": -100.0,
+    "sized_cagr_pct": -99.3,
+    "sized_max_dd_pct": -100.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -100.0,
+    "sized_cagr_pct": -99.7,
+    "sized_max_dd_pct": -100.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 498,
+    "target": 0,
+    "exit rule": 4731,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "weekly VWAP",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 1949,
+    "win_rate_pct": 16.9,
+    "avg_trade_pct": -0.118,
+    "t_stat": -1.58,
+    "profit_factor": 0.86
+   },
+   "first_half": {
+    "trades": 963,
+    "win_rate_pct": 17.4,
+    "avg_trade_pct": -0.068,
+    "t_stat": -0.53,
+    "profit_factor": 0.93
+   },
+   "second_half": {
+    "trades": 986,
+    "win_rate_pct": 16.3,
+    "avg_trade_pct": -0.167,
+    "t_stat": -2.12,
+    "profit_factor": 0.78
+   },
+   "lev_full": {
+    "sized_total_pct": -93.0,
+    "sized_cagr_pct": -58.8,
+    "sized_max_dd_pct": -97.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -87.7,
+    "sized_cagr_pct": -75.3,
+    "sized_max_dd_pct": -90.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 204,
+    "target": 0,
+    "exit rule": 1745,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "daily VWAP, 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 2467,
+    "win_rate_pct": 22.8,
+    "avg_trade_pct": -0.196,
+    "t_stat": -5.1,
+    "profit_factor": 0.72
+   },
+   "first_half": {
+    "trades": 1160,
+    "win_rate_pct": 22.8,
+    "avg_trade_pct": -0.205,
+    "t_stat": -3.28,
+    "profit_factor": 0.74
+   },
+   "second_half": {
+    "trades": 1307,
+    "win_rate_pct": 22.9,
+    "avg_trade_pct": -0.188,
+    "t_stat": -4.01,
+    "profit_factor": 0.69
+   },
+   "lev_full": {
+    "sized_total_pct": -99.9,
+    "sized_cagr_pct": -89.8,
+    "sized_max_dd_pct": -99.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -98.6,
+    "sized_cagr_pct": -94.1,
+    "sized_max_dd_pct": -98.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 230,
+    "target": 0,
+    "exit rule": 2237,
+    "time": 0,
+    "reverse": 0
+   }
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "key": "shannon_vwap",
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "timeframe": "1h",
+   "version": "weekly VWAP, 50d trend",
+   "from": "2023-12-08",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 909,
+    "win_rate_pct": 16.3,
+    "avg_trade_pct": -0.136,
+    "t_stat": -1.31,
+    "profit_factor": 0.84
+   },
+   "first_half": {
+    "trades": 432,
+    "win_rate_pct": 18.1,
+    "avg_trade_pct": -0.151,
+    "t_stat": -0.88,
+    "profit_factor": 0.85
+   },
+   "second_half": {
+    "trades": 477,
+    "win_rate_pct": 14.7,
+    "avg_trade_pct": -0.123,
+    "t_stat": -1.01,
+    "profit_factor": 0.83
+   },
+   "lev_full": {
+    "sized_total_pct": -83.6,
+    "sized_cagr_pct": -45.3,
+    "sized_max_dd_pct": -88.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -72.4,
+    "sized_cagr_pct": -57.7,
+    "sized_max_dd_pct": -78.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 88,
+    "target": 0,
+    "exit rule": 821,
+    "time": 0,
+    "reverse": 0
+   }
+  }
+ ],
+ "picks": [
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "coin": "Bitcoin",
+   "timeframe": "1h",
+   "version": "target=mid, daily 50d trend",
+   "first_half_t": -0.98,
+   "second_half_t": -2.23,
+   "second_half_trades": 50,
+   "second_half_avg_trade_pct": -0.288,
+   "full_t": -2.09,
+   "sized_total_pct": -63.9,
+   "sized_cagr_pct": -28.8,
+   "sized_max_dd_pct": -64.0,
+   "maxlev_total_pct": -82.4,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "coin": "Bitcoin",
+   "timeframe": "1h",
+   "version": "2R",
+   "first_half_t": -0.18,
+   "second_half_t": -2.66,
+   "second_half_trades": 152,
+   "second_half_avg_trade_pct": -0.438,
+   "full_t": -1.85,
+   "sized_total_pct": -69.7,
+   "sized_cagr_pct": -32.9,
+   "sized_max_dd_pct": -71.9,
+   "maxlev_total_pct": -99.9,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "coin": "Bitcoin",
+   "timeframe": "4h",
+   "version": "daily 12/21 bias",
+   "first_half_t": 0.48,
+   "second_half_t": 0.01,
+   "second_half_trades": 61,
+   "second_half_avg_trade_pct": 0.009,
+   "full_t": 0.38,
+   "sized_total_pct": 15.6,
+   "sized_cagr_pct": 5.0,
+   "sized_max_dd_pct": -23.6,
+   "maxlev_total_pct": -97.1,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "coin": "Bitcoin",
+   "timeframe": "4h",
+   "version": "9/26/52",
+   "first_half_t": 0.07,
+   "second_half_t": -0.22,
+   "second_half_trades": 146,
+   "second_half_avg_trade_pct": -0.07,
+   "full_t": -0.11,
+   "sized_total_pct": -39.3,
+   "sized_cagr_pct": -15.4,
+   "sized_max_dd_pct": -56.5,
+   "maxlev_total_pct": -99.8,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "coin": "Bitcoin",
+   "timeframe": "4h",
+   "version": "perfected 9",
+   "first_half_t": -1.67,
+   "second_half_t": -0.64,
+   "second_half_trades": 63,
+   "second_half_avg_trade_pct": -0.095,
+   "full_t": -1.62,
+   "sized_total_pct": -65.7,
+   "sized_cagr_pct": -30.1,
+   "sized_max_dd_pct": -67.5,
+   "maxlev_total_pct": -80.9,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "coin": "Bitcoin",
+   "timeframe": "4h",
+   "version": "Stoch RSI confirm",
+   "first_half_t": -0.78,
+   "second_half_t": 0.09,
+   "second_half_trades": 36,
+   "second_half_avg_trade_pct": 0.06,
+   "full_t": -0.54,
+   "sized_total_pct": 3.4,
+   "sized_cagr_pct": 1.1,
+   "sized_max_dd_pct": -19.7,
+   "maxlev_total_pct": -98.3,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "coin": "Bitcoin",
+   "timeframe": "4h",
+   "version": "plain",
+   "first_half_t": 0.34,
+   "second_half_t": -0.38,
+   "second_half_trades": 51,
+   "second_half_avg_trade_pct": -0.21,
+   "full_t": -0.02,
+   "sized_total_pct": -3.9,
+   "sized_cagr_pct": -1.3,
+   "sized_max_dd_pct": -20.6,
+   "maxlev_total_pct": -94.0,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "coin": "Bitcoin",
+   "timeframe": "1h",
+   "version": "weekly VWAP, 50d trend",
+   "first_half_t": -0.8,
+   "second_half_t": -0.95,
+   "second_half_trades": 438,
+   "second_half_avg_trade_pct": -0.092,
+   "full_t": -1.23,
+   "sized_total_pct": -80.6,
+   "sized_cagr_pct": -42.2,
+   "sized_max_dd_pct": -92.2,
+   "maxlev_total_pct": -100.0,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "coin": "Ether",
+   "timeframe": "1h",
+   "version": "target=mid",
+   "first_half_t": 0.22,
+   "second_half_t": -1.72,
+   "second_half_trades": 86,
+   "second_half_avg_trade_pct": -0.368,
+   "full_t": -0.99,
+   "sized_total_pct": -47.4,
+   "sized_cagr_pct": -19.3,
+   "sized_max_dd_pct": -49.8,
+   "maxlev_total_pct": -89.4,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "coin": "Ether",
+   "timeframe": "4h",
+   "version": "1.5R",
+   "first_half_t": -0.17,
+   "second_half_t": -0.06,
+   "second_half_trades": 38,
+   "second_half_avg_trade_pct": -0.054,
+   "full_t": -0.16,
+   "sized_total_pct": 4.9,
+   "sized_cagr_pct": 1.6,
+   "sized_max_dd_pct": -13.6,
+   "maxlev_total_pct": -94.5,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "coin": "Ether",
+   "timeframe": "4h",
+   "version": "plain",
+   "first_half_t": 0.13,
+   "second_half_t": -0.86,
+   "second_half_trades": 147,
+   "second_half_avg_trade_pct": -0.472,
+   "full_t": -0.46,
+   "sized_total_pct": -10.8,
+   "sized_cagr_pct": -3.7,
+   "sized_max_dd_pct": -46.5,
+   "maxlev_total_pct": -100.0,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "coin": "Ether",
+   "timeframe": "4h",
+   "version": "20/60/120",
+   "first_half_t": 0.94,
+   "second_half_t": 0.33,
+   "second_half_trades": 79,
+   "second_half_avg_trade_pct": 0.242,
+   "full_t": 0.94,
+   "sized_total_pct": -13.1,
+   "sized_cagr_pct": -4.6,
+   "sized_max_dd_pct": -50.1,
+   "maxlev_total_pct": -82.2,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "coin": "Ether",
+   "timeframe": "4h",
+   "version": "perfected 9",
+   "first_half_t": -0.68,
+   "second_half_t": 0.9,
+   "second_half_trades": 61,
+   "second_half_avg_trade_pct": 0.288,
+   "full_t": 0.38,
+   "sized_total_pct": -49.7,
+   "sized_cagr_pct": -20.5,
+   "sized_max_dd_pct": -52.3,
+   "maxlev_total_pct": -14.3,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "coin": "Ether",
+   "timeframe": "4h",
+   "version": "plain",
+   "first_half_t": -0.08,
+   "second_half_t": -0.24,
+   "second_half_trades": 41,
+   "second_half_avg_trade_pct": -0.192,
+   "full_t": -0.22,
+   "sized_total_pct": -28.5,
+   "sized_cagr_pct": -10.6,
+   "sized_max_dd_pct": -32.2,
+   "maxlev_total_pct": -95.6,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "coin": "Ether",
+   "timeframe": "4h",
+   "version": "plain",
+   "first_half_t": 0.25,
+   "second_half_t": 0.56,
+   "second_half_trades": 57,
+   "second_half_avg_trade_pct": 0.361,
+   "full_t": 0.57,
+   "sized_total_pct": 5.4,
+   "sized_cagr_pct": 1.8,
+   "sized_max_dd_pct": -14.5,
+   "maxlev_total_pct": -62.4,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "coin": "Ether",
+   "timeframe": "1h",
+   "version": "weekly VWAP, 50d trend",
+   "first_half_t": -0.26,
+   "second_half_t": 0.51,
+   "second_half_trades": 470,
+   "second_half_avg_trade_pct": 0.07,
+   "full_t": 0.16,
+   "sized_total_pct": -15.9,
+   "sized_cagr_pct": -5.6,
+   "sized_max_dd_pct": -65.1,
+   "maxlev_total_pct": -99.8,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Trader Mayne",
+   "rule": "Monday range sweep and reclaim",
+   "coin": "Solana",
+   "timeframe": "1h",
+   "version": "target=mid, daily 50d trend",
+   "first_half_t": 0.59,
+   "second_half_t": -2.69,
+   "second_half_trades": 48,
+   "second_half_avg_trade_pct": -0.516,
+   "full_t": -0.5,
+   "sized_total_pct": -27.4,
+   "sized_cagr_pct": -10.1,
+   "sized_max_dd_pct": -41.1,
+   "maxlev_total_pct": -46.0,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Trading Rush",
+   "rule": "MACD cross + 200 EMA",
+   "coin": "Solana",
+   "timeframe": "1h",
+   "version": "2R",
+   "first_half_t": -0.73,
+   "second_half_t": -0.78,
+   "second_half_trades": 151,
+   "second_half_avg_trade_pct": -0.204,
+   "full_t": -1.04,
+   "sized_total_pct": -41.1,
+   "sized_cagr_pct": -16.2,
+   "sized_max_dd_pct": -57.2,
+   "maxlev_total_pct": -99.0,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Trader XO",
+   "rule": "12/21 EMA cross",
+   "coin": "Solana",
+   "timeframe": "4h",
+   "version": "plain",
+   "first_half_t": 0.82,
+   "second_half_t": -0.69,
+   "second_half_trades": 135,
+   "second_half_avg_trade_pct": -0.404,
+   "full_t": 0.19,
+   "sized_total_pct": 20.5,
+   "sized_cagr_pct": 6.4,
+   "sized_max_dd_pct": -25.6,
+   "maxlev_total_pct": -99.2,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Josh Olszewicz",
+   "rule": "Ichimoku Kumo breakout",
+   "coin": "Solana",
+   "timeframe": "4h",
+   "version": "9/26/52",
+   "first_half_t": 0.92,
+   "second_half_t": -0.36,
+   "second_half_trades": 140,
+   "second_half_avg_trade_pct": -0.178,
+   "full_t": 0.43,
+   "sized_total_pct": 53.6,
+   "sized_cagr_pct": 15.4,
+   "sized_max_dd_pct": -35.7,
+   "maxlev_total_pct": -90.6,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Tone Vays",
+   "rule": "TD Sequential 9 fade",
+   "coin": "Solana",
+   "timeframe": "4h",
+   "version": "any 9",
+   "first_half_t": 0.27,
+   "second_half_t": -1.96,
+   "second_half_trades": 80,
+   "second_half_avg_trade_pct": -0.545,
+   "full_t": -0.93,
+   "sized_total_pct": -64.4,
+   "sized_cagr_pct": -29.2,
+   "sized_max_dd_pct": -67.0,
+   "maxlev_total_pct": -81.1,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Krown",
+   "rule": "RSI divergence",
+   "coin": "Solana",
+   "timeframe": "1h",
+   "version": "Stoch RSI confirm",
+   "first_half_t": -0.83,
+   "second_half_t": -1.11,
+   "second_half_trades": 154,
+   "second_half_avg_trade_pct": -0.278,
+   "full_t": -1.37,
+   "sized_total_pct": -60.3,
+   "sized_cagr_pct": -26.6,
+   "sized_max_dd_pct": -72.4,
+   "maxlev_total_pct": -97.5,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "John Carter",
+   "rule": "TTM Squeeze",
+   "coin": "Solana",
+   "timeframe": "4h",
+   "version": "plain",
+   "first_half_t": 2.56,
+   "second_half_t": -0.93,
+   "second_half_trades": 49,
+   "second_half_avg_trade_pct": -0.649,
+   "full_t": 1.25,
+   "sized_total_pct": 24.2,
+   "sized_cagr_pct": 7.5,
+   "sized_max_dd_pct": -15.6,
+   "maxlev_total_pct": 140.6,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  },
+  {
+   "trader": "Brian Shannon",
+   "rule": "Anchored VWAP",
+   "coin": "Solana",
+   "timeframe": "1h",
+   "version": "weekly VWAP",
+   "first_half_t": -0.53,
+   "second_half_t": -2.12,
+   "second_half_trades": 986,
+   "second_half_avg_trade_pct": -0.167,
+   "full_t": -1.58,
+   "sized_total_pct": -93.0,
+   "sized_cagr_pct": -58.8,
+   "sized_max_dd_pct": -97.0,
+   "maxlev_total_pct": -100.0,
+   "maxlev_liquidated_on": null,
+   "passed": false
+  }
+ ],
+ "passed": [],
+ "errors": [],
+ "bonferroni": {
+  "versions_tried": 114,
+  "t_needed": 3.33,
+  "clearing_it": []
+ }
+}
