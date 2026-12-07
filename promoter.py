@@ -22,7 +22,10 @@ MIN_DAYS, WINDOW_DAYS = 30, 60
 PROMOTE_CAGR, DEMOTE_CAGR = 0.10, 0.0
 FIFTEEN_DAYS, FIFTEEN_MIN_BETS = 14, 100
 # real money on Dec 7 2026 when the promoter started: these begin as "real"
-START_REAL = {"trend_lev", "quick", "tsmom", "fifteen"}
+START_REAL = {"trend_lev", "quick", "tsmom", "fifteen", "fifteen_mid"}
+# Mel, Dec 7 12:58 UTC: put the 45-55c 15-minute version on real money right away, alongside the original. Set to real once;
+# after that the normal 15-minute variant rule applies (100+ bets in 14 days: stays real only while profitable and beating the original).
+FORCE_REAL_ONCE = {"fifteen_mid": "2026-12-07"}
 
 
 def ts(s):
@@ -88,11 +91,14 @@ def run():
     changes = []
     for k in keys:
         cur = st["strategies"].get(k) or {"status": "real" if k in START_REAL else "paper", "since": now.strftime("%Y-%m-%d %H:%M UTC")}
+        if k in FORCE_REAL_ONCE and cur.get("forced") != FORCE_REAL_ONCE[k]:
+            cur = {"status": "real", "since": now.strftime("%Y-%m-%d %H:%M UTC"), "forced": FORCE_REAL_ONCE[k]}
+            changes.append(f"{k}: moved to REAL money at the owner's request.")
         rec = fifteen_record(now, k) if k.startswith("fifteen") else swing_record(k, now)
         new, why = decide(k, cur["status"], rec, base15)
         if new != cur["status"]:
             changes.append(f"{k}: {'moved to REAL money' if new == 'real' else 'moved back to paper only'} ({why}).")
-            cur = {"status": new, "since": now.strftime("%Y-%m-%d %H:%M UTC")}
+            cur = {"status": new, "since": now.strftime("%Y-%m-%d %H:%M UTC"), "forced": cur.get("forced")}
         cur.update({"record": rec, "reason": why, "checked": now.strftime("%Y-%m-%d %H:%M UTC")})
         st["strategies"][k] = cur
     for k in list(st["strategies"]):
