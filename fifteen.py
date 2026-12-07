@@ -148,7 +148,7 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 # perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
-LIVE_MAX_BET = 2.75     # most per bet, everything included (Mel, Dec 7 16:04: keep every bet between $1 and $2.75)
+LIVE_MAX_BET = 2.75     # target per bet at the ask (Mel, Dec 7 16:04-16:05: $1-$2.75; fills may run slightly over)
 LIVE_WINDOW_MAX = 5.00  # most real money in one 15-minute market, all versions together (Mel, Dec 7 15:51: raised with the $2.50 max)
 LIVE_MIN_EDGE = 0.10    # Mel, Dec 7 15:50: real bets only on a 10c+ edge (paper wallets keep 5c, for comparison)
 LIVE_MIN_BET = 1.00     # bet size scales with the edge: $1 at 10c, rising to LIVE_MAX_BET at 20c or more
@@ -218,10 +218,9 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     if L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS: return f"real: skipped, down ${-L['days'][today]:.2f} today"
     if edge is not None and edge < LIVE_MIN_EDGE: return f"real: skipped, edge under {LIVE_MIN_EDGE * 100:.0f}c"
     in_play = sum(b["cost"] for b in L["open"])
-    # size on the worst price the order can fill at (the ask plus the slip room) and its fee, so a fill never costs more
-    # than the room (Dec 7 16:04: sizing on the bare ask let bets run a few cents over their target)
+    # the order allows LIVE_SLIP_CENTS over the ask, so a fill can cost a few cents per contract more than the target
     cents = min(99, math.ceil(ask * 100) + LIVE_SLIP_CENTS)
-    per = cents / 100 + fee(cents / 100)
+    per = ask + fee(ask)  # Mel, Dec 7 16:05: size on the ask; a fill a little over the target is fine
     in_window = sum(b["cost"] for b in L["open"] if b.get("ticker") == look["ticker"])
     room = min(live_size(edge if edge is not None else LIVE_MIN_EDGE), LIVE_BUDGET - in_play, LIVE_WINDOW_MAX - in_window)
     import time
