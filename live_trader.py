@@ -29,7 +29,10 @@ ORDERS = os.path.join(HERE, "wallets", "live_orders.json")  # ids of orders this
 BOT_ORDERS = json.load(open(ORDERS)) if os.path.exists(ORDERS) else {}
 HARD_CAP_USD = 100.0          # the owner's ceiling. Change only with the owner's say-so.
 MAX_POSITION_FRAC = 0.40      # of the cap, per position
-MAX_ORDERS, DAILY_LOSS_LIMIT, SLIPPAGE, RISK_PER_TRADE = 4, 0.10, 0.005, 0.02
+MAX_ORDERS, DAILY_LOSS_LIMIT, SLIPPAGE, RISK_PER_TRADE = 8, 0.10, 0.005, 0.02
+# Mel, Dec 7 2026 10:40 UTC: "Have the bot close anything that I opened manually just keep bot trades active for now".
+# One-time: close the owner's manual part of every position once, then go back to leaving new manual trades alone.
+CLOSE_MANUAL_ONCE = "2026-12-07"
 # the owner chose full auto leverage for real money on Dec 5 2026: mirror the strength-levered wallet (1x at strength <=50, up to
 # each market's Kalshi max above 90, always cut so liquidation sits well past the stop). Total exposure is capped at
 # MAX_GROSS_LEV x the capital in use; the capital in use is still capped at HARD_CAP_USD.
@@ -293,7 +296,23 @@ def main():
     manual = {t: round(held.get(t, 0.0) - bot_held.get(t, 0.0), 2) for t in set(held) | set(bot_held)}
     manual = {t: v for t, v in manual.items() if abs(v) >= 0.01}
     log["bot_held"], log["manual_held"] = bot_held, manual
-    if manual: log["notes"].append("Manual positions left alone (not counted as the bot's): " + ", ".join(sorted(manual)))
+    manual_closing = {}
+    if manual and state.get("closed_manual") != CLOSE_MANUAL_ONCE:
+        rk, _e = call("GET", "/margin/risk", sign)
+        marks = {p.get("market_ticker"): f(p.get("mark_price")) for p in (rk or {}).get("positions", []) or []}
+        for t, v in sorted(manual.items()):
+            mk = marks.get(t)
+            if not mk: log["notes"].append(f"{t}: no mark price, manual part not closed this run"); continue
+            side = "ask" if v > 0 else "bid"
+            acct = held.get(t, 0.0)
+            shrinks = abs(acct - v) < abs(acct) and (acct - v) * acct >= 0
+            manual_closing[t] = v
+            log["plan"].append({"ticker": t, "client_order_id": str(uuid.uuid4()), "side": side, "count": f"{abs(v):.2f}",
+                                "price": f"{mk * (1 + SLIPPAGE) if side == 'bid' else mk * (1 - SLIPPAGE):.4f}", "time_in_force": "immediate_or_cancel",
+                                "self_trade_prevention_type": "taker_at_cross", "reduce_only": bool(shrinks),
+                                "asset": t, "from": acct, "to": round(acct - v, 2), "notional_usd": None, "closing": True, "manual_close": True})
+        log["notes"].append("Closing the owner's manual positions (one-time, at the owner's request): " + ", ".join(sorted(manual_closing)))
+    elif manual: log["notes"].append("Manual positions left alone (not counted as the bot's): " + ", ".join(sorted(manual)))
 
     for sym, m in markets.items():
         tgt = want.get(m["ticker"], (0.0, sym))[0]
@@ -317,10 +336,10 @@ def main():
     log["plan"].sort(key=lambda o: not o["closing"])  # closing orders first
     if enabled:
         for o in log["plan"][:MAX_ORDERS]:
-            body = {k: v for k, v in o.items() if k not in ("asset", "from", "to", "notional_usd", "closing")}
+            body = {k: v for k, v in o.items() if k not in ("asset", "from", "to", "notional_usd", "closing", "manual_close")}
             res, err = call("POST", "/margin/orders", sign, body=body)
             log["sent"].append({"order": body, "response": res, "error": err})
-            if res and res.get("order_id"): BOT_ORDERS[res["order_id"]] = log["run_at"]
+            if res and res.get("order_id") and not o.get("manual_close"): BOT_ORDERS[res["order_id"]] = log["run_at"]
         if log["sent"]:  # read positions again so the dashboard shows them after this run's orders
             pos2, err2 = call("GET", "/margin/positions", sign)
             if not err2:
@@ -328,9 +347,16 @@ def main():
                 for p in (pos2 or {}).get("positions", []) or []:
                     after[p.get("market_ticker")] = round(after.get(p.get("market_ticker"), 0.0) + (f(p.get("position")) or 0), 2)
                 # whatever moved during this run was the bot's own orders; the owner's part stays as it was
+                # manual parts this run closed: what moved there was the owner's part, not the bot's
+                for t, v in manual_closing.items():
+                    closed = held.get(t, 0.0) - after.get(t, 0.0)
+                    manual[t] = round(v - closed, 2) if abs(v - closed) >= 0.01 else 0.0
                 for t in set(after) | set(held):
                     if abs(after.get(t, 0.0) - held.get(t, 0.0)) >= 0.01:
                         bot_held[t] = round(after.get(t, 0.0) - manual.get(t, 0.0), 2)
+                if manual_closing and all(abs(manual.get(t, 0.0)) < 0.01 for t in manual_closing):
+                    state["closed_manual"] = CLOSE_MANUAL_ONCE
+                    log["notes"].append("All manual positions closed.")
                 log["bot_held"] = bot_held
                 log["positions"] = [{k: p.get(k) for k in ("market_ticker", "position", "entry_price", "unrealized_pnl", "margin_used", "roe")}
                                     for p in (pos2 or {}).get("positions", []) or [] if f(p.get("position"))]
