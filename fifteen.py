@@ -532,7 +532,29 @@ def check_real():
     print("error codes in last 10 orders:", [((r.get("error") or {}).get("detail") or {}).get("error", {}).get("code") if isinstance((r.get("error") or {}).get("detail"), dict) else (r.get("error") or {}).get("status") for r in lg[-10:] if r.get("error")])
 
 
+def test_fill():
+    """One real 1-contract test order on the open Bitcoin 15-minute market (Mel, Dec 7 11:12 UTC: "Run a test fill ... at any
+    price"). Buys whichever side is cheaper, at up to 2c over its ask. Prints the outcome only (the log is public)."""
+    if not live_enabled(): print("test fill: real trading is not enabled"); return
+    ms = get(f"/markets?series_ticker={SERIES['BTC-USD']}&status=open&limit=20").get("markets", [])
+    now = dt.datetime.now(dt.timezone.utc)
+    ms = [m for m in ms if m.get("close_time") and dt.datetime.fromisoformat(m["close_time"].replace("Z", "+00:00")) > now + dt.timedelta(minutes=2)]
+    if not ms: print("test fill: no open market"); return
+    m = sorted(ms, key=lambda m: m["close_time"])[0]
+    ya, na = dollars(m, "yes_ask"), dollars(m, "no_ask")
+    pick, ask = ("yes", ya) if (ya or 1) <= (na or 1) else ("no", na)
+    cents = min(99, math.ceil(ask * 100) + 2)
+    body = {"ticker": m["ticker"], "side": "bid" if pick == "yes" else "ask", "count": "1.00",
+            "price": f"{(cents if pick == 'yes' else 100 - cents) / 100:.2f}", "time_in_force": "immediate_or_cancel",
+            "self_trade_prevention_type": "taker_at_cross", "client_order_id": __import__("uuid").uuid4().hex}
+    res, err = live_call("POST", "/portfolio/events/orders", body)
+    o = (res or {}).get("order") or res or {}
+    print("test fill:", m["ticker"], pick.upper(), f"limit {cents}c", "| filled:", o.get("fill_count") or o.get("fill_count_fp"), "| status:", o.get("status"),
+          "| error:", ((err or {}).get("detail") or {}).get("error") if err else None, "| response fields:", sorted(o.keys())[:20])
+
+
 if __name__ == "__main__":
+    if "--test-fill" in sys.argv: test_fill(); sys.exit()
     if "--check-real" in sys.argv: check_real(); sys.exit()
     if "--kalshi-backtest" in sys.argv: kalshi_backtest()
     elif "--backtest" in sys.argv: backtest()
