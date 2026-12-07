@@ -29,3 +29,10 @@ for s in lg.get("sent", []):
 for n in lg.get("notes", []):
     if "ETH" in n or "Ether" in n or "skipped" in n: print("note:", __import__("re").sub(r"\d+\.\d+", "#", n)[:200])
 print("bot's own target exposure vs balance it sized on:", round((lg.get("target_notional_usd") or 0) / max(float(lg.get("max_gross_usd") or 0) / lt.MAX_GROSS_LEV, 1e-9), 2), "x (cap", lt.MAX_GROSS_LEV, "x)")
+bal, _ = lt.call("GET", "/margin/balance", sign, "compute_available_balance=true")
+eq = lt.f((bal or {}).get("account_equity")) if bal else None
+tot = sum(abs(lt.f(p.get("position_notional")) or 0) for p in risk.get("positions", []))
+if eq: print("Kalshi notional / account equity:", round(tot / eq, 2), "| bot target notional / Kalshi notional:", round((lg.get("target_notional_usd") or 0) / tot, 2) if tot else None,
+             "| bot sizing balance / account equity:", round((float(lg.get("max_gross_usd") or 0) / lt.MAX_GROSS_LEV) / eq, 2))
+for p in risk.get("positions", []):
+    if lt.f(p.get("position")): print(" ", p["market_ticker"], "notional share of equity:", round(abs(lt.f(p.get("position_notional")) or 0) / eq, 2) if eq else None)
