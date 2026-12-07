@@ -36,7 +36,8 @@ MAX_ORDERS, DAILY_LOSS_LIMIT, SLIPPAGE, RISK_PER_TRADE = 4, 0.10, 0.005, 0.02
 LIVE_STRATEGY = "trend_lev"
 # Dec 5 2026: the owner asked for quicker trades alongside the swings. Capital is split between the strategies below, each one gated by
 # its own backtest; targets in the same market are netted into one position.
-LIVE_STRATEGIES = {"trend_lev": 0.5, "quick": 0.5, "gold_season": 0.15, "sol_fng": 0.15}  # Mel added the last two straight in (Dec 7); each still needs a profitable backtest on its asset
+LIVE_STRATEGIES = {"trend_lev": 0.5, "quick": 0.5}  # gold_season and sol_fng were added Dec 7, then removed the same day: under 10% a year
+MIN_CAGR = 0.10  # Mel's standing rule (Dec 7 2026): a strategy averaging under 10% a year in the backtest is not used
 MAX_GROSS_LEV = 5.0
 MATCH = {"BTC-USD": ["BTC"], "ETH-USD": ["ETH"], "SOL-USD": ["SOL"], "GC=F": ["GOLD", "XAU"], "SI=F": ["SILVER", "XAG"], "HG=F": ["COPPER"], "CL=F": ["WTI", "CRUDE", "OIL"]}
 ALLOWED = {("GET", "/portfolio/balance"), ("GET", "/margin/balance"), ("GET", "/margin/positions"), ("GET", "/margin/markets"), ("GET", "/margin/fills"), ("POST", "/margin/orders")}
@@ -215,10 +216,11 @@ def main():
     for key, share in LIVE_STRATEGIES.items():
         st = next((x for x in bt["strategies"] if x["key"] == key), None)
         allowed = set()
-        if st and st["metrics"]["total_return"] > 0 and (st["metrics"].get("profit_factor") or 0) > 1:
+        # Mel's rules: profitable with profit factor > 1, and at least 10% a year on average (Dec 7 2026)
+        if st and st["metrics"]["total_return"] > 0 and (st["metrics"].get("profit_factor") or 0) > 1 and (st["metrics"].get("cagr") or 0) >= MIN_CAGR:
             allowed = {names[a["asset"]] for a in st["by_asset"] if a["pnl"] > 0 and a["asset"] in names} - core_.DROPPED
         else:
-            log["notes"].append(f"{key}: failed or missing in the backtest, so it gets no real money.")
+            log["notes"].append(f"{key}: failed, missing, or under {MIN_CAGR:.0%} a year in the backtest, so it gets no real money.")
         log["backtest_passed_assets"][key] = sorted(allowed)
         src = next((x for x in report["strategies"] if x["key"] == key), None)
         if kill or not src: continue

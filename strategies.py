@@ -370,4 +370,8 @@ class SolFng:
 
 
 # Blend and RsiTrend lost money in the backtest and were dropped at the owner's request (Dec 5 2026); the classes stay for reference.
-ALL = [Trend(), TrendLev(), Quick(), Tsmom(), GoldSeason(), SolFng()]
+# Mel's rule (Dec 7 2026): under 10% a year in the backtest is not used. Gold seasonal (~6%/yr) and Solana Fear & Greed
+# (~9%/yr) fell short and were retired the day they were added; the classes stay for reference and re-testing.
+MIN_CAGR = 0.10
+ALL = [Trend(), TrendLev(), Quick(), Tsmom()]
+CANDIDATES = [GoldSeason(), SolFng()]  # re-tested by research; added to ALL only if they reach MIN_CAGR

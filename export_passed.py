@@ -30,7 +30,9 @@ live = {"trend_lev", "quick", "gold_season", "sol_fng"}
 if bt:
     for s in bt["strategies"]:
         m = s["metrics"]
-        if m["total_return"] > 0 and (m.get("profit_factor") or 0) > 1:
+        import strategies as _S
+        if s["key"] not in {x.key for x in _S.ALL}: continue  # retired wallets
+        if m["total_return"] > 0 and (m.get("profit_factor") or 0) > 1 and (m.get("cagr") or 0) >= 0.10:
             good = [a["asset"] for a in s["by_asset"] if a["pnl"] > 0]
             add("Strategy wallets (5-year backtest with fees)", s["name"], ", ".join(good), "1d", f"{bt['start']} to {bt['end']}",
                 m["total_return"] * 100, (m.get("cagr") or 0) * 100, m.get("sharpe"), None, m["max_drawdown"] * 100, m["trades"],
@@ -74,9 +76,9 @@ if rs:
         if t.get("passed"):
             st, note = STATUS.get(t["family"], ("Not added", "Passed on one asset only and overlaps the trend wallets"))
             if t["idea"].startswith("Long only in January-February") and t["symbol"] == "GC=F":
-                st, note = "Paper + real money", "Added Dec 7 as the Gold seasonal wallet (real money only while its own backtest stays profitable)"
+                st, note = "Removed", "Added Dec 7 as a wallet, removed the same day: about 6% a year in the wallet backtest, under Mel's 10% minimum"
             if t["idea"].startswith("Fear & Greed with the crowd") and t["symbol"] == "SOL-USD":
-                st, note = "Paper + real money", "Added Dec 7 as the Solana Fear & Greed wallet (real money only while its own backtest stays profitable)"
+                st, note = "Removed", "Added Dec 7 as a wallet, removed the same day: about 9% a year in the wallet backtest, under Mel's 10% minimum"
             add("Rule research (long history)", t["idea"], t["asset"], "1d", f"{t['from']} to {t['to']}", None, t.get("ann_return_pct"),
                 t.get("sharpe"), t.get("t_stat"), t.get("max_drawdown_pct"), None, st, note)
     summary.append({"study": "Rule research", "tests": len(rs["tests"]), "passed": sum(1 for t in rs["tests"] if t.get("passed"))})
@@ -122,7 +124,8 @@ if dt_:
                 None, None, t.get("t_stat"), t.get("max_drawdown_pct"), t.get("trades"), "Paper", "")
     summary.append({"study": "Day-trade rules", "tests": len(dt_["results"]), "passed": sum(1 for t in dt_["results"] if t.get("passed"))})
 
-meta = [{"label": "Pass rule (single rules)", "value": "t-stat >= 2.5, Sharpe >= 0.5, profitable in both halves, after costs"},
+meta = [{"label": "Minimum return", "value": "Mel's rule (Dec 7): under 10% a year on average in the backtest is not used"},
+        {"label": "Pass rule (single rules)", "value": "t-stat >= 2.5, Sharpe >= 0.5, profitable in both halves, after costs"},
         {"label": "Pass rule (wallets)", "value": "Profitable with profit factor above 1 after fees; real money only on assets that were profitable"},
         {"label": "export_passed.py", "value": open(os.path.join(HERE, "export_passed.py")).read(), "type": "code", "lang": "python"}]
 for i, r in enumerate(rows): r["ptid"] = f"p{i + 1}"
