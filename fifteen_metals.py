@@ -8,7 +8,7 @@ import json, math, os, time, datetime as dt
 import fifteen as F
 
 DAYS = int(os.environ.get("STUDY_DAYS", "28"))
-MARKETS = {"GC=F": ["KXGOLD15M"], "SI=F": ["KXSILVER15M", "KXSILV15M"], "HG=F": ["KXCOPPER15M"], "PL=F": ["KXPLATINUM15M"], "PA=F": ["KXPALLADIUM15M"]}
+MARKETS = {"GC=F": ["KXGOLD15M"], "SI=F": ["KXSILVER15M", "KXSILV15M"], "HG=F": ["KXCOPPER15M"], "PL=F": ["KXPLATINUM15M"], "PA=F": ["KXPALLADIUM15M"], "CL=F": ["KXWTI15M"], "BZ=F": ["KXBRENT15M"]}
 
 
 def stats(xs):
@@ -77,13 +77,19 @@ def run():
             def first(minm, need):
                 for mm in sorted(picks):
                     if mm >= minm and picks[mm][2] >= need: return picks[mm]
-            for name, x in (("first 5c edge (crypto bot's rule)", first(2, 0.05)), ("first 10c edge", first(2, 0.10)),
-                            ("wait to minute 7, then 5c edge", first(7, 0.05)), ("hold at minute 7 only (old rule)", picks.get(7) if picks.get(7) and picks[7][2] >= 0.05 else None)):
+            x5 = first(2, 0.05)
+            band_x = {}
+            if x5:
+                a = x5[1] * 100
+                band_x[next(f"price {lo}-{hi}c" for lo, hi in ((0, 15), (15, 30), (30, 45), (45, 55), (55, 70), (70, 85), (85, 101)) if lo <= a < hi)] = x5
+                if 45 <= a < 55: band_x["only 45-55c (first 5c edge)"] = x5
+            for name, x in list(band_x.items()) + [("first 5c edge (crypto bot's rule)", first(2, 0.05)), ("first 10c edge", first(2, 0.10)),
+                            ("wait to minute 7, then 5c edge", first(7, 0.05)), ("hold at minute 7 only (old rule)", picks.get(7) if picks.get(7) and picks[7][2] >= 0.05 else None)]:
                 if x:
                     r = (1.0 if m["result"] == x[0] else 0.0) - x[1] - F.fee(x[1])
                     res.setdefault(name, []).append(r); allr.setdefault(name, []).append(r)
         out["by_market"][sym] = {"series": series, "settled_windows": len(markets), **{k: stats(v) for k, v in res.items()}}
-    out["all_metals"] = {k: stats(v) for k, v in allr.items()}
+    out["all_metals"] = {k: stats(v) for k, v in allr.items()}  # metals and oil together
     b = out["all_metals"].get("first 5c edge (crypto bot's rule)", {})
     out["passed"] = bool(b.get("n", 0) >= 100 and b.get("avg", 0) > 0 and (b.get("t") or 0) >= 2)
     print(json.dumps(out, indent=1))
