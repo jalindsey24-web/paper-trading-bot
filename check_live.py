@@ -16,3 +16,15 @@ for p in risk.get("positions", []):
     b = float(bot.get(p["market_ticker"], 0) or 0)
     who = "bot" if abs(b - pos) < 0.01 else ("manual" if abs(b) < 0.01 else "bot+manual")
     print(f"{p['market_ticker']}: {'long' if pos > 0 else 'short'} | margin type {p.get('subaccount_type')} | position leverage {p.get('position_leverage')} | holder {who}")
+
+# last run's orders for markets where the bot's share differs from its target (codes only)
+lg = json.load(open(lt.OUT)) if os.path.exists(lt.OUT) else {}
+print("last live run:", lg.get("run_at"), "| close-only:", lg.get("close_only"), "| planned:", len(lg.get("plan", [])), "| sent:", len(lg.get("sent", [])))
+for o in lg.get("plan", []):
+    print("planned:", o.get("ticker"), o.get("side"), "closing" if o.get("closing") else "opening", "reduce_only" if o.get("reduce_only") else "")
+for s in lg.get("sent", []):
+    e = s.get("error") or {}
+    d = e.get("detail") if isinstance(e.get("detail"), dict) else {}
+    print("sent:", (s.get("order") or {}).get("ticker"), "ok" if not e else f"error {e.get('status')} {(d.get('error') or {}).get('code') if isinstance(d.get('error'), dict) else d.get('code')}")
+for n in lg.get("notes", []):
+    if "ETH" in n or "Ether" in n or "skipped" in n: print("note:", __import__("re").sub(r"\d+\.\d+", "#", n)[:200])
