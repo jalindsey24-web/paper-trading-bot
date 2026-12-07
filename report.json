@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-07 13:08 UTC",
+ "generated": "2026-12-07 13:13 UTC",
  "today": "2026-12-07",
  "strategies": [
   {
    "key": "trend_lev",
    "name": "Trend + auto leverage",
    "about": "Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x the stop distance away. More leverage means more risk per trade, not just less margin.",
-   "equity": 9806.66418391792,
+   "equity": 9807.35465110308,
    "cash": 5648.511703781233,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -31,8 +31,8 @@
      "verdict": "SHORT 68/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -48% over 3 months, -30% over 6. Initial stop $55,184 (3 ATR), trailing; no fixed target. Leverage 2.6x (strength 68 suggests 3.4x of a 6.3x max, cut to 2.6x so liquidation stays well past the stop).",
      "liquidation": 60717.63406808036,
      "strategy": "trend_lev",
-     "mark": 46816.28125,
-     "upnl": -75.44510733241971
+     "mark": 46657.62109375,
+     "upnl": -71.01338553181998
     },
     {
      "id": 2,
@@ -54,8 +54,8 @@
      "verdict": "SHORT 68/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -48% over 3 months, -24% over 6. Initial stop $1,706 (3 ATR), trailing; no fixed target. Leverage 2.7x (strength 68 suggests 2.7x of a 4.8x max).",
      "liquidation": 1916.1251436510825,
      "strategy": "trend_lev",
-     "mark": 1464.3499755859375,
-     "upnl": -63.173258907262706
+     "mark": 1460.2900390625,
+     "upnl": -58.867741828271136
     },
     {
      "id": 3,
@@ -77,8 +77,8 @@
      "verdict": "SHORT 68/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -52% over 3 months, -21% over 6. Initial stop $71.04 (3 ATR), trailing; no fixed target. Leverage 1.9x (strength 68 suggests 1.9x of a 3.0x max).",
      "liquidation": 86.88234566537957,
      "strategy": "trend_lev",
-     "mark": 61.56999969482422,
-     "upnl": -71.80478319264763
+     "mark": 61.40999984741211,
+     "upnl": -69.2288287727732
     },
     {
      "id": 8,
@@ -112,8 +112,8 @@
      },
      "liquidation": 4483.642112999977,
      "strategy": "trend_lev",
-     "mark": 3781.699951171875,
-     "upnl": 2.4624201464455995
+     "mark": 3784.5,
+     "upnl": -1.8466272535520476
     },
     {
      "id": 9,
@@ -144,8 +144,8 @@
      },
      "liquidation": 75.90991610209147,
      "strategy": "trend_lev",
-     "mark": 45.15999984741211,
-     "upnl": 13.138278578104169
+     "mark": 45.380001068115234,
+     "upnl": 7.611617195937565
     },
     {
      "id": 10,
@@ -175,8 +175,8 @@
      },
      "liquidation": 11.128110136985779,
      "strategy": "trend_lev",
-     "mark": 5.569499969482422,
-     "upnl": 1.4866346256994807
+     "mark": 5.573999881744385,
+     "upnl": 0.6996172935595728
     }
    ],
    "closed": [
@@ -1785,18 +1785,22 @@
     [
      "2026-12-07 13:08 UTC",
      9806.66
+    ],
+    [
+     "2026-12-07 13:13 UTC",
+     9807.35
     ]
    ],
    "signals": {
     "BTC-USD": {
      "side": "short",
      "strength": 59,
-     "stop": 58360.780970982145,
+     "stop": 58202.120814732145,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
-     "analysis": "Bitcoin is at $46,816 (Dec 07). Daily RSI(14) 24 (oversold), weekly RSI 28. Price is below its 50-day average ($68,424) and below its 200-day ($70,549). Nearest support $40,864, resistance $56,991. Structure: mixed (lower high, higher low). Last break of structure: down through $82,571 on Oct 08. Nearest open gap above: $53,517 to $58,740 (bearish). Liquidity above: equal highs near $81,213. Bottom/top zone (information only, not traded): MVRV 0.90 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 40 days, line at $55,998. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.9% in 24h, last 4h break of structure down. Liquidity zones: prior day high $47,268 / low $42,884; buy-side liquidity above at $52,686 and $60,777; sell-side liquidity below at $45,516 and $41,679; 4h gap above $48,858-$50,641; 4h gap below $45,347-$45,910.",
-     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -45% over 3 months, -26% over 6. Initial stop $58,361 (3 ATR), trailing; no fixed target. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
+     "analysis": "Bitcoin is at $46,658 (Dec 07). Daily RSI(14) 23 (oversold), weekly RSI 28. Price is below its 50-day average ($68,421) and below its 200-day ($70,548). Nearest support $40,864, resistance $56,991. Structure: mixed (lower high, higher low). Last break of structure: down through $82,571 on Oct 08. Nearest open gap above: $53,517 to $58,740 (bearish). Liquidity above: equal highs near $81,213. Bottom/top zone (information only, not traded): MVRV 0.90 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 40 days, line at $55,998. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.9% in 24h, last 4h break of structure down. Liquidity zones: prior day high $47,268 / low $42,884; buy-side liquidity above at $52,686 and $60,777; sell-side liquidity below at $45,516 and $41,679; 4h gap above $48,858-$50,641; 4h gap below $45,347-$45,910.",
+     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -46% over 3 months, -26% over 6. Initial stop $58,202 (3 ATR), trailing; no fixed target. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -1813,12 +1817,12 @@
     "ETH-USD": {
      "side": "short",
      "strength": 72,
-     "stop": 1791.435041155134,
+     "stop": 1787.3751046316966,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
-     "analysis": "Ether is at $1,464 (Dec 07). Daily RSI(14) 31 (weak), weekly RSI 31. Price is below its 50-day average ($1,970) and below its 200-day ($2,075). Nearest support $1,246, resistance $1,525. Structure: lower highs and lower lows (bearish). Last break of structure: down through $2,173 on Nov 08. Nearest open gap above: $1,624 to $1,637 (bearish). Inverse gap acting as resistance: $1,600 to $1,645. Liquidity above: equal highs near $2,570. Bottom/top zone (information only, not traded): MVRV 0.75 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 61 days, line at $1,706. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.3% in 24h, last 4h break of structure down. Liquidity zones: prior day high $1,464 / low $1,326; buy-side liquidity above at $1,595 and $1,693; sell-side liquidity below at $1,477; 4h gap above $1,857-$1,893; 4h gap below $1,349-$1,378.",
-     "verdict": "SHORT 62/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -46% over 3 months, -21% over 6. Initial stop $1,791 (3 ATR), trailing; no fixed target. Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, support/resistance); against: cycle. Bitcoin's trend agrees (+10).",
+     "analysis": "Ether is at $1,460 (Dec 07). Daily RSI(14) 31 (weak), weekly RSI 31. Price is below its 50-day average ($1,970) and below its 200-day ($2,075). Nearest support $1,246, resistance $1,525. Structure: lower highs and lower lows (bearish). Last break of structure: down through $2,173 on Nov 08. Nearest open gap above: $1,624 to $1,637 (bearish). Inverse gap acting as resistance: $1,600 to $1,645. Liquidity above: equal highs near $2,570. Bottom/top zone (information only, not traded): MVRV 0.75 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 61 days, line at $1,706. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.3% in 24h, last 4h break of structure down. Liquidity zones: prior day high $1,464 / low $1,326; buy-side liquidity above at $1,595 and $1,693; sell-side liquidity below at $1,477; 4h gap above $1,857-$1,893; 4h gap below $1,349-$1,378.",
+     "verdict": "SHORT 62/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -46% over 3 months, -21% over 6. Initial stop $1,787 (3 ATR), trailing; no fixed target. Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, support/resistance); against: cycle. Bitcoin's trend agrees (+10).",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -1836,12 +1840,12 @@
     "SOL-USD": {
      "side": "short",
      "strength": 69,
-     "stop": 75.401396887643,
+     "stop": 75.2413970402309,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
-     "analysis": "Solana is at $61.57 (Dec 07). Daily RSI(14) 32 (weak), weekly RSI 34. Price is below its 50-day average ($82.50) and below its 200-day ($86.67). Nearest support $53.33, resistance $67.16. Structure: higher highs and higher lows (bullish). Last break of structure: down through $116.53 on Oct 07. Nearest open fair value gap below: $57.90 to $60.45 (bullish). Nearest open gap above: $69.65 to $70.42 (bearish). Inverse gap acting as resistance: $65.41 to $65.94. Liquidity above: equal highs near $73.86. Daily Supertrend: down for 57 days, line at $71.18. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +3.8% in 24h, last 4h break of structure down. Liquidity zones: prior day high $62.95 / low $56.43; buy-side liquidity above at $70.90 and $72.83; sell-side liquidity below at $60.30 and $52.97; 4h gap above $62.43-$63.92; 4h gap below $60.27-$61.36.",
-     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -49% over 3 months, -16% over 6. Initial stop $75.40 (3 ATR), trailing; no fixed target. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle. Bitcoin's trend agrees (+10).",
+     "analysis": "Solana is at $61.41 (Dec 07). Daily RSI(14) 32 (weak), weekly RSI 34. Price is below its 50-day average ($82.50) and below its 200-day ($86.67). Nearest support $53.33, resistance $67.16. Structure: higher highs and higher lows (bullish). Last break of structure: down through $116.53 on Oct 07. Nearest open fair value gap below: $57.90 to $60.45 (bullish). Nearest open gap above: $69.65 to $70.42 (bearish). Inverse gap acting as resistance: $65.41 to $65.94. Liquidity above: equal highs near $73.86. Daily Supertrend: down for 57 days, line at $71.18. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +3.8% in 24h, last 4h break of structure down. Liquidity zones: prior day high $62.95 / low $56.43; buy-side liquidity above at $70.90 and $72.83; sell-side liquidity below at $60.30 and $52.97; 4h gap above $62.43-$63.92; 4h gap below $60.27-$61.36.",
+     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -49% over 3 months, -16% over 6. Initial stop $75.24 (3 ATR), trailing; no fixed target. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle. Bitcoin's trend agrees (+10).",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -1858,12 +1862,12 @@
     "GC=F": {
      "side": "short",
      "strength": 62,
-     "stop": 4170.564226422991,
+     "stop": 4173.364275251116,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
-     "analysis": "Gold is at $3,782 (Dec 07). Daily RSI(14) 48 (neutral), weekly RSI 40. Price is below its 50-day average ($3,973) and below its 200-day ($4,377). Nearest support $3,425, resistance $3,971. Structure: mixed (higher high, lower low). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 60 days, line at $3,867.",
-     "verdict": "SHORT 62/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -15% over 3 months, -13% over 6. Initial stop $4,171 (3 ATR), trailing; no fixed target. Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, 2-day RSI pullback); against: cycle.",
+     "analysis": "Gold is at $3,784 (Dec 07). Daily RSI(14) 48 (neutral), weekly RSI 40. Price is below its 50-day average ($3,973) and below its 200-day ($4,377). Nearest support $3,425, resistance $3,971. Structure: mixed (higher high, lower low). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 60 days, line at $3,867.",
+     "verdict": "SHORT 62/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -15% over 3 months, -13% over 6. Initial stop $4,173 (3 ATR), trailing; no fixed target. Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, 2-day RSI pullback); against: cycle.",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -1880,12 +1884,12 @@
     "SI=F": {
      "side": "short",
      "strength": 60,
-     "stop": 51.76599965776716,
+     "stop": 51.98814419337681,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
-     "analysis": "Silver is at $45.16 (Dec 07). Daily RSI(14) 44 (weak), weekly RSI 36. Price is below its 50-day average ($52.12) and below its 200-day ($65.74). Nearest support $40.05, resistance $48.55. Structure: lower highs and lower lows (bearish). Last break of structure: down through $63.36 on Sep 15. Nearest open fair value gap below: $40.05 to $42.50 (bullish). Nearest open gap above: $47.62 to $48.36 (bearish). Inverse gap acting as support: $43.15 to $44.32. Liquidity above: equal highs near $66.80. Liquidity below: stops likely under the swing low $40.05. Daily Supertrend: up for 3 days, line at $39.85.",
-     "verdict": "SHORT 60/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -32% over 3 months, -34% over 6. Initial stop $51.77 (3 ATR), trailing; no fixed target. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend).",
+     "analysis": "Silver is at $45.38 (Dec 07). Daily RSI(14) 44 (weak), weekly RSI 37. Price is below its 50-day average ($52.13) and below its 200-day ($65.75). Nearest support $40.05, resistance $48.55. Structure: lower highs and lower lows (bearish). Last break of structure: down through $63.36 on Sep 15. Nearest open fair value gap below: $40.05 to $42.50 (bullish). Nearest open gap above: $47.62 to $48.36 (bearish). Inverse gap acting as support: $43.15 to $44.32. Liquidity above: equal highs near $66.80. Liquidity below: stops likely under the swing low $40.05. Daily Supertrend: up for 3 days, line at $39.84.",
+     "verdict": "SHORT 60/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -32% over 3 months, -34% over 6. Initial stop $51.99 (3 ATR), trailing; no fixed target. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend).",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -1899,7 +1903,7 @@
     "HG=F": {
      "side": "short",
      "strength": 30,
-     "stop": 6.048749719347272,
+     "stop": 6.053249631609235,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
@@ -1917,12 +1921,12 @@
     "CL=F": {
      "side": "short",
      "strength": 33,
-     "stop": 92.67213984898159,
+     "stop": 92.66213771275112,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
-     "analysis": "WTI crude oil is at $83.04 (Dec 07). Daily RSI(14) 41 (weak), weekly RSI 46. Price is below its 50-day average ($91.23) and below its 200-day ($89.26). Nearest support $79.26, resistance $83.88. Structure: lower highs and lower lows (bearish). Last break of structure: down through $88.71 on Oct 07. Nearest open fair value gap below: $78.77 to $81.27 (bullish). Nearest open gap above: $84.58 to $86.03 (bearish). Inverse gap acting as resistance: $82.43 to $82.97. Liquidity above: equal highs near $110.71. Liquidity below: stops likely under the swing low $80.56. Daily Supertrend: down for 23 days, line at $92.05.",
-     "verdict": "SHORT 33/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day. Against: 50-day vs 200-day. Momentum is -11% over 3 months, -9% over 6. Initial stop $92.67 (3 ATR), trailing; no fixed target. Confluence 2 of 7 (1/3/12-month momentum, support/resistance).",
+     "analysis": "WTI crude oil is at $83.03 (Dec 07). Daily RSI(14) 41 (weak), weekly RSI 46. Price is below its 50-day average ($91.23) and below its 200-day ($89.26). Nearest support $79.26, resistance $83.88. Structure: lower highs and lower lows (bearish). Last break of structure: down through $88.71 on Oct 07. Nearest open fair value gap below: $78.77 to $81.27 (bullish). Nearest open gap above: $84.58 to $86.03 (bearish). Inverse gap acting as resistance: $82.43 to $82.97. Liquidity above: equal highs near $110.71. Liquidity below: stops likely under the swing low $80.56. Daily Supertrend: down for 23 days, line at $92.05.",
+     "verdict": "SHORT 33/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day. Against: 50-day vs 200-day. Momentum is -11% over 3 months, -9% over 6. Initial stop $92.66 (3 ATR), trailing; no fixed target. Confluence 2 of 7 (1/3/12-month momentum, support/resistance).",
      "entry_strength": 34,
      "confluence": {
       "agree": [
@@ -1939,7 +1943,7 @@
    "key": "quick",
    "name": "Quick trend (profit at 2x risk)",
    "about": "The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.",
-   "equity": 9727.54615550253,
+   "equity": 9725.799264351079,
    "cash": 5835.211252266002,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -1978,8 +1982,8 @@
      },
      "liquidation": 1799.2755388532364,
      "strategy": "quick",
-     "mark": 1464.3499755859375,
-     "upnl": -165.7509140942814
+     "mark": 1460.2900390625,
+     "upnl": -161.23030240447608
     },
     {
      "id": 2,
@@ -2014,8 +2018,8 @@
      },
      "liquidation": 66190.73869118864,
      "strategy": "quick",
-     "mark": 46816.28125,
-     "upnl": -69.58096219470927
+     "mark": 46657.62109375,
+     "upnl": -66.93382601452142
     },
     {
      "id": 3,
@@ -2050,8 +2054,8 @@
      },
      "liquidation": 98.77928373043353,
      "strategy": "quick",
-     "mark": 61.56999969482422,
-     "upnl": -53.95011138017067
+     "mark": 61.40999984741211,
+     "upnl": -52.403155706819284
     },
     {
      "id": 5,
@@ -2085,8 +2089,8 @@
      },
      "liquidation": 4483.642112999977,
      "strategy": "quick",
-     "mark": 3781.699951171875,
-     "upnl": 2.42506878773087
+     "mark": 3784.5,
+     "upnl": -1.8186165840245996
     },
     {
      "id": 6,
@@ -2117,8 +2121,8 @@
      },
      "liquidation": 75.90991610209147,
      "strategy": "quick",
-     "mark": 45.15999984741211,
-     "upnl": 12.938989859331636
+     "mark": 45.380001068115234,
+     "upnl": 7.496159951691473
     },
     {
      "id": 7,
@@ -2148,8 +2152,8 @@
      },
      "liquidation": 11.128110136985779,
      "strategy": "quick",
-     "mark": 5.569499969482422,
-     "upnl": 1.4640845246282272
+     "mark": 5.573999881744385,
+     "upnl": 0.6890051092284416
     }
    ],
    "closed": [
@@ -3563,18 +3567,22 @@
     [
      "2026-12-07 13:08 UTC",
      9727.55
+    ],
+    [
+     "2026-12-07 13:13 UTC",
+     9725.8
     ]
    ],
    "signals": {
     "BTC-USD": {
      "side": "short",
      "strength": 59,
-     "stop": 58360.780970982145,
-     "target": 23727.28180803571,
+     "stop": 58202.120814732145,
+     "target": 23568.62165178571,
      "trail_atr": 3.0,
      "rr": 2.0,
-     "analysis": "Bitcoin is at $46,816 (Dec 07). Daily RSI(14) 24 (oversold), weekly RSI 28. Price is below its 50-day average ($68,424) and below its 200-day ($70,549). Nearest support $40,864, resistance $56,991. Structure: mixed (lower high, higher low). Last break of structure: down through $82,571 on Oct 08. Nearest open gap above: $53,517 to $58,740 (bearish). Liquidity above: equal highs near $81,213. Bottom/top zone (information only, not traded): MVRV 0.90 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 40 days, line at $55,998. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.9% in 24h, last 4h break of structure down. Liquidity zones: prior day high $47,268 / low $42,884; buy-side liquidity above at $52,686 and $60,777; sell-side liquidity below at $45,516 and $41,679; 4h gap above $48,858-$50,641; 4h gap below $45,347-$45,910.",
-     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -45% over 3 months, -26% over 6. Initial stop $58,361 (3 ATR), trailing; takes profit at $23,727 (2x risk). Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
+     "analysis": "Bitcoin is at $46,658 (Dec 07). Daily RSI(14) 23 (oversold), weekly RSI 28. Price is below its 50-day average ($68,421) and below its 200-day ($70,548). Nearest support $40,864, resistance $56,991. Structure: mixed (lower high, higher low). Last break of structure: down through $82,571 on Oct 08. Nearest open gap above: $53,517 to $58,740 (bearish). Liquidity above: equal highs near $81,213. Bottom/top zone (information only, not traded): MVRV 0.90 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 40 days, line at $55,998. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.9% in 24h, last 4h break of structure down. Liquidity zones: prior day high $47,268 / low $42,884; buy-side liquidity above at $52,686 and $60,777; sell-side liquidity below at $45,516 and $41,679; 4h gap above $48,858-$50,641; 4h gap below $45,347-$45,910.",
+     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -46% over 3 months, -26% over 6. Initial stop $58,202 (3 ATR), trailing; takes profit at $23,569 (2x risk). Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -3590,12 +3598,12 @@
     "ETH-USD": {
      "side": "short",
      "strength": 72,
-     "stop": 1791.435041155134,
-     "target": 810.1798444475444,
+     "stop": 1787.3751046316966,
+     "target": 806.1199079241069,
      "trail_atr": 3.0,
      "rr": 2.0,
-     "analysis": "Ether is at $1,464 (Dec 07). Daily RSI(14) 31 (weak), weekly RSI 31. Price is below its 50-day average ($1,970) and below its 200-day ($2,075). Nearest support $1,246, resistance $1,525. Structure: lower highs and lower lows (bearish). Last break of structure: down through $2,173 on Nov 08. Nearest open gap above: $1,624 to $1,637 (bearish). Inverse gap acting as resistance: $1,600 to $1,645. Liquidity above: equal highs near $2,570. Bottom/top zone (information only, not traded): MVRV 0.75 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 61 days, line at $1,706. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.3% in 24h, last 4h break of structure down. Liquidity zones: prior day high $1,464 / low $1,326; buy-side liquidity above at $1,595 and $1,693; sell-side liquidity below at $1,477; 4h gap above $1,857-$1,893; 4h gap below $1,349-$1,378.",
-     "verdict": "SHORT 62/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -46% over 3 months, -21% over 6. Initial stop $1,791 (3 ATR), trailing; takes profit at $810 (2x risk). Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, support/resistance); against: cycle. Bitcoin's trend agrees (+10).",
+     "analysis": "Ether is at $1,460 (Dec 07). Daily RSI(14) 31 (weak), weekly RSI 31. Price is below its 50-day average ($1,970) and below its 200-day ($2,075). Nearest support $1,246, resistance $1,525. Structure: lower highs and lower lows (bearish). Last break of structure: down through $2,173 on Nov 08. Nearest open gap above: $1,624 to $1,637 (bearish). Inverse gap acting as resistance: $1,600 to $1,645. Liquidity above: equal highs near $2,570. Bottom/top zone (information only, not traded): MVRV 0.75 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 61 days, line at $1,706. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.3% in 24h, last 4h break of structure down. Liquidity zones: prior day high $1,464 / low $1,326; buy-side liquidity above at $1,595 and $1,693; sell-side liquidity below at $1,477; 4h gap above $1,857-$1,893; 4h gap below $1,349-$1,378.",
+     "verdict": "SHORT 62/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -46% over 3 months, -21% over 6. Initial stop $1,787 (3 ATR), trailing; takes profit at $806 (2x risk). Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, support/resistance); against: cycle. Bitcoin's trend agrees (+10).",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -3612,12 +3620,12 @@
     "SOL-USD": {
      "side": "short",
      "strength": 69,
-     "stop": 75.401396887643,
-     "target": 33.90720530918665,
+     "stop": 75.2413970402309,
+     "target": 33.74720546177454,
      "trail_atr": 3.0,
      "rr": 2.0,
-     "analysis": "Solana is at $61.57 (Dec 07). Daily RSI(14) 32 (weak), weekly RSI 34. Price is below its 50-day average ($82.50) and below its 200-day ($86.67). Nearest support $53.33, resistance $67.16. Structure: higher highs and higher lows (bullish). Last break of structure: down through $116.53 on Oct 07. Nearest open fair value gap below: $57.90 to $60.45 (bullish). Nearest open gap above: $69.65 to $70.42 (bearish). Inverse gap acting as resistance: $65.41 to $65.94. Liquidity above: equal highs near $73.86. Daily Supertrend: down for 57 days, line at $71.18. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +3.8% in 24h, last 4h break of structure down. Liquidity zones: prior day high $62.95 / low $56.43; buy-side liquidity above at $70.90 and $72.83; sell-side liquidity below at $60.30 and $52.97; 4h gap above $62.43-$63.92; 4h gap below $60.27-$61.36.",
-     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -49% over 3 months, -16% over 6. Initial stop $75.40 (3 ATR), trailing; takes profit at $33.91 (2x risk). Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle. Bitcoin's trend agrees (+10).",
+     "analysis": "Solana is at $61.41 (Dec 07). Daily RSI(14) 32 (weak), weekly RSI 34. Price is below its 50-day average ($82.50) and below its 200-day ($86.67). Nearest support $53.33, resistance $67.16. Structure: higher highs and higher lows (bullish). Last break of structure: down through $116.53 on Oct 07. Nearest open fair value gap below: $57.90 to $60.45 (bullish). Nearest open gap above: $69.65 to $70.42 (bearish). Inverse gap acting as resistance: $65.41 to $65.94. Liquidity above: equal highs near $73.86. Daily Supertrend: down for 57 days, line at $71.18. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +3.8% in 24h, last 4h break of structure down. Liquidity zones: prior day high $62.95 / low $56.43; buy-side liquidity above at $70.90 and $72.83; sell-side liquidity below at $60.30 and $52.97; 4h gap above $62.43-$63.92; 4h gap below $60.27-$61.36.",
+     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -49% over 3 months, -16% over 6. Initial stop $75.24 (3 ATR), trailing; takes profit at $33.75 (2x risk). Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle. Bitcoin's trend agrees (+10).",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -3633,12 +3641,12 @@
     "GC=F": {
      "side": "short",
      "strength": 62,
-     "stop": 4170.564226422991,
-     "target": 3003.971400669643,
+     "stop": 4173.364275251116,
+     "target": 3006.771449497768,
      "trail_atr": 3.0,
      "rr": 2.0,
-     "analysis": "Gold is at $3,782 (Dec 07). Daily RSI(14) 48 (neutral), weekly RSI 40. Price is below its 50-day average ($3,973) and below its 200-day ($4,377). Nearest support $3,425, resistance $3,971. Structure: mixed (higher high, lower low). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 60 days, line at $3,867.",
-     "verdict": "SHORT 62/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -15% over 3 months, -13% over 6. Initial stop $4,171 (3 ATR), trailing; takes profit at $3,004 (2x risk). Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, 2-day RSI pullback); against: cycle.",
+     "analysis": "Gold is at $3,784 (Dec 07). Daily RSI(14) 48 (neutral), weekly RSI 40. Price is below its 50-day average ($3,973) and below its 200-day ($4,377). Nearest support $3,425, resistance $3,971. Structure: mixed (higher high, lower low). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 60 days, line at $3,867.",
+     "verdict": "SHORT 62/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -15% over 3 months, -13% over 6. Initial stop $4,173 (3 ATR), trailing; takes profit at $3,007 (2x risk). Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, 2-day RSI pullback); against: cycle.",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -3655,12 +3663,12 @@
     "SI=F": {
      "side": "short",
      "strength": 60,
-     "stop": 51.76599965776716,
-     "target": 31.948000226702007,
+     "stop": 51.98814419337681,
+     "target": 32.16371481759208,
      "trail_atr": 3.0,
      "rr": 2.0,
-     "analysis": "Silver is at $45.16 (Dec 07). Daily RSI(14) 44 (weak), weekly RSI 36. Price is below its 50-day average ($52.12) and below its 200-day ($65.74). Nearest support $40.05, resistance $48.55. Structure: lower highs and lower lows (bearish). Last break of structure: down through $63.36 on Sep 15. Nearest open fair value gap below: $40.05 to $42.50 (bullish). Nearest open gap above: $47.62 to $48.36 (bearish). Inverse gap acting as support: $43.15 to $44.32. Liquidity above: equal highs near $66.80. Liquidity below: stops likely under the swing low $40.05. Daily Supertrend: up for 3 days, line at $39.85.",
-     "verdict": "SHORT 60/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -32% over 3 months, -34% over 6. Initial stop $51.77 (3 ATR), trailing; takes profit at $31.95 (2x risk). Confluence 2 of 7 (1/3/12-month momentum, 200-day trend).",
+     "analysis": "Silver is at $45.38 (Dec 07). Daily RSI(14) 44 (weak), weekly RSI 37. Price is below its 50-day average ($52.13) and below its 200-day ($65.75). Nearest support $40.05, resistance $48.55. Structure: lower highs and lower lows (bearish). Last break of structure: down through $63.36 on Sep 15. Nearest open fair value gap below: $40.05 to $42.50 (bullish). Nearest open gap above: $47.62 to $48.36 (bearish). Inverse gap acting as support: $43.15 to $44.32. Liquidity above: equal highs near $66.80. Liquidity below: stops likely under the swing low $40.05. Daily Supertrend: up for 3 days, line at $39.84.",
+     "verdict": "SHORT 60/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -32% over 3 months, -34% over 6. Initial stop $51.99 (3 ATR), trailing; takes profit at $32.16 (2x risk). Confluence 2 of 7 (1/3/12-month momentum, 200-day trend).",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -3674,12 +3682,12 @@
     "HG=F": {
      "side": "short",
      "strength": 57,
-     "stop": 6.048749719347272,
-     "target": 4.611000469752721,
+     "stop": 6.053249631609235,
+     "target": 4.615500382014684,
      "trail_atr": 3.0,
      "rr": 2.0,
      "analysis": "Copper is at $5.57 (Dec 07). Daily RSI(14) 38 (weak), weekly RSI 33. Price is below its 50-day average ($6.21) and below its 200-day ($6.21). Nearest support $5.30, resistance $5.79. Structure: lower highs and lower lows (bearish). Last break of structure: down through $6.41 on Sep 14. Nearest open fair value gap below: $5.33 to $5.44 (bullish). Nearest open gap above: $5.66 to $5.97 (bearish). Inverse gap acting as resistance: $5.52 to $5.61. Liquidity above: equal highs near $6.51. Liquidity below: stops likely under the swing low $5.30. Daily Supertrend: down for 32 days, line at $5.73.",
-     "verdict": "SHORT 57/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -17% over 3 months, -12% over 6. Initial stop $6.05 (3 ATR), trailing; takes profit at $4.61 (2x risk). Confluence 1 of 7 (1/3/12-month momentum).",
+     "verdict": "SHORT 57/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -17% over 3 months, -12% over 6. Initial stop $6.05 (3 ATR), trailing; takes profit at $4.62 (2x risk). Confluence 1 of 7 (1/3/12-month momentum).",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -3692,12 +3700,12 @@
     "CL=F": {
      "side": "short",
      "strength": 60,
-     "stop": 92.67213984898159,
-     "target": 63.77572304861886,
+     "stop": 92.66213771275112,
+     "target": 63.76572091238839,
      "trail_atr": 3.0,
      "rr": 2.0,
-     "analysis": "WTI crude oil is at $83.04 (Dec 07). Daily RSI(14) 41 (weak), weekly RSI 46. Price is below its 50-day average ($91.23) and below its 200-day ($89.26). Nearest support $79.26, resistance $83.88. Structure: lower highs and lower lows (bearish). Last break of structure: down through $88.71 on Oct 07. Nearest open fair value gap below: $78.77 to $81.27 (bullish). Nearest open gap above: $84.58 to $86.03 (bearish). Inverse gap acting as resistance: $82.43 to $82.97. Liquidity above: equal highs near $110.71. Liquidity below: stops likely under the swing low $80.56. Daily Supertrend: down for 23 days, line at $92.05.",
-     "verdict": "SHORT 60/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -11% over 3 months, -9% over 6. Initial stop $92.67 (3 ATR), trailing; takes profit at $63.78 (2x risk). Confluence 2 of 7 (1/3/12-month momentum, support/resistance).",
+     "analysis": "WTI crude oil is at $83.03 (Dec 07). Daily RSI(14) 41 (weak), weekly RSI 46. Price is below its 50-day average ($91.23) and below its 200-day ($89.26). Nearest support $79.26, resistance $83.88. Structure: lower highs and lower lows (bearish). Last break of structure: down through $88.71 on Oct 07. Nearest open fair value gap below: $78.77 to $81.27 (bullish). Nearest open gap above: $84.58 to $86.03 (bearish). Inverse gap acting as resistance: $82.43 to $82.97. Liquidity above: equal highs near $110.71. Liquidity below: stops likely under the swing low $80.56. Daily Supertrend: down for 23 days, line at $92.05.",
+     "verdict": "SHORT 60/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -11% over 3 months, -9% over 6. Initial stop $92.66 (3 ATR), trailing; takes profit at $63.77 (2x risk). Confluence 2 of 7 (1/3/12-month momentum, support/resistance).",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -3714,7 +3722,7 @@
    "key": "tsmom",
    "name": "Multi-horizon trend (AQR-style)",
    "about": "Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.",
-   "equity": 9867.3932772612,
+   "equity": 9864.237206018166,
    "cash": 6143.79517990308,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -3738,8 +3746,8 @@
      "analysis": "Bitcoin is at $43,267 (Dec 05). Daily RSI(14) 12 (oversold), weekly RSI 26. Price is below its 50-day average ($69,832) and below its 200-day ($70,859). Nearest support $41,949, resistance $56,991.",
      "verdict": "SHORT 57/100. Returns: 1-month -33%, 3-month -49%, 12-month -35%. All three point down. Stop $52,490 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: 2-day RSI pullback, support/resistance, cycle.",
      "strategy": "tsmom",
-     "mark": 46816.28125,
-     "upnl": -41.17888157487248
+     "mark": 46657.62109375,
+     "upnl": -39.338303624306405
     },
     {
      "id": 4,
@@ -3760,8 +3768,8 @@
      "analysis": "Ether is at $1,374 (Dec 05). Daily RSI(14) 17 (oversold), weekly RSI 29. Price is below its 50-day average ($2,009) and below its 200-day ($2,082). Nearest support $1,332, resistance $1,525.",
      "verdict": "SHORT 57/100. Returns: 1-month -22%, 3-month -49%, 12-month -31%. All three point down. Stop $1,625 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: 2-day RSI pullback, support/resistance, cycle.",
      "strategy": "tsmom",
-     "mark": 1464.3499755859375,
-     "upnl": -38.47227229830526
+     "mark": 1460.2900390625,
+     "upnl": -36.743495035992055
     },
     {
      "id": 5,
@@ -3782,8 +3790,8 @@
      "analysis": "Solana is at $56.27 (Dec 05). Daily RSI(14) 20 (oversold), weekly RSI 32. Price is below its 50-day average ($84.19) and below its 200-day ($86.92). Nearest support $54.11, resistance $67.16.",
      "verdict": "SHORT 57/100. Returns: 1-month -20%, 3-month -53%, 12-month -31%. All three point down. Stop $67.87 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: 2-day RSI pullback, support/resistance, cycle.",
      "strategy": "tsmom",
-     "mark": 61.56999969482422,
-     "upnl": -48.867917073211366
+     "mark": 61.40999984741211,
+     "upnl": -47.39266039385421
     },
     {
      "id": 10,
@@ -3812,8 +3820,8 @@
       "score": 14
      },
      "strategy": "tsmom",
-     "mark": 5.569499969482422,
-     "upnl": 1.9834023420463711
+     "mark": 5.573999881744385,
+     "upnl": 0.9333985328972852
     },
     {
      "id": 11,
@@ -3846,8 +3854,8 @@
      },
      "liquidation": 73.93679901123048,
      "strategy": "tsmom",
-     "mark": 45.15999984741211,
-     "upnl": 15.601380720739934
+     "mark": 45.380001068115234,
+     "upnl": 8.450701394618662
     }
    ],
    "closed": [
@@ -5509,18 +5517,22 @@
     [
      "2026-12-07 13:08 UTC",
      9867.39
+    ],
+    [
+     "2026-12-07 13:13 UTC",
+     9864.24
     ]
    ],
    "signals": {
     "BTC-USD": {
      "side": "short",
      "strength": 60,
-     "stop": 56436.69768415179,
+     "stop": 56278.03752790179,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
-     "analysis": "Bitcoin is at $46,816 (Dec 07). Daily RSI(14) 24 (oversold), weekly RSI 28. Price is below its 50-day average ($68,424) and below its 200-day ($70,549). Nearest support $40,864, resistance $56,991. Structure: mixed (lower high, higher low). Last break of structure: down through $82,571 on Oct 08. Nearest open gap above: $53,517 to $58,740 (bearish). Liquidity above: equal highs near $81,213. Bottom/top zone (information only, not traded): MVRV 0.90 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 40 days, line at $55,998. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.9% in 24h, last 4h break of structure down. Liquidity zones: prior day high $47,268 / low $42,884; buy-side liquidity above at $52,686 and $60,777; sell-side liquidity below at $45,516 and $41,679; 4h gap above $48,858-$50,641; 4h gap below $45,347-$45,910.",
-     "verdict": "SHORT 60/100. Returns: 1-month -28%, 3-month -45%, 12-month -30%. All three point down. Stop $56,437 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
+     "analysis": "Bitcoin is at $46,658 (Dec 07). Daily RSI(14) 23 (oversold), weekly RSI 28. Price is below its 50-day average ($68,421) and below its 200-day ($70,548). Nearest support $40,864, resistance $56,991. Structure: mixed (lower high, higher low). Last break of structure: down through $82,571 on Oct 08. Nearest open gap above: $53,517 to $58,740 (bearish). Liquidity above: equal highs near $81,213. Bottom/top zone (information only, not traded): MVRV 0.90 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 40 days, line at $55,998. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.9% in 24h, last 4h break of structure down. Liquidity zones: prior day high $47,268 / low $42,884; buy-side liquidity above at $52,686 and $60,777; sell-side liquidity below at $45,516 and $41,679; 4h gap above $48,858-$50,641; 4h gap below $45,347-$45,910.",
+     "verdict": "SHORT 60/100. Returns: 1-month -28%, 3-month -46%, 12-month -30%. All three point down. Stop $56,278 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
      "entry_strength": 70,
      "confluence": {
       "agree": [
@@ -5536,12 +5548,12 @@
     "ETH-USD": {
      "side": "short",
      "strength": 63,
-     "stop": 1736.920863560268,
+     "stop": 1732.8609270368304,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
-     "analysis": "Ether is at $1,464 (Dec 07). Daily RSI(14) 31 (weak), weekly RSI 31. Price is below its 50-day average ($1,970) and below its 200-day ($2,075). Nearest support $1,246, resistance $1,525. Structure: lower highs and lower lows (bearish). Last break of structure: down through $2,173 on Nov 08. Nearest open gap above: $1,624 to $1,637 (bearish). Inverse gap acting as resistance: $1,600 to $1,645. Liquidity above: equal highs near $2,570. Bottom/top zone (information only, not traded): MVRV 0.75 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 61 days, line at $1,706. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.3% in 24h, last 4h break of structure down. Liquidity zones: prior day high $1,464 / low $1,326; buy-side liquidity above at $1,595 and $1,693; sell-side liquidity below at $1,477; 4h gap above $1,857-$1,893; 4h gap below $1,349-$1,378.",
-     "verdict": "SHORT 63/100. Returns: 1-month -20%, 3-month -46%, 12-month -28%. All three point down. Stop $1,737 (2.5 ATR, trailing); exits when the vote flips. Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, support/resistance); against: cycle.",
+     "analysis": "Ether is at $1,460 (Dec 07). Daily RSI(14) 31 (weak), weekly RSI 31. Price is below its 50-day average ($1,970) and below its 200-day ($2,075). Nearest support $1,246, resistance $1,525. Structure: lower highs and lower lows (bearish). Last break of structure: down through $2,173 on Nov 08. Nearest open gap above: $1,624 to $1,637 (bearish). Inverse gap acting as resistance: $1,600 to $1,645. Liquidity above: equal highs near $2,570. Bottom/top zone (information only, not traded): MVRV 0.75 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 61 days, line at $1,706. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.3% in 24h, last 4h break of structure down. Liquidity zones: prior day high $1,464 / low $1,326; buy-side liquidity above at $1,595 and $1,693; sell-side liquidity below at $1,477; 4h gap above $1,857-$1,893; 4h gap below $1,349-$1,378.",
+     "verdict": "SHORT 63/100. Returns: 1-month -20%, 3-month -46%, 12-month -28%. All three point down. Stop $1,733 (2.5 ATR, trailing); exits when the vote flips. Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, support/resistance); against: cycle.",
      "entry_strength": 70,
      "confluence": {
       "agree": [
@@ -5558,12 +5570,12 @@
     "SOL-USD": {
      "side": "short",
      "strength": 60,
-     "stop": 73.0961640221732,
+     "stop": 72.93616417476109,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
-     "analysis": "Solana is at $61.57 (Dec 07). Daily RSI(14) 32 (weak), weekly RSI 34. Price is below its 50-day average ($82.50) and below its 200-day ($86.67). Nearest support $53.33, resistance $67.16. Structure: higher highs and higher lows (bullish). Last break of structure: down through $116.53 on Oct 07. Nearest open fair value gap below: $57.90 to $60.45 (bullish). Nearest open gap above: $69.65 to $70.42 (bearish). Inverse gap acting as resistance: $65.41 to $65.94. Liquidity above: equal highs near $73.86. Daily Supertrend: down for 57 days, line at $71.18. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +3.8% in 24h, last 4h break of structure down. Liquidity zones: prior day high $62.95 / low $56.43; buy-side liquidity above at $70.90 and $72.83; sell-side liquidity below at $60.30 and $52.97; 4h gap above $62.43-$63.92; 4h gap below $60.27-$61.36.",
-     "verdict": "SHORT 60/100. Returns: 1-month -14%, 3-month -49%, 12-month -25%. All three point down. Stop $73.10 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
+     "analysis": "Solana is at $61.41 (Dec 07). Daily RSI(14) 32 (weak), weekly RSI 34. Price is below its 50-day average ($82.50) and below its 200-day ($86.67). Nearest support $53.33, resistance $67.16. Structure: higher highs and higher lows (bullish). Last break of structure: down through $116.53 on Oct 07. Nearest open fair value gap below: $57.90 to $60.45 (bullish). Nearest open gap above: $69.65 to $70.42 (bearish). Inverse gap acting as resistance: $65.41 to $65.94. Liquidity above: equal highs near $73.86. Daily Supertrend: down for 57 days, line at $71.18. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +3.8% in 24h, last 4h break of structure down. Liquidity zones: prior day high $62.95 / low $56.43; buy-side liquidity above at $70.90 and $72.83; sell-side liquidity below at $60.30 and $52.97; 4h gap above $62.43-$63.92; 4h gap below $60.27-$61.36.",
+     "verdict": "SHORT 60/100. Returns: 1-month -14%, 3-month -49%, 12-month -26%. All three point down. Stop $72.94 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
      "entry_strength": 70,
      "confluence": {
       "agree": [
@@ -5579,12 +5591,12 @@
     "GC=F": {
      "side": "short",
      "strength": 63,
-     "stop": 4105.753513881138,
+     "stop": 4108.553562709263,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
-     "analysis": "Gold is at $3,782 (Dec 07). Daily RSI(14) 48 (neutral), weekly RSI 40. Price is below its 50-day average ($3,973) and below its 200-day ($4,377). Nearest support $3,425, resistance $3,971. Structure: mixed (higher high, lower low). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 60 days, line at $3,867.",
-     "verdict": "SHORT 63/100. Returns: 1-month -8%, 3-month -15%, 12-month -11%. All three point down. Stop $4,106 (2.5 ATR, trailing); exits when the vote flips. Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, 2-day RSI pullback); against: cycle.",
+     "analysis": "Gold is at $3,784 (Dec 07). Daily RSI(14) 48 (neutral), weekly RSI 40. Price is below its 50-day average ($3,973) and below its 200-day ($4,377). Nearest support $3,425, resistance $3,971. Structure: mixed (higher high, lower low). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 60 days, line at $3,867.",
+     "verdict": "SHORT 63/100. Returns: 1-month -8%, 3-month -15%, 12-month -11%. All three point down. Stop $4,109 (2.5 ATR, trailing); exits when the vote flips. Confluence 3 of 7 (1/3/12-month momentum, 200-day trend, 2-day RSI pullback); against: cycle.",
      "entry_strength": 70,
      "confluence": {
       "agree": [
@@ -5601,12 +5613,12 @@
     "SI=F": {
      "side": "short",
      "strength": 62,
-     "stop": 50.66499968937465,
+     "stop": 50.88678700583322,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
-     "analysis": "Silver is at $45.16 (Dec 07). Daily RSI(14) 44 (weak), weekly RSI 36. Price is below its 50-day average ($52.12) and below its 200-day ($65.74). Nearest support $40.05, resistance $48.55. Structure: lower highs and lower lows (bearish). Last break of structure: down through $63.36 on Sep 15. Nearest open fair value gap below: $40.05 to $42.50 (bullish). Nearest open gap above: $47.62 to $48.36 (bearish). Inverse gap acting as support: $43.15 to $44.32. Liquidity above: equal highs near $66.80. Liquidity below: stops likely under the swing low $40.05. Daily Supertrend: up for 3 days, line at $39.85.",
-     "verdict": "SHORT 62/100. Returns: 1-month -14%, 3-month -32%, 12-month -21%. All three point down. Stop $50.66 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend).",
+     "analysis": "Silver is at $45.38 (Dec 07). Daily RSI(14) 44 (weak), weekly RSI 37. Price is below its 50-day average ($52.13) and below its 200-day ($65.75). Nearest support $40.05, resistance $48.55. Structure: lower highs and lower lows (bearish). Last break of structure: down through $63.36 on Sep 15. Nearest open fair value gap below: $40.05 to $42.50 (bullish). Nearest open gap above: $47.62 to $48.36 (bearish). Inverse gap acting as support: $43.15 to $44.32. Liquidity above: equal highs near $66.80. Liquidity below: stops likely under the swing low $40.05. Daily Supertrend: up for 3 days, line at $39.84.",
+     "verdict": "SHORT 62/100. Returns: 1-month -13%, 3-month -32%, 12-month -20%. All three point down. Stop $50.89 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend).",
      "entry_strength": 70,
      "confluence": {
       "agree": [
@@ -5620,7 +5632,7 @@
     "HG=F": {
      "side": "short",
      "strength": 40,
-     "stop": 5.9688747610364645,
+     "stop": 5.973374673298427,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
@@ -5638,12 +5650,12 @@
     "CL=F": {
      "side": "short",
      "strength": 43,
-     "stop": 91.06678336007255,
+     "stop": 91.05678122384208,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
-     "analysis": "WTI crude oil is at $83.04 (Dec 07). Daily RSI(14) 41 (weak), weekly RSI 46. Price is below its 50-day average ($91.23) and below its 200-day ($89.26). Nearest support $79.26, resistance $83.88. Structure: lower highs and lower lows (bearish). Last break of structure: down through $88.71 on Oct 07. Nearest open fair value gap below: $78.77 to $81.27 (bullish). Nearest open gap above: $84.58 to $86.03 (bearish). Inverse gap acting as resistance: $82.43 to $82.97. Liquidity above: equal highs near $110.71. Liquidity below: stops likely under the swing low $80.56. Daily Supertrend: down for 23 days, line at $92.05.",
-     "verdict": "SHORT 43/100. Returns: 1-month -8%, 3-month -11%, 12-month +39%. Two of three point down. Stop $91.07 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, support/resistance).",
+     "analysis": "WTI crude oil is at $83.03 (Dec 07). Daily RSI(14) 41 (weak), weekly RSI 46. Price is below its 50-day average ($91.23) and below its 200-day ($89.26). Nearest support $79.26, resistance $83.88. Structure: lower highs and lower lows (bearish). Last break of structure: down through $88.71 on Oct 07. Nearest open fair value gap below: $78.77 to $81.27 (bullish). Nearest open gap above: $84.58 to $86.03 (bearish). Inverse gap acting as resistance: $82.43 to $82.97. Liquidity above: equal highs near $110.71. Liquidity below: stops likely under the swing low $80.56. Daily Supertrend: down for 23 days, line at $92.05.",
+     "verdict": "SHORT 43/100. Returns: 1-month -8%, 3-month -11%, 12-month +39%. Two of three point down. Stop $91.06 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, support/resistance).",
      "entry_strength": 47,
      "confluence": {
       "agree": [
@@ -5662,18 +5674,18 @@
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "class": "Crypto",
-   "price": 46816.28125,
+   "price": 46657.62109375,
    "as_of": "2026-12-07",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 23.97605537566089,
-   "rsi_w": 28.301600151072066,
-   "rsi2": 52.3089148201528,
-   "sma50": 68423.721015625,
-   "sma200": 70548.60091796875,
+   "rsi": 23.496294053146585,
+   "rsi_w": 28.08647252959281,
+   "rsi2": 50.35311393291979,
+   "sma50": 68420.5478125,
+   "sma200": 70547.8076171875,
    "support": 40863.9296875,
    "resistance": 56991.084635416664,
-   "ret63": -0.45427042614103097,
+   "ret63": -0.4561199010917717,
    "cycle_txt": "Bitcoin is 961 days past its last halving and 427 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer.",
    "structure_txt": "Structure: mixed (lower high, higher low). Last break of structure: down through $82,571 on Oct 08. Nearest open gap above: $53,517 to $58,740 (bearish). Liquidity above: equal highs near $81,213. Bottom/top zone (information only, not traded): MVRV 0.90 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 40 days, line at $55,998. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.9% in 24h, last 4h break of structure down. Liquidity zones: prior day high $47,268 / low $42,884; buy-side liquidity above at $52,686 and $60,777; sell-side liquidity below at $45,516 and $41,679; 4h gap above $48,858-$50,641; 4h gap below $45,347-$45,910.",
    "series": [
@@ -6395,7 +6407,7 @@
     ],
     [
      "2026-12-07",
-     46816.28125
+     46657.62109375
     ]
    ]
   },
@@ -6403,18 +6415,18 @@
    "symbol": "ETH-USD",
    "name": "Ether",
    "class": "Crypto",
-   "price": 1464.3499755859375,
+   "price": 1460.2900390625,
    "as_of": "2026-12-07",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 31.24045204489927,
-   "rsi_w": 31.38394115450113,
-   "rsi2": 63.55301316866686,
-   "sma50": 1970.2600610351562,
-   "sma200": 2074.6183337402344,
+   "rsi": 30.838476588727616,
+   "rsi_w": 31.21621194997759,
+   "rsi2": 62.410292340934014,
+   "sma50": 1970.1788623046875,
+   "sma200": 2074.598034057617,
    "support": 1245.5218505859375,
    "resistance": 1524.5538940429688,
-   "ret63": -0.45985504825346024,
+   "ret63": -0.4613526098023438,
    "cycle_txt": "Bitcoin is 961 days past its last halving and 427 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
    "structure_txt": "Structure: lower highs and lower lows (bearish). Last break of structure: down through $2,173 on Nov 08. Nearest open gap above: $1,624 to $1,637 (bearish). Inverse gap acting as resistance: $1,600 to $1,645. Liquidity above: equal highs near $2,570. Bottom/top zone (information only, not traded): MVRV 0.75 on 2026-12-06 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 61 days, line at $1,706. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +5.3% in 24h, last 4h break of structure down. Liquidity zones: prior day high $1,464 / low $1,326; buy-side liquidity above at $1,595 and $1,693; sell-side liquidity below at $1,477; 4h gap above $1,857-$1,893; 4h gap below $1,349-$1,378.",
    "series": [
@@ -7136,7 +7148,7 @@
     ],
     [
      "2026-12-07",
-     1464.3499755859375
+     1460.2900390625
     ]
    ]
   },
@@ -7144,18 +7156,18 @@
    "symbol": "SOL-USD",
    "name": "Solana",
    "class": "Crypto",
-   "price": 61.56999969482422,
+   "price": 61.40999984741211,
    "as_of": "2026-12-07",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 32.192106215817205,
-   "rsi_w": 34.23272891698983,
-   "rsi2": 59.49705660986684,
-   "sma50": 82.50228378295898,
-   "sma200": 86.66679954528809,
+   "rsi": 31.84078705776767,
+   "rsi_w": 34.10347257729397,
+   "rsi2": 58.00945140478626,
+   "sma50": 82.49908378601074,
+   "sma200": 86.66599954605103,
    "support": 53.32746124267578,
    "resistance": 67.156640625,
-   "ret63": -0.4901064217085779,
+   "ret63": -0.49143146466988064,
    "cycle_txt": "Bitcoin is 961 days past its last halving and 427 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
    "structure_txt": "Structure: higher highs and higher lows (bullish). Last break of structure: down through $116.53 on Oct 07. Nearest open fair value gap below: $57.90 to $60.45 (bullish). Nearest open gap above: $69.65 to $70.42 (bearish). Inverse gap acting as resistance: $65.41 to $65.94. Liquidity above: equal highs near $73.86. Daily Supertrend: down for 57 days, line at $71.18. Lower timeframes (2026-12-07 11:00 UTC): 4h Supertrend down, 1h up, +3.8% in 24h, last 4h break of structure down. Liquidity zones: prior day high $62.95 / low $56.43; buy-side liquidity above at $70.90 and $72.83; sell-side liquidity below at $60.30 and $52.97; 4h gap above $62.43-$63.92; 4h gap below $60.27-$61.36.",
    "series": [
@@ -7877,7 +7889,7 @@
     ],
     [
      "2026-12-07",
-     61.56999969482422
+     61.40999984741211
     ]
    ]
   },
@@ -7885,18 +7897,18 @@
    "symbol": "GC=F",
    "name": "Gold",
    "class": "Metals",
-   "price": 3781.699951171875,
+   "price": 3784.5,
    "as_of": "2026-12-07",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 47.632061731394636,
-   "rsi_w": 40.088965732572774,
-   "rsi2": 88.92267402987463,
-   "sma50": 3972.9199853515624,
-   "sma200": 4377.282998046875,
+   "rsi": 47.8098074203497,
+   "rsi_w": 40.16612959619774,
+   "rsi2": 92.57511150667979,
+   "sma50": 3972.975986328125,
+   "sma200": 4377.296998291015,
    "support": 3425.199951171875,
    "resistance": 3971.133341471354,
-   "ret63": -0.1480739015156849,
+   "ret63": -0.14744311781932873,
    "cycle_txt": "Gold tends to be seasonally strong from December to February.",
    "structure_txt": "Structure: mixed (higher high, lower low). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 60 days, line at $3,867.",
    "series": [
@@ -8618,7 +8630,7 @@
     ],
     [
      "2026-12-07",
-     3781.699951171875
+     3784.5
     ]
    ]
   },
@@ -8626,20 +8638,20 @@
    "symbol": "SI=F",
    "name": "Silver",
    "class": "Metals",
-   "price": 45.15999984741211,
+   "price": 45.380001068115234,
    "as_of": "2026-12-07",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 43.61052843276247,
-   "rsi_w": 36.43041640327275,
-   "rsi2": 49.10253832244574,
-   "sma50": 52.12099983215332,
-   "sma200": 65.74421480178833,
+   "rsi": 44.16501944603168,
+   "rsi_w": 36.61117544363778,
+   "rsi2": 58.800343748109285,
+   "sma50": 52.125399856567384,
+   "sma200": 65.74531480789184,
    "support": 40.051998138427734,
    "resistance": 48.54999923706055,
-   "ret63": -0.3188228450299666,
+   "ret63": -0.3155044259397354,
    "cycle_txt": "",
-   "structure_txt": "Structure: lower highs and lower lows (bearish). Last break of structure: down through $63.36 on Sep 15. Nearest open fair value gap below: $40.05 to $42.50 (bullish). Nearest open gap above: $47.62 to $48.36 (bearish). Inverse gap acting as support: $43.15 to $44.32. Liquidity above: equal highs near $66.80. Liquidity below: stops likely under the swing low $40.05. Daily Supertrend: up for 3 days, line at $39.85.",
+   "structure_txt": "Structure: lower highs and lower lows (bearish). Last break of structure: down through $63.36 on Sep 15. Nearest open fair value gap below: $40.05 to $42.50 (bullish). Nearest open gap above: $47.62 to $48.36 (bearish). Inverse gap acting as support: $43.15 to $44.32. Liquidity above: equal highs near $66.80. Liquidity below: stops likely under the swing low $40.05. Daily Supertrend: up for 3 days, line at $39.84.",
    "series": [
     [
      "2026-03-23",
@@ -9359,7 +9371,7 @@
     ],
     [
      "2026-12-07",
-     45.15999984741211
+     45.380001068115234
     ]
    ]
   },
@@ -9367,18 +9379,18 @@
    "symbol": "HG=F",
    "name": "Copper",
    "class": "Metals",
-   "price": 5.569499969482422,
+   "price": 5.573999881744385,
    "as_of": "2026-12-07",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 37.54949622654416,
-   "rsi_w": 33.347052748303994,
-   "rsi2": 42.726244985590185,
-   "sma50": 6.213580007553101,
-   "sma200": 6.208562500476837,
+   "rsi": 37.69209242950395,
+   "rsi_w": 33.43305994211754,
+   "rsi2": 46.50248181144742,
+   "sma50": 6.21367000579834,
+   "sma200": 6.208585000038147,
    "support": 5.304999828338623,
    "resistance": 5.789999961853027,
-   "ret63": -0.17354205390375677,
+   "ret63": -0.17287431204793247,
    "cycle_txt": "",
    "structure_txt": "Structure: lower highs and lower lows (bearish). Last break of structure: down through $6.41 on Sep 14. Nearest open fair value gap below: $5.33 to $5.44 (bullish). Nearest open gap above: $5.66 to $5.97 (bearish). Inverse gap acting as resistance: $5.52 to $5.61. Liquidity above: equal highs near $6.51. Liquidity below: stops likely under the swing low $5.30. Daily Supertrend: down for 32 days, line at $5.73.",
    "series": [
@@ -10100,7 +10112,7 @@
     ],
     [
      "2026-12-07",
-     5.569499969482422
+     5.573999881744385
     ]
    ]
   },
@@ -10108,18 +10120,18 @@
    "symbol": "CL=F",
    "name": "WTI crude oil",
    "class": "Energy",
-   "price": 83.04000091552734,
+   "price": 83.02999877929688,
    "as_of": "2026-12-07",
    "stale_days": 0,
    "tradeable": false,
-   "rsi": 41.39610903819873,
-   "rsi_w": 45.58473594314799,
-   "rsi2": 19.597397132647885,
-   "sma50": 91.22740020751954,
-   "sma200": 89.25705013275146,
+   "rsi": 41.37928713302192,
+   "rsi_w": 45.5770672256844,
+   "rsi2": 19.48637048672977,
+   "sma50": 91.22720016479492,
+   "sma200": 89.25700012207031,
    "support": 79.25749969482422,
    "resistance": 83.87999725341797,
-   "ret63": -0.10738469305443799,
+   "ret63": -0.10749220822547645,
    "cycle_txt": "Crude is seasonally soft into winter.",
    "structure_txt": "Structure: lower highs and lower lows (bearish). Last break of structure: down through $88.71 on Oct 07. Nearest open fair value gap below: $78.77 to $81.27 (bullish). Nearest open gap above: $84.58 to $86.03 (bearish). Inverse gap acting as resistance: $82.43 to $82.97. Liquidity above: equal highs near $110.71. Liquidity below: stops likely under the swing low $80.56. Daily Supertrend: down for 23 days, line at $92.05.",
    "series": [
@@ -10841,7 +10853,7 @@
     ],
     [
      "2026-12-07",
-     83.04000091552734
+     83.02999877929688
     ]
    ]
   }
