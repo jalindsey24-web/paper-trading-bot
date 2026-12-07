@@ -1,4 +1,5 @@
 """Three strategies, each with signal(ctx) -> dict|None and exit(position, ctx) -> reason|None. PAPER ONLY."""
+import core
 from core import fmt
 
 
@@ -166,6 +167,7 @@ def btc_lead(g, c):
 
 class Trend:
     key, name = "trend", "Trend following"
+    manage = {"trail": 1.5}  # passed manage.py Dec 7 2026: tighter 1.5 ATR trail beat 3 ATR (+108% vs +82%, Sharpe 1.25 vs 0.94)
     about = ("Follows the direction of travel: 3- and 6-month momentum, price against the 200-day average, 50-day against 200-day, "
              "and 55-day breakouts. Uses a 3 ATR trailing stop and no fixed target, so winners can run.")
 
@@ -182,11 +184,19 @@ class Trend:
             "50-day vs 200-day": 1 if c["sma50"] > c["sma200"] else -1,
             "55-day breakout": 1 if p > c["hi55"] else (-1 if p < c["lo55"] else 0),
         }
-        score = sum(parts.values()) / 5
+        early = core.MANAGE.get("early")
+        if early and c.get("sma20") and c.get("sma50"):  # faster readings, to catch turns sooner (Mel, Dec 7 2026)
+            fast = {"1-month momentum": 1 if c["ret21"] > 0 else -1,
+                    "price vs 50-day": 1 if p > c["sma50"] else -1,
+                    "20-day vs 50-day": 1 if c["sma20"] > c["sma50"] else -1,
+                    "20-day breakout": 1 if p > c["hi20"] else (-1 if p < c["lo20"] else 0)}
+            if early == "fast": parts = {"3-month momentum": parts["3-month momentum"], **fast}
+            else: parts.update(fast)
+        score = sum(parts.values()) / len(parts)
         if abs(score) < 0.2: return {"side": None, "strength": round(abs(score) * 100), "analysis": common_text(c),
                                      "verdict": "No clear trend: momentum and averages disagree.", "stop": None, "target": None, "rr": None}
         side = "long" if score > 0 else "short"
-        strength = round(clamp(abs(score) * 85 + (15 if parts["55-day breakout"] * score > 0 else 0), 1, 100))
+        strength = round(clamp(abs(score) * 85 + (15 if parts.get("55-day breakout", parts.get("20-day breakout", 0)) * score > 0 else 0), 1, 100))
         stop = p - 3 * a if side == "long" else p + 3 * a
         pro = [k for k, v in parts.items() if v * score > 0]
         con = [k for k, v in parts.items() if v * score < 0]
@@ -237,6 +247,7 @@ class RsiTrend:
 
 class TrendLev(Trend):
     key, name = "trend_lev", "Trend + auto leverage"
+    manage = {}  # no management variant beat the current rules for the leveraged wallet (manage.py, Dec 7 2026)
     about = ("Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's "
              "max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x "
              "the stop distance away. More leverage means more risk per trade, not just less margin.")
@@ -252,6 +263,7 @@ class TrendLev(Trend):
 
 class Quick(TrendLev):
     key, name = "quick", "Quick trend (profit at 2x risk)"
+    manage = {"early": "fast"}  # passed manage.py Dec 7 2026: faster trend readings (+638% vs +366%, Sharpe 1.18 vs 0.98)
     about = ("The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, "
              "instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 "
              "at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.")
@@ -270,6 +282,7 @@ class Quick(TrendLev):
 
 class Tsmom:
     key, name = "tsmom", "Multi-horizon trend (AQR-style)"
+    manage = {"fast_ma": "sma20"}  # passed manage.py Dec 7 2026 (small gain): exit on a close back through the 20-day average
     about = ("Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from "
              "the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR "
              "stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.")

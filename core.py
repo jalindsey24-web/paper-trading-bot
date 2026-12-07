@@ -79,6 +79,24 @@ def atr(rows, n=14):
     return sum(trs) / len(trs)
 
 
+def supertrend(rows, n=10, mult=3.0):
+    """Supertrend: an ATR band that trails price and flips side when price closes through it (Mel, Dec 7 2026).
+    rows: (date, high, low, close). Returns (direction +1/-1, line, bars since the last flip) for the last row."""
+    if len(rows) < n + 2: return None, None, None
+    trs = [rows[0][1] - rows[0][2]] + [max(rows[i][1] - rows[i][2], abs(rows[i][1] - rows[i - 1][3]), abs(rows[i][2] - rows[i - 1][3])) for i in range(1, len(rows))]
+    a = sum(trs[:n]) / n; up = dn = None; d = 1; since = 0
+    for i in range(n, len(rows)):
+        a = (a * (n - 1) + trs[i]) / n  # Wilder ATR
+        mid = (rows[i][1] + rows[i][2]) / 2
+        bu, bd = mid + mult * a, mid - mult * a
+        pc = rows[i - 1][3]
+        up = bu if up is None or bu < up or pc > up else up
+        dn = bd if dn is None or bd > dn or pc < dn else dn
+        nd = 1 if rows[i][3] > up else (-1 if rows[i][3] < dn else d)
+        since = 0 if nd != d else since + 1; d = nd
+    return d, (dn if d > 0 else up), since
+
+
 def levels(rows, a, k=4):
     """Support/resistance from swing highs/lows (k bars each side), clustered within 0.75 ATR (max 1.5 ATR wide)."""
     piv = []
@@ -150,6 +168,8 @@ def context(sym, rows, today):
          "rsi": rsi(closes[-120:]), "rsi2": rsi(closes[-30:], 2), "rsi_w": rsi(weekly_closes(rows)),
          "sma5": sma(closes, 5), "sma20": sma(closes, 20), "sma50": sma(closes, 50), "sma200": sma(closes, 200),
          "sma50_prev": sum(closes[-60:-10]) / 50 if len(closes) >= 60 else None,
+         "close3": closes[-4] if len(closes) > 4 else None,
+         **dict(zip(("st_dir", "st_line", "st_age"), supertrend(rows))),
          "ret20": price / closes[-21] - 1 if len(closes) > 21 else 0,
          "ret21": price / closes[-22] - 1 if len(closes) > 22 else 0,
          "ret63": price / closes[-64] - 1 if len(closes) > 64 else None,
@@ -196,6 +216,17 @@ INVALID_BELOW = 15
 #   quick wallet's profit target). Neutral days, small strength dips and Bitcoin-filter skips no longer close a trade.
 # EXIT_MODE "invalid_plus": "invalid" plus the strategy's exit rule (for trend: price under the 50-day AND 3-month momentum down).
 EXIT_MODE = "invalid"  # the owner chose this on Dec 6; it beat "wobble" after fees (trend_lev +434% vs +313%)
+# Active-management switches (Mel, Dec 7 2026: "can these be managed more actively"). All off = the Dec 6 rules.
+# manage.py backtests each one; only switches that pass get turned on here.
+MANAGE = {"daily_reopen": False,  # close every trade each day and re-open it fresh if the setup still holds
+          "resize": False,        # each day resize open trades to today's strength (fees only on the change)
+          "trail": None,          # tighter trailing stop, in ATRs (replaces a wider strategy trail)
+          "partial_r": None,      # take half off at this many R and move the stop to break-even
+          "fast_ma": None,        # exit when price closes back through this moving average (e.g. "sma20"), and wait to re-enter until it is back on the right side
+          "shock_atr": None,      # exit when the last 3 days moved this many ATRs against the trade
+          "early": None,          # earlier trend detection in the trend votes: "fast" (faster set) or "mix" (both sets)
+          "st_exit": False,       # exit when the daily Supertrend flips against the trade
+          "st_filter": False}     # only enter when the daily Supertrend agrees
 FEES = {}  # per-side cost as a fraction of notional, by symbol; the backtest sets it so churn is charged
 
 
@@ -222,11 +253,24 @@ def close(w, p, price, reason, when):
     r = max(pnl(p, price), -margin(p))  # an isolated-margin position can't lose more than its margin
     r -= FEES.get(p["symbol"], 0.0) * p["qty"] * price
     w["cash"] += margin(p) + r
-    w["positions"].remove(p)
+    w["positions"] = [x for x in w["positions"] if x is not p]  # by identity: a split-off half can equal its parent
     w["closed"].append({**p, "exit": price, "exit_reason": reason, "closed_at": str(when), "pnl": r})
 
 
+USE_STRATEGY_MANAGE = True  # research turns this off to test one switch on every strategy
+
+
 def step(w, strategy, ctxs, bars_since, now, record=True):
+    """Runs _step with the strategy's own adopted management switches (strategy.manage) layered over MANAGE."""
+    saved = dict(MANAGE)
+    if USE_STRATEGY_MANAGE: MANAGE.update(getattr(strategy, "manage", {}) or {})
+    try:
+        return _step(w, strategy, ctxs, bars_since, now, record)
+    finally:
+        MANAGE.clear(); MANAGE.update(saved)
+
+
+def _step(w, strategy, ctxs, bars_since, now, record=True):
     """One run of a strategy on a wallet.
     ctxs: {sym: context}; bars_since(sym, date_str) -> rows after that date (for stop/target checks)."""
     prices = {s: c["price"] for s, c in ctxs.items()}
@@ -244,12 +288,36 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
             if p["side"] == "short" and h >= p["stop"]: close(w, p, max(p["stop"], l), "stop", d); done = True; break
             if p.get("target") and ((p["side"] == "long" and h >= p["target"]) or (p["side"] == "short" and l <= p["target"])):
                 close(w, p, p["target"], "target", d); done = True; break
-            if p.get("trail_atr") and not recheck:  # trailing stop for trend trades
-                k = p["trail_atr"] * c["atr"]
+            if MANAGE["partial_r"] and not p.get("partial_done") and not recheck:
+                r0 = p.get("risk0") or abs(p["entry"] - p["stop"])
+                tp = p["entry"] + MANAGE["partial_r"] * r0 if p["side"] == "long" else p["entry"] - MANAGE["partial_r"] * r0
+                if (p["side"] == "long" and h >= tp) or (p["side"] == "short" and l <= tp):
+                    half = {**p, "qty": p["qty"] / 2, "notional": p["notional"] / 2, "margin": margin(p) / 2}
+                    p["qty"] /= 2; p["notional"] /= 2; p["margin"] = margin(p) / 2
+                    w["positions"].append(half); close(w, half, tp, f"partial profit at {MANAGE['partial_r']}R", d)
+                    p["partial_done"] = True
+                    p["stop"] = max(p["stop"], p["entry"]) if p["side"] == "long" else min(p["stop"], p["entry"])
+            trail = p.get("trail_atr")
+            if MANAGE["trail"]: trail = min(trail or 99, MANAGE["trail"])
+            if trail and not recheck:  # trailing stop for trend trades
+                k = trail * c["atr"]
                 p["stop"] = max(p["stop"], h - k) if p["side"] == "long" else min(p["stop"], l + k)
         if done: continue
         p["last_checked"] = str(c["as_of"])
         why = strategy.exit(p, c) if EXIT_MODE != "invalid" else None
+        if not why and MANAGE["fast_ma"] and c.get(MANAGE["fast_ma"]):
+            ma = c[MANAGE["fast_ma"]]
+            if (p["side"] == "short" and c["price"] > ma) or (p["side"] == "long" and c["price"] < ma):
+                why = f"price closed back through the {MANAGE['fast_ma']} (fast exit)"
+        if not why and MANAGE["st_exit"] and c.get("st_dir") and c["st_dir"] != (1 if p["side"] == "long" else -1):
+            why = "daily Supertrend flipped against the trade"
+        if not why and MANAGE["shock_atr"] and c.get("close3") and c.get("atr"):
+            mv = (c["price"] - c["close3"]) / c["atr"]
+            if (p["side"] == "short" and mv >= MANAGE["shock_atr"]) or (p["side"] == "long" and -mv >= MANAGE["shock_atr"]):
+                why = f"sharp move against the trade ({abs(mv):.1f} ATR in 3 days)"
+                w.setdefault("cooldown", {})[p["symbol"]] = (p["side"], str(c["as_of"])[:10])
+        if not why and MANAGE["daily_reopen"] and str(c["as_of"])[:10] != str(p["opened_at"])[:10] and c.get("tradeable", True):
+            why = "daily re-check (closed and re-opened if still valid)"
         if EXIT_MODE != "wobble":
             if not why:
                 g = getattr(strategy, "_signal", strategy.signal)(c)
@@ -276,7 +344,36 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
     held = {p["symbol"] for p in w["positions"]}
     opened = []
     sigs = {s: strategy.signal(c) for s, c in ctxs.items()}
+    if MANAGE["resize"]:
+        for p in list(w["positions"]):
+            g, c = sigs.get(p["symbol"]), ctxs.get(p["symbol"])
+            if not g or g.get("side") != p["side"] or not c or not c.get("tradeable", True): continue
+            price = c["price"]; rpu = abs(price - p["stop"])
+            if rpu <= 0: continue
+            want = min(eq * RISK_PER_TRADE * (0.5 + g["strength"] / 100) * g.get("size_mult", 1.0) / rpu, eq * MAX_NOTIONAL / price) * p.get("leverage", 1.0)
+            dq = want - p["qty"]
+            if abs(dq) * price < 50 or abs(dq) < 0.2 * p["qty"]: continue
+            if dq > 0:
+                lev = p.get("leverage", 1.0); dq = min(dq, w["cash"] * lev / price)
+                if dq * price < 50: continue
+                p["entry"] = (p["entry"] * p["qty"] + price * dq) / (p["qty"] + dq)
+                w["cash"] -= dq * price / lev + FEES.get(p["symbol"], 0.0) * dq * price
+                p["qty"] += dq; p["notional"] = p["qty"] * p["entry"]; p["margin"] = margin(p) + dq * price / lev
+            else:
+                part = {**p, "qty": -dq, "notional": -dq * p["entry"], "margin": margin(p) * (-dq / p["qty"])}
+                p["margin"] = margin(p) - part["margin"]; p["qty"] += dq; p["notional"] = p["qty"] * p["entry"]
+                w["positions"].append(part); close(w, part, price, "trimmed to today's strength", now)
     for s, g in sorted(sigs.items(), key=lambda kv: -(kv[1]["strength"] if kv[1] else 0)):
+        if g and g.get("side") and MANAGE["fast_ma"] and ctxs[s].get(MANAGE["fast_ma"]):
+            ma = ctxs[s][MANAGE["fast_ma"]]
+            if (g["side"] == "short" and ctxs[s]["price"] > ma) or (g["side"] == "long" and ctxs[s]["price"] < ma): continue
+        if g and g.get("side") and MANAGE["st_filter"] and ctxs[s].get("st_dir") and ctxs[s]["st_dir"] != (1 if g["side"] == "long" else -1): continue
+        cd = w.get("cooldown", {}).get(s)
+        if g and cd and g.get("side") == cd[0]:
+            try:
+                if (dt.date.fromisoformat(str(ctxs[s]["as_of"])[:10]) - dt.date.fromisoformat(cd[1])).days < 5: continue
+            except ValueError:
+                pass
         if s in held or not g or g["side"] is None or g.get("entry_strength", g["strength"]) < MIN_STRENGTH or not ctxs[s].get("tradeable", True):
             continue
         price = ctxs[s]["price"]
@@ -291,7 +388,7 @@ def step(w, strategy, ctxs, bars_since, now, record=True):
         if qty * price < 50: continue
         p = {"id": w["next_id"], "symbol": s, "name": ctxs[s]["name"], "side": g["side"], "entry": price, "qty": qty,
              "notional": qty * price, "margin": qty * price / lev, "leverage": lev, "stop": g["stop"], "target": g.get("target"),
-             "trail_atr": g.get("trail_atr"), "max_days": g.get("max_days"), "size_mult": g.get("size_mult", 1.0), "strength": g["strength"], "opened_at": str(now), "last_checked": str(ctxs[s]["as_of"]),
+             "trail_atr": g.get("trail_atr"), "max_days": g.get("max_days"), "size_mult": g.get("size_mult", 1.0), "strength": g["strength"], "opened_at": str(now), "last_checked": str(ctxs[s]["as_of"]), "risk0": risk_per_unit,
              "analysis": g["analysis"], "verdict": g["verdict"] + (f" Leverage {lev:.1f}x ({lev_why})." if lev_why else ""),
              "confluence": g.get("confluence")}
         if liq_move is not None:
