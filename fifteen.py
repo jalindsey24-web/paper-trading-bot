@@ -311,6 +311,7 @@ def run():
                     look["decision"] = b["verdict"]
                     if live and look.get("ticker"):
                         look["real"] = live_bet(L, {**look, "window_end": end.isoformat()}, pick, ask, log)
+                        L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": look["real"]}])[-20:]
                         pass  # the real-money note stays in fifteen_real.json (encrypted), not in the public log
         log["looks"].append(look)
     eq = w["cash"] + sum(b["cost"] for b in w["open"])
@@ -493,6 +494,9 @@ def check_real():
     lg = L.get("log", [])
     print("real orders sent ever:", len(lg), "| filled:", sum(1 for r in lg if r.get("filled")), "| open now:", len(L.get("open", [])),
           "| settled:", len(L.get("closed", [])), "| last order at:", (lg[-1].get("placed_at") or "")[:16] if lg else None)
+    import re
+    for x in L.get("last_notes", [])[-10:]:  # amounts masked: the log is public
+        print("recent real try:", x["at"], re.sub(r"\$?\d+(\.\d+)?", "#", x["note"]))
     print("error codes in last 10 orders:", [((r.get("error") or {}).get("detail") or {}).get("error", {}).get("code") if isinstance((r.get("error") or {}).get("detail"), dict) else (r.get("error") or {}).get("status") for r in lg[-10:] if r.get("error")])
 
 
