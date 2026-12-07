@@ -16,7 +16,7 @@ def stats(xs):
 
 def run():
     now = dt.datetime.now(dt.timezone.utc)
-    base, addon, per_dollar, filt, patient = [], {}, {}, {}, {}
+    base, addon, per_dollar, filt, patient, bands, band_rules = [], {}, {}, {}, {}, {}, {}
     for sym, series in F.SERIES.items():
         try: bars = F.coinbase_hist(sym, DAYS + 1)
         except Exception as e: print(sym, e); continue
@@ -96,6 +96,14 @@ def run():
             L = looks[mm0]; won = m["result"] == side
             pnl = (1.0 if won else 0.0) - ask - F.fee(ask)
             base.append(pnl)
+            # (5) price bands (Mel, Dec 7 12:32: "avoid 45-55c because of uncertainty?")
+            band = next(f"{lo}-{hi}c" for lo, hi in ((0, 15), (15, 30), (30, 45), (45, 55), (55, 70), (70, 85), (85, 101)) if lo <= ask * 100 < hi)
+            bands.setdefault(band, []).append(pnl)
+            for name, lo, hi in (("skip 45-55c", 45, 55), ("skip 40-60c", 40, 60), ("skip under 15c", 0, 15), ("skip over 85c", 85, 101),
+                                 ("skip under 15c and over 85c", -1, -1), ("only 30-70c", -2, -2)):
+                a = ask * 100
+                skip = (a < 15 or a >= 85) if lo == -1 else (not 30 <= a < 70) if lo == -2 else lo <= a < hi
+                if not skip: band_rules.setdefault(name, []).append(pnl)
             # (3) return per dollar by the model's confidence in the pick
             b = "under 60%" if prob < 0.6 else "60-75%" if prob < 0.75 else "75-90%" if prob < 0.9 else "90%+"
             per_dollar.setdefault(b, []).append(pnl / (ask + F.fee(ask)))
@@ -130,6 +138,7 @@ def run():
     filt.pop("_vol", None)
     out = {"generated": now.strftime("%Y-%m-%d %H:%M UTC"), "days": DAYS, "base": stats(base),
            "patience": {k: stats(v) for k, v in patient.items()},
+           "price_bands": {k: stats(v) for k, v in bands.items()}, "price_filters": {k: stats(v) for k, v in band_rules.items()},
            "add_to_winner": {k: stats(v) for k, v in addon.items()},
            "filters": {k: {"kept": stats(v["kept"]), "dropped": stats(v["dropped"])} for k, v in filt.items()},
            "return_per_dollar_by_confidence": {k: stats(v) for k, v in per_dollar.items()}}
