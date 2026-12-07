@@ -200,7 +200,9 @@ def context(sym, rows, today):
             if it:
                 c["structure"].update({"supertrend_4h": it["st_4h"], "supertrend_1h": it["st_1h"], "move_24h": it["move_24h"]})
                 c["structure_txt"] += (f" Lower timeframes ({it['as_of']}): 4h Supertrend {it['st_4h']}, 1h {it['st_1h']}, "
-                                       f"{it['move_24h']:+.1%} in 24h" + (f", last 4h break of structure {it['bos_4h']}" if it.get("bos_4h") not in (None, "none") else "") + ".")
+                                       f"{it['move_24h']:+.1%} in 24h" + (f", last 4h break of structure {it['bos_4h']}" if it.get("bos_4h") not in (None, "none") else "") + "."
+                                       + (" " + it["liq_txt"] if it.get("liq_txt") else ""))
+                c["structure"]["zones"] = it.get("zones")
     except Exception as e:  # description only; never block a run
         c["structure"], c["structure_txt"] = {}, ""
     import patterns

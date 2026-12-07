@@ -75,8 +75,28 @@ def intraday():
         a4 = core.atr(rows4)
         ms, _ = market_structure.read(rows4, a4, core.fmt)
         price = h1[-1][4]; mv24 = price / h1[-25][4] - 1
+        # liquidity zones for day trades (Mel, Dec 7): prior day high/low, 4h and 1h pools (equal highs/lows or swing points), 4h gaps
+        rows1 = [(b[0], b[2], b[3], b[4]) for b in h1[-250:]]
+        ms1, _ = market_structure.read(rows1, core.atr(rows1), core.fmt)
+        d1 = mtf.resample(h1 + [h1[-1]], 1440)
+        pdh, pdl = (d1[-1][2], d1[-1][3]) if d1 else (None, None)
+        zones = {"prior_day_high": pdh, "prior_day_low": pdl,
+                 "liq_above_4h": ms.get("liquidity_above"), "liq_below_4h": ms.get("liquidity_below"),
+                 "liq_above_1h": ms1.get("liquidity_above"), "liq_below_1h": ms1.get("liquidity_below"),
+                 "fvg_above_4h": ms.get("fvg_above"), "fvg_below_4h": ms.get("fvg_below")}
+        F = lambda v: core.fmt(v, price)
+        parts = []
+        if pdh: parts.append(f"prior day high {F(pdh)} / low {F(pdl)}")
+        if zones["liq_above_1h"] or zones["liq_above_4h"]:
+            parts.append("buy-side liquidity above at " + " and ".join(F(v) for v in sorted({x for x in (zones["liq_above_1h"], zones["liq_above_4h"]) if x})) )
+        if zones["liq_below_1h"] or zones["liq_below_4h"]:
+            parts.append("sell-side liquidity below at " + " and ".join(F(v) for v in sorted({x for x in (zones["liq_below_1h"], zones["liq_below_4h"]) if x}, reverse=True)))
+        if zones["fvg_above_4h"]: parts.append(f"4h gap above {F(zones['fvg_above_4h'][0])}-{F(zones['fvg_above_4h'][1])}")
+        if zones["fvg_below_4h"]: parts.append(f"4h gap below {F(zones['fvg_below_4h'][0])}-{F(zones['fvg_below_4h'][1])}")
+        liq_txt = ("Liquidity zones: " + "; ".join(parts) + ".") if parts else ""
         cur = {"price": price, "st_1h": "up" if st1 > 0 else "down", "st_4h": "up" if st4 > 0 else "down",
                "bos_4h": ms.get("last_bos", "none"), "bos_4h_txt": ms.get("last_bos_txt"), "move_24h": round(mv24, 4),
+               "zones": zones, "liq_txt": liq_txt,
                "as_of": str(h1[-1][0])[:16] + " UTC", "big_move_day": (old.get(sym) or {}).get("big_move_day")}
         name, prev = core.NAMES.get(sym, sym), old.get(sym)
         if prev:
