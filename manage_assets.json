@@ -1,0 +1,422 @@
+{
+ "base": {
+  "trend": {
+   "return": 1.0765335164623129,
+   "sharpe": 1.2531432709589903,
+   "max_dd": -0.14913316314615455,
+   "by_asset": {
+    "Silver": 2817.8827733441663,
+    "Gold": 2720.6207063652714,
+    "Bitcoin": 2399.414535978825,
+    "Ether": 1694.072358281195,
+    "Solana": 1602.4493317350139,
+    "Copper": 799.8476787257002
+   },
+   "half": [
+    0.22477893277616023,
+    0.6954354474519104
+   ]
+  },
+  "trend_lev": {
+   "return": 4.257359723350669,
+   "sharpe": 1.0524450746314944,
+   "max_dd": -0.38625113257201416,
+   "by_asset": {
+    "Gold": 22946.4607049679,
+    "Silver": 8782.346564249137,
+    "Solana": 7284.7442519529795,
+    "Bitcoin": 4054.7364839158217,
+    "Copper": 681.0825746504225,
+    "Ether": -3205.1894654834123
+   },
+   "half": [
+    0.4978238265225958,
+    2.5099988507836053
+   ]
+  },
+  "quick": {
+   "return": 6.356867329183329,
+   "sharpe": 1.1797522453078932,
+   "max_dd": -0.4329159553762483,
+   "by_asset": {
+    "Gold": 31122.93520596259,
+    "Ether": 13264.47301732626,
+    "Bitcoin": 12237.946012418895,
+    "Silver": 6591.702313383085,
+    "Solana": 6173.602476277495,
+    "Copper": -4247.933964562041
+   },
+   "half": [
+    0.5615667740809178,
+    3.7112087771282134
+   ]
+  },
+  "tsmom": {
+   "return": 0.43654755916355326,
+   "sharpe": 0.5826161607586433,
+   "max_dd": -0.2759557294381273,
+   "by_asset": {
+    "Silver": 1552.253395680542,
+    "Gold": 1135.5405129075718,
+    "Bitcoin": 1130.4634014565631,
+    "Solana": 839.2632249649329,
+    "Ether": 165.2485698892599,
+    "Copper": -74.44452029711442
+   },
+   "half": [
+    0.008840999999999877,
+    0.42395878042228663
+   ]
+  }
+ },
+ "tests": [
+  {
+   "wallet": "trend",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "weekly",
+   "return": 0.9539455769760568,
+   "base_return": 1.0765335164623129,
+   "sharpe": 1.193274946112284,
+   "base_sharpe": 1.2531432709589903,
+   "asset_pnl": 1408.8564372461642,
+   "base_asset_pnl": 2399.414535978825,
+   "max_dd": -0.15426013706440156,
+   "passed": false
+  },
+  {
+   "wallet": "trend_lev",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "weekly",
+   "return": 4.379015919815418,
+   "base_return": 4.257359723350669,
+   "sharpe": 1.0707269490752516,
+   "base_sharpe": 1.0524450746314944,
+   "asset_pnl": 2407.4056107993547,
+   "base_asset_pnl": 4054.7364839158217,
+   "max_dd": -0.3876454175674334,
+   "passed": false
+  },
+  {
+   "wallet": "quick",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "weekly",
+   "return": 5.013965980096582,
+   "base_return": 6.356867329183329,
+   "sharpe": 1.1212276873205853,
+   "base_sharpe": 1.1797522453078932,
+   "asset_pnl": 2424.998429473043,
+   "base_asset_pnl": 12237.946012418895,
+   "max_dd": -0.4525487562910556,
+   "passed": false
+  },
+  {
+   "wallet": "tsmom",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "weekly",
+   "return": 0.41473914124320244,
+   "base_return": 0.43654755916355326,
+   "sharpe": 0.584998583052586,
+   "base_sharpe": 0.5826161607586433,
+   "asset_pnl": 601.071650695782,
+   "base_asset_pnl": 1130.4634014565631,
+   "max_dd": -0.25954525810517737,
+   "passed": false
+  },
+  {
+   "wallet": "trend",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "structure_agree",
+   "return": 0.9272602512686843,
+   "base_return": 1.0765335164623129,
+   "sharpe": 1.2151105249083698,
+   "base_sharpe": 1.2531432709589903,
+   "asset_pnl": 1320.5734593206591,
+   "base_asset_pnl": 2399.414535978825,
+   "max_dd": -0.15308951386467584,
+   "passed": false
+  },
+  {
+   "wallet": "trend_lev",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "structure_agree",
+   "return": 3.245524006162544,
+   "base_return": 4.257359723350669,
+   "sharpe": 0.976056195270632,
+   "base_sharpe": 1.0524450746314944,
+   "asset_pnl": 4500.289376144949,
+   "base_asset_pnl": 4054.7364839158217,
+   "max_dd": -0.48090386586040335,
+   "passed": false
+  },
+  {
+   "wallet": "quick",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "structure_agree",
+   "return": 4.820063111695089,
+   "base_return": 6.356867329183329,
+   "sharpe": 1.0882773775147394,
+   "base_sharpe": 1.1797522453078932,
+   "asset_pnl": 12023.920269475282,
+   "base_asset_pnl": 12237.946012418895,
+   "max_dd": -0.4543009953866374,
+   "passed": false
+  },
+  {
+   "wallet": "tsmom",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "structure_agree",
+   "return": 0.3395725728592198,
+   "base_return": 0.43654755916355326,
+   "sharpe": 0.5086689407027035,
+   "base_sharpe": 0.5826161607586433,
+   "asset_pnl": 611.9604843177759,
+   "base_asset_pnl": 1130.4634014565631,
+   "max_dd": -0.2628097862486932,
+   "passed": false
+  },
+  {
+   "wallet": "trend",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "bos_agree",
+   "return": 0.9640048611040675,
+   "base_return": 1.0765335164623129,
+   "sharpe": 1.1960775816037945,
+   "base_sharpe": 1.2531432709589903,
+   "asset_pnl": 1505.2024183844892,
+   "base_asset_pnl": 2399.414535978825,
+   "max_dd": -0.13901791232194427,
+   "passed": false
+  },
+  {
+   "wallet": "trend_lev",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "bos_agree",
+   "return": 3.3845528628966086,
+   "base_return": 4.257359723350669,
+   "sharpe": 0.9810516941175954,
+   "base_sharpe": 1.0524450746314944,
+   "asset_pnl": 1769.5199754119085,
+   "base_asset_pnl": 4054.7364839158217,
+   "max_dd": -0.4658157670966737,
+   "passed": false
+  },
+  {
+   "wallet": "quick",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "bos_agree",
+   "return": 6.117491772837729,
+   "base_return": 6.356867329183329,
+   "sharpe": 1.1578103960629698,
+   "base_sharpe": 1.1797522453078932,
+   "asset_pnl": 14201.508660194413,
+   "base_asset_pnl": 12237.946012418895,
+   "max_dd": -0.4729619372566344,
+   "passed": false
+  },
+  {
+   "wallet": "tsmom",
+   "asset": "Bitcoin",
+   "symbol": "BTC-USD",
+   "filter": "bos_agree",
+   "return": 0.4641681120888461,
+   "base_return": 0.43654755916355326,
+   "sharpe": 0.6139581000668939,
+   "base_sharpe": 0.5826161607586433,
+   "asset_pnl": 1470.0363072034459,
+   "base_asset_pnl": 1130.4634014565631,
+   "max_dd": -0.26242511772393917,
+   "passed": true
+  },
+  {
+   "wallet": "trend",
+   "asset": "Solana",
+   "symbol": "SOL-USD",
+   "filter": "bos_agree",
+   "return": 1.1419287348869473,
+   "base_return": 1.0765335164623129,
+   "sharpe": 1.3439319755798098,
+   "base_sharpe": 1.2531432709589903,
+   "asset_pnl": 2027.8771895362074,
+   "base_asset_pnl": 1602.4493317350139,
+   "max_dd": -0.14329111874760747,
+   "passed": true
+  },
+  {
+   "wallet": "trend_lev",
+   "asset": "Solana",
+   "symbol": "SOL-USD",
+   "filter": "bos_agree",
+   "return": 5.816386305688838,
+   "base_return": 4.257359723350669,
+   "sharpe": 1.1857488693147917,
+   "base_sharpe": 1.0524450746314944,
+   "asset_pnl": 12821.810201199358,
+   "base_asset_pnl": 7284.7442519529795,
+   "max_dd": -0.3847441839964565,
+   "passed": false
+  },
+  {
+   "wallet": "quick",
+   "asset": "Solana",
+   "symbol": "SOL-USD",
+   "filter": "bos_agree",
+   "return": 6.624077033816554,
+   "base_return": 6.356867329183329,
+   "sharpe": 1.2024935696010823,
+   "base_sharpe": 1.1797522453078932,
+   "asset_pnl": 10464.874304699668,
+   "base_asset_pnl": 6173.602476277495,
+   "max_dd": -0.43345747910703825,
+   "passed": false
+  },
+  {
+   "wallet": "tsmom",
+   "asset": "Solana",
+   "symbol": "SOL-USD",
+   "filter": "bos_agree",
+   "return": 0.39557896128531533,
+   "base_return": 0.43654755916355326,
+   "sharpe": 0.5505243930009157,
+   "base_sharpe": 0.5826161607586433,
+   "asset_pnl": 1002.7693468712407,
+   "base_asset_pnl": 839.2632249649329,
+   "max_dd": -0.26438104462139256,
+   "passed": false
+  },
+  {
+   "wallet": "trend",
+   "asset": "Solana",
+   "symbol": "SOL-USD",
+   "filter": "structure_agree",
+   "return": 0.8775837816669376,
+   "base_return": 1.0765335164623129,
+   "sharpe": 1.1673467356119893,
+   "base_sharpe": 1.2531432709589903,
+   "asset_pnl": 456.7467781696471,
+   "base_asset_pnl": 1602.4493317350139,
+   "max_dd": -0.15256127730547808,
+   "passed": false
+  },
+  {
+   "wallet": "trend_lev",
+   "asset": "Solana",
+   "symbol": "SOL-USD",
+   "filter": "structure_agree",
+   "return": 3.3736578830319264,
+   "base_return": 4.257359723350669,
+   "sharpe": 0.98483482047118,
+   "base_sharpe": 1.0524450746314944,
+   "asset_pnl": 4279.950405550705,
+   "base_asset_pnl": 7284.7442519529795,
+   "max_dd": -0.42694469735254503,
+   "passed": false
+  },
+  {
+   "wallet": "quick",
+   "asset": "Solana",
+   "symbol": "SOL-USD",
+   "filter": "structure_agree",
+   "return": 4.481643441263127,
+   "base_return": 6.356867329183329,
+   "sharpe": 1.059585479464133,
+   "base_sharpe": 1.1797522453078932,
+   "asset_pnl": 3316.143292302098,
+   "base_asset_pnl": 6173.602476277495,
+   "max_dd": -0.4490400003028395,
+   "passed": false
+  },
+  {
+   "wallet": "tsmom",
+   "asset": "Solana",
+   "symbol": "SOL-USD",
+   "filter": "structure_agree",
+   "return": 0.3573153604649679,
+   "base_return": 0.43654755916355326,
+   "sharpe": 0.5276583499084475,
+   "base_sharpe": 0.5826161607586433,
+   "asset_pnl": 185.61871847165463,
+   "base_asset_pnl": 839.2632249649329,
+   "max_dd": -0.24276410259449577,
+   "passed": false
+  },
+  {
+   "wallet": "trend",
+   "asset": "Gold",
+   "symbol": "GC=F",
+   "filter": "structure_against",
+   "return": 0.7627206200796506,
+   "base_return": 1.0765335164623129,
+   "sharpe": 1.0512282330232463,
+   "base_sharpe": 1.2531432709589903,
+   "asset_pnl": 198.2630334007796,
+   "base_asset_pnl": 2720.6207063652714,
+   "max_dd": -0.13665929265971688,
+   "passed": false
+  },
+  {
+   "wallet": "trend_lev",
+   "asset": "Gold",
+   "symbol": "GC=F",
+   "filter": "structure_against",
+   "return": 1.4855446449809655,
+   "base_return": 4.257359723350669,
+   "sharpe": 0.7087606817724388,
+   "base_sharpe": 1.0524450746314944,
+   "asset_pnl": 2488.6256247208285,
+   "base_asset_pnl": 22946.4607049679,
+   "max_dd": -0.325042971889393,
+   "passed": false
+  },
+  {
+   "wallet": "quick",
+   "asset": "Gold",
+   "symbol": "GC=F",
+   "filter": "structure_against",
+   "return": 3.942769247570517,
+   "base_return": 6.356867329183329,
+   "sharpe": 1.0993574869594993,
+   "base_sharpe": 1.1797522453078932,
+   "asset_pnl": 6362.192112252407,
+   "base_asset_pnl": 31122.93520596259,
+   "max_dd": -0.2881675784879756,
+   "passed": false
+  },
+  {
+   "wallet": "tsmom",
+   "asset": "Gold",
+   "symbol": "GC=F",
+   "filter": "structure_against",
+   "return": 0.369487435193512,
+   "base_return": 0.43654755916355326,
+   "sharpe": 0.5352193082480681,
+   "base_sharpe": 0.5826161607586433,
+   "asset_pnl": 99.84493000675607,
+   "base_asset_pnl": 1135.5405129075718,
+   "max_dd": -0.2655617790227869,
+   "passed": false
+  }
+ ],
+ "adopt": {
+  "tsmom": {
+   "BTC-USD": [
+    "bos_agree"
+   ]
+  },
+  "trend": {
+   "SOL-USD": [
+    "bos_agree"
+   ]
+  }
+ }
+}

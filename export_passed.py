@@ -9,8 +9,17 @@ J = lambda f: json.load(open(os.path.join(HERE, f))) if os.path.exists(os.path.j
 rows, summary = [], []
 
 
+def _years(period):
+    try:
+        a, b = [x.strip()[:10] for x in str(period).split(" to ")]
+        import datetime as _d
+        return round((_d.date.fromisoformat(b) - _d.date.fromisoformat(a)).days / 365.25, 1)
+    except Exception:
+        return None
+
+
 def add(study, rule, asset, tf, period, total, ann, sharpe, t, dd, trades, status, note=""):
-    rows.append({"study": study, "rule": rule, "asset": asset, "timeframe": tf, "period": period, "total_return_pct": R(total, 1),
+    rows.append({"years": _years(period), "study": study, "rule": rule, "asset": asset, "timeframe": tf, "period": period, "total_return_pct": R(total, 1),
                  "ann_return_pct": R(ann, 1), "sharpe": R(sharpe), "t_stat": R(t), "max_drawdown_pct": R(dd, 1), "trades": trades,
                  "status": status, "note": note})
 
@@ -44,6 +53,17 @@ if mg:
                 ("" if used else "A better passing version was chosen. ") + f"vs current rules {base['return']:+.0%}, Sharpe {base['sharpe']:.2f}")
     summary.append({"study": "Active management", "tests": len(mg["variants"]) - 1, "passed": sum(len(v) for v in mg["adopt"].values())})
 
+# 2b. single-asset filters tested inside the wallets (Mel, Dec 7: use a pass only on the asset it helped)
+ma = J("manage_assets.json")
+if ma:
+    for t in ma["tests"]:
+        if t["passed"]:
+            add("Per-asset filters (inside the wallets)", f"{t['wallet']}: {t['filter']} on {t['asset']} only", t["asset"], "1d",
+                f"{bt['start']} to {bt['end']}" if bt else "", t["return"] * 100, None, t["sharpe"], None, t["max_dd"] * 100, None,
+                "Paper + real money" if t["wallet"] in live else "Paper",
+                f"Wallet {t['base_return']:+.0%} -> {t['return']:+.0%}; {t['asset']} profit {t['base_asset_pnl']:,.0f} -> {t['asset_pnl']:,.0f} (on $10,000)")
+    summary.append({"study": "Per-asset filters", "tests": len(ma["tests"]), "passed": sum(1 for t in ma["tests"] if t["passed"])})
+
 # 3. single-rule research (long histories)
 STATUS = {"momentum": ("Covered", "Same idea as the trend wallets, which already trade it"),
           "trend": ("Covered", "Same idea as the trend wallets, which already trade it"),
@@ -63,12 +83,12 @@ if rs:
 
 # 4. market structure, multi-timeframe and the rest
 SNOTE = {"trend_alone": ("Covered", "Baseline trend rule, already traded"),
-         "confluence_structure": ("Info only", "Passed but no better than trend alone; shown in the chart read"),
-         "confluence_bos": ("Info only", "Passed but no better than trend alone; shown in the chart read"),
-         "trend_against_structure": ("Not added", "Gold only"),
+         "confluence_structure": ("Info only", "Tried per asset inside the wallets (Dec 7): lowered returns; shown in the chart read"),
+         "confluence_bos": ("Paper", "Bitcoin-only filter in the Multi-horizon wallet (helped inside the wallet backtest); shown in the chart read"),
+         "trend_against_structure": ("Not added", "Tried on gold alone inside the wallets (Dec 7): it cut gold's profit"),
          "daily_trend": ("Covered", "Baseline trend rule, already traded"),
-         "daily_trend_with_weekly": ("Not added", "Helped Bitcoin but hurt Ether and Solana"),
-         "weekly_trend": ("Not added", "Helped Bitcoin but hurt Ether and Solana")}
+         "daily_trend_with_weekly": ("Not added", "Tried on Bitcoin alone inside the wallets (Dec 7): it lowered their returns"),
+         "weekly_trend": ("Not added", "Tried on Bitcoin alone inside the wallets (Dec 7): it lowered their returns")}
 for f, study, lists in (("structure.json", "Market structure (HH/HL, BOS, FVG, sweeps)", ["tests"]),
                         ("mtf.json", "Multi-timeframe (5m to weekly)", ["entry_timing", "lower_tf", "higher_tf"]),
                         ("orb.json", "Opening range breakout (indices)", ["tests"]),
@@ -87,6 +107,8 @@ for f, study, lists in (("structure.json", "Market structure (HH/HL, BOS, FVG, s
             if not t.get("passed"): continue
             p += 1
             st, note = SNOTE.get(t.get("rule"), ("Covered", "Baseline trend rule, already traded") if "alone" in str(t.get("rule") or t.get("idea")) else ("Not added", ""))
+            if f == "fng_sr.json": st, note = "Covered", ("Same as the Solana Fear & Greed wallet already trading" if t.get("rule") == "crowd" else "Slightly worse than plain Fear & Greed on Solana, so not added")
+            if f == "structure.json" and t.get("rule") == "confluence_bos" and t.get("asset") == "Solana": st, note = "Paper", "Added as a Solana-only filter in Trend following (helped inside the wallet backtest)"
             add(study, t.get("rule") or t.get("idea"), t.get("asset") or t.get("index"), t.get("timeframe", "1d"),
                 f"{t.get('from', '')} to {t.get('to', '')}".strip(" to"), t.get("total_return_pct"), t.get("ann_return_pct"), t.get("sharpe"),
                 t.get("t_stat"), t.get("max_drawdown_pct"), t.get("trades"), st, note)
