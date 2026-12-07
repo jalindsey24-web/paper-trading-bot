@@ -336,7 +336,7 @@ VARIANTS = {
 }
 
 
-MAX_BETS_PER_WINDOW = 2  # Mel, Dec 7 13:05: a strategy may bet again in the same window when it sees a new edge
+MAX_BETS_PER_WINDOW = 5  # Mel, Dec 7 16:24: more same-side positions per window are fine while the window total stays under its cap
 
 
 def second_bet_ok(prior, pick, ask, edge, now=None):
