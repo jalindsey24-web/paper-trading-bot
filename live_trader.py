@@ -239,32 +239,56 @@ def main():
     assert log["target_notional_usd"] <= max_gross + 0.01, "cap check failed"
     log["strategy"], log["strategies"], log["max_gross_usd"] = "+".join(LIVE_STRATEGIES), LIVE_STRATEGIES, round(max_gross, 2)
 
+    # The owner also trades this account by hand (e.g. a manual BTC trade on Dec 7 2026) and Kalshi nets every market into
+    # one position, so the bot keeps its own ledger: bot_held is what the bot itself holds. Anything else in the account
+    # (held minus bot_held) is the owner's and is left alone: the bot only moves its own part toward its target.
+    # First run with the ledger: assume the bot sits at its own target, so whatever differs is the owner's.
+    if "bot_held" not in state.get("ledger", {}):
+        state["ledger"] = {"bot_held": {m["ticker"]: want.get(m["ticker"], (0.0, s))[0] for s, m in markets.items()}, "since": log["run_at"]}
+        log["notes"].append("Started tracking the bot's own positions separately from manual trades.")
+    bot_held = state["ledger"]["bot_held"]
+    manual = {t: round(held.get(t, 0.0) - bot_held.get(t, 0.0), 2) for t in set(held) | set(bot_held)}
+    manual = {t: v for t, v in manual.items() if abs(v) >= 0.01}
+    log["bot_held"], log["manual_held"] = bot_held, manual
+    if manual: log["notes"].append("Manual positions left alone (not counted as the bot's): " + ", ".join(sorted(manual)))
+
     for sym, m in markets.items():
         tgt = want.get(m["ticker"], (0.0, sym))[0]
-        cur = held.get(m["ticker"], 0.0)
+        cur = bot_held.get(m["ticker"], 0.0)  # the bot's own part only
+        acct = held.get(m["ticker"], 0.0)
         delta = round(tgt - cur, 2)
         if abs(delta) < 0.01: continue
         reducing = abs(tgt) < abs(cur) and tgt * cur >= 0
         if close_only and not reducing: log["notes"].append(f"{sym}: close-only mode, skipped opening order"); continue
         if not reducing and abs(cur) > 0 and tgt * cur < 0:  # flip: close first, open on the next run
             tgt, delta, reducing = 0.0, round(-cur, 2), True
+        # reduce_only is judged by the exchange on the whole account, so set it only when the order also shrinks that
+        reducing_acct = reducing and abs(acct + delta) < abs(acct) and (acct + delta) * acct >= 0
         ref = prices[sym] * unit(sym)
         side = "bid" if delta > 0 else "ask"
         limit = ref * (1 + SLIPPAGE) if side == "bid" else ref * (1 - SLIPPAGE)
         order = {"ticker": m["ticker"], "client_order_id": str(uuid.uuid4()), "side": side, "count": f"{abs(delta):.2f}",
                  "price": f"{limit:.4f}", "time_in_force": "immediate_or_cancel", "self_trade_prevention_type": "taker_at_cross",
-                 "reduce_only": bool(reducing)}
-        log["plan"].append({**order, "asset": sym, "from": cur, "to": tgt, "notional_usd": round(abs(delta) * ref, 2)})
-    log["plan"].sort(key=lambda o: not o["reduce_only"])  # closing orders first
+                 "reduce_only": bool(reducing_acct)}
+        log["plan"].append({**order, "asset": sym, "from": cur, "to": tgt, "notional_usd": round(abs(delta) * ref, 2), "closing": bool(reducing)})
+    log["plan"].sort(key=lambda o: not o["closing"])  # closing orders first
     if enabled:
         for o in log["plan"][:MAX_ORDERS]:
-            body = {k: v for k, v in o.items() if k not in ("asset", "from", "to", "notional_usd")}
+            body = {k: v for k, v in o.items() if k not in ("asset", "from", "to", "notional_usd", "closing")}
             res, err = call("POST", "/margin/orders", sign, body=body)
             log["sent"].append({"order": body, "response": res, "error": err})
             if res and res.get("order_id"): BOT_ORDERS[res["order_id"]] = log["run_at"]
         if log["sent"]:  # read positions again so the dashboard shows them after this run's orders
             pos2, err2 = call("GET", "/margin/positions", sign)
             if not err2:
+                after = {}
+                for p in (pos2 or {}).get("positions", []) or []:
+                    after[p.get("market_ticker")] = round(after.get(p.get("market_ticker"), 0.0) + (f(p.get("position")) or 0), 2)
+                # whatever moved during this run was the bot's own orders; the owner's part stays as it was
+                for t in set(after) | set(held):
+                    if abs(after.get(t, 0.0) - held.get(t, 0.0)) >= 0.01:
+                        bot_held[t] = round(after.get(t, 0.0) - manual.get(t, 0.0), 2)
+                log["bot_held"] = bot_held
                 log["positions"] = [{k: p.get(k) for k in ("market_ticker", "position", "entry_price", "unrealized_pnl", "margin_used", "roe")}
                                     for p in (pos2 or {}).get("positions", []) or [] if f(p.get("position"))]
     else:
