@@ -1,0 +1,5337 @@
+{
+ "generated": "2026-12-07 09:53 UTC",
+ "settings": {
+  "fee_per_side_pct": 0.1,
+  "funding_longs_pct_per_8h": 0.01,
+  "risk_per_trade_pct": 2.0,
+  "max_leverage": {
+   "BTC-USD": 6.3,
+   "ETH-USD": 4.8,
+   "SOL-USD": 3.0
+  },
+  "min_stop_pct": 0.4,
+  "max_stop_pct": 3.0,
+  "pass": "best version per coin picked on first half; second half t>=2.5, 30+ trades, profitable leveraged, no liquidation, full period profitable, 10%+ a year"
+ },
+ "tests": [
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D",
+   "level": "1h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 698,
+    "win_rate_pct": 34.4,
+    "avg_trade_pct": -0.174,
+    "t_stat": -4.6,
+    "profit_factor": 0.68
+   },
+   "first_half": {
+    "trades": 356,
+    "win_rate_pct": 33.4,
+    "avg_trade_pct": -0.212,
+    "t_stat": -3.96,
+    "profit_factor": 0.62
+   },
+   "second_half": {
+    "trades": 342,
+    "win_rate_pct": 35.4,
+    "avg_trade_pct": -0.135,
+    "t_stat": -2.52,
+    "profit_factor": 0.74
+   },
+   "lev_full": {
+    "sized_total_pct": -99.3,
+    "sized_cagr_pct": -91.4,
+    "sized_max_dd_pct": -99.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -87.3,
+    "sized_cagr_pct": -87.3,
+    "sized_max_dd_pct": -90.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.2,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 698,
+    "win_rate_pct": 34.7,
+    "avg_trade_pct": -0.074,
+    "t_stat": -1.96,
+    "profit_factor": 0.84,
+    "sized_total_pct": -91.1,
+    "sized_cagr_pct": -70.3,
+    "sized_max_dd_pct": -93.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 443,
+    "target": 225,
+    "time": 30
+   },
+   "avg_stop_pct": 0.66
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D",
+   "level": "1h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 637,
+    "win_rate_pct": 27.2,
+    "avg_trade_pct": -0.182,
+    "t_stat": -3.9,
+    "profit_factor": 0.7
+   },
+   "first_half": {
+    "trades": 326,
+    "win_rate_pct": 27.6,
+    "avg_trade_pct": -0.19,
+    "t_stat": -2.87,
+    "profit_factor": 0.68
+   },
+   "second_half": {
+    "trades": 311,
+    "win_rate_pct": 26.7,
+    "avg_trade_pct": -0.173,
+    "t_stat": -2.63,
+    "profit_factor": 0.71
+   },
+   "lev_full": {
+    "sized_total_pct": -99.0,
+    "sized_cagr_pct": -90.1,
+    "sized_max_dd_pct": -99.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -88.5,
+    "sized_cagr_pct": -88.5,
+    "sized_max_dd_pct": -90.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.5,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 637,
+    "win_rate_pct": 27.6,
+    "avg_trade_pct": -0.082,
+    "t_stat": -1.75,
+    "profit_factor": 0.84,
+    "sized_total_pct": -90.5,
+    "sized_cagr_pct": -69.3,
+    "sized_max_dd_pct": -92.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 445,
+    "target": 141,
+    "time": 51
+   },
+   "avg_stop_pct": 0.67
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D",
+   "level": "1h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 429,
+    "win_rate_pct": 25.6,
+    "avg_trade_pct": -0.158,
+    "t_stat": -2.82,
+    "profit_factor": 0.72
+   },
+   "first_half": {
+    "trades": 206,
+    "win_rate_pct": 25.2,
+    "avg_trade_pct": -0.188,
+    "t_stat": -2.34,
+    "profit_factor": 0.67
+   },
+   "second_half": {
+    "trades": 223,
+    "win_rate_pct": 26.0,
+    "avg_trade_pct": -0.13,
+    "t_stat": -1.67,
+    "profit_factor": 0.76
+   },
+   "lev_full": {
+    "sized_total_pct": -96.0,
+    "sized_cagr_pct": -80.1,
+    "sized_max_dd_pct": -96.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -75.8,
+    "sized_cagr_pct": -75.8,
+    "sized_max_dd_pct": -80.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.0,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 429,
+    "win_rate_pct": 26.1,
+    "avg_trade_pct": -0.058,
+    "t_stat": -1.04,
+    "profit_factor": 0.88,
+    "sized_total_pct": -79.7,
+    "sized_cagr_pct": -55.0,
+    "sized_max_dd_pct": -84.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -92.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 309,
+    "target": 74,
+    "time": 46
+   },
+   "avg_stop_pct": 0.59
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 380,
+    "win_rate_pct": 32.4,
+    "avg_trade_pct": -0.24,
+    "t_stat": -4.78,
+    "profit_factor": 0.58
+   },
+   "first_half": {
+    "trades": 194,
+    "win_rate_pct": 32.0,
+    "avg_trade_pct": -0.262,
+    "t_stat": -3.83,
+    "profit_factor": 0.54
+   },
+   "second_half": {
+    "trades": 186,
+    "win_rate_pct": 32.8,
+    "avg_trade_pct": -0.217,
+    "t_stat": -2.94,
+    "profit_factor": 0.63
+   },
+   "lev_full": {
+    "sized_total_pct": -95.7,
+    "sized_cagr_pct": -79.3,
+    "sized_max_dd_pct": -96.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -77.5,
+    "sized_cagr_pct": -77.5,
+    "sized_max_dd_pct": -79.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.6,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 380,
+    "win_rate_pct": 32.6,
+    "avg_trade_pct": -0.14,
+    "t_stat": -2.78,
+    "profit_factor": 0.73,
+    "sized_total_pct": -84.3,
+    "sized_cagr_pct": -60.4,
+    "sized_max_dd_pct": -85.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 247,
+    "target": 108,
+    "time": 25
+   },
+   "avg_stop_pct": 0.69
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 355,
+    "win_rate_pct": 25.4,
+    "avg_trade_pct": -0.277,
+    "t_stat": -4.77,
+    "profit_factor": 0.56
+   },
+   "first_half": {
+    "trades": 177,
+    "win_rate_pct": 23.7,
+    "avg_trade_pct": -0.344,
+    "t_stat": -4.47,
+    "profit_factor": 0.46
+   },
+   "second_half": {
+    "trades": 178,
+    "win_rate_pct": 27.0,
+    "avg_trade_pct": -0.211,
+    "t_stat": -2.42,
+    "profit_factor": 0.66
+   },
+   "lev_full": {
+    "sized_total_pct": -96.9,
+    "sized_cagr_pct": -82.5,
+    "sized_max_dd_pct": -97.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -76.8,
+    "sized_cagr_pct": -76.9,
+    "sized_max_dd_pct": -78.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.2,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 355,
+    "win_rate_pct": 25.6,
+    "avg_trade_pct": -0.177,
+    "t_stat": -3.05,
+    "profit_factor": 0.68,
+    "sized_total_pct": -89.7,
+    "sized_cagr_pct": -68.0,
+    "sized_max_dd_pct": -90.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 254,
+    "target": 60,
+    "time": 41
+   },
+   "avg_stop_pct": 0.69
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 230,
+    "win_rate_pct": 23.5,
+    "avg_trade_pct": -0.244,
+    "t_stat": -3.29,
+    "profit_factor": 0.6
+   },
+   "first_half": {
+    "trades": 113,
+    "win_rate_pct": 23.9,
+    "avg_trade_pct": -0.252,
+    "t_stat": -2.41,
+    "profit_factor": 0.57
+   },
+   "second_half": {
+    "trades": 117,
+    "win_rate_pct": 23.1,
+    "avg_trade_pct": -0.237,
+    "t_stat": -2.24,
+    "profit_factor": 0.62
+   },
+   "lev_full": {
+    "sized_total_pct": -88.6,
+    "sized_cagr_pct": -66.3,
+    "sized_max_dd_pct": -89.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -69.5,
+    "sized_cagr_pct": -69.6,
+    "sized_max_dd_pct": -70.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -87.1,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 230,
+    "win_rate_pct": 23.5,
+    "avg_trade_pct": -0.144,
+    "t_stat": -1.95,
+    "profit_factor": 0.73,
+    "sized_total_pct": -73.3,
+    "sized_cagr_pct": -48.4,
+    "sized_max_dd_pct": -75.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -92.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 174,
+    "target": 35,
+    "time": 21
+   },
+   "avg_stop_pct": 0.6
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D",
+   "level": "prev_day",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 275,
+    "win_rate_pct": 35.6,
+    "avg_trade_pct": -0.156,
+    "t_stat": -2.28,
+    "profit_factor": 0.73
+   },
+   "first_half": {
+    "trades": 133,
+    "win_rate_pct": 31.6,
+    "avg_trade_pct": -0.245,
+    "t_stat": -2.51,
+    "profit_factor": 0.61
+   },
+   "second_half": {
+    "trades": 142,
+    "win_rate_pct": 39.4,
+    "avg_trade_pct": -0.074,
+    "t_stat": -0.76,
+    "profit_factor": 0.87
+   },
+   "lev_full": {
+    "sized_total_pct": -78.6,
+    "sized_cagr_pct": -53.9,
+    "sized_max_dd_pct": -80.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -37.1,
+    "sized_cagr_pct": -37.2,
+    "sized_max_dd_pct": -41.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -64.1,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 275,
+    "win_rate_pct": 36.0,
+    "avg_trade_pct": -0.056,
+    "t_stat": -0.82,
+    "profit_factor": 0.89,
+    "sized_total_pct": -48.5,
+    "sized_cagr_pct": -28.3,
+    "sized_max_dd_pct": -60.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -81.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 170,
+    "target": 91,
+    "time": 14
+   },
+   "avg_stop_pct": 0.76
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D",
+   "level": "prev_day",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 260,
+    "win_rate_pct": 27.7,
+    "avg_trade_pct": -0.193,
+    "t_stat": -2.48,
+    "profit_factor": 0.7
+   },
+   "first_half": {
+    "trades": 128,
+    "win_rate_pct": 27.3,
+    "avg_trade_pct": -0.254,
+    "t_stat": -2.39,
+    "profit_factor": 0.62
+   },
+   "second_half": {
+    "trades": 132,
+    "win_rate_pct": 28.0,
+    "avg_trade_pct": -0.134,
+    "t_stat": -1.18,
+    "profit_factor": 0.79
+   },
+   "lev_full": {
+    "sized_total_pct": -78.4,
+    "sized_cagr_pct": -53.6,
+    "sized_max_dd_pct": -81.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -51.4,
+    "sized_cagr_pct": -51.5,
+    "sized_max_dd_pct": -56.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -78.5,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 260,
+    "win_rate_pct": 28.1,
+    "avg_trade_pct": -0.093,
+    "t_stat": -1.19,
+    "profit_factor": 0.84,
+    "sized_total_pct": -50.4,
+    "sized_cagr_pct": -29.6,
+    "sized_max_dd_pct": -61.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -89.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 177,
+    "target": 59,
+    "time": 24
+   },
+   "avg_stop_pct": 0.76
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D",
+   "level": "prev_day",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 110,
+    "win_rate_pct": 20.0,
+    "avg_trade_pct": -0.252,
+    "t_stat": -2.24,
+    "profit_factor": 0.6
+   },
+   "first_half": {
+    "trades": 51,
+    "win_rate_pct": 15.7,
+    "avg_trade_pct": -0.497,
+    "t_stat": -4.77,
+    "profit_factor": 0.26
+   },
+   "second_half": {
+    "trades": 59,
+    "win_rate_pct": 23.7,
+    "avg_trade_pct": -0.04,
+    "t_stat": -0.22,
+    "profit_factor": 0.93
+   },
+   "lev_full": {
+    "sized_total_pct": -67.0,
+    "sized_cagr_pct": -42.7,
+    "sized_max_dd_pct": -69.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -87.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -24.1,
+    "sized_cagr_pct": -24.2,
+    "sized_max_dd_pct": -35.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -30.7,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 110,
+    "win_rate_pct": 20.0,
+    "avg_trade_pct": -0.152,
+    "t_stat": -1.35,
+    "profit_factor": 0.72,
+    "sized_total_pct": -50.9,
+    "sized_cagr_pct": -30.0,
+    "sized_max_dd_pct": -55.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -73.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 86,
+    "target": 15,
+    "time": 9
+   },
+   "avg_stop_pct": 0.62
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h",
+   "level": "1h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 393,
+    "win_rate_pct": 34.1,
+    "avg_trade_pct": -0.179,
+    "t_stat": -3.45,
+    "profit_factor": 0.68
+   },
+   "first_half": {
+    "trades": 197,
+    "win_rate_pct": 32.0,
+    "avg_trade_pct": -0.252,
+    "t_stat": -3.5,
+    "profit_factor": 0.57
+   },
+   "second_half": {
+    "trades": 196,
+    "win_rate_pct": 36.2,
+    "avg_trade_pct": -0.106,
+    "t_stat": -1.43,
+    "profit_factor": 0.8
+   },
+   "lev_full": {
+    "sized_total_pct": -93.7,
+    "sized_cagr_pct": -75.0,
+    "sized_max_dd_pct": -95.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -65.3,
+    "sized_cagr_pct": -65.4,
+    "sized_max_dd_pct": -74.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -82.3,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 393,
+    "win_rate_pct": 34.6,
+    "avg_trade_pct": -0.079,
+    "t_stat": -1.53,
+    "profit_factor": 0.84,
+    "sized_total_pct": -75.1,
+    "sized_cagr_pct": -50.2,
+    "sized_max_dd_pct": -84.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 250,
+    "target": 126,
+    "time": 17
+   },
+   "avg_stop_pct": 0.68
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h",
+   "level": "1h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 357,
+    "win_rate_pct": 26.6,
+    "avg_trade_pct": -0.198,
+    "t_stat": -3.07,
+    "profit_factor": 0.68
+   },
+   "first_half": {
+    "trades": 183,
+    "win_rate_pct": 27.9,
+    "avg_trade_pct": -0.198,
+    "t_stat": -2.19,
+    "profit_factor": 0.68
+   },
+   "second_half": {
+    "trades": 174,
+    "win_rate_pct": 25.3,
+    "avg_trade_pct": -0.198,
+    "t_stat": -2.15,
+    "profit_factor": 0.68
+   },
+   "lev_full": {
+    "sized_total_pct": -93.2,
+    "sized_cagr_pct": -73.9,
+    "sized_max_dd_pct": -94.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -73.3,
+    "sized_cagr_pct": -73.4,
+    "sized_max_dd_pct": -76.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.0,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 357,
+    "win_rate_pct": 27.2,
+    "avg_trade_pct": -0.098,
+    "t_stat": -1.52,
+    "profit_factor": 0.82,
+    "sized_total_pct": -76.2,
+    "sized_cagr_pct": -51.3,
+    "sized_max_dd_pct": -84.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 251,
+    "target": 79,
+    "time": 27
+   },
+   "avg_stop_pct": 0.68
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h",
+   "level": "1h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 227,
+    "win_rate_pct": 26.4,
+    "avg_trade_pct": -0.14,
+    "t_stat": -1.77,
+    "profit_factor": 0.75
+   },
+   "first_half": {
+    "trades": 99,
+    "win_rate_pct": 25.3,
+    "avg_trade_pct": -0.231,
+    "t_stat": -2.11,
+    "profit_factor": 0.6
+   },
+   "second_half": {
+    "trades": 128,
+    "win_rate_pct": 27.3,
+    "avg_trade_pct": -0.069,
+    "t_stat": -0.62,
+    "profit_factor": 0.87
+   },
+   "lev_full": {
+    "sized_total_pct": -79.3,
+    "sized_cagr_pct": -54.6,
+    "sized_max_dd_pct": -85.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -92.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -43.0,
+    "sized_cagr_pct": -43.1,
+    "sized_max_dd_pct": -57.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -60.7,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 227,
+    "win_rate_pct": 26.9,
+    "avg_trade_pct": -0.04,
+    "t_stat": -0.5,
+    "profit_factor": 0.92,
+    "sized_total_pct": -51.3,
+    "sized_cagr_pct": -30.3,
+    "sized_max_dd_pct": -68.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -68.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 163,
+    "target": 47,
+    "time": 17
+   },
+   "avg_stop_pct": 0.59
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h",
+   "level": "4h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 189,
+    "win_rate_pct": 27.5,
+    "avg_trade_pct": -0.34,
+    "t_stat": -5.08,
+    "profit_factor": 0.45
+   },
+   "first_half": {
+    "trades": 93,
+    "win_rate_pct": 25.8,
+    "avg_trade_pct": -0.372,
+    "t_stat": -3.95,
+    "profit_factor": 0.41
+   },
+   "second_half": {
+    "trades": 96,
+    "win_rate_pct": 29.2,
+    "avg_trade_pct": -0.309,
+    "t_stat": -3.23,
+    "profit_factor": 0.49
+   },
+   "lev_full": {
+    "sized_total_pct": -87.1,
+    "sized_cagr_pct": -64.2,
+    "sized_max_dd_pct": -87.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -63.4,
+    "sized_cagr_pct": -63.4,
+    "sized_max_dd_pct": -65.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -87.2,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 189,
+    "win_rate_pct": 28.0,
+    "avg_trade_pct": -0.24,
+    "t_stat": -3.58,
+    "profit_factor": 0.56,
+    "sized_total_pct": -75.4,
+    "sized_cagr_pct": -50.5,
+    "sized_max_dd_pct": -77.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 131,
+    "target": 46,
+    "time": 12
+   },
+   "avg_stop_pct": 0.69
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h",
+   "level": "4h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 178,
+    "win_rate_pct": 21.9,
+    "avg_trade_pct": -0.349,
+    "t_stat": -4.32,
+    "profit_factor": 0.48
+   },
+   "first_half": {
+    "trades": 85,
+    "win_rate_pct": 18.8,
+    "avg_trade_pct": -0.409,
+    "t_stat": -3.54,
+    "profit_factor": 0.4
+   },
+   "second_half": {
+    "trades": 93,
+    "win_rate_pct": 24.7,
+    "avg_trade_pct": -0.295,
+    "t_stat": -2.6,
+    "profit_factor": 0.55
+   },
+   "lev_full": {
+    "sized_total_pct": -86.9,
+    "sized_cagr_pct": -63.9,
+    "sized_max_dd_pct": -87.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -60.8,
+    "sized_cagr_pct": -60.9,
+    "sized_max_dd_pct": -62.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -85.9,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 178,
+    "win_rate_pct": 22.5,
+    "avg_trade_pct": -0.249,
+    "t_stat": -3.08,
+    "profit_factor": 0.58,
+    "sized_total_pct": -76.1,
+    "sized_cagr_pct": -51.1,
+    "sized_max_dd_pct": -78.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 133,
+    "target": 29,
+    "time": 16
+   },
+   "avg_stop_pct": 0.69
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h",
+   "level": "4h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 117,
+    "win_rate_pct": 23.1,
+    "avg_trade_pct": -0.24,
+    "t_stat": -2.26,
+    "profit_factor": 0.6
+   },
+   "first_half": {
+    "trades": 55,
+    "win_rate_pct": 20.0,
+    "avg_trade_pct": -0.265,
+    "t_stat": -1.64,
+    "profit_factor": 0.55
+   },
+   "second_half": {
+    "trades": 62,
+    "win_rate_pct": 25.8,
+    "avg_trade_pct": -0.218,
+    "t_stat": -1.55,
+    "profit_factor": 0.64
+   },
+   "lev_full": {
+    "sized_total_pct": -65.6,
+    "sized_cagr_pct": -41.4,
+    "sized_max_dd_pct": -70.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -87.3,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -38.4,
+    "sized_cagr_pct": -38.4,
+    "sized_max_dd_pct": -46.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -63.3,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 117,
+    "win_rate_pct": 23.1,
+    "avg_trade_pct": -0.14,
+    "t_stat": -1.32,
+    "profit_factor": 0.73,
+    "sized_total_pct": -46.8,
+    "sized_cagr_pct": -27.1,
+    "sized_max_dd_pct": -55.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -73.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 88,
+    "target": 18,
+    "time": 11
+   },
+   "avg_stop_pct": 0.58
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h",
+   "level": "prev_day",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 193,
+    "win_rate_pct": 36.3,
+    "avg_trade_pct": -0.147,
+    "t_stat": -1.69,
+    "profit_factor": 0.76
+   },
+   "first_half": {
+    "trades": 93,
+    "win_rate_pct": 35.5,
+    "avg_trade_pct": -0.174,
+    "t_stat": -1.37,
+    "profit_factor": 0.72
+   },
+   "second_half": {
+    "trades": 100,
+    "win_rate_pct": 37.0,
+    "avg_trade_pct": -0.122,
+    "t_stat": -1.02,
+    "profit_factor": 0.79
+   },
+   "lev_full": {
+    "sized_total_pct": -63.1,
+    "sized_cagr_pct": -39.4,
+    "sized_max_dd_pct": -66.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -36.0,
+    "sized_cagr_pct": -36.1,
+    "sized_max_dd_pct": -40.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -64.7,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 193,
+    "win_rate_pct": 36.8,
+    "avg_trade_pct": -0.047,
+    "t_stat": -0.54,
+    "profit_factor": 0.91,
+    "sized_total_pct": -32.5,
+    "sized_cagr_pct": -17.9,
+    "sized_max_dd_pct": -42.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -67.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 119,
+    "target": 65,
+    "time": 9
+   },
+   "avg_stop_pct": 0.79
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h",
+   "level": "prev_day",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 182,
+    "win_rate_pct": 26.9,
+    "avg_trade_pct": -0.238,
+    "t_stat": -2.5,
+    "profit_factor": 0.65
+   },
+   "first_half": {
+    "trades": 89,
+    "win_rate_pct": 29.2,
+    "avg_trade_pct": -0.224,
+    "t_stat": -1.63,
+    "profit_factor": 0.68
+   },
+   "second_half": {
+    "trades": 93,
+    "win_rate_pct": 24.7,
+    "avg_trade_pct": -0.25,
+    "t_stat": -1.89,
+    "profit_factor": 0.63
+   },
+   "lev_full": {
+    "sized_total_pct": -67.7,
+    "sized_cagr_pct": -43.2,
+    "sized_max_dd_pct": -72.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -50.7,
+    "sized_cagr_pct": -50.7,
+    "sized_max_dd_pct": -54.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -82.8,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 182,
+    "win_rate_pct": 27.5,
+    "avg_trade_pct": -0.138,
+    "t_stat": -1.45,
+    "profit_factor": 0.77,
+    "sized_total_pct": -42.7,
+    "sized_cagr_pct": -24.4,
+    "sized_max_dd_pct": -52.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -88.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 125,
+    "target": 40,
+    "time": 17
+   },
+   "avg_stop_pct": 0.79
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h",
+   "level": "prev_day",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 57,
+    "win_rate_pct": 17.5,
+    "avg_trade_pct": -0.285,
+    "t_stat": -1.85,
+    "profit_factor": 0.55
+   },
+   "first_half": {
+    "trades": 27,
+    "win_rate_pct": 14.8,
+    "avg_trade_pct": -0.453,
+    "t_stat": -3.05,
+    "profit_factor": 0.29
+   },
+   "second_half": {
+    "trades": 30,
+    "win_rate_pct": 20.0,
+    "avg_trade_pct": -0.134,
+    "t_stat": -0.51,
+    "profit_factor": 0.79
+   },
+   "lev_full": {
+    "sized_total_pct": -49.6,
+    "sized_cagr_pct": -29.0,
+    "sized_max_dd_pct": -51.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -69.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -21.5,
+    "sized_cagr_pct": -21.6,
+    "sized_max_dd_pct": -25.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -30.5,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 57,
+    "win_rate_pct": 17.5,
+    "avg_trade_pct": -0.185,
+    "t_stat": -1.2,
+    "profit_factor": 0.67,
+    "sized_total_pct": -37.9,
+    "sized_cagr_pct": -21.2,
+    "sized_max_dd_pct": -40.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -55.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 46,
+    "target": 7,
+    "time": 4
+   },
+   "avg_stop_pct": 0.6
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h+1h",
+   "level": "1h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 238,
+    "win_rate_pct": 34.5,
+    "avg_trade_pct": -0.121,
+    "t_stat": -1.8,
+    "profit_factor": 0.77
+   },
+   "first_half": {
+    "trades": 112,
+    "win_rate_pct": 32.1,
+    "avg_trade_pct": -0.182,
+    "t_stat": -1.94,
+    "profit_factor": 0.66
+   },
+   "second_half": {
+    "trades": 126,
+    "win_rate_pct": 36.5,
+    "avg_trade_pct": -0.066,
+    "t_stat": -0.7,
+    "profit_factor": 0.87
+   },
+   "lev_full": {
+    "sized_total_pct": -80.5,
+    "sized_cagr_pct": -55.9,
+    "sized_max_dd_pct": -87.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -48.6,
+    "sized_cagr_pct": -48.7,
+    "sized_max_dd_pct": -65.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -55.4,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 238,
+    "win_rate_pct": 35.3,
+    "avg_trade_pct": -0.021,
+    "t_stat": -0.31,
+    "profit_factor": 0.95,
+    "sized_total_pct": -54.4,
+    "sized_cagr_pct": -32.5,
+    "sized_max_dd_pct": -74.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -54.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 152,
+    "target": 80,
+    "time": 6
+   },
+   "avg_stop_pct": 0.65
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h+1h",
+   "level": "1h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 219,
+    "win_rate_pct": 25.1,
+    "avg_trade_pct": -0.183,
+    "t_stat": -2.26,
+    "profit_factor": 0.69
+   },
+   "first_half": {
+    "trades": 106,
+    "win_rate_pct": 27.4,
+    "avg_trade_pct": -0.148,
+    "t_stat": -1.28,
+    "profit_factor": 0.74
+   },
+   "second_half": {
+    "trades": 113,
+    "win_rate_pct": 23.0,
+    "avg_trade_pct": -0.216,
+    "t_stat": -1.89,
+    "profit_factor": 0.65
+   },
+   "lev_full": {
+    "sized_total_pct": -84.8,
+    "sized_cagr_pct": -61.1,
+    "sized_max_dd_pct": -89.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -65.6,
+    "sized_cagr_pct": -65.7,
+    "sized_max_dd_pct": -71.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -84.5,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 219,
+    "win_rate_pct": 26.0,
+    "avg_trade_pct": -0.083,
+    "t_stat": -1.02,
+    "profit_factor": 0.84,
+    "sized_total_pct": -66.7,
+    "sized_cagr_pct": -42.4,
+    "sized_max_dd_pct": -78.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -82.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 158,
+    "target": 47,
+    "time": 14
+   },
+   "avg_stop_pct": 0.65
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h+1h",
+   "level": "1h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 128,
+    "win_rate_pct": 26.6,
+    "avg_trade_pct": -0.069,
+    "t_stat": -0.59,
+    "profit_factor": 0.88
+   },
+   "first_half": {
+    "trades": 52,
+    "win_rate_pct": 21.2,
+    "avg_trade_pct": -0.272,
+    "t_stat": -1.77,
+    "profit_factor": 0.56
+   },
+   "second_half": {
+    "trades": 76,
+    "win_rate_pct": 30.3,
+    "avg_trade_pct": 0.069,
+    "t_stat": 0.42,
+    "profit_factor": 1.13
+   },
+   "lev_full": {
+    "sized_total_pct": -49.5,
+    "sized_cagr_pct": -29.0,
+    "sized_max_dd_pct": -63.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -62.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -1.7,
+    "sized_cagr_pct": -1.7,
+    "sized_max_dd_pct": -29.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 4.8,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 128,
+    "win_rate_pct": 27.3,
+    "avg_trade_pct": 0.031,
+    "t_stat": 0.26,
+    "profit_factor": 1.06,
+    "sized_total_pct": -18.8,
+    "sized_cagr_pct": -9.9,
+    "sized_max_dd_pct": -53.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -14.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 92,
+    "target": 28,
+    "time": 8
+   },
+   "avg_stop_pct": 0.6
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h+1h",
+   "level": "4h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 25,
+    "win_rate_pct": 28.0,
+    "avg_trade_pct": -0.257,
+    "t_stat": -1.26,
+    "profit_factor": 0.58
+   },
+   "first_half": {
+    "trades": 13,
+    "win_rate_pct": 15.4,
+    "avg_trade_pct": -0.644,
+    "t_stat": -3.53,
+    "profit_factor": 0.15
+   },
+   "second_half": {
+    "trades": 12,
+    "win_rate_pct": 41.7,
+    "avg_trade_pct": 0.163,
+    "t_stat": 0.47,
+    "profit_factor": 1.37
+   },
+   "lev_full": {
+    "sized_total_pct": -18.8,
+    "sized_cagr_pct": -9.9,
+    "sized_max_dd_pct": -27.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -36.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 0.8,
+    "sized_cagr_pct": 0.8,
+    "sized_max_dd_pct": -10.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 9.6,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 25,
+    "win_rate_pct": 32.0,
+    "avg_trade_pct": -0.157,
+    "t_stat": -0.77,
+    "profit_factor": 0.71,
+    "sized_total_pct": -12.3,
+    "sized_cagr_pct": -6.4,
+    "sized_max_dd_pct": -22.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -25.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 16,
+    "target": 7,
+    "time": 2
+   },
+   "avg_stop_pct": 0.76
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h+1h",
+   "level": "4h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 24,
+    "win_rate_pct": 20.8,
+    "avg_trade_pct": -0.27,
+    "t_stat": -1.06,
+    "profit_factor": 0.6
+   },
+   "first_half": {
+    "trades": 12,
+    "win_rate_pct": 8.3,
+    "avg_trade_pct": -0.736,
+    "t_stat": -4.16,
+    "profit_factor": 0.11
+   },
+   "second_half": {
+    "trades": 12,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": 0.197,
+    "t_stat": 0.44,
+    "profit_factor": 1.37
+   },
+   "lev_full": {
+    "sized_total_pct": -18.5,
+    "sized_cagr_pct": -9.7,
+    "sized_max_dd_pct": -23.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -38.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 2.4,
+    "sized_cagr_pct": 2.4,
+    "sized_max_dd_pct": -10.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 10.4,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 24,
+    "win_rate_pct": 25.0,
+    "avg_trade_pct": -0.17,
+    "t_stat": -0.66,
+    "profit_factor": 0.72,
+    "sized_total_pct": -12.3,
+    "sized_cagr_pct": -6.4,
+    "sized_max_dd_pct": -18.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -27.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 17,
+    "target": 5,
+    "time": 2
+   },
+   "avg_stop_pct": 0.77
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h+1h",
+   "level": "4h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 11,
+    "win_rate_pct": 27.3,
+    "avg_trade_pct": -0.146,
+    "t_stat": -0.43,
+    "profit_factor": 0.75
+   },
+   "first_half": {
+    "trades": 5,
+    "win_rate_pct": 0.0,
+    "avg_trade_pct": -0.777,
+    "t_stat": -8.98,
+    "profit_factor": 0.0
+   },
+   "second_half": {
+    "trades": 6,
+    "win_rate_pct": 50.0,
+    "avg_trade_pct": 0.379,
+    "t_stat": 0.7,
+    "profit_factor": 1.91
+   },
+   "lev_full": {
+    "sized_total_pct": -8.0,
+    "sized_cagr_pct": -4.1,
+    "sized_max_dd_pct": -15.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -11.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 5.8,
+    "sized_cagr_pct": 5.8,
+    "sized_max_dd_pct": -7.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 13.3,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 11,
+    "win_rate_pct": 27.3,
+    "avg_trade_pct": -0.046,
+    "t_stat": -0.14,
+    "profit_factor": 0.91,
+    "sized_total_pct": -4.5,
+    "sized_cagr_pct": -2.3,
+    "sized_max_dd_pct": -12.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -5.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 8,
+    "target": 3,
+    "time": 0
+   },
+   "avg_stop_pct": 0.62
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h+1h",
+   "level": "prev_day",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 176,
+    "win_rate_pct": 36.4,
+    "avg_trade_pct": -0.143,
+    "t_stat": -1.58,
+    "profit_factor": 0.76
+   },
+   "first_half": {
+    "trades": 86,
+    "win_rate_pct": 32.6,
+    "avg_trade_pct": -0.221,
+    "t_stat": -1.74,
+    "profit_factor": 0.65
+   },
+   "second_half": {
+    "trades": 90,
+    "win_rate_pct": 40.0,
+    "avg_trade_pct": -0.069,
+    "t_stat": -0.53,
+    "profit_factor": 0.88
+   },
+   "lev_full": {
+    "sized_total_pct": -58.7,
+    "sized_cagr_pct": -35.8,
+    "sized_max_dd_pct": -62.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -87.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -20.6,
+    "sized_cagr_pct": -20.6,
+    "sized_max_dd_pct": -32.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -47.9,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 176,
+    "win_rate_pct": 36.9,
+    "avg_trade_pct": -0.043,
+    "t_stat": -0.48,
+    "profit_factor": 0.92,
+    "sized_total_pct": -28.2,
+    "sized_cagr_pct": -15.3,
+    "sized_max_dd_pct": -42.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -61.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 108,
+    "target": 61,
+    "time": 7
+   },
+   "avg_stop_pct": 0.79
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h+1h",
+   "level": "prev_day",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 166,
+    "win_rate_pct": 25.9,
+    "avg_trade_pct": -0.268,
+    "t_stat": -2.78,
+    "profit_factor": 0.61
+   },
+   "first_half": {
+    "trades": 82,
+    "win_rate_pct": 25.6,
+    "avg_trade_pct": -0.32,
+    "t_stat": -2.45,
+    "profit_factor": 0.55
+   },
+   "second_half": {
+    "trades": 84,
+    "win_rate_pct": 26.2,
+    "avg_trade_pct": -0.218,
+    "t_stat": -1.53,
+    "profit_factor": 0.67
+   },
+   "lev_full": {
+    "sized_total_pct": -68.3,
+    "sized_cagr_pct": -43.8,
+    "sized_max_dd_pct": -72.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -41.8,
+    "sized_cagr_pct": -41.8,
+    "sized_max_dd_pct": -45.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -76.2,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 166,
+    "win_rate_pct": 26.5,
+    "avg_trade_pct": -0.168,
+    "t_stat": -1.74,
+    "profit_factor": 0.72,
+    "sized_total_pct": -46.5,
+    "sized_cagr_pct": -26.9,
+    "sized_max_dd_pct": -55.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -89.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 115,
+    "target": 36,
+    "time": 15
+   },
+   "avg_stop_pct": 0.78
+  },
+  {
+   "coin": "Bitcoin",
+   "symbol": "BTC-USD",
+   "stack": "D+4h+1h",
+   "level": "prev_day",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 40,
+    "win_rate_pct": 15.0,
+    "avg_trade_pct": -0.286,
+    "t_stat": -1.43,
+    "profit_factor": 0.57
+   },
+   "first_half": {
+    "trades": 18,
+    "win_rate_pct": 5.6,
+    "avg_trade_pct": -0.656,
+    "t_stat": -5.95,
+    "profit_factor": 0.07
+   },
+   "second_half": {
+    "trades": 22,
+    "win_rate_pct": 22.7,
+    "avg_trade_pct": 0.016,
+    "t_stat": 0.05,
+    "profit_factor": 1.03
+   },
+   "lev_full": {
+    "sized_total_pct": -38.8,
+    "sized_cagr_pct": -21.8,
+    "sized_max_dd_pct": -42.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -57.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -7.7,
+    "sized_cagr_pct": -7.7,
+    "sized_max_dd_pct": -23.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -7.4,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 40,
+    "win_rate_pct": 15.0,
+    "avg_trade_pct": -0.186,
+    "t_stat": -0.93,
+    "profit_factor": 0.68,
+    "sized_total_pct": -29.2,
+    "sized_cagr_pct": -15.9,
+    "sized_max_dd_pct": -34.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -44.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 33,
+    "target": 5,
+    "time": 2
+   },
+   "avg_stop_pct": 0.6
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D",
+   "level": "1h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 900,
+    "win_rate_pct": 34.9,
+    "avg_trade_pct": -0.152,
+    "t_stat": -3.77,
+    "profit_factor": 0.75
+   },
+   "first_half": {
+    "trades": 508,
+    "win_rate_pct": 34.3,
+    "avg_trade_pct": -0.16,
+    "t_stat": -2.84,
+    "profit_factor": 0.75
+   },
+   "second_half": {
+    "trades": 392,
+    "win_rate_pct": 35.7,
+    "avg_trade_pct": -0.142,
+    "t_stat": -2.49,
+    "profit_factor": 0.75
+   },
+   "lev_full": {
+    "sized_total_pct": -99.5,
+    "sized_cagr_pct": -93.1,
+    "sized_max_dd_pct": -99.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -88.2,
+    "sized_cagr_pct": -88.2,
+    "sized_max_dd_pct": -88.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.1,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 900,
+    "win_rate_pct": 35.1,
+    "avg_trade_pct": -0.052,
+    "t_stat": -1.29,
+    "profit_factor": 0.9,
+    "sized_total_pct": -91.8,
+    "sized_cagr_pct": -71.4,
+    "sized_max_dd_pct": -92.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 573,
+    "target": 300,
+    "time": 27
+   },
+   "avg_stop_pct": 0.77
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D",
+   "level": "1h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 828,
+    "win_rate_pct": 27.1,
+    "avg_trade_pct": -0.166,
+    "t_stat": -3.38,
+    "profit_factor": 0.75
+   },
+   "first_half": {
+    "trades": 473,
+    "win_rate_pct": 26.6,
+    "avg_trade_pct": -0.159,
+    "t_stat": -2.26,
+    "profit_factor": 0.78
+   },
+   "second_half": {
+    "trades": 355,
+    "win_rate_pct": 27.6,
+    "avg_trade_pct": -0.176,
+    "t_stat": -2.65,
+    "profit_factor": 0.72
+   },
+   "lev_full": {
+    "sized_total_pct": -99.5,
+    "sized_cagr_pct": -93.1,
+    "sized_max_dd_pct": -99.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -100.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -89.7,
+    "sized_cagr_pct": -89.8,
+    "sized_max_dd_pct": -90.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.4,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 828,
+    "win_rate_pct": 27.2,
+    "avg_trade_pct": -0.066,
+    "t_stat": -1.35,
+    "profit_factor": 0.89,
+    "sized_total_pct": -93.3,
+    "sized_cagr_pct": -74.2,
+    "sized_max_dd_pct": -94.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 589,
+    "target": 191,
+    "time": 48
+   },
+   "avg_stop_pct": 0.77
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D",
+   "level": "1h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 671,
+    "win_rate_pct": 22.1,
+    "avg_trade_pct": -0.184,
+    "t_stat": -3.19,
+    "profit_factor": 0.73
+   },
+   "first_half": {
+    "trades": 393,
+    "win_rate_pct": 22.1,
+    "avg_trade_pct": -0.198,
+    "t_stat": -2.63,
+    "profit_factor": 0.71
+   },
+   "second_half": {
+    "trades": 278,
+    "win_rate_pct": 21.9,
+    "avg_trade_pct": -0.164,
+    "t_stat": -1.83,
+    "profit_factor": 0.75
+   },
+   "lev_full": {
+    "sized_total_pct": -99.4,
+    "sized_cagr_pct": -92.2,
+    "sized_max_dd_pct": -99.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -86.0,
+    "sized_cagr_pct": -86.0,
+    "sized_max_dd_pct": -89.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.3,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 671,
+    "win_rate_pct": 22.2,
+    "avg_trade_pct": -0.084,
+    "t_stat": -1.46,
+    "profit_factor": 0.86,
+    "sized_total_pct": -94.2,
+    "sized_cagr_pct": -75.9,
+    "sized_max_dd_pct": -96.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 515,
+    "target": 123,
+    "time": 33
+   },
+   "avg_stop_pct": 0.7
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 485,
+    "win_rate_pct": 36.5,
+    "avg_trade_pct": -0.121,
+    "t_stat": -2.1,
+    "profit_factor": 0.8
+   },
+   "first_half": {
+    "trades": 241,
+    "win_rate_pct": 37.8,
+    "avg_trade_pct": -0.09,
+    "t_stat": -1.04,
+    "profit_factor": 0.86
+   },
+   "second_half": {
+    "trades": 244,
+    "win_rate_pct": 35.2,
+    "avg_trade_pct": -0.152,
+    "t_stat": -1.98,
+    "profit_factor": 0.75
+   },
+   "lev_full": {
+    "sized_total_pct": -89.9,
+    "sized_cagr_pct": -68.3,
+    "sized_max_dd_pct": -91.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -75.9,
+    "sized_cagr_pct": -75.9,
+    "sized_max_dd_pct": -81.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -88.6,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 485,
+    "win_rate_pct": 36.9,
+    "avg_trade_pct": -0.021,
+    "t_stat": -0.36,
+    "profit_factor": 0.96,
+    "sized_total_pct": -56.1,
+    "sized_cagr_pct": -33.8,
+    "sized_max_dd_pct": -65.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -74.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 302,
+    "target": 169,
+    "time": 14
+   },
+   "avg_stop_pct": 0.8
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 448,
+    "win_rate_pct": 28.6,
+    "avg_trade_pct": -0.148,
+    "t_stat": -2.11,
+    "profit_factor": 0.79
+   },
+   "first_half": {
+    "trades": 219,
+    "win_rate_pct": 29.2,
+    "avg_trade_pct": -0.094,
+    "t_stat": -0.85,
+    "profit_factor": 0.87
+   },
+   "second_half": {
+    "trades": 229,
+    "win_rate_pct": 27.9,
+    "avg_trade_pct": -0.201,
+    "t_stat": -2.25,
+    "profit_factor": 0.7
+   },
+   "lev_full": {
+    "sized_total_pct": -90.4,
+    "sized_cagr_pct": -69.1,
+    "sized_max_dd_pct": -92.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -79.3,
+    "sized_cagr_pct": -79.4,
+    "sized_max_dd_pct": -84.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.1,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 448,
+    "win_rate_pct": 29.2,
+    "avg_trade_pct": -0.048,
+    "t_stat": -0.69,
+    "profit_factor": 0.92,
+    "sized_total_pct": -63.2,
+    "sized_cagr_pct": -39.4,
+    "sized_max_dd_pct": -73.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -88.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 312,
+    "target": 106,
+    "time": 30
+   },
+   "avg_stop_pct": 0.81
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 343,
+    "win_rate_pct": 23.3,
+    "avg_trade_pct": -0.177,
+    "t_stat": -2.14,
+    "profit_factor": 0.74
+   },
+   "first_half": {
+    "trades": 166,
+    "win_rate_pct": 25.9,
+    "avg_trade_pct": -0.047,
+    "t_stat": -0.37,
+    "profit_factor": 0.93
+   },
+   "second_half": {
+    "trades": 177,
+    "win_rate_pct": 20.9,
+    "avg_trade_pct": -0.299,
+    "t_stat": -2.82,
+    "profit_factor": 0.57
+   },
+   "lev_full": {
+    "sized_total_pct": -92.4,
+    "sized_cagr_pct": -72.5,
+    "sized_max_dd_pct": -94.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -86.8,
+    "sized_cagr_pct": -86.9,
+    "sized_max_dd_pct": -88.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.7,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 343,
+    "win_rate_pct": 23.6,
+    "avg_trade_pct": -0.077,
+    "t_stat": -0.93,
+    "profit_factor": 0.87,
+    "sized_total_pct": -77.1,
+    "sized_cagr_pct": -52.3,
+    "sized_max_dd_pct": -86.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -88.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 256,
+    "target": 56,
+    "time": 31
+   },
+   "avg_stop_pct": 0.75
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D",
+   "level": "prev_day",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 330,
+    "win_rate_pct": 31.8,
+    "avg_trade_pct": -0.327,
+    "t_stat": -4.24,
+    "profit_factor": 0.59
+   },
+   "first_half": {
+    "trades": 172,
+    "win_rate_pct": 30.8,
+    "avg_trade_pct": -0.336,
+    "t_stat": -3.07,
+    "profit_factor": 0.59
+   },
+   "second_half": {
+    "trades": 158,
+    "win_rate_pct": 32.9,
+    "avg_trade_pct": -0.317,
+    "t_stat": -2.92,
+    "profit_factor": 0.59
+   },
+   "lev_full": {
+    "sized_total_pct": -90.8,
+    "sized_cagr_pct": -69.7,
+    "sized_max_dd_pct": -90.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -66.9,
+    "sized_cagr_pct": -67.0,
+    "sized_max_dd_pct": -69.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.7,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 330,
+    "win_rate_pct": 31.8,
+    "avg_trade_pct": -0.227,
+    "t_stat": -2.94,
+    "profit_factor": 0.69,
+    "sized_total_pct": -78.3,
+    "sized_cagr_pct": -53.5,
+    "sized_max_dd_pct": -79.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 222,
+    "target": 94,
+    "time": 14
+   },
+   "avg_stop_pct": 0.97
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D",
+   "level": "prev_day",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 316,
+    "win_rate_pct": 25.6,
+    "avg_trade_pct": -0.285,
+    "t_stat": -3.02,
+    "profit_factor": 0.66
+   },
+   "first_half": {
+    "trades": 163,
+    "win_rate_pct": 24.5,
+    "avg_trade_pct": -0.278,
+    "t_stat": -2.03,
+    "profit_factor": 0.68
+   },
+   "second_half": {
+    "trades": 153,
+    "win_rate_pct": 26.8,
+    "avg_trade_pct": -0.294,
+    "t_stat": -2.25,
+    "profit_factor": 0.65
+   },
+   "lev_full": {
+    "sized_total_pct": -90.0,
+    "sized_cagr_pct": -68.5,
+    "sized_max_dd_pct": -90.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -65.9,
+    "sized_cagr_pct": -65.9,
+    "sized_max_dd_pct": -66.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -92.7,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 316,
+    "win_rate_pct": 25.6,
+    "avg_trade_pct": -0.185,
+    "t_stat": -1.96,
+    "profit_factor": 0.76,
+    "sized_total_pct": -77.3,
+    "sized_cagr_pct": -52.4,
+    "sized_max_dd_pct": -78.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 231,
+    "target": 65,
+    "time": 20
+   },
+   "avg_stop_pct": 0.97
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D",
+   "level": "prev_day",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 164,
+    "win_rate_pct": 21.3,
+    "avg_trade_pct": -0.276,
+    "t_stat": -2.3,
+    "profit_factor": 0.63
+   },
+   "first_half": {
+    "trades": 85,
+    "win_rate_pct": 12.9,
+    "avg_trade_pct": -0.58,
+    "t_stat": -4.64,
+    "profit_factor": 0.31
+   },
+   "second_half": {
+    "trades": 79,
+    "win_rate_pct": 30.4,
+    "avg_trade_pct": 0.051,
+    "t_stat": 0.25,
+    "profit_factor": 1.08
+   },
+   "lev_full": {
+    "sized_total_pct": -75.3,
+    "sized_cagr_pct": -50.3,
+    "sized_max_dd_pct": -77.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -92.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -7.9,
+    "sized_cagr_pct": -7.9,
+    "sized_max_dd_pct": -40.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -7.1,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 164,
+    "win_rate_pct": 21.3,
+    "avg_trade_pct": -0.176,
+    "t_stat": -1.47,
+    "profit_factor": 0.74,
+    "sized_total_pct": -59.5,
+    "sized_cagr_pct": -36.4,
+    "sized_max_dd_pct": -70.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -83.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 128,
+    "target": 22,
+    "time": 14
+   },
+   "avg_stop_pct": 0.79
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h",
+   "level": "1h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 495,
+    "win_rate_pct": 32.9,
+    "avg_trade_pct": -0.227,
+    "t_stat": -4.11,
+    "profit_factor": 0.66
+   },
+   "first_half": {
+    "trades": 269,
+    "win_rate_pct": 30.9,
+    "avg_trade_pct": -0.27,
+    "t_stat": -3.32,
+    "profit_factor": 0.63
+   },
+   "second_half": {
+    "trades": 226,
+    "win_rate_pct": 35.4,
+    "avg_trade_pct": -0.177,
+    "t_stat": -2.42,
+    "profit_factor": 0.7
+   },
+   "lev_full": {
+    "sized_total_pct": -96.8,
+    "sized_cagr_pct": -82.1,
+    "sized_max_dd_pct": -97.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -72.3,
+    "sized_cagr_pct": -72.3,
+    "sized_max_dd_pct": -76.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -89.3,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 495,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": -0.127,
+    "t_stat": -2.3,
+    "profit_factor": 0.79,
+    "sized_total_pct": -85.5,
+    "sized_cagr_pct": -62.0,
+    "sized_max_dd_pct": -88.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 326,
+    "target": 155,
+    "time": 14
+   },
+   "avg_stop_pct": 0.81
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h",
+   "level": "1h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 456,
+    "win_rate_pct": 25.4,
+    "avg_trade_pct": -0.256,
+    "t_stat": -3.85,
+    "profit_factor": 0.65
+   },
+   "first_half": {
+    "trades": 251,
+    "win_rate_pct": 23.9,
+    "avg_trade_pct": -0.297,
+    "t_stat": -3.05,
+    "profit_factor": 0.63
+   },
+   "second_half": {
+    "trades": 205,
+    "win_rate_pct": 27.3,
+    "avg_trade_pct": -0.206,
+    "t_stat": -2.34,
+    "profit_factor": 0.69
+   },
+   "lev_full": {
+    "sized_total_pct": -96.7,
+    "sized_cagr_pct": -81.8,
+    "sized_max_dd_pct": -97.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -72.8,
+    "sized_cagr_pct": -72.9,
+    "sized_max_dd_pct": -76.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.0,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 456,
+    "win_rate_pct": 25.9,
+    "avg_trade_pct": -0.156,
+    "t_stat": -2.35,
+    "profit_factor": 0.76,
+    "sized_total_pct": -86.6,
+    "sized_cagr_pct": -63.5,
+    "sized_max_dd_pct": -90.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 332,
+    "target": 98,
+    "time": 26
+   },
+   "avg_stop_pct": 0.82
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h",
+   "level": "1h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 365,
+    "win_rate_pct": 21.1,
+    "avg_trade_pct": -0.22,
+    "t_stat": -2.71,
+    "profit_factor": 0.69
+   },
+   "first_half": {
+    "trades": 209,
+    "win_rate_pct": 19.6,
+    "avg_trade_pct": -0.29,
+    "t_stat": -2.76,
+    "profit_factor": 0.61
+   },
+   "second_half": {
+    "trades": 156,
+    "win_rate_pct": 23.1,
+    "avg_trade_pct": -0.127,
+    "t_stat": -0.99,
+    "profit_factor": 0.81
+   },
+   "lev_full": {
+    "sized_total_pct": -94.8,
+    "sized_cagr_pct": -77.2,
+    "sized_max_dd_pct": -96.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -59.1,
+    "sized_cagr_pct": -59.1,
+    "sized_max_dd_pct": -69.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -74.6,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 365,
+    "win_rate_pct": 21.4,
+    "avg_trade_pct": -0.12,
+    "t_stat": -1.48,
+    "profit_factor": 0.81,
+    "sized_total_pct": -82.9,
+    "sized_cagr_pct": -58.7,
+    "sized_max_dd_pct": -88.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 285,
+    "target": 69,
+    "time": 11
+   },
+   "avg_stop_pct": 0.72
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h",
+   "level": "4h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 235,
+    "win_rate_pct": 32.3,
+    "avg_trade_pct": -0.238,
+    "t_stat": -2.76,
+    "profit_factor": 0.66
+   },
+   "first_half": {
+    "trades": 119,
+    "win_rate_pct": 29.4,
+    "avg_trade_pct": -0.32,
+    "t_stat": -2.54,
+    "profit_factor": 0.59
+   },
+   "second_half": {
+    "trades": 116,
+    "win_rate_pct": 35.3,
+    "avg_trade_pct": -0.154,
+    "t_stat": -1.31,
+    "profit_factor": 0.76
+   },
+   "lev_full": {
+    "sized_total_pct": -80.3,
+    "sized_cagr_pct": -55.7,
+    "sized_max_dd_pct": -82.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -47.9,
+    "sized_cagr_pct": -48.0,
+    "sized_max_dd_pct": -55.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -65.8,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 235,
+    "win_rate_pct": 33.2,
+    "avg_trade_pct": -0.138,
+    "t_stat": -1.6,
+    "profit_factor": 0.78,
+    "sized_total_pct": -61.2,
+    "sized_cagr_pct": -37.8,
+    "sized_max_dd_pct": -67.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -86.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 156,
+    "target": 72,
+    "time": 7
+   },
+   "avg_stop_pct": 0.86
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h",
+   "level": "4h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 213,
+    "win_rate_pct": 23.0,
+    "avg_trade_pct": -0.345,
+    "t_stat": -3.34,
+    "profit_factor": 0.57
+   },
+   "first_half": {
+    "trades": 108,
+    "win_rate_pct": 21.3,
+    "avg_trade_pct": -0.367,
+    "t_stat": -2.3,
+    "profit_factor": 0.58
+   },
+   "second_half": {
+    "trades": 105,
+    "win_rate_pct": 24.8,
+    "avg_trade_pct": -0.322,
+    "t_stat": -2.47,
+    "profit_factor": 0.56
+   },
+   "lev_full": {
+    "sized_total_pct": -87.2,
+    "sized_cagr_pct": -64.3,
+    "sized_max_dd_pct": -88.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.3,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -63.6,
+    "sized_cagr_pct": -63.7,
+    "sized_max_dd_pct": -68.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -84.2,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 213,
+    "win_rate_pct": 23.9,
+    "avg_trade_pct": -0.245,
+    "t_stat": -2.37,
+    "profit_factor": 0.66,
+    "sized_total_pct": -76.5,
+    "sized_cagr_pct": -51.6,
+    "sized_max_dd_pct": -80.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 160,
+    "target": 37,
+    "time": 16
+   },
+   "avg_stop_pct": 0.88
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h",
+   "level": "4h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 167,
+    "win_rate_pct": 17.4,
+    "avg_trade_pct": -0.319,
+    "t_stat": -2.57,
+    "profit_factor": 0.58
+   },
+   "first_half": {
+    "trades": 87,
+    "win_rate_pct": 17.2,
+    "avg_trade_pct": -0.255,
+    "t_stat": -1.42,
+    "profit_factor": 0.67
+   },
+   "second_half": {
+    "trades": 80,
+    "win_rate_pct": 17.5,
+    "avg_trade_pct": -0.388,
+    "t_stat": -2.27,
+    "profit_factor": 0.49
+   },
+   "lev_full": {
+    "sized_total_pct": -85.3,
+    "sized_cagr_pct": -61.8,
+    "sized_max_dd_pct": -88.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -65.3,
+    "sized_cagr_pct": -65.3,
+    "sized_max_dd_pct": -70.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -81.6,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 167,
+    "win_rate_pct": 18.0,
+    "avg_trade_pct": -0.219,
+    "t_stat": -1.77,
+    "profit_factor": 0.68,
+    "sized_total_pct": -75.3,
+    "sized_cagr_pct": -50.4,
+    "sized_max_dd_pct": -80.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -89.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 134,
+    "target": 22,
+    "time": 11
+   },
+   "avg_stop_pct": 0.79
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h",
+   "level": "prev_day",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 257,
+    "win_rate_pct": 31.5,
+    "avg_trade_pct": -0.346,
+    "t_stat": -3.88,
+    "profit_factor": 0.58
+   },
+   "first_half": {
+    "trades": 134,
+    "win_rate_pct": 33.6,
+    "avg_trade_pct": -0.301,
+    "t_stat": -2.4,
+    "profit_factor": 0.63
+   },
+   "second_half": {
+    "trades": 123,
+    "win_rate_pct": 29.3,
+    "avg_trade_pct": -0.395,
+    "t_stat": -3.11,
+    "profit_factor": 0.53
+   },
+   "lev_full": {
+    "sized_total_pct": -83.0,
+    "sized_cagr_pct": -58.8,
+    "sized_max_dd_pct": -83.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.3,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -62.9,
+    "sized_cagr_pct": -63.0,
+    "sized_max_dd_pct": -66.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -92.8,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 257,
+    "win_rate_pct": 31.5,
+    "avg_trade_pct": -0.246,
+    "t_stat": -2.76,
+    "profit_factor": 0.68,
+    "sized_total_pct": -66.9,
+    "sized_cagr_pct": -42.6,
+    "sized_max_dd_pct": -67.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 175,
+    "target": 78,
+    "time": 4
+   },
+   "avg_stop_pct": 0.98
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h",
+   "level": "prev_day",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 244,
+    "win_rate_pct": 23.8,
+    "avg_trade_pct": -0.319,
+    "t_stat": -2.88,
+    "profit_factor": 0.64
+   },
+   "first_half": {
+    "trades": 126,
+    "win_rate_pct": 25.4,
+    "avg_trade_pct": -0.252,
+    "t_stat": -1.59,
+    "profit_factor": 0.71
+   },
+   "second_half": {
+    "trades": 118,
+    "win_rate_pct": 22.0,
+    "avg_trade_pct": -0.391,
+    "t_stat": -2.53,
+    "profit_factor": 0.57
+   },
+   "lev_full": {
+    "sized_total_pct": -84.5,
+    "sized_cagr_pct": -60.7,
+    "sized_max_dd_pct": -85.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -64.0,
+    "sized_cagr_pct": -64.1,
+    "sized_max_dd_pct": -65.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -92.6,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 244,
+    "win_rate_pct": 23.8,
+    "avg_trade_pct": -0.219,
+    "t_stat": -1.98,
+    "profit_factor": 0.73,
+    "sized_total_pct": -70.7,
+    "sized_cagr_pct": -45.9,
+    "sized_max_dd_pct": -72.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 184,
+    "target": 52,
+    "time": 8
+   },
+   "avg_stop_pct": 0.98
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h",
+   "level": "prev_day",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 118,
+    "win_rate_pct": 19.5,
+    "avg_trade_pct": -0.31,
+    "t_stat": -2.22,
+    "profit_factor": 0.59
+   },
+   "first_half": {
+    "trades": 61,
+    "win_rate_pct": 14.8,
+    "avg_trade_pct": -0.613,
+    "t_stat": -5.34,
+    "profit_factor": 0.24
+   },
+   "second_half": {
+    "trades": 57,
+    "win_rate_pct": 24.6,
+    "avg_trade_pct": 0.013,
+    "t_stat": 0.05,
+    "profit_factor": 1.02
+   },
+   "lev_full": {
+    "sized_total_pct": -71.3,
+    "sized_cagr_pct": -46.5,
+    "sized_max_dd_pct": -74.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -87.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -17.6,
+    "sized_cagr_pct": -17.6,
+    "sized_max_dd_pct": -43.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -16.3,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 118,
+    "win_rate_pct": 19.5,
+    "avg_trade_pct": -0.21,
+    "t_stat": -1.51,
+    "profit_factor": 0.69,
+    "sized_total_pct": -58.5,
+    "sized_cagr_pct": -35.7,
+    "sized_max_dd_pct": -63.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -77.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 95,
+    "target": 19,
+    "time": 4
+   },
+   "avg_stop_pct": 0.76
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h+1h",
+   "level": "1h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 301,
+    "win_rate_pct": 34.6,
+    "avg_trade_pct": -0.16,
+    "t_stat": -2.31,
+    "profit_factor": 0.74
+   },
+   "first_half": {
+    "trades": 165,
+    "win_rate_pct": 33.9,
+    "avg_trade_pct": -0.168,
+    "t_stat": -1.68,
+    "profit_factor": 0.74
+   },
+   "second_half": {
+    "trades": 136,
+    "win_rate_pct": 35.3,
+    "avg_trade_pct": -0.151,
+    "t_stat": -1.6,
+    "profit_factor": 0.74
+   },
+   "lev_full": {
+    "sized_total_pct": -84.1,
+    "sized_cagr_pct": -60.2,
+    "sized_max_dd_pct": -85.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -53.0,
+    "sized_cagr_pct": -53.1,
+    "sized_max_dd_pct": -63.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -69.1,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 301,
+    "win_rate_pct": 34.6,
+    "avg_trade_pct": -0.06,
+    "t_stat": -0.87,
+    "profit_factor": 0.89,
+    "sized_total_pct": -59.1,
+    "sized_cagr_pct": -36.1,
+    "sized_max_dd_pct": -64.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -74.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 194,
+    "target": 101,
+    "time": 6
+   },
+   "avg_stop_pct": 0.77
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h+1h",
+   "level": "1h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 284,
+    "win_rate_pct": 28.2,
+    "avg_trade_pct": -0.148,
+    "t_stat": -1.73,
+    "profit_factor": 0.78
+   },
+   "first_half": {
+    "trades": 156,
+    "win_rate_pct": 28.2,
+    "avg_trade_pct": -0.15,
+    "t_stat": -1.2,
+    "profit_factor": 0.79
+   },
+   "second_half": {
+    "trades": 128,
+    "win_rate_pct": 28.1,
+    "avg_trade_pct": -0.145,
+    "t_stat": -1.28,
+    "profit_factor": 0.77
+   },
+   "lev_full": {
+    "sized_total_pct": -77.5,
+    "sized_cagr_pct": -52.7,
+    "sized_max_dd_pct": -81.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -48.5,
+    "sized_cagr_pct": -48.6,
+    "sized_max_dd_pct": -63.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -67.8,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 284,
+    "win_rate_pct": 28.2,
+    "avg_trade_pct": -0.048,
+    "t_stat": -0.56,
+    "profit_factor": 0.92,
+    "sized_total_pct": -45.3,
+    "sized_cagr_pct": -26.1,
+    "sized_max_dd_pct": -59.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -72.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 201,
+    "target": 72,
+    "time": 11
+   },
+   "avg_stop_pct": 0.77
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h+1h",
+   "level": "1h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 206,
+    "win_rate_pct": 24.8,
+    "avg_trade_pct": -0.094,
+    "t_stat": -0.83,
+    "profit_factor": 0.86
+   },
+   "first_half": {
+    "trades": 120,
+    "win_rate_pct": 25.0,
+    "avg_trade_pct": -0.17,
+    "t_stat": -1.19,
+    "profit_factor": 0.75
+   },
+   "second_half": {
+    "trades": 86,
+    "win_rate_pct": 24.4,
+    "avg_trade_pct": 0.012,
+    "t_stat": 0.07,
+    "profit_factor": 1.02
+   },
+   "lev_full": {
+    "sized_total_pct": -59.7,
+    "sized_cagr_pct": -36.6,
+    "sized_max_dd_pct": -71.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -77.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -19.2,
+    "sized_cagr_pct": -19.2,
+    "sized_max_dd_pct": -57.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -18.8,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 206,
+    "win_rate_pct": 24.8,
+    "avg_trade_pct": 0.006,
+    "t_stat": 0.05,
+    "profit_factor": 1.01,
+    "sized_total_pct": -19.6,
+    "sized_cagr_pct": -10.3,
+    "sized_max_dd_pct": -47.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -39.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 154,
+    "target": 45,
+    "time": 7
+   },
+   "avg_stop_pct": 0.68
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h+1h",
+   "level": "4h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 33,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": -0.287,
+    "t_stat": -1.04,
+    "profit_factor": 0.66
+   },
+   "first_half": {
+    "trades": 16,
+    "win_rate_pct": 37.5,
+    "avg_trade_pct": -0.191,
+    "t_stat": -0.4,
+    "profit_factor": 0.79
+   },
+   "second_half": {
+    "trades": 17,
+    "win_rate_pct": 29.4,
+    "avg_trade_pct": -0.377,
+    "t_stat": -1.19,
+    "profit_factor": 0.53
+   },
+   "lev_full": {
+    "sized_total_pct": -17.6,
+    "sized_cagr_pct": -9.2,
+    "sized_max_dd_pct": -17.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -42.3,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -14.3,
+    "sized_cagr_pct": -14.3,
+    "sized_max_dd_pct": -17.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -29.0,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 33,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": -0.187,
+    "t_stat": -0.67,
+    "profit_factor": 0.76,
+    "sized_total_pct": -10.7,
+    "sized_cagr_pct": -5.5,
+    "sized_max_dd_pct": -14.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -32.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 22,
+    "target": 10,
+    "time": 1
+   },
+   "avg_stop_pct": 1.05
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h+1h",
+   "level": "4h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 33,
+    "win_rate_pct": 24.2,
+    "avg_trade_pct": -0.38,
+    "t_stat": -1.2,
+    "profit_factor": 0.59
+   },
+   "first_half": {
+    "trades": 16,
+    "win_rate_pct": 25.0,
+    "avg_trade_pct": -0.345,
+    "t_stat": -0.61,
+    "profit_factor": 0.67
+   },
+   "second_half": {
+    "trades": 17,
+    "win_rate_pct": 23.5,
+    "avg_trade_pct": -0.413,
+    "t_stat": -1.26,
+    "profit_factor": 0.5
+   },
+   "lev_full": {
+    "sized_total_pct": -21.1,
+    "sized_cagr_pct": -11.2,
+    "sized_max_dd_pct": -21.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -51.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -14.4,
+    "sized_cagr_pct": -14.4,
+    "sized_max_dd_pct": -19.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -31.2,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 33,
+    "win_rate_pct": 24.2,
+    "avg_trade_pct": -0.28,
+    "t_stat": -0.89,
+    "profit_factor": 0.67,
+    "sized_total_pct": -14.5,
+    "sized_cagr_pct": -7.5,
+    "sized_max_dd_pct": -17.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -42.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 24,
+    "target": 6,
+    "time": 3
+   },
+   "avg_stop_pct": 1.05
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h+1h",
+   "level": "4h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 14,
+    "win_rate_pct": 21.4,
+    "avg_trade_pct": -0.211,
+    "t_stat": -0.44,
+    "profit_factor": 0.71
+   },
+   "first_half": {
+    "trades": 7,
+    "win_rate_pct": 42.9,
+    "avg_trade_pct": 0.412,
+    "t_stat": 0.45,
+    "profit_factor": 1.65
+   },
+   "second_half": {
+    "trades": 7,
+    "win_rate_pct": 0.0,
+    "avg_trade_pct": -0.834,
+    "t_stat": -4.74,
+    "profit_factor": 0.0
+   },
+   "lev_full": {
+    "sized_total_pct": -13.8,
+    "sized_cagr_pct": -7.2,
+    "sized_max_dd_pct": -16.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -17.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -16.0,
+    "sized_cagr_pct": -16.0,
+    "sized_max_dd_pct": -16.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -25.0,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 14,
+    "win_rate_pct": 21.4,
+    "avg_trade_pct": -0.111,
+    "t_stat": -0.23,
+    "profit_factor": 0.83,
+    "sized_total_pct": -9.8,
+    "sized_cagr_pct": -5.1,
+    "sized_max_dd_pct": -13.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -11.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 10,
+    "target": 3,
+    "time": 1
+   },
+   "avg_stop_pct": 0.83
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h+1h",
+   "level": "prev_day",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 225,
+    "win_rate_pct": 32.4,
+    "avg_trade_pct": -0.318,
+    "t_stat": -3.3,
+    "profit_factor": 0.61
+   },
+   "first_half": {
+    "trades": 117,
+    "win_rate_pct": 35.9,
+    "avg_trade_pct": -0.225,
+    "t_stat": -1.64,
+    "profit_factor": 0.71
+   },
+   "second_half": {
+    "trades": 108,
+    "win_rate_pct": 28.7,
+    "avg_trade_pct": -0.42,
+    "t_stat": -3.08,
+    "profit_factor": 0.51
+   },
+   "lev_full": {
+    "sized_total_pct": -75.3,
+    "sized_cagr_pct": -50.4,
+    "sized_max_dd_pct": -75.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -59.7,
+    "sized_cagr_pct": -59.7,
+    "sized_max_dd_pct": -61.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.4,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 225,
+    "win_rate_pct": 32.4,
+    "avg_trade_pct": -0.218,
+    "t_stat": -2.26,
+    "profit_factor": 0.71,
+    "sized_total_pct": -55.6,
+    "sized_cagr_pct": -33.4,
+    "sized_max_dd_pct": -56.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 151,
+    "target": 72,
+    "time": 2
+   },
+   "avg_stop_pct": 0.97
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h+1h",
+   "level": "prev_day",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 212,
+    "win_rate_pct": 23.6,
+    "avg_trade_pct": -0.297,
+    "t_stat": -2.45,
+    "profit_factor": 0.67
+   },
+   "first_half": {
+    "trades": 109,
+    "win_rate_pct": 26.6,
+    "avg_trade_pct": -0.165,
+    "t_stat": -0.94,
+    "profit_factor": 0.8
+   },
+   "second_half": {
+    "trades": 103,
+    "win_rate_pct": 20.4,
+    "avg_trade_pct": -0.436,
+    "t_stat": -2.63,
+    "profit_factor": 0.54
+   },
+   "lev_full": {
+    "sized_total_pct": -78.9,
+    "sized_cagr_pct": -54.2,
+    "sized_max_dd_pct": -79.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -62.7,
+    "sized_cagr_pct": -62.8,
+    "sized_max_dd_pct": -62.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.8,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 212,
+    "win_rate_pct": 23.6,
+    "avg_trade_pct": -0.197,
+    "t_stat": -1.63,
+    "profit_factor": 0.76,
+    "sized_total_pct": -63.2,
+    "sized_cagr_pct": -39.4,
+    "sized_max_dd_pct": -65.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 160,
+    "target": 47,
+    "time": 5
+   },
+   "avg_stop_pct": 0.97
+  },
+  {
+   "coin": "Ether",
+   "symbol": "ETH-USD",
+   "stack": "D+4h+1h",
+   "level": "prev_day",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 88,
+    "win_rate_pct": 19.3,
+    "avg_trade_pct": -0.36,
+    "t_stat": -2.75,
+    "profit_factor": 0.51
+   },
+   "first_half": {
+    "trades": 45,
+    "win_rate_pct": 15.6,
+    "avg_trade_pct": -0.566,
+    "t_stat": -4.44,
+    "profit_factor": 0.26
+   },
+   "second_half": {
+    "trades": 43,
+    "win_rate_pct": 23.3,
+    "avg_trade_pct": -0.144,
+    "t_stat": -0.63,
+    "profit_factor": 0.8
+   },
+   "lev_full": {
+    "sized_total_pct": -61.8,
+    "sized_cagr_pct": -38.3,
+    "sized_max_dd_pct": -61.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -81.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -21.3,
+    "sized_cagr_pct": -21.3,
+    "sized_max_dd_pct": -34.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -33.2,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 88,
+    "win_rate_pct": 19.3,
+    "avg_trade_pct": -0.26,
+    "t_stat": -1.99,
+    "profit_factor": 0.6,
+    "sized_total_pct": -49.1,
+    "sized_cagr_pct": -28.7,
+    "sized_max_dd_pct": -49.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -71.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 71,
+    "target": 15,
+    "time": 2
+   },
+   "avg_stop_pct": 0.71
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D",
+   "level": "1h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 938,
+    "win_rate_pct": 33.6,
+    "avg_trade_pct": -0.18,
+    "t_stat": -4.12,
+    "profit_factor": 0.74
+   },
+   "first_half": {
+    "trades": 504,
+    "win_rate_pct": 34.5,
+    "avg_trade_pct": -0.124,
+    "t_stat": -1.92,
+    "profit_factor": 0.82
+   },
+   "second_half": {
+    "trades": 434,
+    "win_rate_pct": 32.5,
+    "avg_trade_pct": -0.246,
+    "t_stat": -4.23,
+    "profit_factor": 0.64
+   },
+   "lev_full": {
+    "sized_total_pct": -99.2,
+    "sized_cagr_pct": -91.2,
+    "sized_max_dd_pct": -99.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -92.6,
+    "sized_cagr_pct": -92.6,
+    "sized_max_dd_pct": -94.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -97.0,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 938,
+    "win_rate_pct": 33.6,
+    "avg_trade_pct": -0.08,
+    "t_stat": -1.84,
+    "profit_factor": 0.87,
+    "sized_total_pct": -92.0,
+    "sized_cagr_pct": -71.7,
+    "sized_max_dd_pct": -93.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -95.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 621,
+    "target": 307,
+    "time": 10
+   },
+   "avg_stop_pct": 0.85
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D",
+   "level": "1h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 842,
+    "win_rate_pct": 26.6,
+    "avg_trade_pct": -0.171,
+    "t_stat": -3.07,
+    "profit_factor": 0.77
+   },
+   "first_half": {
+    "trades": 444,
+    "win_rate_pct": 27.7,
+    "avg_trade_pct": -0.094,
+    "t_stat": -1.11,
+    "profit_factor": 0.88
+   },
+   "second_half": {
+    "trades": 398,
+    "win_rate_pct": 25.4,
+    "avg_trade_pct": -0.257,
+    "t_stat": -3.65,
+    "profit_factor": 0.65
+   },
+   "lev_full": {
+    "sized_total_pct": -98.5,
+    "sized_cagr_pct": -87.9,
+    "sized_max_dd_pct": -98.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -99.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -90.8,
+    "sized_cagr_pct": -90.9,
+    "sized_max_dd_pct": -92.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -96.8,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 842,
+    "win_rate_pct": 26.6,
+    "avg_trade_pct": -0.071,
+    "t_stat": -1.28,
+    "profit_factor": 0.9,
+    "sized_total_pct": -88.2,
+    "sized_cagr_pct": -65.8,
+    "sized_max_dd_pct": -91.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 613,
+    "target": 200,
+    "time": 29
+   },
+   "avg_stop_pct": 0.86
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D",
+   "level": "1h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 690,
+    "win_rate_pct": 22.9,
+    "avg_trade_pct": -0.151,
+    "t_stat": -2.29,
+    "profit_factor": 0.8
+   },
+   "first_half": {
+    "trades": 371,
+    "win_rate_pct": 24.5,
+    "avg_trade_pct": -0.121,
+    "t_stat": -1.3,
+    "profit_factor": 0.84
+   },
+   "second_half": {
+    "trades": 319,
+    "win_rate_pct": 21.0,
+    "avg_trade_pct": -0.185,
+    "t_stat": -1.99,
+    "profit_factor": 0.74
+   },
+   "lev_full": {
+    "sized_total_pct": -97.2,
+    "sized_cagr_pct": -83.3,
+    "sized_max_dd_pct": -97.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -83.7,
+    "sized_cagr_pct": -83.7,
+    "sized_max_dd_pct": -86.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -88.3,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 690,
+    "win_rate_pct": 22.9,
+    "avg_trade_pct": -0.051,
+    "t_stat": -0.77,
+    "profit_factor": 0.92,
+    "sized_total_pct": -83.4,
+    "sized_cagr_pct": -59.3,
+    "sized_max_dd_pct": -87.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -85.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 529,
+    "target": 125,
+    "time": 36
+   },
+   "avg_stop_pct": 0.78
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 477,
+    "win_rate_pct": 34.8,
+    "avg_trade_pct": -0.164,
+    "t_stat": -2.47,
+    "profit_factor": 0.77
+   },
+   "first_half": {
+    "trades": 235,
+    "win_rate_pct": 40.4,
+    "avg_trade_pct": -0.02,
+    "t_stat": -0.19,
+    "profit_factor": 0.97
+   },
+   "second_half": {
+    "trades": 242,
+    "win_rate_pct": 29.3,
+    "avg_trade_pct": -0.303,
+    "t_stat": -3.88,
+    "profit_factor": 0.57
+   },
+   "lev_full": {
+    "sized_total_pct": -88.5,
+    "sized_cagr_pct": -66.2,
+    "sized_max_dd_pct": -90.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -84.4,
+    "sized_cagr_pct": -84.4,
+    "sized_max_dd_pct": -85.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.6,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 477,
+    "win_rate_pct": 34.8,
+    "avg_trade_pct": -0.064,
+    "t_stat": -0.96,
+    "profit_factor": 0.9,
+    "sized_total_pct": -63.9,
+    "sized_cagr_pct": -40.0,
+    "sized_max_dd_pct": -78.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -74.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 308,
+    "target": 158,
+    "time": 11
+   },
+   "avg_stop_pct": 0.9
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 453,
+    "win_rate_pct": 28.0,
+    "avg_trade_pct": -0.16,
+    "t_stat": -1.97,
+    "profit_factor": 0.8
+   },
+   "first_half": {
+    "trades": 220,
+    "win_rate_pct": 32.3,
+    "avg_trade_pct": -0.003,
+    "t_stat": -0.02,
+    "profit_factor": 1.0
+   },
+   "second_half": {
+    "trades": 233,
+    "win_rate_pct": 24.0,
+    "avg_trade_pct": -0.308,
+    "t_stat": -3.37,
+    "profit_factor": 0.6
+   },
+   "lev_full": {
+    "sized_total_pct": -87.8,
+    "sized_cagr_pct": -65.2,
+    "sized_max_dd_pct": -88.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -93.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -83.7,
+    "sized_cagr_pct": -83.8,
+    "sized_max_dd_pct": -84.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.6,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 453,
+    "win_rate_pct": 28.0,
+    "avg_trade_pct": -0.06,
+    "t_stat": -0.74,
+    "profit_factor": 0.92,
+    "sized_total_pct": -64.1,
+    "sized_cagr_pct": -40.1,
+    "sized_max_dd_pct": -74.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -75.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 323,
+    "target": 108,
+    "time": 22
+   },
+   "avg_stop_pct": 0.91
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 365,
+    "win_rate_pct": 23.0,
+    "avg_trade_pct": -0.159,
+    "t_stat": -1.66,
+    "profit_factor": 0.8
+   },
+   "first_half": {
+    "trades": 177,
+    "win_rate_pct": 26.6,
+    "avg_trade_pct": -0.063,
+    "t_stat": -0.42,
+    "profit_factor": 0.92
+   },
+   "second_half": {
+    "trades": 188,
+    "win_rate_pct": 19.7,
+    "avg_trade_pct": -0.249,
+    "t_stat": -2.02,
+    "profit_factor": 0.67
+   },
+   "lev_full": {
+    "sized_total_pct": -83.8,
+    "sized_cagr_pct": -59.8,
+    "sized_max_dd_pct": -87.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -89.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -76.2,
+    "sized_cagr_pct": -76.3,
+    "sized_max_dd_pct": -79.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -80.5,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 365,
+    "win_rate_pct": 23.0,
+    "avg_trade_pct": -0.059,
+    "t_stat": -0.61,
+    "profit_factor": 0.92,
+    "sized_total_pct": -60.0,
+    "sized_cagr_pct": -36.8,
+    "sized_max_dd_pct": -73.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -68.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 278,
+    "target": 61,
+    "time": 26
+   },
+   "avg_stop_pct": 0.84
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D",
+   "level": "prev_day",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 346,
+    "win_rate_pct": 37.3,
+    "avg_trade_pct": -0.09,
+    "t_stat": -1.06,
+    "profit_factor": 0.88
+   },
+   "first_half": {
+    "trades": 182,
+    "win_rate_pct": 37.4,
+    "avg_trade_pct": -0.096,
+    "t_stat": -0.8,
+    "profit_factor": 0.87
+   },
+   "second_half": {
+    "trades": 164,
+    "win_rate_pct": 37.2,
+    "avg_trade_pct": -0.084,
+    "t_stat": -0.69,
+    "profit_factor": 0.88
+   },
+   "lev_full": {
+    "sized_total_pct": -59.0,
+    "sized_cagr_pct": -36.0,
+    "sized_max_dd_pct": -68.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -73.3,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -35.2,
+    "sized_cagr_pct": -35.3,
+    "sized_max_dd_pct": -50.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -44.3,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 346,
+    "win_rate_pct": 37.6,
+    "avg_trade_pct": 0.01,
+    "t_stat": 0.11,
+    "profit_factor": 1.01,
+    "sized_total_pct": -9.7,
+    "sized_cagr_pct": -5.0,
+    "sized_max_dd_pct": -46.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -24.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 214,
+    "target": 127,
+    "time": 5
+   },
+   "avg_stop_pct": 0.98
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D",
+   "level": "prev_day",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 331,
+    "win_rate_pct": 30.2,
+    "avg_trade_pct": -0.081,
+    "t_stat": -0.8,
+    "profit_factor": 0.9
+   },
+   "first_half": {
+    "trades": 176,
+    "win_rate_pct": 29.0,
+    "avg_trade_pct": -0.122,
+    "t_stat": -0.85,
+    "profit_factor": 0.86
+   },
+   "second_half": {
+    "trades": 155,
+    "win_rate_pct": 31.6,
+    "avg_trade_pct": -0.035,
+    "t_stat": -0.25,
+    "profit_factor": 0.95
+   },
+   "lev_full": {
+    "sized_total_pct": -47.1,
+    "sized_cagr_pct": -27.3,
+    "sized_max_dd_pct": -64.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -72.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -20.8,
+    "sized_cagr_pct": -20.8,
+    "sized_max_dd_pct": -44.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -30.8,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 331,
+    "win_rate_pct": 30.5,
+    "avg_trade_pct": 0.019,
+    "t_stat": 0.19,
+    "profit_factor": 1.03,
+    "sized_total_pct": 12.4,
+    "sized_cagr_pct": 6.0,
+    "sized_max_dd_pct": -38.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -25.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 227,
+    "target": 89,
+    "time": 15
+   },
+   "avg_stop_pct": 0.98
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D",
+   "level": "prev_day",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 196,
+    "win_rate_pct": 31.1,
+    "avg_trade_pct": 0.103,
+    "t_stat": 0.74,
+    "profit_factor": 1.15
+   },
+   "first_half": {
+    "trades": 106,
+    "win_rate_pct": 30.2,
+    "avg_trade_pct": -0.068,
+    "t_stat": -0.43,
+    "profit_factor": 0.91
+   },
+   "second_half": {
+    "trades": 90,
+    "win_rate_pct": 32.2,
+    "avg_trade_pct": 0.305,
+    "t_stat": 1.3,
+    "profit_factor": 1.47
+   },
+   "lev_full": {
+    "sized_total_pct": 51.7,
+    "sized_cagr_pct": 23.2,
+    "sized_max_dd_pct": -35.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 34.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 70.6,
+    "sized_cagr_pct": 70.8,
+    "sized_max_dd_pct": -25.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 89.0,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 196,
+    "win_rate_pct": 31.6,
+    "avg_trade_pct": 0.203,
+    "t_stat": 1.47,
+    "profit_factor": 1.33,
+    "sized_total_pct": 148.2,
+    "sized_cagr_pct": 57.7,
+    "sized_max_dd_pct": -26.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 141.8,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 134,
+    "target": 49,
+    "time": 13
+   },
+   "avg_stop_pct": 0.81
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h",
+   "level": "1h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 526,
+    "win_rate_pct": 33.1,
+    "avg_trade_pct": -0.224,
+    "t_stat": -3.87,
+    "profit_factor": 0.68
+   },
+   "first_half": {
+    "trades": 286,
+    "win_rate_pct": 32.2,
+    "avg_trade_pct": -0.208,
+    "t_stat": -2.51,
+    "profit_factor": 0.71
+   },
+   "second_half": {
+    "trades": 240,
+    "win_rate_pct": 34.2,
+    "avg_trade_pct": -0.244,
+    "t_stat": -3.05,
+    "profit_factor": 0.65
+   },
+   "lev_full": {
+    "sized_total_pct": -94.4,
+    "sized_cagr_pct": -76.4,
+    "sized_max_dd_pct": -94.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -72.5,
+    "sized_cagr_pct": -72.6,
+    "sized_max_dd_pct": -76.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -85.4,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 526,
+    "win_rate_pct": 33.1,
+    "avg_trade_pct": -0.124,
+    "t_stat": -2.15,
+    "profit_factor": 0.81,
+    "sized_total_pct": -79.6,
+    "sized_cagr_pct": -54.9,
+    "sized_max_dd_pct": -81.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.7,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 351,
+    "target": 170,
+    "time": 5
+   },
+   "avg_stop_pct": 0.86
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h",
+   "level": "1h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 471,
+    "win_rate_pct": 24.4,
+    "avg_trade_pct": -0.264,
+    "t_stat": -3.63,
+    "profit_factor": 0.67
+   },
+   "first_half": {
+    "trades": 253,
+    "win_rate_pct": 24.5,
+    "avg_trade_pct": -0.21,
+    "t_stat": -1.92,
+    "profit_factor": 0.74
+   },
+   "second_half": {
+    "trades": 218,
+    "win_rate_pct": 24.3,
+    "avg_trade_pct": -0.327,
+    "t_stat": -3.52,
+    "profit_factor": 0.58
+   },
+   "lev_full": {
+    "sized_total_pct": -95.2,
+    "sized_cagr_pct": -78.1,
+    "sized_max_dd_pct": -95.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -98.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -78.2,
+    "sized_cagr_pct": -78.2,
+    "sized_max_dd_pct": -78.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -90.3,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 471,
+    "win_rate_pct": 24.4,
+    "avg_trade_pct": -0.164,
+    "t_stat": -2.26,
+    "profit_factor": 0.77,
+    "sized_total_pct": -84.9,
+    "sized_cagr_pct": -61.2,
+    "sized_max_dd_pct": -85.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -94.1,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 353,
+    "target": 105,
+    "time": 13
+   },
+   "avg_stop_pct": 0.87
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h",
+   "level": "1h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 372,
+    "win_rate_pct": 22.3,
+    "avg_trade_pct": -0.193,
+    "t_stat": -2.28,
+    "profit_factor": 0.74
+   },
+   "first_half": {
+    "trades": 201,
+    "win_rate_pct": 21.4,
+    "avg_trade_pct": -0.281,
+    "t_stat": -2.61,
+    "profit_factor": 0.64
+   },
+   "second_half": {
+    "trades": 171,
+    "win_rate_pct": 23.4,
+    "avg_trade_pct": -0.09,
+    "t_stat": -0.67,
+    "profit_factor": 0.87
+   },
+   "lev_full": {
+    "sized_total_pct": -87.7,
+    "sized_cagr_pct": -65.0,
+    "sized_max_dd_pct": -88.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -92.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -42.2,
+    "sized_cagr_pct": -42.3,
+    "sized_max_dd_pct": -52.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -49.5,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 372,
+    "win_rate_pct": 22.3,
+    "avg_trade_pct": -0.093,
+    "t_stat": -1.1,
+    "profit_factor": 0.86,
+    "sized_total_pct": -67.7,
+    "sized_cagr_pct": -43.2,
+    "sized_max_dd_pct": -72.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -76.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 288,
+    "target": 73,
+    "time": 11
+   },
+   "avg_stop_pct": 0.76
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h",
+   "level": "4h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 220,
+    "win_rate_pct": 34.1,
+    "avg_trade_pct": -0.269,
+    "t_stat": -2.89,
+    "profit_factor": 0.65
+   },
+   "first_half": {
+    "trades": 113,
+    "win_rate_pct": 35.4,
+    "avg_trade_pct": -0.269,
+    "t_stat": -1.97,
+    "profit_factor": 0.66
+   },
+   "second_half": {
+    "trades": 107,
+    "win_rate_pct": 32.7,
+    "avg_trade_pct": -0.27,
+    "t_stat": -2.13,
+    "profit_factor": 0.63
+   },
+   "lev_full": {
+    "sized_total_pct": -68.0,
+    "sized_cagr_pct": -43.5,
+    "sized_max_dd_pct": -70.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -86.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -47.8,
+    "sized_cagr_pct": -47.9,
+    "sized_max_dd_pct": -49.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -61.4,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 220,
+    "win_rate_pct": 34.1,
+    "avg_trade_pct": -0.169,
+    "t_stat": -1.82,
+    "profit_factor": 0.76,
+    "sized_total_pct": -46.6,
+    "sized_cagr_pct": -26.9,
+    "sized_max_dd_pct": -53.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -72.9,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 144,
+    "target": 71,
+    "time": 5
+   },
+   "avg_stop_pct": 0.93
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h",
+   "level": "4h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 211,
+    "win_rate_pct": 26.5,
+    "avg_trade_pct": -0.278,
+    "t_stat": -2.5,
+    "profit_factor": 0.67
+   },
+   "first_half": {
+    "trades": 110,
+    "win_rate_pct": 27.3,
+    "avg_trade_pct": -0.235,
+    "t_stat": -1.4,
+    "profit_factor": 0.73
+   },
+   "second_half": {
+    "trades": 101,
+    "win_rate_pct": 25.7,
+    "avg_trade_pct": -0.324,
+    "t_stat": -2.27,
+    "profit_factor": 0.6
+   },
+   "lev_full": {
+    "sized_total_pct": -67.7,
+    "sized_cagr_pct": -43.2,
+    "sized_max_dd_pct": -71.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -86.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -49.5,
+    "sized_cagr_pct": -49.5,
+    "sized_max_dd_pct": -51.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -66.0,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 211,
+    "win_rate_pct": 26.5,
+    "avg_trade_pct": -0.178,
+    "t_stat": -1.6,
+    "profit_factor": 0.77,
+    "sized_total_pct": -47.3,
+    "sized_cagr_pct": -27.4,
+    "sized_max_dd_pct": -56.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -74.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 153,
+    "target": 49,
+    "time": 9
+   },
+   "avg_stop_pct": 0.94
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h",
+   "level": "4h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 166,
+    "win_rate_pct": 20.5,
+    "avg_trade_pct": -0.257,
+    "t_stat": -1.76,
+    "profit_factor": 0.7
+   },
+   "first_half": {
+    "trades": 86,
+    "win_rate_pct": 19.8,
+    "avg_trade_pct": -0.282,
+    "t_stat": -1.43,
+    "profit_factor": 0.68
+   },
+   "second_half": {
+    "trades": 80,
+    "win_rate_pct": 21.2,
+    "avg_trade_pct": -0.23,
+    "t_stat": -1.05,
+    "profit_factor": 0.72
+   },
+   "lev_full": {
+    "sized_total_pct": -64.4,
+    "sized_cagr_pct": -40.4,
+    "sized_max_dd_pct": -69.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -78.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -36.6,
+    "sized_cagr_pct": -36.7,
+    "sized_max_dd_pct": -43.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -49.2,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 166,
+    "win_rate_pct": 20.5,
+    "avg_trade_pct": -0.157,
+    "t_stat": -1.07,
+    "profit_factor": 0.79,
+    "sized_total_pct": -46.9,
+    "sized_cagr_pct": -27.2,
+    "sized_max_dd_pct": -56.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -64.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 129,
+    "target": 25,
+    "time": 12
+   },
+   "avg_stop_pct": 0.88
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h",
+   "level": "prev_day",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 266,
+    "win_rate_pct": 34.6,
+    "avg_trade_pct": -0.167,
+    "t_stat": -1.69,
+    "profit_factor": 0.79
+   },
+   "first_half": {
+    "trades": 146,
+    "win_rate_pct": 34.2,
+    "avg_trade_pct": -0.207,
+    "t_stat": -1.57,
+    "profit_factor": 0.75
+   },
+   "second_half": {
+    "trades": 120,
+    "win_rate_pct": 35.0,
+    "avg_trade_pct": -0.117,
+    "t_stat": -0.79,
+    "profit_factor": 0.84
+   },
+   "lev_full": {
+    "sized_total_pct": -64.1,
+    "sized_cagr_pct": -40.1,
+    "sized_max_dd_pct": -70.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -80.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -32.4,
+    "sized_cagr_pct": -32.4,
+    "sized_max_dd_pct": -45.6,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -43.0,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 266,
+    "win_rate_pct": 35.0,
+    "avg_trade_pct": -0.067,
+    "t_stat": -0.68,
+    "profit_factor": 0.91,
+    "sized_total_pct": -35.0,
+    "sized_cagr_pct": -19.4,
+    "sized_max_dd_pct": -51.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -56.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 171,
+    "target": 90,
+    "time": 5
+   },
+   "avg_stop_pct": 1.02
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h",
+   "level": "prev_day",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 255,
+    "win_rate_pct": 28.2,
+    "avg_trade_pct": -0.18,
+    "t_stat": -1.59,
+    "profit_factor": 0.79
+   },
+   "first_half": {
+    "trades": 142,
+    "win_rate_pct": 27.5,
+    "avg_trade_pct": -0.235,
+    "t_stat": -1.54,
+    "profit_factor": 0.74
+   },
+   "second_half": {
+    "trades": 113,
+    "win_rate_pct": 29.2,
+    "avg_trade_pct": -0.112,
+    "t_stat": -0.66,
+    "profit_factor": 0.86
+   },
+   "lev_full": {
+    "sized_total_pct": -57.4,
+    "sized_cagr_pct": -34.8,
+    "sized_max_dd_pct": -68.7,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -82.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -28.5,
+    "sized_cagr_pct": -28.6,
+    "sized_max_dd_pct": -44.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -41.5,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 255,
+    "win_rate_pct": 28.6,
+    "avg_trade_pct": -0.08,
+    "t_stat": -0.71,
+    "profit_factor": 0.9,
+    "sized_total_pct": -24.8,
+    "sized_cagr_pct": -13.3,
+    "sized_max_dd_pct": -52.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -62.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 179,
+    "target": 63,
+    "time": 13
+   },
+   "avg_stop_pct": 1.02
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h",
+   "level": "prev_day",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 142,
+    "win_rate_pct": 28.2,
+    "avg_trade_pct": -0.017,
+    "t_stat": -0.1,
+    "profit_factor": 0.98
+   },
+   "first_half": {
+    "trades": 84,
+    "win_rate_pct": 27.4,
+    "avg_trade_pct": -0.165,
+    "t_stat": -0.92,
+    "profit_factor": 0.79
+   },
+   "second_half": {
+    "trades": 58,
+    "win_rate_pct": 29.3,
+    "avg_trade_pct": 0.197,
+    "t_stat": 0.65,
+    "profit_factor": 1.29
+   },
+   "lev_full": {
+    "sized_total_pct": 0.7,
+    "sized_cagr_pct": 0.4,
+    "sized_max_dd_pct": -32.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -25.6,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 28.0,
+    "sized_cagr_pct": 28.0,
+    "sized_max_dd_pct": -23.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 24.4,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 142,
+    "win_rate_pct": 28.9,
+    "avg_trade_pct": 0.083,
+    "t_stat": 0.51,
+    "profit_factor": 1.12,
+    "sized_total_pct": 43.7,
+    "sized_cagr_pct": 19.9,
+    "sized_max_dd_pct": -22.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 14.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 101,
+    "target": 37,
+    "time": 4
+   },
+   "avg_stop_pct": 0.82
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h+1h",
+   "level": "1h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 334,
+    "win_rate_pct": 33.2,
+    "avg_trade_pct": -0.219,
+    "t_stat": -3.22,
+    "profit_factor": 0.67
+   },
+   "first_half": {
+    "trades": 174,
+    "win_rate_pct": 32.8,
+    "avg_trade_pct": -0.209,
+    "t_stat": -2.1,
+    "profit_factor": 0.7
+   },
+   "second_half": {
+    "trades": 160,
+    "win_rate_pct": 33.8,
+    "avg_trade_pct": -0.23,
+    "t_stat": -2.49,
+    "profit_factor": 0.64
+   },
+   "lev_full": {
+    "sized_total_pct": -84.4,
+    "sized_cagr_pct": -60.5,
+    "sized_max_dd_pct": -86.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -91.2,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -59.0,
+    "sized_cagr_pct": -59.1,
+    "sized_max_dd_pct": -65.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -70.1,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 334,
+    "win_rate_pct": 33.2,
+    "avg_trade_pct": -0.119,
+    "t_stat": -1.75,
+    "profit_factor": 0.8,
+    "sized_total_pct": -63.4,
+    "sized_cagr_pct": -39.6,
+    "sized_max_dd_pct": -69.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -76.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 223,
+    "target": 111,
+    "time": 0
+   },
+   "avg_stop_pct": 0.8
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h+1h",
+   "level": "1h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 312,
+    "win_rate_pct": 26.0,
+    "avg_trade_pct": -0.176,
+    "t_stat": -2.01,
+    "profit_factor": 0.76
+   },
+   "first_half": {
+    "trades": 163,
+    "win_rate_pct": 25.8,
+    "avg_trade_pct": -0.135,
+    "t_stat": -1.01,
+    "profit_factor": 0.82
+   },
+   "second_half": {
+    "trades": 149,
+    "win_rate_pct": 26.2,
+    "avg_trade_pct": -0.22,
+    "t_stat": -2.0,
+    "profit_factor": 0.69
+   },
+   "lev_full": {
+    "sized_total_pct": -79.2,
+    "sized_cagr_pct": -54.5,
+    "sized_max_dd_pct": -81.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -86.1,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -54.3,
+    "sized_cagr_pct": -54.4,
+    "sized_max_dd_pct": -59.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -66.9,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 312,
+    "win_rate_pct": 26.0,
+    "avg_trade_pct": -0.076,
+    "t_stat": -0.87,
+    "profit_factor": 0.89,
+    "sized_total_pct": -54.1,
+    "sized_cagr_pct": -32.3,
+    "sized_max_dd_pct": -60.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -64.3,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 230,
+    "target": 78,
+    "time": 4
+   },
+   "avg_stop_pct": 0.8
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h+1h",
+   "level": "1h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 231,
+    "win_rate_pct": 22.5,
+    "avg_trade_pct": -0.142,
+    "t_stat": -1.28,
+    "profit_factor": 0.8
+   },
+   "first_half": {
+    "trades": 119,
+    "win_rate_pct": 20.2,
+    "avg_trade_pct": -0.286,
+    "t_stat": -2.1,
+    "profit_factor": 0.62
+   },
+   "second_half": {
+    "trades": 112,
+    "win_rate_pct": 25.0,
+    "avg_trade_pct": 0.011,
+    "t_stat": 0.06,
+    "profit_factor": 1.02
+   },
+   "lev_full": {
+    "sized_total_pct": -66.1,
+    "sized_cagr_pct": -41.9,
+    "sized_max_dd_pct": -70.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -71.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -16.8,
+    "sized_cagr_pct": -16.8,
+    "sized_max_dd_pct": -40.9,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -11.7,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 231,
+    "win_rate_pct": 22.5,
+    "avg_trade_pct": -0.042,
+    "t_stat": -0.38,
+    "profit_factor": 0.93,
+    "sized_total_pct": -37.2,
+    "sized_cagr_pct": -20.8,
+    "sized_max_dd_pct": -51.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -43.2,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 179,
+    "target": 47,
+    "time": 5
+   },
+   "avg_stop_pct": 0.71
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h+1h",
+   "level": "4h_ema21",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 16,
+    "win_rate_pct": 37.5,
+    "avg_trade_pct": -0.04,
+    "t_stat": -0.09,
+    "profit_factor": 0.94
+   },
+   "first_half": {
+    "trades": 9,
+    "win_rate_pct": 44.4,
+    "avg_trade_pct": 0.321,
+    "t_stat": 0.47,
+    "profit_factor": 1.49
+   },
+   "second_half": {
+    "trades": 7,
+    "win_rate_pct": 28.6,
+    "avg_trade_pct": -0.504,
+    "t_stat": -1.29,
+    "profit_factor": 0.34
+   },
+   "lev_full": {
+    "sized_total_pct": -4.0,
+    "sized_cagr_pct": -2.0,
+    "sized_max_dd_pct": -9.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -3.7,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -6.0,
+    "sized_cagr_pct": -6.0,
+    "sized_max_dd_pct": -8.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -10.4,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 16,
+    "win_rate_pct": 37.5,
+    "avg_trade_pct": 0.06,
+    "t_stat": 0.14,
+    "profit_factor": 1.09,
+    "sized_total_pct": -0.4,
+    "sized_cagr_pct": -0.2,
+    "sized_max_dd_pct": -7.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 1.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 10,
+    "target": 6,
+    "time": 0
+   },
+   "avg_stop_pct": 0.95
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h+1h",
+   "level": "4h_ema21",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 16,
+    "win_rate_pct": 31.2,
+    "avg_trade_pct": 0.189,
+    "t_stat": 0.33,
+    "profit_factor": 1.25
+   },
+   "first_half": {
+    "trades": 9,
+    "win_rate_pct": 33.3,
+    "avg_trade_pct": 0.604,
+    "t_stat": 0.63,
+    "profit_factor": 1.81
+   },
+   "second_half": {
+    "trades": 7,
+    "win_rate_pct": 28.6,
+    "avg_trade_pct": -0.346,
+    "t_stat": -0.71,
+    "profit_factor": 0.55
+   },
+   "lev_full": {
+    "sized_total_pct": -0.2,
+    "sized_cagr_pct": -0.1,
+    "sized_max_dd_pct": -9.0,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 5.9,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -2.9,
+    "sized_cagr_pct": -3.0,
+    "sized_max_dd_pct": -7.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -7.5,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 16,
+    "win_rate_pct": 31.2,
+    "avg_trade_pct": 0.289,
+    "t_stat": 0.5,
+    "profit_factor": 1.42,
+    "sized_total_pct": 3.5,
+    "sized_cagr_pct": 1.8,
+    "sized_max_dd_pct": -8.3,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 11.0,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 11,
+    "target": 5,
+    "time": 0
+   },
+   "avg_stop_pct": 0.95
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h+1h",
+   "level": "4h_ema21",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 11,
+    "win_rate_pct": 18.2,
+    "avg_trade_pct": -0.53,
+    "t_stat": -1.95,
+    "profit_factor": 0.29
+   },
+   "first_half": {
+    "trades": 6,
+    "win_rate_pct": 16.7,
+    "avg_trade_pct": -0.567,
+    "t_stat": -1.5,
+    "profit_factor": 0.26
+   },
+   "second_half": {
+    "trades": 5,
+    "win_rate_pct": 20.0,
+    "avg_trade_pct": -0.484,
+    "t_stat": -1.1,
+    "profit_factor": 0.34
+   },
+   "lev_full": {
+    "sized_total_pct": -13.1,
+    "sized_cagr_pct": -6.8,
+    "sized_max_dd_pct": -16.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -16.5,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -5.8,
+    "sized_cagr_pct": -5.8,
+    "sized_max_dd_pct": -9.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -7.2,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 11,
+    "win_rate_pct": 18.2,
+    "avg_trade_pct": -0.43,
+    "t_stat": -1.58,
+    "profit_factor": 0.36,
+    "sized_total_pct": -10.4,
+    "sized_cagr_pct": -5.3,
+    "sized_max_dd_pct": -13.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -13.6,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 9,
+    "target": 2,
+    "time": 0
+   },
+   "avg_stop_pct": 0.67
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h+1h",
+   "level": "prev_day",
+   "target": "2R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 231,
+    "win_rate_pct": 35.9,
+    "avg_trade_pct": -0.12,
+    "t_stat": -1.14,
+    "profit_factor": 0.84
+   },
+   "first_half": {
+    "trades": 130,
+    "win_rate_pct": 35.4,
+    "avg_trade_pct": -0.157,
+    "t_stat": -1.16,
+    "profit_factor": 0.79
+   },
+   "second_half": {
+    "trades": 101,
+    "win_rate_pct": 36.6,
+    "avg_trade_pct": -0.072,
+    "t_stat": -0.44,
+    "profit_factor": 0.9
+   },
+   "lev_full": {
+    "sized_total_pct": -52.2,
+    "sized_cagr_pct": -30.9,
+    "sized_max_dd_pct": -62.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -66.4,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -20.6,
+    "sized_cagr_pct": -20.6,
+    "sized_max_dd_pct": -39.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -28.7,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 231,
+    "win_rate_pct": 36.4,
+    "avg_trade_pct": -0.02,
+    "t_stat": -0.19,
+    "profit_factor": 0.97,
+    "sized_total_pct": -19.5,
+    "sized_cagr_pct": -10.3,
+    "sized_max_dd_pct": -47.5,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -32.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 145,
+    "target": 81,
+    "time": 5
+   },
+   "avg_stop_pct": 1.0
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h+1h",
+   "level": "prev_day",
+   "target": "3R",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 225,
+    "win_rate_pct": 28.9,
+    "avg_trade_pct": -0.147,
+    "t_stat": -1.25,
+    "profit_factor": 0.82
+   },
+   "first_half": {
+    "trades": 129,
+    "win_rate_pct": 27.9,
+    "avg_trade_pct": -0.212,
+    "t_stat": -1.38,
+    "profit_factor": 0.76
+   },
+   "second_half": {
+    "trades": 96,
+    "win_rate_pct": 30.2,
+    "avg_trade_pct": -0.061,
+    "t_stat": -0.33,
+    "profit_factor": 0.92
+   },
+   "lev_full": {
+    "sized_total_pct": -46.0,
+    "sized_cagr_pct": -26.5,
+    "sized_max_dd_pct": -62.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -72.8,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": -16.7,
+    "sized_cagr_pct": -16.7,
+    "sized_max_dd_pct": -40.2,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -26.6,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 225,
+    "win_rate_pct": 29.3,
+    "avg_trade_pct": -0.047,
+    "t_stat": -0.4,
+    "profit_factor": 0.94,
+    "sized_total_pct": -10.1,
+    "sized_cagr_pct": -5.2,
+    "sized_max_dd_pct": -45.4,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -46.4,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 156,
+    "target": 58,
+    "time": 11
+   },
+   "avg_stop_pct": 0.99
+  },
+  {
+   "coin": "Solana",
+   "symbol": "SOL-USD",
+   "stack": "D+4h+1h",
+   "level": "prev_day",
+   "target": "htf_level",
+   "from": "2024-12-07",
+   "to": "2026-12-07",
+   "full": {
+    "trades": 110,
+    "win_rate_pct": 29.1,
+    "avg_trade_pct": -0.095,
+    "t_stat": -0.64,
+    "profit_factor": 0.86
+   },
+   "first_half": {
+    "trades": 69,
+    "win_rate_pct": 27.5,
+    "avg_trade_pct": -0.239,
+    "t_stat": -1.43,
+    "profit_factor": 0.68
+   },
+   "second_half": {
+    "trades": 41,
+    "win_rate_pct": 31.7,
+    "avg_trade_pct": 0.147,
+    "t_stat": 0.52,
+    "profit_factor": 1.24
+   },
+   "lev_full": {
+    "sized_total_pct": -15.9,
+    "sized_cagr_pct": -8.3,
+    "sized_max_dd_pct": -35.8,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -35.0,
+    "maxlev_liquidated_on": null
+   },
+   "lev_second_half": {
+    "sized_total_pct": 12.4,
+    "sized_cagr_pct": 12.4,
+    "sized_max_dd_pct": -15.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": 13.2,
+    "maxlev_liquidated_on": null
+   },
+   "info_half_fees": {
+    "trades": 110,
+    "win_rate_pct": 30.0,
+    "avg_trade_pct": 0.005,
+    "t_stat": 0.03,
+    "profit_factor": 1.01,
+    "sized_total_pct": 11.6,
+    "sized_cagr_pct": 5.7,
+    "sized_max_dd_pct": -26.1,
+    "sized_liquidations": 0,
+    "maxlev_total_pct": -9.5,
+    "maxlev_liquidated_on": null
+   },
+   "by_exit": {
+    "stop": 77,
+    "target": 30,
+    "time": 3
+   },
+   "avg_stop_pct": 0.77
+  }
+ ],
+ "picks": [
+  {
+   "coin": "Bitcoin",
+   "stack": "D+4h+1h",
+   "level": "1h_ema21",
+   "target": "3R",
+   "first_half_t": -1.28,
+   "second_half_t": -1.89,
+   "second_half_trades": 113,
+   "full_t": -2.26,
+   "win_rate_pct": 25.1,
+   "sized_cagr_pct": -61.1,
+   "sized_max_dd_pct": -89.2,
+   "maxlev_total_pct": -95.6,
+   "passed": false
+  },
+  {
+   "coin": "Ether",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "htf_level",
+   "first_half_t": -0.37,
+   "second_half_t": -2.82,
+   "second_half_trades": 177,
+   "full_t": -2.14,
+   "win_rate_pct": 23.3,
+   "sized_cagr_pct": -72.5,
+   "sized_max_dd_pct": -94.9,
+   "maxlev_total_pct": -97.7,
+   "passed": false
+  },
+  {
+   "coin": "Solana",
+   "stack": "D",
+   "level": "4h_ema21",
+   "target": "3R",
+   "first_half_t": -0.02,
+   "second_half_t": -3.37,
+   "second_half_trades": 233,
+   "full_t": -1.97,
+   "win_rate_pct": 28.0,
+   "sized_cagr_pct": -65.2,
+   "sized_max_dd_pct": -88.9,
+   "maxlev_total_pct": -93.7,
+   "passed": false
+  }
+ ],
+ "passed": [],
+ "errors": [],
+ "bonferroni": {
+  "versions_tried": 81,
+  "t_needed": 3.23,
+  "clearing_it": []
+ }
+}
