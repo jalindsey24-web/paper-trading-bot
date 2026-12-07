@@ -515,6 +515,12 @@ def check_real():
     ids = {r.get("order_id") for r in lg if r.get("order_id")}
     print("bot order ids that appear in Kalshi fills:", sum(1 for x in fills if x.get("order_id") in ids), "| bot orders with an id:", len(ids))
     if f15: print("fill record fields:", sorted(f15[0].keys()))
+    print("subaccounts/exchange of earlier 15m fills:", sorted({(x.get("subaccount_number"), x.get("exchange_index")) for x in f15}, key=str))
+    print("balance response fields:", sorted((b or {}).keys()))
+    import re
+    for r in lg[-3:]:
+        e = r.get("error") or {}
+        print("last order error detail:", re.sub(r"\d+\.\d+", "#", json.dumps(e.get("detail"))[:300]) if e else None, "| sent count/price:", r.get("asked"), r.get("limit_cents"), r.get("pick"))
     print("error codes in last 10 orders:", [((r.get("error") or {}).get("detail") or {}).get("error", {}).get("code") if isinstance((r.get("error") or {}).get("detail"), dict) else (r.get("error") or {}).get("status") for r in lg[-10:] if r.get("error")])
 
 
