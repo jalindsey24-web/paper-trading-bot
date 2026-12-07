@@ -150,6 +150,7 @@ LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract excha
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
 LIVE_MAX_BET = 2.75     # target per bet at the ask (Mel, Dec 7 16:04-16:05: $1-$2.75; fills may run slightly over)
 LIVE_WINDOW_MAX = 5.50  # most real money in one 15-minute market, all versions together (Mel, Dec 7 16:20)
+LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 7.00, 0.20  # Mel, Dec 7 16:25: on a very strong edge (20c+) the window may creep over, never past $7
 LIVE_MIN_EDGE = 0.10    # Mel, Dec 7 15:50: real bets only on a 10c+ edge (paper wallets keep 5c, for comparison)
 LIVE_MIN_BET = 1.00     # bet size scales with the edge: $1 at 10c, rising to LIVE_MAX_BET at 20c or more
 
@@ -222,7 +223,8 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     cents = min(99, math.ceil(ask * 100) + LIVE_SLIP_CENTS)
     per = ask + fee(ask)  # Mel, Dec 7 16:05: size on the ask; a fill a little over the target is fine
     in_window = sum(b["cost"] for b in L["open"] if b.get("ticker") == look["ticker"])
-    room = min(live_size(edge if edge is not None else LIVE_MIN_EDGE), LIVE_BUDGET - in_play, LIVE_WINDOW_MAX - in_window)
+    wmax = LIVE_WINDOW_STRONG_MAX if edge is not None and edge >= LIVE_STRONG_EDGE else LIVE_WINDOW_MAX
+    room = min(live_size(edge if edge is not None else LIVE_MIN_EDGE), LIVE_BUDGET - in_play, wmax - in_window)
     import time
     bal, err = None, None
     for i in range(4):  # Kalshi can briefly refuse when the swing bot is busy on the same account: retry
@@ -236,8 +238,8 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     room = min(room, cash)
     n = math.floor(room / per)
     if n < 1:
-        why = ("predictions balance" if cash < min(LIVE_MAX_BET, LIVE_BUDGET - in_play, LIVE_WINDOW_MAX - in_window)
-               else "the window limit" if LIVE_WINDOW_MAX - in_window < LIVE_BUDGET - in_play else "budget left after open bets")
+        why = ("predictions balance" if cash < min(LIVE_MAX_BET, LIVE_BUDGET - in_play, wmax - in_window)
+               else "the window limit" if wmax - in_window < LIVE_BUDGET - in_play else "budget left after open bets")
         return f"real: skipped, ${room:.2f} room is under one contract (${per:.2f}); limited by {why}"
     # cents (set above): a little room so the order fills when the ask moves
     # V2 order endpoint: side refers to the YES leg only. Buying NO at c cents = selling YES at (100 - c) cents.
