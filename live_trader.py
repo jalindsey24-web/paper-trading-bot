@@ -296,6 +296,16 @@ def main():
     bot_held = state["ledger"]["bot_held"]
     manual = {t: round(held.get(t, 0.0) - bot_held.get(t, 0.0), 2) for t in set(held) | set(bot_held)}
     manual = {t: v for t, v in manual.items() if abs(v) >= 0.01}
+    # Mel, Dec 7 12:08 UTC: "I closed a trade manually, do not let this affect the bot". When the account holds less of a
+    # market than the bot thinks it does, on the same side or flat, the owner closed (part of) the bot's trade by hand: the
+    # bot now holds only what is left, and it does not re-open that side until its own signal goes flat or flips.
+    owner_closed = state.setdefault("owner_closed", {})
+    for t, v in list(manual.items()):
+        b, a = bot_held.get(t, 0.0), held.get(t, 0.0)
+        if b and v * b < 0 and abs(a) < abs(b) and a * b >= 0:
+            bot_held[t] = round(a, 2); manual.pop(t)
+            if abs(a) < 0.01: owner_closed[t] = 1 if b > 0 else -1
+            log["notes"].append(f"{t}: owner closed {'all' if abs(a) < 0.01 else 'part'} of the bot's position by hand; bot now holds what is left")
     log["bot_held"], log["manual_held"] = bot_held, manual
     manual_closing = {}
     if manual and state.get("closed_manual") != CLOSE_MANUAL_ONCE:
@@ -319,6 +329,10 @@ def main():
         tgt = want.get(m["ticker"], (0.0, sym))[0]
         cur = bot_held.get(m["ticker"], 0.0)  # the bot's own part only
         acct = held.get(m["ticker"], 0.0)
+        oc = owner_closed.get(m["ticker"])
+        if oc and tgt * oc <= 0: owner_closed.pop(m["ticker"])  # signal went flat or flipped: the owner's close no longer blocks it
+        elif oc and abs(cur) < 0.01:
+            log["notes"].append(f"{sym}: owner closed this trade by hand; waiting for a fresh signal before re-opening"); continue
         delta = round(tgt - cur, 2)
         if abs(delta) < 0.01: continue
         reducing = abs(tgt) < abs(cur) and tgt * cur >= 0
