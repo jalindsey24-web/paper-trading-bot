@@ -183,7 +183,9 @@ def live_bet(L, look, pick, ask, log):
     cash = float(bal.get("balance", 0)) / 100
     room = min(room, cash)
     n = math.floor(room / per)
-    if n < 1: return f"real: skipped, ${room:.2f} room is under one contract (${per:.2f})"
+    if n < 1:
+        why = "predictions balance" if cash < min(LIVE_MAX_BET, LIVE_BUDGET - in_play) else "budget left after open bets"
+        return f"real: skipped, ${room:.2f} room is under one contract (${per:.2f}); limited by {why}"
     cents = min(99, math.ceil(ask * 100))
     # V2 order endpoint: side refers to the YES leg only. Buying NO at c cents = selling YES at (100 - c) cents.
     body = {"ticker": look["ticker"], "side": "bid" if pick == "yes" else "ask", "count": f"{n}.00",
@@ -333,6 +335,9 @@ def run():
         return str((d.get("code") if isinstance(d, dict) else None) or e.get("status") or e.get("error"))
     errs = sorted({_code(r["error"]) for r in (L.get("log", [])[-len(notes):] if notes else []) if r.get("error")})
     # counts and error codes only: the log is public, so no amounts
+    why = sorted({("daily loss stop" if "down $" in n else "balance unreadable" if "unreadable" in n else
+                   n.split("limited by ")[-1] if "limited by" in n else "under one contract") for n in notes if "skipped" in n})
+    print(f"15m: skip reasons {why}" if why else "", end="\n" if why else "")
     print(f"15m: {len(log['placed'])} paper bets placed, {len(log['errors'])} errors; real on={live}, real tries {len(notes)}, "
           f"filled {sum(1 for n in notes if ' filled' in n and not n.startswith('real: 0 of'))}, skipped {sum(1 for n in notes if 'skipped' in n)}, errors {errs}")
 

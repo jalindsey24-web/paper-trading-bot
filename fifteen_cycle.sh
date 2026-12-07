@@ -10,7 +10,7 @@ if [ ! -f /tmp/fifteen_unlocked ]; then
 fi
 if [ "${1:-look}" = "look" ]; then
   python fifteen.py > /tmp/fifteen_out.log 2>&1 || echo "15-minute look failed"
-  grep -E "^15m:" /tmp/fifteen_out.log | grep -v "real tries 0" || true  # files are committed by "push" every 2 minutes
+  grep -E "^15m:" /tmp/fifteen_out.log | grep -v "real tries 0, filled 0, skipped 0" || true  # files are committed by "push" every 2 minutes
 else
   lock secure/fifteen.enc $(cat secure_fifteen.txt)
   push "15-minute bot $(date -u +'%Y-%m-%d %H:%M UTC')" secure/fifteen.enc fifteen.json wallets/fifteen.json
