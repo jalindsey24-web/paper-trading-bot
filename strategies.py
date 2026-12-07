@@ -386,10 +386,10 @@ class FastEma:
     leverage, 0.1%/side): price vs 9 EMA with the 20 EMA agreeing won among 5 fast versions: +189% over 4.4 years (27%/yr),
     worst drop -26%, Sharpe 1.05, profitable in both halves (Quick on the same coins: +308%, Sharpe 1.09). Paper first;
     the promoter moves it to real money on its own paper record."""
-    key, name = "fast9", "Fast trend (price vs 9/20 EMA)"
+    key, name = "fast9", "Fast trend (9/20 EMA + anchored VWAP)"
     lev_cap = True
     manage = {}
-    about = ("Daily: long when price is above both its 9-day and 20-day EMAs, short when below both, flat in between. "
+    about = ("Daily: long when price is above its 9-day and 20-day EMAs and its VWAP anchored at the last 9/20 cross, short when below all three, flat otherwise. "
              "Leverage scales with how far apart the 9 and 20 EMAs are (strength). Crypto only. 2.5 ATR stop; exits when the setup no longer holds.")
 
     def signal(self, c):
@@ -399,6 +399,14 @@ class FastEma:
         if (p - c["ema20"]) * d <= 0:
             return {"side": None, "strength": 0, "stop": None, "target": None, "rr": None, "analysis": common_text(c),
                     "verdict": "No setup: price is between its 9-day and 20-day EMAs."}
+        try:
+            import vwap_daily
+            v = vwap_daily.get(c["symbol"], c["as_of"])
+        except Exception:
+            v = None
+        if v and (p - v["av"]) * d <= 0:  # Mel, Dec 7: VWAP too (anchored at the last 9/20 cross; better in the backtest)
+            return {"side": None, "strength": 0, "stop": None, "target": None, "rr": None, "analysis": common_text(c),
+                    "verdict": f"No setup: price is on the other side of its anchored VWAP ({fmt(v['av'], p)})."}
         strength = round(clamp(50 + 20 * abs(c["ema9"] - c["ema20"]) / a, 1, 95)) if a else 50
         side = "long" if d > 0 else "short"
         stop = p - 2.5 * a if d > 0 else p + 2.5 * a
