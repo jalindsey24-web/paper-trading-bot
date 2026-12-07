@@ -98,6 +98,8 @@ if dt_:
 meta = [{"label": "Pass rule (single rules)", "value": "t-stat >= 2.5, Sharpe >= 0.5, profitable in both halves, after costs"},
         {"label": "Pass rule (wallets)", "value": "Profitable with profit factor above 1 after fees; real money only on assets that were profitable"},
         {"label": "export_passed.py", "value": open(os.path.join(HERE, "export_passed.py")).read(), "type": "code", "lang": "python"}]
+for i, r in enumerate(rows): r["ptid"] = f"p{i + 1}"
+for i, r in enumerate(summary): r["rsid"] = f"s{i + 1}"
 json.dump({"rows": rows, "meta": meta}, open(os.path.join(OUT, "passed_tests.json"), "w"))
 json.dump({"rows": summary, "meta": meta[:2]}, open(os.path.join(OUT, "research_summary.json"), "w"))
 print(len(rows), "passed rows;", summary)
