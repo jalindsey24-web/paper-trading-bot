@@ -30,7 +30,7 @@ MIN_MINUTES_IN = 0  # Mel, 12:21 UTC: bet as in the 62% win-rate period (no minu
 # Mel, Dec 7 12:21 UTC: "Bet as it was at the 62% win rate but look at the market constantly". Before 10:30 UTC the bot
 # decided on a bet once every ~3 minutes (first look in a window with a 5c edge). It still looks every 15 s (quotes, order
 # book record), but only those 3-minute looks may place a bet.
-BET_EVERY_S = 180
+BET_EVERY_S = 0  # Mel, 12:23 UTC: bet on any 15-second look again, for now (was 180)
 _BET_CLOCK = "/tmp/fifteen_bet_clock"
 # Mel, Dec 7 12:20 UTC: scan every 15 s, bet from minute 5, except from minute 3 when strength is over 85 AND a win pays
 # 5x the stake or more (contract plus fee at most 1/6 of a dollar, about 16c).
