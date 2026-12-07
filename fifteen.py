@@ -180,7 +180,7 @@ def live_bet(L, look, pick, ask, log):
     room = min(LIVE_MAX_BET, LIVE_BUDGET - in_play)
     import time
     bal, err = None, None
-    for i in range(3):  # Kalshi can briefly refuse when the swing bot is busy on the same account: retry
+    for i in range(4):  # Kalshi can briefly refuse when the swing bot is busy on the same account: retry
         bal, err = live_call("GET", "/portfolio/balance")
         if not err and bal and bal.get("balance") is not None: break
         time.sleep(1 + i)
@@ -504,7 +504,7 @@ def check_real():
           "| settled:", len(L.get("closed", [])), "| last order at:", (lg[-1].get("placed_at") or "")[:16] if lg else None)
     import re
     for x in L.get("last_notes", [])[-10:]:  # amounts masked: the log is public
-        print("recent real try:", x["at"], re.sub(r"\$?\d+(\.\d+)?", "#", x["note"]))
+        print("recent real try:", x["at"], re.sub(r"\$\d+(\.\d+)?", "$#", x["note"]))
     print("error codes in last 10 orders:", [((r.get("error") or {}).get("detail") or {}).get("error", {}).get("code") if isinstance((r.get("error") or {}).get("detail"), dict) else (r.get("error") or {}).get("status") for r in lg[-10:] if r.get("error")])
 
 
