@@ -33,6 +33,7 @@ fi
 step "Learn" python learn.py
 step "Patterns" python patterns.py
 step "Dashboard export" python export_dashboard.py
+step "Passed tests export" python export_passed.py
 
 # Real-money tab of the dashboard: one bundle, encrypted with DASHBOARD_PASSWORD (else LIVE_DATA_KEY), unlocked in the
 # browser by whoever knows that password. Only the encrypted text is committed.
