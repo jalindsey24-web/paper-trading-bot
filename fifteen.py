@@ -210,6 +210,47 @@ def live_bet(L, look, pick, ask, log):
     return f"real: {'error ' + str(err.get('status')) if err else f'{filled:.0f} of {n} filled at up to {cents}c'}"
 
 
+L2_DIR = os.path.join(HERE, "data", "fifteen_l2")
+
+
+def record_l2(sym, look, now):
+    """Level 2 snapshot once a minute per coin (Mel, Dec 7: "Level 2 market data may help"): Kalshi's order book for the
+    15-minute market and Coinbase's spot book. Public market data only. Outcomes are joined later by the L2 study; nothing
+    trades on this until a test on the collected data passes."""
+    os.makedirs(L2_DIR, exist_ok=True)
+    path = os.path.join(L2_DIR, now.strftime("%Y-%m-%d") + ".jsonl")
+    key = now.strftime("%H:%M")
+    seen = os.path.join(L2_DIR, ".last.json")
+    last = json.load(open(seen)) if os.path.exists(seen) else {}
+    if last.get(sym) == now.strftime("%Y-%m-%d ") + key: return
+    row = {"t": now.isoformat(timespec="seconds"), "symbol": sym, "ticker": look.get("ticker"), "window": look.get("window"),
+           "minutes_left": look.get("minutes_left"), "p_up": look.get("p_up"), "yes_ask": look.get("yes_ask"), "no_ask": look.get("no_ask"), "target": look.get("target")}
+    try:
+        ob = get(f"/markets/{look['ticker']}/orderbook").get("orderbook") or {}
+        def lv(side):  # resting bids for YES / for NO, as (price in dollars, contracts)
+            if ob.get(side + "_dollars"): return [(float(p), float(q)) for p, q in ob[side + "_dollars"]]
+            return [(float(p) / 100, float(q)) for p, q in (ob.get(side) or [])]
+        yes, no = lv("yes"), lv("no")
+        row["k_yes_depth"], row["k_no_depth"] = round(sum(q for _, q in yes), 2), round(sum(q for _, q in no), 2)
+        row["k_yes_top"], row["k_no_top"] = (max(yes)[0] if yes else None), (max(no)[0] if no else None)
+    except Exception as e:
+        row["k_err"] = type(e).__name__
+    try:
+        req = urllib.request.Request(f"https://api.exchange.coinbase.com/products/{sym}/book?level=2", headers={"User-Agent": "paper-trading-bot"})
+        with urllib.request.urlopen(req, timeout=8) as r: bk = json.load(r)
+        bids = [(float(p), float(q)) for p, q, *_ in bk.get("bids", [])]; asks = [(float(p), float(q)) for p, q, *_ in bk.get("asks", [])]
+        mid = (bids[0][0] + asks[0][0]) / 2
+        for bp in (10, 25, 50):  # resting size within 0.10%, 0.25%, 0.50% of mid, in coins
+            w = mid * bp / 10000
+            bv = sum(q for p, q in bids if p >= mid - w); av = sum(q for p, q in asks if p <= mid + w)
+            row[f"cb_imb_{bp}"] = round((bv - av) / (bv + av), 4) if bv + av else None
+        row["cb_mid"], row["cb_spread_bps"] = round(mid, 4), round((asks[0][0] - bids[0][0]) / mid * 10000, 3)
+    except Exception as e:
+        row["cb_err"] = type(e).__name__
+    with open(path, "a") as fh: fh.write(json.dumps(row) + "\n")
+    last[sym] = now.strftime("%Y-%m-%d ") + key; json.dump(last, open(seen, "w"))
+
+
 def window_bounds(now):
     start = now.replace(minute=now.minute - now.minute % 15, second=0, microsecond=0)
     return start, start + dt.timedelta(minutes=15)
@@ -285,6 +326,9 @@ def run():
         yes_ask, no_ask = (dollars(market, "yes_ask"), dollars(market, "no_ask")) if market else (None, None)
         look.update({"ticker": (market or {}).get("ticker"), "target": float(target), "p_up": round(p_up, 3),
                      "yes_ask": yes_ask, "no_ask": no_ask, "analysis": notes})
+        if look.get("ticker"):
+            try: record_l2(sym, look, now)
+            except Exception as e: log["errors"].append(f"l2 {sym}: {type(e).__name__}")
         if any(b["window_end"] == end.isoformat() and b["symbol"] == sym for b in w["open"]):
             look["decision"] = "already bet this window"
         elif blackout:
