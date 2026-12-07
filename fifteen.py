@@ -34,7 +34,7 @@ BET_EVERY_S = 0  # Mel, 12:23 UTC: bet on any 15-second look again, for now (was
 _BET_CLOCK = "/tmp/fifteen_bet_clock"
 # Mel, Dec 7 12:20 UTC: scan every 15 s, bet from minute 5, except from minute 3 when strength is over 85 AND a win pays
 # 5x the stake or more (contract plus fee at most 1/6 of a dollar, about 16c).
-EARLY_MINUTES_IN, EARLY_STRENGTH, EARLY_PAYOFF = 0, 101, 5  # Mel withdrew the early exception at 12:20 UTC: minute 5 only
+EARLY_MINUTES_IN, EARLY_STRENGTH, EARLY_PAYOFF = 1.5, 101, 5  # Mel, Dec 7 15:35: wait at least 60-90 s into a window before betting (all versions)  # Mel withdrew the early exception at 12:20 UTC: minute 5 only
 TILT_MOM, TILT_RSI = 0.0, 0.0  # in z-score units; set from data by --backtest (fifteen_params.json), zero until then
 PARAMS = os.path.join(HERE, "fifteen_params.json")
 if os.path.exists(PARAMS):
@@ -342,6 +342,7 @@ def second_bet_ok(prior, pick, ask, edge):
 def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log):
     """One look for one paper variant: settle-free (run() settles), returns a short decision string."""
     wend = end.isoformat()
+    if 15 - left < EARLY_MINUTES_IN: return f"wait: first {EARLY_MINUTES_IN * 60:.0f} s of the window"
     prior = [b for b in vw["open"] if b["window_end"] == wend and b["symbol"] == sym]
     if len(prior) >= MAX_BETS_PER_WINDOW: return f"already bet {len(prior)} times this window"
     options = [("yes", p_up, yes_ask), ("no", 1 - p_up, no_ask)]
