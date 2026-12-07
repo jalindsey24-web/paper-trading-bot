@@ -205,7 +205,7 @@ def live_settle(L, log):
         L.setdefault("days", {}).setdefault(day, 0.0); L["days"][day] = round(L["days"][day] + b["pnl"], 2)
 
 
-def live_bet(L, look, pick, ask, log):
+def live_bet(L, look, pick, ask, log, strategy="fifteen"):
     """Place one small real bet mirroring a paper bet. Returns a note."""
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     if L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS: return f"real: skipped, down ${-L['days'][today]:.2f} today"
@@ -239,7 +239,7 @@ def live_bet(L, look, pick, ask, log):
     filled = float(o.get("fill_count") or 0)
     rec = {"ticker": look["ticker"], "symbol": look["symbol"], "pick": pick, "limit_cents": cents, "asked": n, "filled": filled,
            "cost": round(filled * (cents / 100 + fee(cents / 100)), 2), "window_end": look["window_end"],
-           "placed_at": dt.datetime.now(dt.timezone.utc).isoformat(), "order_id": o.get("order_id"), "error": err}
+           "placed_at": dt.datetime.now(dt.timezone.utc).isoformat(), "order_id": o.get("order_id"), "error": err, "strategy": strategy}
     L.setdefault("log", []).append(rec)
     if filled: L["open"].append(rec)
     return f"real: {'error ' + str(err.get('status')) if err else f'{filled:.0f} of {n} filled at up to {cents}c'}"
@@ -374,7 +374,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     vw["next_id"] += 1; vw["cash"] -= cost; vw["open"].append(b)
     note = b["verdict"]
     if live and look.get("ticker") and live_enabled(key):
-        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log)
+        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key)
         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": f"{key} {r}"}])[-20:]
         look.setdefault("real_variants", []).append(r)
     return note
@@ -673,6 +673,27 @@ def check_real():
     cash = float(b["balance"]) / 100 if b and b.get("balance") is not None else None
     print("balance readable:", cash is not None, "| error:", (e or {}).get("status"))
     if cash is not None: print("predictions balance covers one $1.50 bet:", cash >= 1.5, "| covers one 50c contract:", cash >= 0.52)
+    # results by strategy (Mel, Dec 7 15:33). Older bets carry no strategy tag: matched to the paper bet placed in the same
+    # market within 60 s (45-55c version's paper wallet first, else the original). Counts and percentages only.
+    def _strat(b):
+        if b.get("strategy"): return b["strategy"]
+        try: t = dt.datetime.fromisoformat(b["placed_at"])
+        except Exception: return "fifteen"
+        for k in list(VARIANTS):
+            vp = os.path.join(HERE, "wallets", f"{k}.json")
+            if not os.path.exists(vp): continue
+            vw = json.load(open(vp))
+            for x in vw.get("open", []) + vw.get("closed", []):
+                if x.get("ticker") == b.get("ticker") and abs((dt.datetime.fromisoformat(x["opened_at"]) - t).total_seconds()) < 60 and live_enabled(k):
+                    return k
+        return "fifteen"
+    by = {}
+    for b in L.get("closed", []):
+        k = _strat(b); r = by.setdefault(k, {"settled": 0, "won": 0, "pnl": 0.0, "cost": 0.0})
+        r["settled"] += 1; r["won"] += bool(b.get("won")); r["pnl"] += b.get("pnl", 0); r["cost"] += b.get("cost", 0)
+    for k, r in by.items():
+        print(f"real 15m by strategy: {k} | settled {r['settled']} | won {r['won']} ({r['won'] / r['settled']:.0%}) | "
+              f"return per $1 staked {r['pnl'] / r['cost']:+.0%}" if r["cost"] else f"real 15m by strategy: {k} | settled {r['settled']}")
     lg = L.get("log", [])
     print("real orders sent ever:", len(lg), "| filled:", sum(1 for r in lg if r.get("filled")), "| open now:", len(L.get("open", [])),
           "| settled:", len(L.get("closed", [])), "| last order at:", (lg[-1].get("placed_at") or "")[:16] if lg else None)
