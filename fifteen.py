@@ -330,13 +330,12 @@ MAX_BETS_PER_WINDOW = 2  # Mel, Dec 7 13:05: a strategy may bet again in the sam
 
 
 def second_bet_ok(prior, pick, ask, edge):
-    """A new edge after a first bet in this window: same side at least 5c cheaper than the last entry, or the other side
-    with a 10c+ edge (the model has clearly flipped). Not just the same signal again."""
+    """A new edge after a first bet in this window: same side at least 5c cheaper than the last entry. Not just the same signal again."""
     if not prior: return True, ""
     if len(prior) >= MAX_BETS_PER_WINDOW: return False, f"already bet {len(prior)} times this window"
     last = prior[-1]
     if pick == last["pick"] and ask <= last["price"] - 0.05 and edge >= EDGE_MIN: return True, "second bet: same side, 5c+ cheaper"
-    if pick != last["pick"] and edge >= 0.10: return True, "second bet: other side, 10c+ edge"
+    # Mel, Dec 7 13:08: same side only (no second bet on the other side)
     return False, "already bet this window (no new edge)"
 
 
