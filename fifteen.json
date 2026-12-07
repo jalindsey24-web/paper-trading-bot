@@ -1,21 +1,21 @@
 {
- "run_at": "2026-12-07 22:07 UTC",
+ "run_at": "2026-12-07 22:09 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "22:00-22:15 UTC",
-   "minutes_left": 7.4,
+   "minutes_left": 5.3,
    "ticker": "KXBTC15M-26DEC071715-15",
    "target": 47687.06,
-   "p_up": 0.818,
-   "yes_ask": 0.63,
-   "no_ask": 0.38,
-   "analysis": "Price 47,787.97 vs target 47,687.06 (+0.21%), 7 min left, typical 1-min move 0.085%. 15-min momentum +0.37%, 60-min +0.22%, 1-min RSI 66.",
-   "edge": 0.168,
+   "p_up": 0.858,
+   "yes_ask": 0.77,
+   "no_ask": 0.24,
+   "analysis": "Price 47,787.97 vs target 47,687.06 (+0.21%), 5 min left, typical 1-min move 0.085%. 15-min momentum +0.37%, 60-min +0.22%, 1-min RSI 66.",
+   "edge": 0.068,
    "decision": "already bet this window (no new edge)",
    "variants": {
-    "fifteen_peak": "pass: edge +16.8c",
+    "fifteen_peak": "already bet this window (no new edge)",
     "fifteen_m7": "already bet this window (no new edge)",
     "fifteen_e10": "already bet this window (no new edge)",
     "fifteen_mid": "already bet this window (no new edge)",
@@ -26,20 +26,20 @@
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "22:00-22:15 UTC",
-   "minutes_left": 7.4,
+   "minutes_left": 5.3,
    "ticker": "KXETH15M-26DEC071715-15",
    "target": 1451.09,
-   "p_up": 0.174,
-   "yes_ask": 0.76,
-   "no_ask": 0.25,
-   "analysis": "Price 1,448.66 vs target 1,451.09 (-0.17%), 7 min left, typical 1-min move 0.065%. 15-min momentum +0.00%, 60-min -0.47%, 1-min RSI 44.",
-   "edge": 0.556,
+   "p_up": 0.625,
+   "yes_ask": 0.83,
+   "no_ask": 0.18,
+   "analysis": "Price 1,451.78 vs target 1,451.09 (+0.05%), 5 min left, typical 1-min move 0.065%. 15-min momentum -0.04%, 60-min -0.09%, 1-min RSI 46.",
+   "edge": 0.175,
    "decision": "already bet this window (no new edge)",
    "variants": {
-    "fifteen_peak": "pass: edge +55.6c",
-    "fifteen_m7": "NO 100/100 (waits until minute 7, then takes the first 5c edge): model 83% vs 25c + fee, edge 56c, 39 contracts for $10.53.",
+    "fifteen_peak": "pass: edge +17.5c",
+    "fifteen_m7": "already bet this window (no new edge)",
     "fifteen_e10": "already bet this window (no new edge)",
-    "fifteen_mid": "pass: edge +55.6c",
+    "fifteen_mid": "pass: edge +17.5c",
     "fifteen_kronos": "already bet this window (no new edge)"
    }
   },
@@ -47,20 +47,20 @@
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "22:00-22:15 UTC",
-   "minutes_left": 7.4,
+   "minutes_left": 5.3,
    "ticker": "KXSOL15M-26DEC071715-15",
    "target": 59.3047,
-   "p_up": 0.297,
-   "yes_ask": 0.62,
-   "no_ask": 0.39,
-   "analysis": "Price 59.24 vs target 59.30 (-0.11%), 7 min left, typical 1-min move 0.075%. 15-min momentum +0.12%, 60-min -0.62%, 1-min RSI 54.",
-   "edge": 0.293,
+   "p_up": 0.595,
+   "yes_ask": 0.67,
+   "no_ask": 0.34,
+   "analysis": "Price 59.33 vs target 59.30 (+0.04%), 5 min left, typical 1-min move 0.075%. 15-min momentum -0.05%, 60-min -0.37%, 1-min RSI 44.",
+   "edge": 0.045,
    "decision": "already bet this window (no new edge)",
    "variants": {
     "fifteen_peak": "already bet this window (no new edge)",
     "fifteen_m7": "already bet this window (no new edge)",
     "fifteen_e10": "already bet this window (no new edge)",
-    "fifteen_mid": "pass: edge +29.3c",
+    "fifteen_mid": "already bet this window (no new edge)",
     "fifteen_kronos": "already bet this window (no new edge)"
    }
   }
@@ -1343,14 +1343,14 @@
   "fifteen_peak": {
    "rule": "waits until the 5c+ edge stops growing (compared with about a minute earlier)",
    "bets": 123,
-   "open": 3,
+   "open": 5,
    "pnl": 268.71,
    "won": 50
   },
   "fifteen_m7": {
    "rule": "waits until minute 7, then takes the first 5c edge",
    "bets": 192,
-   "open": 5,
+   "open": 7,
    "pnl": -420.27,
    "won": 63
   },
@@ -1371,7 +1371,7 @@
   "fifteen_kronos": {
    "rule": "uses the Kronos candle forecast's odds instead of the bot's model (5c+ edge)",
    "bets": 0,
-   "open": 9,
+   "open": 10,
    "pnl": 0,
    "won": 0
   }
