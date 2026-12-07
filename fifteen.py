@@ -148,7 +148,7 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 # perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
-LIVE_MAX_BET = 2.50     # most per bet, fees included (Mel, Dec 7 15:51)
+LIVE_MAX_BET = 2.75     # most per bet, everything included (Mel, Dec 7 16:04: keep every bet between $1 and $2.75)
 LIVE_WINDOW_MAX = 5.00  # most real money in one 15-minute market, all versions together (Mel, Dec 7 15:51: raised with the $2.50 max)
 LIVE_MIN_EDGE = 0.10    # Mel, Dec 7 15:50: real bets only on a 10c+ edge (paper wallets keep 5c, for comparison)
 LIVE_MIN_BET = 1.00     # bet size scales with the edge: $1 at 10c, rising to LIVE_MAX_BET at 20c or more
@@ -218,7 +218,10 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     if L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS: return f"real: skipped, down ${-L['days'][today]:.2f} today"
     if edge is not None and edge < LIVE_MIN_EDGE: return f"real: skipped, edge under {LIVE_MIN_EDGE * 100:.0f}c"
     in_play = sum(b["cost"] for b in L["open"])
-    per = ask + fee(ask)
+    # size on the worst price the order can fill at (the ask plus the slip room) and its fee, so a fill never costs more
+    # than the room (Dec 7 16:04: sizing on the bare ask let bets run a few cents over their target)
+    cents = min(99, math.ceil(ask * 100) + LIVE_SLIP_CENTS)
+    per = cents / 100 + fee(cents / 100)
     in_window = sum(b["cost"] for b in L["open"] if b.get("ticker") == look["ticker"])
     room = min(live_size(edge if edge is not None else LIVE_MIN_EDGE), LIVE_BUDGET - in_play, LIVE_WINDOW_MAX - in_window)
     import time
@@ -237,7 +240,7 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
         why = ("predictions balance" if cash < min(LIVE_MAX_BET, LIVE_BUDGET - in_play, LIVE_WINDOW_MAX - in_window)
                else "the window limit" if LIVE_WINDOW_MAX - in_window < LIVE_BUDGET - in_play else "budget left after open bets")
         return f"real: skipped, ${room:.2f} room is under one contract (${per:.2f}); limited by {why}"
-    cents = min(99, math.ceil(ask * 100) + LIVE_SLIP_CENTS)  # a little room so the order fills when the ask moves (edge is 5c+)
+    # cents (set above): a little room so the order fills when the ask moves
     # V2 order endpoint: side refers to the YES leg only. Buying NO at c cents = selling YES at (100 - c) cents.
     body = {"ticker": look["ticker"], "side": "bid" if pick == "yes" else "ask", "count": f"{n}.00",
             "price": f"{(cents if pick == 'yes' else 100 - cents) / 100:.2f}", "time_in_force": "immediate_or_cancel",
