@@ -26,10 +26,15 @@ SERIES = {"BTC-USD": "KXBTC15M", "ETH-USD": "KXETH15M", "SOL-USD": "KXSOL15M"}
 EDGE_MIN, MAX_STAKE, KELLY_FRAC, MIN_MINUTES_LEFT, START_CASH = 0.05, 0.02, 0.25, 4, 1_000.0
 # Dec 7 12:20 UTC: once the bot looked every 15 s it always bet at the first 5c edge, about minute 2, and lost (18 bets, 28% won).
 # Before that, paper entries 5-8 minutes in did best (70 bets, +35c per $1 vs +11c for minutes 0-5). Wait until minute 5.
-MIN_MINUTES_IN = 5
+MIN_MINUTES_IN = 0  # Mel, 12:21 UTC: bet as in the 62% win-rate period (no minute-5 gate)
+# Mel, Dec 7 12:21 UTC: "Bet as it was at the 62% win rate but look at the market constantly". Before 10:30 UTC the bot
+# decided on a bet once every ~3 minutes (first look in a window with a 5c edge). It still looks every 15 s (quotes, order
+# book record), but only those 3-minute looks may place a bet.
+BET_EVERY_S = 180
+_BET_CLOCK = "/tmp/fifteen_bet_clock"
 # Mel, Dec 7 12:20 UTC: scan every 15 s, bet from minute 5, except from minute 3 when strength is over 85 AND a win pays
 # 5x the stake or more (contract plus fee at most 1/6 of a dollar, about 16c).
-EARLY_MINUTES_IN, EARLY_STRENGTH, EARLY_PAYOFF = 5, 101, 5  # Mel withdrew the early exception at 12:20 UTC: minute 5 only
+EARLY_MINUTES_IN, EARLY_STRENGTH, EARLY_PAYOFF = 0, 101, 5  # Mel withdrew the early exception at 12:20 UTC: minute 5 only
 TILT_MOM, TILT_RSI = 0.0, 0.0  # in z-score units; set from data by --backtest (fifteen_params.json), zero until then
 PARAMS = os.path.join(HERE, "fifteen_params.json")
 if os.path.exists(PARAMS):
@@ -325,6 +330,11 @@ def run():
     log["real_money"] = live
     start, end = window_bounds(now)
     left = (end - now).total_seconds() / 60
+    try: last_bet_look = float(open(_BET_CLOCK).read())
+    except Exception: last_bet_look = 0.0
+    bet_look = now.timestamp() - last_bet_look >= BET_EVERY_S - 5
+    if bet_look: open(_BET_CLOCK, "w").write(str(now.timestamp()))
+    log["bet_look"] = bet_look
     try:
         import news
         blackout = news.high_impact_within(now, 0.25, 0.75)
@@ -372,9 +382,8 @@ def run():
             edge = prob - ask - fee(ask)
             look["edge"] = round(edge, 3)
             early_ok = (min(100, max(1, 30 + edge * 400)) > EARLY_STRENGTH and (1 - ask - fee(ask)) >= EARLY_PAYOFF * (ask + fee(ask)))
-            if 15 - left < MIN_MINUTES_IN and not early_ok:
-                look["decision"] = (f"wait: under {MIN_MINUTES_IN} minutes in; early bets need strength over {EARLY_STRENGTH} and a "
-                                    f"{EARLY_PAYOFF}x payoff (best now {pick.upper()} at {ask * 100:.0f}c, edge {edge * 100:+.1f}c)")
+            if not bet_look:
+                look["decision"] = f"watching: bets are decided every {BET_EVERY_S // 60} minutes (best now {pick.upper()} at {ask * 100:.0f}c, edge {edge * 100:+.1f}c)"
             elif edge < EDGE_MIN or not 0.02 <= ask <= 0.98:
                 look["decision"] = f"pass: best edge {edge * 100:+.1f} cents ({pick.upper()} at {ask * 100:.0f}c), need {EDGE_MIN * 100:.0f}"
             else:
