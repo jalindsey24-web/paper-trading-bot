@@ -19,13 +19,13 @@ while [ "$(date +%s)" -lt "$end" ]; do
     fifteen)
       # a look about every 15 seconds; Kalshi allows 20 reads a second and a look makes about 8
       bash fifteen_cycle.sh look
-      if [ $(( now - last_push )) -ge 120 ]; then last_push=$now; pull; bash fifteen_cycle.sh push; fi
-      sleep 5;;
+      if [ $(( now - last_push )) -ge 120 ]; then last_push=$now; bash fifteen_cycle.sh push; fi  # push commits first, then pulls
+      sleep 9;;
     alerts)
       if [ $(( now - last )) -ge 300 ]; then last=$now; echo "=== alerts at $(date -u +%H:%M) UTC ==="; pull; bash alerts_cycle.sh; fi; sleep 15;;
     promoter)
       if [ $(( now - last )) -ge 1800 ]; then last=$now; echo "=== promoter at $(date -u +%H:%M) UTC ==="; pull; bash promoter_cycle.sh; fi; sleep 30;;
   esac
 done
-[ "$bot" = "fifteen" ] && { pull; bash fifteen_cycle.sh push; }
+[ "$bot" = "fifteen" ] && bash fifteen_cycle.sh push
 gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/dispatches" -f ref=main -f "inputs[handoff]=1" && echo "handed over to a new run"
