@@ -34,7 +34,8 @@ BET_EVERY_S = 0  # Mel, 12:23 UTC: bet on any 15-second look again, for now (was
 _BET_CLOCK = "/tmp/fifteen_bet_clock"
 # Mel, Dec 7 12:20 UTC: scan every 15 s, bet from minute 5, except from minute 3 when strength is over 85 AND a win pays
 # 5x the stake or more (contract plus fee at most 1/6 of a dollar, about 16c).
-EARLY_MINUTES_IN, EARLY_STRENGTH, EARLY_PAYOFF = 1.5, 101, 5  # Mel, Dec 7 15:35: wait at least 60-90 s into a window before betting (all versions)  # Mel withdrew the early exception at 12:20 UTC: minute 5 only
+EARLY_MINUTES_IN, EARLY_STRENGTH, EARLY_PAYOFF = 0.75, 101, 5  # Mel, Dec 7 15:37: first bet in a window from 45 s in
+GAP_BETWEEN_BETS_S = 60  # Mel, Dec 7 15:37: at least 1 minute after a bet before another one in the same window
 TILT_MOM, TILT_RSI = 0.0, 0.0  # in z-score units; set from data by --backtest (fifteen_params.json), zero until then
 PARAMS = os.path.join(HERE, "fifteen_params.json")
 if os.path.exists(PARAMS):
@@ -329,11 +330,13 @@ VARIANTS = {
 MAX_BETS_PER_WINDOW = 2  # Mel, Dec 7 13:05: a strategy may bet again in the same window when it sees a new edge
 
 
-def second_bet_ok(prior, pick, ask, edge):
+def second_bet_ok(prior, pick, ask, edge, now=None):
     """A new edge after a first bet in this window: same side at least 5c cheaper than the last entry. Not just the same signal again."""
     if not prior: return True, ""
     if len(prior) >= MAX_BETS_PER_WINDOW: return False, f"already bet {len(prior)} times this window"
     last = prior[-1]
+    if now is not None and (now - dt.datetime.fromisoformat(last["opened_at"])).total_seconds() < GAP_BETWEEN_BETS_S:
+        return False, f"wait: under {GAP_BETWEEN_BETS_S} s since the last bet"
     if pick == last["pick"] and ask <= last["price"] - 0.05 and edge >= EDGE_MIN: return True, "second bet: same side, 5c+ cheaper"
     # Mel, Dec 7 13:08: same side only (no second bet on the other side)
     return False, "already bet this window (no new edge)"
@@ -348,7 +351,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     options = [("yes", p_up, yes_ask), ("no", 1 - p_up, no_ask)]
     pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
     edge = prob - ask - fee(ask)
-    ok2, why2 = second_bet_ok(prior, pick, ask, edge)
+    ok2, why2 = second_bet_ok(prior, pick, ask, edge, now)
     if not ok2: return why2
     hist = vw.setdefault("edge_hist", {}).setdefault(sym, [])
     hist[:] = [h for h in hist if h[0] >= start.timestamp()] + [[now.timestamp(), edge]]
@@ -460,8 +463,8 @@ def run():
             early_ok = (min(100, max(1, 30 + edge * 400)) > EARLY_STRENGTH and (1 - ask - fee(ask)) >= EARLY_PAYOFF * (ask + fee(ask)))
             if not bet_look:
                 look["decision"] = f"watching: bets are decided every {BET_EVERY_S // 60} minutes (best now {pick.upper()} at {ask * 100:.0f}c, edge {edge * 100:+.1f}c)"
-            elif prior and not second_bet_ok(prior, pick, ask, edge)[0]:
-                look["decision"] = second_bet_ok(prior, pick, ask, edge)[1]
+            elif prior and not second_bet_ok(prior, pick, ask, edge, now)[0]:
+                look["decision"] = second_bet_ok(prior, pick, ask, edge, now)[1]
             elif edge < EDGE_MIN or not 0.02 <= ask <= 0.98:
                 look["decision"] = f"pass: best edge {edge * 100:+.1f} cents ({pick.upper()} at {ask * 100:.0f}c), need {EDGE_MIN * 100:.0f}"
             else:
