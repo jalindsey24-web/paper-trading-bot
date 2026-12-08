@@ -1,40 +1,89 @@
 {
- "run_at": "2026-12-08 20:30 UTC",
+ "run_at": "2026-12-08 20:32 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "20:30-20:45 UTC",
-   "minutes_left": 14.7,
+   "minutes_left": 13.0,
    "vol_ratio": 1.132,
-   "ticker": null,
-   "target": 47671.74,
-   "p_up": 0.498,
-   "yes_ask": null,
-   "no_ask": null,
-   "analysis": "Price 47,671.74 vs target 47,671.74 (+0.00%), 15 min left, typical 1-min move 0.087%. 15-min momentum -0.07%, 60-min +0.45%, 1-min RSI 45.",
-   "decision": "skip: no Kalshi quote (paper bets need a real price)"
+   "ticker": "KXBTC15M-26DEC081545-45",
+   "target": 47656.71,
+   "p_up": 0.538,
+   "yes_ask": 0.56,
+   "no_ask": 0.45,
+   "analysis": "Price 47,671.74 vs target 47,656.71 (+0.03%), 13 min left, typical 1-min move 0.087%. 15-min momentum -0.07%, 60-min +0.45%, 1-min RSI 45.",
+   "cb_imb_50": -0.0623,
+   "edge": -0.008,
+   "decision": "already bet this window (no new edge)",
+   "variants": {
+    "fifteen_fadeq": "pass: market not quiet (hour/day move 1.132)",
+    "fifteen_peak": "pass: edge -0.8c",
+    "fifteen_m7": "pass: edge -0.8c",
+    "fifteen_e10": "pass: edge -0.8c",
+    "fifteen_mid": "pass: edge -0.8c",
+    "fifteen_kronos": "skip: no fresh Kronos forecast",
+    "fifteen_o5": "already bet this window (no new edge)",
+    "fifteen_e15": "pass: edge -0.8c",
+    "fifteen_book": "pass: book imbalance -0.0623",
+    "fifteen_fade": "pass: 15-min move -0.2 typical moves"
+   }
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "20:30-20:45 UTC",
-   "minutes_left": 14.7,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 13.0,
+   "vol_ratio": 0.864,
+   "ticker": "KXETH15M-26DEC081545-45",
+   "target": 1437.1,
+   "p_up": 0.558,
+   "yes_ask": 0.5,
+   "no_ask": 0.51,
+   "analysis": "Price 1,437.65 vs target 1,437.10 (+0.04%), 13 min left, typical 1-min move 0.071%. 15-min momentum -0.05%, 60-min +0.10%, 1-min RSI 43.",
+   "cb_imb_50": 0.2283,
+   "edge": 0.038,
+   "decision": "pass: best edge +3.8 cents (YES at 50c), need 5",
+   "variants": {
+    "fifteen_fadeq": "pass: 15-min move -0.2 typical moves",
+    "fifteen_peak": "pass: edge +3.8c",
+    "fifteen_m7": "pass: edge +3.8c",
+    "fifteen_e10": "pass: edge +3.8c",
+    "fifteen_mid": "pass: edge +3.8c",
+    "fifteen_kronos": "skip: no fresh Kronos forecast",
+    "fifteen_o5": "pass: edge +3.8c",
+    "fifteen_e15": "pass: edge +3.8c",
+    "fifteen_book": "YES 45/100 (order book (paper): bets the side Coinbase's book leans toward when resting size within 0.5% of the price is 20%+ one-sided (fifteen_ideas.py: +28c on 28 bets, too few to trust yet)): model 56% vs 50c + fee, edge 4c, 40 contracts for $20.80.",
+    "fifteen_fade": "pass: 15-min move -0.2 typical moves"
+   }
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "20:30-20:45 UTC",
-   "minutes_left": 14.7,
+   "minutes_left": 13.0,
    "vol_ratio": 0.753,
-   "ticker": null,
-   "target": 59.95,
-   "p_up": 0.498,
-   "yes_ask": null,
-   "no_ask": null,
-   "analysis": "Price 59.95 vs target 59.95 (+0.00%), 15 min left, typical 1-min move 0.098%. 15-min momentum -0.40%, 60-min -0.63%, 1-min RSI 30.",
-   "decision": "skip: no Kalshi quote (paper bets need a real price)"
+   "ticker": "KXSOL15M-26DEC081545-45",
+   "target": 59.9558,
+   "p_up": 0.469,
+   "yes_ask": 0.55,
+   "no_ask": 0.46,
+   "analysis": "Price 59.94 vs target 59.96 (-0.03%), 13 min left, typical 1-min move 0.098%. 15-min momentum -0.38%, 60-min -0.33%, 1-min RSI 36.",
+   "cb_imb_50": -0.0479,
+   "edge": 0.051,
+   "decision": "already bet this window (no new edge)",
+   "variants": {
+    "fifteen_fadeq": "pass: 15-min move -1.0 typical moves",
+    "fifteen_peak": "skip: learned from losses (momentum: with the 15-min move)",
+    "fifteen_m7": "pass: edge +5.1c",
+    "fifteen_e10": "pass: edge +5.1c",
+    "fifteen_mid": "NO 50/100 (only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)): model 53% vs 46c + fee, edge 5c, 42 contracts for $20.16.",
+    "fifteen_kronos": "skip: no fresh Kronos forecast",
+    "fifteen_o5": "skip: learned from losses (coin: SOL)",
+    "fifteen_e15": "pass: edge +5.1c",
+    "fifteen_book": "pass: book imbalance -0.0479",
+    "fifteen_fade": "already bet this window (no new edge)"
+   }
   }
  ],
  "placed": [],
@@ -45,7 +94,7 @@
   "equity": 759.92,
   "start_cash": 1000.0,
   "bets": 917,
-  "open": 7,
+  "open": 9,
   "win_rate": 0.42,
   "pnl": -185.43
  },
@@ -1327,6 +1376,42 @@
    "closes_at": "2026-12-08T20:30:00+00:00",
    "analysis": "Price 60.11 vs target 60.14 (-0.05%), 4 min left, typical 1-min move 0.098%. 15-min momentum +0.02%, 60-min -0.58%, 1-min RSI 40.",
    "verdict": "YES 100/100: model says 40%, Kalshi asks 10c plus 1c fee, so about 30 cents of edge per contract. 126 contracts for $13.61, pays $126.00 if right."
+  },
+  {
+   "id": 927,
+   "symbol": "SOL-USD",
+   "ticker": "KXSOL15M-26DEC081545-45",
+   "pick": "no",
+   "price": 0.41,
+   "contracts": 31,
+   "cost": 13.33,
+   "target": 59.9558,
+   "p_model": 0.511,
+   "edge": 0.081,
+   "strength": 63,
+   "opened_at": "2026-12-08T20:30:33.218803+00:00",
+   "window_end": "2026-12-08T20:45:00+00:00",
+   "closes_at": "2026-12-08T20:45:00+00:00",
+   "analysis": "Price 59.95 vs target 59.96 (-0.01%), 14 min left, typical 1-min move 0.098%. 15-min momentum -0.40%, 60-min -0.63%, 1-min RSI 30.",
+   "verdict": "NO 63/100: model says 51%, Kalshi asks 41c plus 2c fee, so about 8 cents of edge per contract. 31 contracts for $13.33, pays $31.00 if right."
+  },
+  {
+   "id": 928,
+   "symbol": "BTC-USD",
+   "ticker": "KXBTC15M-26DEC081545-45",
+   "pick": "no",
+   "price": 0.38,
+   "contracts": 32,
+   "cost": 12.8,
+   "target": 47656.71,
+   "p_model": 0.464,
+   "edge": 0.064,
+   "strength": 56,
+   "opened_at": "2026-12-08T20:30:43.078401+00:00",
+   "window_end": "2026-12-08T20:45:00+00:00",
+   "closes_at": "2026-12-08T20:45:00+00:00",
+   "analysis": "Price 47,671.74 vs target 47,656.71 (+0.03%), 14 min left, typical 1-min move 0.087%. 15-min momentum -0.07%, 60-min +0.45%, 1-min RSI 45.",
+   "verdict": "NO 56/100: model says 46%, Kalshi asks 38c plus 2c fee, so about 6 cents of edge per contract. 32 contracts for $12.80, pays $32.00 if right."
   }
  ],
  "variants": {
@@ -1361,7 +1446,7 @@
   "fifteen_mid": {
    "rule": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
    "bets": 235,
-   "open": 3,
+   "open": 4,
    "pnl": 92.61,
    "won": 123
   },
@@ -1375,7 +1460,7 @@
   "fifteen_o5": {
    "rule": "original rule as it was: first 5c+ edge, no wait (Mel, Dec 8 11:58)",
    "bets": 192,
-   "open": 4,
+   "open": 5,
    "pnl": -609.41,
    "won": 53
   },
@@ -1389,14 +1474,14 @@
   "fifteen_book": {
    "rule": "order book (paper): bets the side Coinbase's book leans toward when resting size within 0.5% of the price is 20%+ one-sided (fifteen_ideas.py: +28c on 28 bets, too few to trust yet)",
    "bets": 59,
-   "open": 3,
+   "open": 5,
    "pnl": 106.33,
    "won": 29
   },
   "fifteen_fade": {
    "rule": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
    "bets": 120,
-   "open": 2,
+   "open": 4,
    "pnl": -65.85,
    "won": 51
   }
