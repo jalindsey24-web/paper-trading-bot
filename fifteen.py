@@ -158,6 +158,7 @@ LIVE_MIN_BET = 1.50     # Mel, Dec 8 10:15: $1.50 when there's little hope, up t
 
 def live_size(edge):
     return round(min(LIVE_MAX_BET, LIVE_MIN_BET + max(0.0, edge - LIVE_MIN_EDGE) / 0.10 * (LIVE_MAX_BET - LIVE_MIN_BET)), 2)
+LIVE_STRAT_WINDOW_MAX = 7.50  # Mel, Dec 8 11:10: window limit per version
 LIVE_DAY_LOSS = 7.50    # stop for the day (UTC) after losing this much
 LIVE_STATE = os.path.join(HERE, "wallets", "fifteen_live.json")
 LIVE_ALLOWED = {("GET", "/portfolio/balance"), ("POST", "/portfolio/events/orders"), ("GET", "/portfolio/fills")}
@@ -229,6 +230,10 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     in_window = sum(b["cost"] for b in L["open"] if b.get("ticker") == look["ticker"])
     wmax = LIVE_WINDOW_STRONG_MAX if edge is not None and edge >= LIVE_STRONG_EDGE else LIVE_WINDOW_MAX
     room = min(live_size(edge if edge is not None else LIVE_MIN_EDGE), LIVE_BUDGET - in_play, wmax - in_window)
+    # Mel, Dec 8 11:10: $7.50 per version per 15-min window (all coins together)
+    in_window_strat = sum(b["cost"] for b in L["open"] if b.get("window_end") == look.get("window_end") and b.get("strategy", "fifteen") == strategy)
+    room = min(room, LIVE_STRAT_WINDOW_MAX - in_window_strat)
+    if room <= 0: return f"real: skipped, {strategy} already has the ${LIVE_STRAT_WINDOW_MAX:.2f} window limit in play"
     import time
     bal, err = None, None
     for i in range(4):  # Kalshi can briefly refuse when the swing bot is busy on the same account: retry
