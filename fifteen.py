@@ -340,6 +340,7 @@ VARIANTS = {
     "fifteen_e10": "only bets on a 10c+ edge",
     "fifteen_mid": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
     "fifteen_kronos": "uses the Kronos candle forecast's odds instead of the bot's model (5c+ edge)",
+    "fifteen_e15": "only bets on a 15c+ edge (Mel, Dec 8 10:21: real money)",
     "fifteen_fade": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
 }
 FADE_Z, FADE_LO, FADE_HI = 1.0, 0.25, 0.75
@@ -415,6 +416,8 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         ok = edge >= EDGE_MIN and 0.45 <= ask < 0.55
     elif key == "fifteen_fade":
         ok = True
+    elif key == "fifteen_e15":
+        ok = edge >= 0.15
     else:
         ok = edge >= 0.10
     if not ok: return f"pass: edge {edge * 100:+.1f}c"
