@@ -223,14 +223,6 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     if L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS and dt.datetime.now(dt.timezone.utc) >= dt.datetime.fromisoformat(LIVE_DAY_STOP_OFF_UNTIL): return f"real: skipped, down ${-L['days'][today]:.2f} today"
     if edge is not None and edge < LIVE_MIN_EDGE: return f"real: skipped, edge under {LIVE_MIN_EDGE * 100:.0f}c"
     in_play = sum(b["cost"] for b in L["open"])
-    # Mel, Dec 8 10:25: on quiet markets the quiet-market reversal has priority unless another version's edge is
-    # considerably stronger: 1.5x its tested 8.5c a bet, so 13c+. The plain reversal defers to it there, and the others
-    # leave the last $2.50 of the open limit free for it.
-    vr = look.get("vol_ratio")
-    if strategy != "fifteen_fadeq" and vr is not None and vr <= QUIET_VOLR and promoter_real("fifteen_fadeq"):
-        if strategy == "fifteen_fade": return "real: skipped, quiet market (the quiet-market reversal has priority)"
-        if edge is not None and edge < QUIET_PRIORITY_EDGE: return f"real: skipped, quiet market and edge under {QUIET_PRIORITY_EDGE * 100:.0f}c"
-        if in_play > LIVE_BUDGET - LIVE_MAX_BET: return "real: skipped, quiet market (last $2.50 kept for the quiet-market reversal)"
     # the order allows LIVE_SLIP_CENTS over the ask, so a fill can cost a few cents per contract more than the target
     cents = min(99, math.ceil(ask * 100) + LIVE_SLIP_CENTS)
     per = ask + fee(ask)  # Mel, Dec 7 16:05: size on the ask; a fill a little over the target is fine
@@ -343,18 +335,17 @@ def settle(w, log):
 # use one with the original once it does better). Each has its own paper wallet; the promoter moves one to real money when
 # its paper record over the last 14 days is profitable AND beats the original 15-minute bot's per-dollar return.
 VARIANTS = {
+    "fifteen_fadeq": "quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",  # checked first on every look (Mel, Dec 8 10:32), then all trade as normal
     "fifteen_peak": "waits until the 5c+ edge stops growing (compared with about a minute earlier)",
     "fifteen_m7": "waits until minute 7, then takes the first 5c edge",
     "fifteen_e10": "only bets on a 10c+ edge",
     "fifteen_mid": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
     "fifteen_kronos": "uses the Kronos candle forecast's odds instead of the bot's model (5c+ edge)",
     "fifteen_e15": "only bets on a 15c+ edge (Mel, Dec 8 10:21: real money)",
-    "fifteen_fadeq": "quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",
     "fifteen_fade": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
 }
 FADE_Z, FADE_LO, FADE_HI = 1.0, 0.25, 0.75
 QUIET_Z, QUIET_VOLR = 1.5, 0.90
-QUIET_PRIORITY_EDGE = 0.13  # 1.5x the quiet-market reversal's tested 8.5c a bet (Mel: "considerably stronger")
 
 
 def promoter_real(key):
