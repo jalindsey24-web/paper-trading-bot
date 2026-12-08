@@ -700,7 +700,7 @@ def summarize(rs):
 
 def check_real():
     """Read-only health check of real 15-minute betting. Prints yes/no answers and counts only (the log is public)."""
-    print("live switch and keys present:", bool(live_enabled()), "| paused in code:", LIVE_PAUSED)
+    print("live switch and keys present:", bool(live_enabled() or any(live_enabled(k) for k in VARIANTS)), "| paused in code:", LIVE_PAUSED)
     L = json.load(open(LIVE_STATE)) if os.path.exists(LIVE_STATE) else {"open": [], "closed": [], "log": []}
     b, e = live_call("GET", "/portfolio/balance")
     cash = float(b["balance"]) / 100 if b and b.get("balance") is not None else None
