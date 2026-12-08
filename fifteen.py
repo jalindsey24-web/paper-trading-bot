@@ -721,6 +721,15 @@ def check_real():
     for b in L.get("closed", []):
         k = _strat(b); r = by.setdefault(k, {"settled": 0, "won": 0, "pnl": 0.0, "cost": 0.0})
         r["settled"] += 1; r["won"] += bool(b.get("won")); r["pnl"] += b.get("pnl", 0); r["cost"] += b.get("cost", 0)
+    # recent stretch by strategy (since the daily stop was lifted, Dec 7 23:24 UTC) and by hour, counts and % only
+    rec = {}
+    for b in L.get("closed", []):
+        if b.get("placed_at", "") < "2026-12-07T23:24": continue
+        for key in (f"since 23:24 UTC {_strat(b)}", f"hour {b['placed_at'][:13]}"):
+            r = rec.setdefault(key, [0, 0, 0.0, 0.0]); r[0] += 1; r[1] += bool(b.get("won")); r[2] += b.get("pnl", 0); r[3] += b.get("cost", 0)
+    for k in sorted(rec):
+        r = rec[k]
+        if r[3]: print(f"real 15m {k} | settled {r[0]} | won {r[1]} ({r[1] / r[0]:.0%}) | return per $1 {r[2] / r[3]:+.0%}")
     for k, r in by.items():
         print(f"real 15m by strategy: {k} | settled {r['settled']} | won {r['won']} ({r['won'] / r['settled']:.0%}) | "
               f"return per $1 staked {r['pnl'] / r['cost']:+.0%}" if r["cost"] else f"real 15m by strategy: {k} | settled {r['settled']}")
