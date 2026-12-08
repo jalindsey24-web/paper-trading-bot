@@ -189,7 +189,7 @@ def live_call(method, path, body=None, query=""):
 # the owner paused real 15-minute bets on Dec 5 2026 (the fixed real-price backtest shows no edge), then turned them back on
 # on Dec 7 2026 ("Turn on the real trades for 15 min markets ... use whatever is being done in the paper wallet"), after adding
 # money to the predictions balance. Real bets mirror the paper bets, within the limits above. Not backtest-approved.
-LIVE_PAUSED = False  # Mel paused Dec 8 11:55 UTC and resumed 12:01 ("Begin 15 min trading again when the changes are all applied")
+LIVE_PAUSED = True  # Mel, Dec 8 14:07 UTC: real 15-min bets off (paper continues); resume only on Mel's word
 LIVE_SLIP_CENTS = 2  # Dec 7: the first real try (3 contracts at 45c, fill-or-cancel at the ask) missed by moving price
 
 
