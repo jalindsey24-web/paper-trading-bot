@@ -158,6 +158,7 @@ LIVE_MIN_BET = 1.50     # Mel, Dec 8 10:15: $1.50 when there's little hope, up t
 
 def live_size(edge):
     return round(min(LIVE_MAX_BET, LIVE_MIN_BET + max(0.0, edge - LIVE_MIN_EDGE) / 0.10 * (LIVE_MAX_BET - LIVE_MIN_BET)), 2)
+LIVE_HARD_MAX_BET = 3.15  # Mel, Dec 8 10:54: hard cap per real bet, worst-case fill and fee included
 LIVE_DAY_LOSS = 7.50    # stop for the day (UTC) after losing this much
 LIVE_STATE = os.path.join(HERE, "wallets", "fifteen_live.json")
 LIVE_ALLOWED = {("GET", "/portfolio/balance"), ("POST", "/portfolio/events/orders"), ("GET", "/portfolio/fills")}
@@ -241,6 +242,8 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     cash = float(bal.get("balance", 0)) / 100
     room = min(room, cash)
     n = math.floor(room / per)
+    # Mel, Dec 8 10:54: no real bet may cost more than $3.15, counting the worst fill (ask + slip room) and the fee
+    while n > 0 and n * (cents / 100 + fee(cents / 100)) > LIVE_HARD_MAX_BET: n -= 1
     if n < 1:
         why = ("predictions balance" if cash < min(LIVE_MAX_BET, LIVE_BUDGET - in_play, wmax - in_window)
                else "the window limit" if wmax - in_window < LIVE_BUDGET - in_play else "budget left after open bets")
@@ -790,6 +793,9 @@ def check_real():
     for k in sorted(rec):
         r = rec[k]
         if r[3]: print(f"real 15m {k} | settled {r[0]} | won {r[1]} ({r[1] / r[0]:.0%}) | return per $1 {r[2] / r[3]:+.0%}")
+    allb = L.get("closed", []) + L.get("open", [])
+    print(f"real 15m bets costing over $3.15: {sum(1 for b in allb if b.get('cost', 0) > 3.15)} of {len(allb)} "
+          f"| since 10:00 UTC Dec 8: {sum(1 for b in allb if b.get('cost', 0) > 3.15 and b.get('placed_at', '') >= '2026-12-08T10')}")
     for k, r in by.items():
         print(f"real 15m by strategy: {k} | settled {r['settled']} | won {r['won']} ({r['won'] / r['settled']:.0%}) | "
               f"return per $1 staked {r['pnl'] / r['cost']:+.0%}" if r["cost"] else f"real 15m by strategy: {k} | settled {r['settled']}")
