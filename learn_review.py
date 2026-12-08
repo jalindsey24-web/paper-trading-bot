@@ -98,6 +98,24 @@ def current_slot_et(now):
     return ""
 
 
+def export_dashboard(log, rules, summaries):
+    """dashboard/loss_reviews.json (Mel, Dec 8 11:50: post reviews to the dashboard): one row per review run and change,
+    newest first, plus the rules in force and each version's worst loss groups. Paper results only (no real amounts)."""
+    rows = []
+    for i, e in enumerate(reversed(log)):
+        for j, c in enumerate(e.get("changes", [])):
+            ver = c.split(":")[0] if c.startswith("fifteen") else "all"
+            rows.append({"rid": f"{e['at']}-{j}", "at": e["at"], "version": ver, "change": c})
+    cur = [{"rid": f"rule-{k}-{r['feature']}-{r['value']}", "version": k, "rule": f"skip {r['feature']} = {r['value']}", "since": r["since"],
+            "bets": r["bets"], "return_per_dollar": r["return_per_dollar"], "t": r["t"]} for k, rs in rules.items() for r in rs]
+    worst = [{"wid": f"{k}-{g['what']}", "version": k, "group": g["what"], "bets": g["bets"], "return_per_dollar": g["return_per_dollar"], "t": g["t"]}
+             for k, sm in summaries.items() for g in (sm.get("worst_groups") or [])[:3]]
+    os.makedirs(os.path.join(HERE, "dashboard"), exist_ok=True)
+    json.dump({"rows": rows[:300], "rules": cur, "worst_groups": worst,
+               "meta": [{"label": "How it works", "value": "Every 3 closed windows each 15-min version's last 14 days of bets are grouped by coin, side, price, edge, minutes left, momentum and time of day. A group is skipped only if it lost in both the older and newer half and t <= -2. Rules are re-checked every run."}]},
+              open(os.path.join(HERE, "dashboard", "loss_reviews.json"), "w"), indent=1)
+
+
 def main(force=False):
     now = dt.datetime.now(dt.timezone.utc)
     old = json.load(open(RULES)) if os.path.exists(RULES) else {"rules": {}}
@@ -123,6 +141,7 @@ def main(force=False):
     json.dump({"date": now.strftime("%Y-%m-%d"), "slot": slot, "updated": now.strftime("%Y-%m-%d %H:%M UTC"), "rules": new_rules, "review": summaries}, open(RULES, "w"), indent=1)
     log.append({"at": now.strftime("%Y-%m-%d %H:%M UTC"), "changes": changes or ["no change: no loss pattern held up in both halves"]})
     json.dump(log[-90:], open(LOG, "w"), indent=1)
+    export_dashboard(log[-90:], new_rules, summaries)
     print("learn_review:", changes or "no change")
     for k, s in summaries.items(): print(k, s.get("bets"), s.get("return_per_dollar"), [g["what"] for g in s.get("worst_groups", [])[:3]])
 
