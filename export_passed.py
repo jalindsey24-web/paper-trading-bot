@@ -221,6 +221,7 @@ def _fifteen_tests():
         "fifteen": ("Original: first 5c edge", lambda: rule("fifteen_more.json", "now: first 5c edge"), "30 days"),
         "fifteen_mid": ("45-55c, 5c+ edge", lambda: rule("fifteen_regime.json", "45-55c: no filter"), "30 days"),
         "fifteen_e10": ("10c+ edge", lambda: rule("fifteen_more.json", "first 10c edge"), "30 days"),
+        "fifteen_o5": ("Original with 7-min wait, 7c+ edge", lambda: rule("fifteen_more.json", "wait to minute 7, then first 5c edge"), "30 days (5c+ version)"),
         "fifteen_e15": ("15c+ edge", lambda: rule("fifteen_more.json", "first 15c edge"), "30 days"),
         "fifteen_m7": ("Wait to minute 7", lambda: rule("fifteen_more.json", "wait to minute 7, then first 5c edge"), "30 days"),
         "fifteen_peak": ("Wait for the edge to peak", lambda: rule("fifteen_more.json", "wait for the edge to stop growing (5c+)"), "30 days"),

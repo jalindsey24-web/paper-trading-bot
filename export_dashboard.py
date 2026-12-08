@@ -150,7 +150,7 @@ if os.path.exists(dbp):
              + [{"tid": f"done-{p['id']}", "status": p["exit_reason"], "asset": p["asset"], "rule": p["rule"], "side": p["side"], "entry": R(p["entry"]), "exit": R(p["exit"]), "pnl": R(p["pnl"]), "opened": p["opened_at"][:16], "verdict": p["verdict"]} for p in dl.get("recent", [])], dm)
 
 # real 15-minute bets (the owner's one-time exception, $15 budget)
-_SN = {"fifteen": "Original (5c+ edge)", "fifteen_mid": "45-55c", "fifteen_e15": "15c+ edge", "fifteen_fade": "Reversal",
+_SN = {"fifteen": "Original (5c+ edge)", "fifteen_mid": "45-55c", "fifteen_e15": "15c+ edge", "fifteen_o5": "Original (7-min wait, 7c+)", "fifteen_fade": "Reversal",
        "fifteen_fadeq": "Quiet-market reversal", "fifteen_e10": "10c+ edge", "fifteen_m7": "Minute 7", "fifteen_peak": "Edge peak", "fifteen_kronos": "Kronos"}
 _flp = os.path.join(HERE, "wallets", "fifteen_live.json")
 _FL = json.load(open(_flp)) if os.path.exists(_flp) else {"open": [], "closed": [], "log": []}
