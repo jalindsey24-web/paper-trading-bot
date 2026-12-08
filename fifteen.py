@@ -341,7 +341,7 @@ VARIANTS = {
     "fifteen_mid": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
     "fifteen_kronos": "uses the Kronos candle forecast's odds instead of the bot's model (5c+ edge)",
     "fifteen_e15": "only bets on a 15c+ edge (Mel, Dec 8 10:21: real money)",
-    "fifteen_fadeq": "quiet-market reversal (paper): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",
+    "fifteen_fadeq": "quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",
     "fifteen_fade": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
 }
 FADE_Z, FADE_LO, FADE_HI = 1.0, 0.25, 0.75
