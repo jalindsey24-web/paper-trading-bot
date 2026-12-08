@@ -307,6 +307,7 @@ def record_l2(sym, look, now):
             bv = sum(q for p, q in bids if p >= mid - w); av = sum(q for p, q in asks if p <= mid + w)
             row[f"cb_imb_{bp}"] = round((bv - av) / (bv + av), 4) if bv + av else None
         row["cb_mid"], row["cb_spread_bps"] = round(mid, 4), round((asks[0][0] - bids[0][0]) / mid * 10000, 3)
+        look["cb_imb_50"] = row.get("cb_imb_50")  # for the order-book paper version (fifteen_book)
     except Exception as e:
         row["cb_err"] = type(e).__name__
     with open(path, "a") as fh: fh.write(json.dumps(row) + "\n")
@@ -354,6 +355,7 @@ VARIANTS = {
     "fifteen_kronos": "uses the Kronos candle forecast's odds instead of the bot's model (5c+ edge)",
     "fifteen_o5": "original rule as it was: first 5c+ edge, no wait (Mel, Dec 8 11:58)",
     "fifteen_e15": "only bets on a 15c+ edge (Mel, Dec 8 10:21: real money)",
+    "fifteen_book": "order book (paper): bets the side Coinbase's book leans toward when resting size within 0.5% of the price is 20%+ one-sided (fifteen_ideas.py: +28c on 28 bets, too few to trust yet)",
     "fifteen_fade": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
 }
 FADE_Z, FADE_LO, FADE_HI = 1.0, 0.25, 0.75
@@ -432,6 +434,7 @@ def second_bet_ok(prior, pick, ask, edge, now=None):
 # there on a later look (25 s+) at the same or a better price before money goes in; if the price is moving its way it waits a
 # look for the better price. One real position per coin per window (a second only on the same side, 5c+ cheaper).
 CHOOSER_DAYS, CHOOSER_MIN, CHOOSER_CONFIRM_S = 3, -0.05, 25
+CHOOSER_EXCLUDE = {"fifteen_book"}  # research-only until its own test passes (100+ bets)
 _SCORES = {}
 
 
@@ -531,6 +534,12 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     options = [("yes", p_up, yes_ask), ("no", 1 - p_up, no_ask)]
     pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
     edge = prob - ask - fee(ask)
+    if key == "fifteen_book":
+        imb = look.get("cb_imb_50")
+        if imb is None or abs(imb) < 0.2 or left < 3: return f"pass: book imbalance {imb}"
+        pick = "yes" if imb > 0 else "no"; ask = yes_ask if pick == "yes" else no_ask
+        if not 0.05 <= ask <= 0.90: return f"pass: {pick} costs {ask * 100:.0f}c"
+        prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
     if key in ("fifteen_fade", "fifteen_fadeq"):
         if left < 3: return "pass: under 3 min left"
         if key == "fifteen_fadeq":
@@ -540,7 +549,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         if not fp: return why
         pick, ask, fade_z = fp; prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
     if not dry:
-        ok2, why2 = second_bet_ok(prior, pick, ask, 1.0 if key in ("fifteen_fade", "fifteen_fadeq") else edge, now)
+        ok2, why2 = second_bet_ok(prior, pick, ask, 1.0 if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_book") else edge, now)
         if not ok2: return why2
     hist = vw.setdefault("edge_hist", {}).setdefault(sym, [])
     if not dry: hist[:] = [h for h in hist if h[0] >= start.timestamp()] + [[now.timestamp(), edge]]
@@ -552,7 +561,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         ok = 15 - left >= 7 and edge >= EDGE_MIN
     elif key == "fifteen_mid":
         ok = edge >= EDGE_MIN and 0.45 <= ask < 0.55
-    elif key in ("fifteen_fade", "fifteen_fadeq"):
+    elif key in ("fifteen_fade", "fifteen_fadeq", "fifteen_book"):
         ok = True
     elif key == "fifteen_e15":
         ok = edge >= 0.15
@@ -569,7 +578,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         pass
     if dry: return {"key": key, "pick": pick, "ask": ask, "edge": edge}
     kelly = edge / (1 - ask)
-    stake = vw["cash"] * MAX_STAKE if key in ("fifteen_fade", "fifteen_fadeq") else min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
+    stake = vw["cash"] * MAX_STAKE if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_book") else min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
     contracts = math.floor(stake / (ask + fee(ask)))
     if contracts < 1: return "pass: stake under one contract"
     cost = contracts * (ask + fee(ask)); strength = round(min(100, max(1, 30 + edge * 400)))
@@ -691,7 +700,7 @@ def run():
                         pass  # the real-money note stays in fifteen_real.json (encrypted), not in the public log
         if not blackout and left >= MIN_MINUTES_LEFT and yes_ask is not None and no_ask is not None:
             for k, vw in vws.items():
-                if look.get("ticker"):  # Mel, Dec 8 11:58: real bets go through the chooser; every version offers its signal each look
+                if look.get("ticker") and k not in CHOOSER_EXCLUDE:  # Mel, Dec 8 11:58: real bets go through the chooser; every version offers its signal each look
                     try:
                         c = variant_step(k, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log, dry=True)
                         if isinstance(c, dict): look.setdefault("_cands", []).append(c)

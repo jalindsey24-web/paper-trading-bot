@@ -14,5 +14,5 @@ if [ "${1:-look}" = "look" ]; then
 else
   python learn_review.py > /tmp/learn_review.log 2>&1 || echo "loss review failed"  # runs itself once every 3 closed windows
   lock secure/fifteen.enc $(cat secure_fifteen.txt)
-  push "15-minute bot $(date -u +'%Y-%m-%d %H:%M UTC')" secure/fifteen.enc fifteen.json wallets/fifteen.json wallets/fifteen_peak.json wallets/fifteen_m7.json wallets/fifteen_e10.json wallets/fifteen_mid.json wallets/fifteen_kronos.json wallets/fifteen_fade.json wallets/fifteen_e15.json wallets/fifteen_o5.json wallets/fifteen_fadeq.json learned_rules.json learned_log.json dashboard/loss_reviews.json data/fifteen_l2
+  push "15-minute bot $(date -u +'%Y-%m-%d %H:%M UTC')" secure/fifteen.enc fifteen.json wallets/fifteen.json wallets/fifteen_peak.json wallets/fifteen_m7.json wallets/fifteen_e10.json wallets/fifteen_mid.json wallets/fifteen_kronos.json wallets/fifteen_fade.json wallets/fifteen_e15.json wallets/fifteen_o5.json wallets/fifteen_fadeq.json wallets/fifteen_book.json learned_rules.json learned_log.json dashboard/loss_reviews.json data/fifteen_l2
 fi
