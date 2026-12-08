@@ -140,7 +140,7 @@ def record_fills(sign, log):
     log["fills_total"] = len(seen)
 
 
-PAUSED = True  # Mel, Dec 8 11:55 UTC: pause new real trades (close-only); set back to False only on Mel's word
+PAUSED = False  # Mel paused Dec 8 11:55 UTC (close-only), resumed 12:01 ("make sure investment trading is live also")
 
 
 def main():

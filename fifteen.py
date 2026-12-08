@@ -189,7 +189,7 @@ def live_call(method, path, body=None, query=""):
 # the owner paused real 15-minute bets on Dec 5 2026 (the fixed real-price backtest shows no edge), then turned them back on
 # on Dec 7 2026 ("Turn on the real trades for 15 min markets ... use whatever is being done in the paper wallet"), after adding
 # money to the predictions balance. Real bets mirror the paper bets, within the limits above. Not backtest-approved.
-LIVE_PAUSED = True  # Mel, Dec 8 11:55 UTC: "Pause trading for right now" (resume only on Mel's word)
+LIVE_PAUSED = False  # Mel paused Dec 8 11:55 UTC and resumed 12:01 ("Begin 15 min trading again when the changes are all applied")
 LIVE_SLIP_CENTS = 2  # Dec 7: the first real try (3 contracts at 45c, fill-or-cancel at the ask) missed by moving price
 
 
@@ -435,23 +435,54 @@ CHOOSER_DAYS, CHOOSER_MIN, CHOOSER_CONFIRM_S = 3, -0.05, 25
 _SCORES = {}
 
 
-def chooser_score(key, now):
-    if key in _SCORES: return _SCORES[key]
-    try: cl = json.load(open(os.path.join(HERE, "wallets", f"{key}.json"))).get("closed", [])
-    except Exception: cl = []
-    since = (now - dt.timedelta(days=CHOOSER_DAYS)).isoformat()
-    cl = [b for b in cl if b.get("opened_at", "") >= since and b.get("cost")]
-    cost = sum(b["cost"] for b in cl)
-    r = sum(b.get("pnl", 0) for b in cl) / cost if cost else 0.0
-    # prior: the version's 30-day real-price test (cents per contract, about per $0.50 staked), worth 30 bets of record
+_HIST = {}
+
+
+def _version_bets(key):
+    if key not in _HIST:
+        try: _HIST[key] = [b for b in json.load(open(os.path.join(HERE, "wallets", f"{key}.json"))).get("closed", []) if b.get("cost")]
+        except Exception: _HIST[key] = []
+    return _HIST[key]
+
+
+def _ret(bs):
+    c = sum(b["cost"] for b in bs); return (sum(b.get("pnl", 0) for b in bs) / c if c else 0.0), len(bs)
+
+
+def chooser_score(key, now, cand=None):
+    """Mel, Dec 8 12:01: rate each setup by how often matching or similar setups have won across the version's WHOLE record,
+    the last 3 days adding some weight. Layers, each shrunk toward the one above by 20 bets' worth:
+      version's 30-day real-price test -> version's whole paper record -> same coin and side -> same coin, side, price band and
+      momentum direction (the closest match). Then 80% that, 20% the version's last 3 days (shrunk)."""
+    ck = (key, json.dumps(learn_features(cand), sort_keys=True) if cand else "")
+    if ck in _SCORES: return _SCORES[ck]
     prior = 0.0
     try:
         t = {x["key"]: x for x in json.load(open(os.path.join(HERE, "dashboard", "fifteen_tests.json")))["rows"]}.get(key) or {}
         if t.get("test_cents_per_bet") is not None and (t.get("test_bets") or 0) >= 100: prior = t["test_cents_per_bet"] / 50
     except Exception:
         pass
-    n = len(cl)
-    _SCORES[key] = round((r * n + prior * 30) / (n + 30), 4); return _SCORES[key]
+    bets = _version_bets(key)
+    def shrink(r, n, above, k=20): return (r * n + above * k) / (n + k)
+    s0 = shrink(*_ret(bets), prior, 30)
+    score = s0
+    if cand:
+        f = learn_features(cand)
+        fb = [(b, learn_features(b)) for b in bets]
+        lvl1 = [b for b, g in fb if g.get("coin") == f.get("coin") and g.get("side") == f.get("side")]
+        s1 = shrink(*_ret(lvl1), s0)
+        lvl2 = [b for b in lvl1 if all(learn_features(b).get(x) == f.get(x) for x in ("price", "momentum"))]
+        score = shrink(*_ret(lvl2), s1)
+    since = (now - dt.timedelta(days=CHOOSER_DAYS)).isoformat()
+    r3, n3 = _ret([b for b in bets if b.get("opened_at", "") >= since])
+    final = 0.8 * score + 0.2 * (r3 * n3 / (n3 + 30))
+    _SCORES[ck] = round(final, 4); return _SCORES[ck]
+
+
+def learn_features(b):
+    import learn_review
+    try: return learn_review.features(b)
+    except Exception: return {}
 
 
 def choose_real(look, sym, end, now, live, L, log):
@@ -460,9 +491,11 @@ def choose_real(look, sym, end, now, live, L, log):
     pend = L.setdefault("chooser_pending", {})
     for k in [k for k, v in pend.items() if v.get("window_end", "") < now.isoformat()]: pend.pop(k)
     if not cands: pend.pop(sym, None); return
-    for c in cands: c["score"] = chooser_score(c["key"], now)
+    for c in cands:
+        c["score"] = chooser_score(c["key"], now, {"symbol": sym, "pick": c["pick"], "price": c["ask"], "edge": c["edge"],
+                                                   "analysis": look.get("analysis"), "opened_at": now.isoformat()})
     best = max(cands, key=lambda c: (c["score"], c["edge"]))
-    look["chooser"] = f"best: {best['key']} {best['pick']} at {best['ask'] * 100:.0f}c (recent score {best['score']:+.3f})"
+    look["chooser"] = f"best: {best['key']} {best['pick']} at {best['ask'] * 100:.0f}c (similar-setup score {best['score']:+.3f})"
     if best["score"] < CHOOSER_MIN: look["chooser"] += "; skip: that version is losing lately"; return
     prior = [b for b in L["open"] if b.get("window_end") == wend and b.get("symbol") == sym]
     if prior:
