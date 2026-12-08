@@ -455,6 +455,12 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     else:
         ok = edge >= 0.10
     if not ok: return f"pass: edge {edge * 100:+.1f}c"
+    try:  # Mel, Dec 8 11:26: learn from losing bets (learn_review.py, checked in both halves of the record)
+        import learn_review
+        rule = learn_review.blocked(key, {"symbol": sym, "pick": pick, "price": ask, "edge": edge, "analysis": notes, "opened_at": now.isoformat()})
+        if rule: return f"skip: learned from losses ({rule})"
+    except Exception:
+        pass
     kelly = edge / (1 - ask)
     stake = vw["cash"] * MAX_STAKE if key in ("fifteen_fade", "fifteen_fadeq") else min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
     contracts = math.floor(stake / (ask + fee(ask)))
