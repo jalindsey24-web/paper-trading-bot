@@ -61,7 +61,7 @@ def load():
                 rets = sorted(abs(math.log(b / a)) for a, b in zip(cl[-121:-1], cl[-120:]))
                 sig = max(rets[len(rets) // 2] * 1.4826, 1e-5)
                 pm, _ = F.model(cl, target, 15 - mm)
-                looks[mm] = {"pm": pm, "above": p > target, "m3": math.log(p / cl[-4]) / (sig * math.sqrt(3)),
+                looks[mm] = {"pm": pm, "above": p > target, "m3": math.log(p / cl[-4]) / (sig * math.sqrt(3)), "m15": math.log(p / cl[-16]) / (sig * math.sqrt(15)),
                              "ask": {"yes": ya, "no": 1 - yb}, "bid": {"yes": yb, "no": 1 - ya}}
             wins.append({"end": end.isoformat(), "result": m["result"], "looks": looks})
     wins.sort(key=lambda w: w["end"]); return now, wins
@@ -76,9 +76,15 @@ def entry(w, kind):
     for mm in range(2, 13):
         L = w["looks"].get(mm)
         if not L: continue
+        if kind == "reversal":
+            if abs(L["m15"]) < 1.0: continue
+            s = "no" if L["m15"] > 0 else "yes"; a = L["ask"][s]
+            if 0.25 <= a <= 0.75: return mm, s, a
+            continue
         s = max(("yes", "no"), key=lambda s: edge(L, s)); a = L["ask"][s]
         if edge(L, s) < F.EDGE_MIN or not 0.02 <= a <= 0.98: continue
         if kind == "45-55c" and not 0.45 <= a <= 0.55: continue
+        if kind == "15c+" and edge(L, s) < 0.15: continue
         return mm, s, a
     return None
 
@@ -88,16 +94,19 @@ def signal(L, s, kind):
     fade = L["m3"] * d <= -1.0
     cross = L["above"] != (s == "yes")
     mod = edge(L, other) >= 0.05
-    return {"fade": fade, "cross": cross, "model": mod, "fade+model": fade and mod}[kind]
+    return {"fade": fade, "cross": cross, "model": mod, "fade+model": fade and mod, "none": True}[kind]
 
 
-def play(w, e, P, sig, flip):
+def play(w, e, P, sig, flip, rel=None):
+    """rel: sell only when the bid (after its fee) is at least rel x what was paid, e.g. 1.5 = up 50%+."""
     mm0, s, a = e; pnl = -a - F.fee(a); switches = 0
     for mm in range(mm0 + 1, 15):
         L = w["looks"].get(mm)
         if not L: continue
         b = L["bid"][s]
-        if b - F.fee(b) - a - F.fee(a) < P or not signal(L, s, sig): continue
+        if rel is not None:
+            if b - F.fee(b) < rel * (a + F.fee(a)) or not signal(L, s, sig): continue
+        elif b - F.fee(b) - a - F.fee(a) < P or not signal(L, s, sig): continue
         pnl += b - F.fee(b); switches += 1
         if not flip: return pnl
         s = "no" if s == "yes" else "yes"; a = L["ask"][s]
@@ -110,10 +119,19 @@ def run():
     now, wins = load()
     cut = wins[len(wins) // 2]["end"] if wins else ""
     res = {}
-    for kind in ("first 5c edge", "45-55c"):
+    for kind in ("first 5c edge", "45-55c", "15c+", "reversal"):
         es = [(w, entry(w, kind)) for w in wins]; es = [(w, e) for w, e in es if e]
         hold = [play(w, e, 9, "fade", False) for w, e in es]
         res[f"{kind}: hold to the end"] = stats(hold) | {"vs_hold": 0.0}
+        for rel in (1.5, 2.0):
+            for sig in ("none", "fade", "cross", "model"):
+                xs = [play(w, e, 0, sig, False, rel) for w, e in es]
+                h1 = [x for (w, _), x in zip(es, xs) if w["end"] < cut]; h2 = [x for (w, _), x in zip(es, xs) if w["end"] >= cut]
+                diff = [x - y for x, y in zip(xs, hold)]
+                s_ = stats(xs); s_["half1"] = stats(h1)["avg"]; s_["half2"] = stats(h2)["avg"]
+                s_["vs_hold"] = stats(diff)["avg"]; s_["vs_hold_t"] = stats(diff)["t"]
+                s_["passed"] = bool(s_["n"] >= 100 and s_["avg"] > 0 and (s_["t"] or 0) >= 2 and s_["half1"] > 0 and s_["half2"] > 0)
+                res[f"{kind}: sell when up {int((rel - 1) * 100)}%+" + ("" if sig == "none" else f" and {sig} signal")] = s_
         for P in (0.0, 0.05, 0.10, 0.20):
             for sig in ("fade", "cross", "model", "fade+model"):
                 for flip in (False, True):
