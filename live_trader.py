@@ -300,11 +300,13 @@ def main():
     # market than the bot thinks it does, on the same side or flat, the owner closed (part of) the bot's trade by hand: the
     # bot now holds only what is left, and it does not re-open that side until its own signal goes flat or flips.
     owner_closed = state.setdefault("owner_closed", {})
+    owner_closed.clear()  # Mel, Dec 8 11:33: no blocking after a manual close
     for t, v in list(manual.items()):
         b, a = bot_held.get(t, 0.0), held.get(t, 0.0)
         if b and v * b < 0 and abs(a) < abs(b) and a * b >= 0:
             bot_held[t] = round(a, 2); manual.pop(t)
-            if abs(a) < 0.01: owner_closed[t] = 1 if b > 0 else -1
+            # Mel, Dec 8 11:33: a manual close must not affect the bot: it keeps trading as normal and re-opens if its
+            # signal still wants the position (no more waiting for a fresh signal)
             log["notes"].append(f"{t}: owner closed {'all' if abs(a) < 0.01 else 'part'} of the bot's position by hand; bot now holds what is left")
     log["bot_held"], log["manual_held"] = bot_held, manual
     manual_closing = {}
