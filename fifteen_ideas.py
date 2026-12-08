@@ -30,7 +30,7 @@ def run():
     px, wins = {}, {}
     for sym, series in F.SERIES.items():
         bars = F.coinbase_hist(sym, DAYS + 1)
-        px[sym] = ({t.replace(second=0, microsecond=0): c for t, c in bars}, bars)
+        px[sym] = ({t.replace(second=0, microsecond=0): c for t, c in bars}, bars, {t.replace(second=0, microsecond=0): k for k, (t, _) in enumerate(bars)})
         markets, cursor = [], ""
         while True:
             r = F.get(f"/markets?series_ticker={series}&status=settled&limit=1000" + (f"&cursor={cursor}" if cursor else ""))
@@ -53,14 +53,17 @@ def run():
             wins[(sym, start)] = {"ticker": m["ticker"], "result": m["result"], "asks": asks, "end": end.isoformat()}
     keys = sorted({w["end"] for w in wins.values()}); cut = keys[len(keys) // 2] if keys else ""
 
+    memo = {}
+
     def move(sym, start, mm):
-        mp, bars = px[sym]; a = mp.get(start - dt.timedelta(minutes=1)); b = mp.get(start + dt.timedelta(minutes=mm - 1))
-        if not a or not b: return None
-        i = next((k for k, (t, _) in enumerate(bars) if t >= start), None)
-        if i is None or i < 121: return None
+        if (sym, start, mm) in memo: return memo[(sym, start, mm)]
+        mp, bars, ix = px[sym]; a = mp.get(start - dt.timedelta(minutes=1)); b = mp.get(start + dt.timedelta(minutes=mm - 1))
+        i = ix.get(start - dt.timedelta(minutes=1))
+        if not a or not b or i is None or i < 121: memo[(sym, start, mm)] = None; return None
+        i += 1
         cl = [c for _, c in bars[i - 121:i]]
         sig = sorted(abs(math.log(y / x)) for x, y in zip(cl[:-1], cl[1:]))[60] * 1.4826
-        return math.log(b / a) / (max(sig, 1e-6) * math.sqrt(mm))
+        memo[(sym, start, mm)] = math.log(b / a) / (max(sig, 1e-6) * math.sqrt(mm)); return memo[(sym, start, mm)]
     res = {}
     for X in (1.0, 1.5, 2.0):
         for Lg in (0.5, 1.0, 1.5):
