@@ -405,7 +405,7 @@ def kronos_p(sym, end, now):
     return None
 
 
-MAX_BETS_PER_WINDOW = 1  # back to one bet per window per system (Mel, Dec 7 23:23)
+MAX_BETS_PER_WINDOW = 99  # Mel, Dec 8 10:30: no window limit, only per-bet size; a repeat bet still needs a new edge (same side, 5c+ cheaper)
 
 
 def second_bet_ok(prior, pick, ask, edge, now=None):
@@ -440,7 +440,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         fp, why = fade_pick(notes, yes_ask, no_ask, QUIET_Z if key == "fifteen_fadeq" else FADE_Z)
         if not fp: return why
         pick, ask, fade_z = fp; prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
-    ok2, why2 = second_bet_ok(prior, pick, ask, edge, now)
+    ok2, why2 = second_bet_ok(prior, pick, ask, 1.0 if key in ("fifteen_fade", "fifteen_fadeq") else edge, now)
     if not ok2: return why2
     hist = vw.setdefault("edge_hist", {}).setdefault(sym, [])
     hist[:] = [h for h in hist if h[0] >= start.timestamp()] + [[now.timestamp(), edge]]
