@@ -199,6 +199,7 @@ LIVE_OFF = set()  # was {"fifteen"} (Mel, Dec 8 09:51)
 # original paper wallet (same model and entry code as Dec 7 8 AM-9 PM ET: any 5c+ edge, every 15-s look, no timing rules),
 # at $1.50 a bet with the $15 open limit and daily stop. The chooser and the other versions stay on paper.
 ORIGINAL_REAL_ONLY = True
+LIVE_SYMBOLS = {"BTC-USD"}  # Mel, Dec 8 16:57 UTC: real 15-min bets on BTC only for now (ETH/SOL paper only)
 
 
 def chooser_live():
@@ -700,7 +701,7 @@ def run():
                                     f"{contracts} contracts for ${cost:.2f}, pays ${contracts:.2f} if right."}
                     w["next_id"] += 1; w["cash"] -= cost; w["open"].append(b); log["placed"].append(b)
                     look["decision"] = b["verdict"]
-                    if live_main and look.get("ticker"):
+                    if live_main and look.get("ticker") and sym in LIVE_SYMBOLS:
                         look["real"] = live_bet(L, {**look, "window_end": end.isoformat()}, pick, ask, log, edge=edge)
                         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": look["real"]}])[-20:]
                         pass  # the real-money note stays in fifteen_real.json (encrypted), not in the public log
