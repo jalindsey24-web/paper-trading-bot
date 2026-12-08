@@ -148,12 +148,12 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 # perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
-LIVE_MAX_BET = 2.50     # Mel, Dec 8 10:13 UTC: up to $2.50 per 15-min bet (flat)
+LIVE_MAX_BET = 2.50     # Mel, Dec 8 10:13 UTC: up to $2.50 per 15-min bet
 LIVE_WINDOW_MAX = 99.0  # no per-window cap (back to this morning, Mel Dec 7 23:23; was $5.50)
 LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 99.0, 0.20  # off (back to this morning)
 LIVE_DAY_STOP_OFF_UNTIL = "2026-12-09T00:00:00+00:00"  # Mel, Dec 8 09:57 UTC: daily stop lifted for today, until 7 PM ET Dec 8, then back on
 LIVE_MIN_EDGE = 0.05    # back to any 5c+ edge (Mel, Dec 7 23:23; was 10c)
-LIVE_MIN_BET = 2.50     # flat $2.50 (Mel, Dec 8 10:13)
+LIVE_MIN_BET = 1.50     # Mel, Dec 8 10:15: $1.50 when there's little hope, up to $2.50 when confident (5c edge -> $1.50, 15c+ -> $2.50)
 
 
 def live_size(edge):
@@ -400,7 +400,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         if left < 3: return "pass: under 3 min left"
         fp, why = fade_pick(notes, yes_ask, no_ask)
         if not fp: return why
-        pick, ask, _z = fp; prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
+        pick, ask, fade_z = fp; prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
     ok2, why2 = second_bet_ok(prior, pick, ask, edge, now)
     if not ok2: return why2
     hist = vw.setdefault("edge_hist", {}).setdefault(sym, [])
@@ -430,7 +430,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     vw["next_id"] += 1; vw["cash"] -= cost; vw["open"].append(b)
     note = b["verdict"]
     if live and look.get("ticker") and live_enabled(key):
-        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key, edge=None if key == "fifteen_fade" else edge)
+        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key, edge=(0.05 + min(0.10, (abs(fade_z) - 1) * 0.10)) if key == "fifteen_fade" else edge)  # fade: 1 typical move -> $1.50, 2+ -> $2.50
         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": f"{key} {r}"}])[-20:]
         look.setdefault("real_variants", []).append(r)
     return note
