@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Learn from losing 15-minute bets (Mel, Dec 8 11:26: "After losing trades improve the strategy for each bot, learn from
-what went wrong"). Once a day, for each 15-minute version, the last DAYS days of its paper bets (the same bets real money
+what went wrong"). Three times a day (12 AM, 7:30 AM, 5 PM ET), for each 15-minute version, the last DAYS days of its paper bets (the same bets real money
 copies) are grouped by what was going on when the bet was placed: coin, side, price, edge, minutes left, whether it went
 with or against the last 15 minutes' move, and time of day (ET). A group becomes a "skip" rule only when it is clearly
 behind the losses, checked so it isn't just bad luck:
@@ -77,10 +77,26 @@ def blocked(key, b):
     return None
 
 
+SLOTS_ET = [(0, 0), (7, 30), (17, 0)]  # Mel, Dec 8 11:28: review losses at 12 AM, 7:30 AM and 5 PM ET
+
+
+def current_slot(now):
+    """The latest review time (ET) that has passed, e.g. '2026-12-08 07:30 ET'."""
+    from zoneinfo import ZoneInfo
+    et = now.astimezone(ZoneInfo("America/New_York"))
+    for back in (0, 1):
+        d = (et - dt.timedelta(days=back)).date()
+        for h, m in reversed(SLOTS_ET):
+            t = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=ZoneInfo("America/New_York"))
+            if t <= et: return t.strftime("%Y-%m-%d %H:%M ET")
+    return ""
+
+
 def main(force=False):
     now = dt.datetime.now(dt.timezone.utc)
     old = json.load(open(RULES)) if os.path.exists(RULES) else {"rules": {}}
-    if not force and old.get("date") == now.strftime("%Y-%m-%d"): print("learn_review: already ran today"); return
+    slot = current_slot(now)
+    if not force and old.get("slot") == slot: print("learn_review: already ran for", slot); return
     log = json.load(open(LOG)) if os.path.exists(LOG) else []
     new_rules, summaries, changes = {}, {}, []
     for path in sorted(glob.glob(os.path.join(HERE, "wallets", "fifteen*.json"))):
@@ -98,7 +114,7 @@ def main(force=False):
         for (k, v) in prev:
             if (k, v) not in {(r["feature"], r["value"]) for r in keep}: changes.append(f"{key}: dropped the rule skipping {k} = {v} (no longer holds)")
         new_rules[key] = keep; summaries[key] = summ
-    json.dump({"date": now.strftime("%Y-%m-%d"), "updated": now.strftime("%Y-%m-%d %H:%M UTC"), "rules": new_rules, "review": summaries}, open(RULES, "w"), indent=1)
+    json.dump({"date": now.strftime("%Y-%m-%d"), "slot": slot, "updated": now.strftime("%Y-%m-%d %H:%M UTC"), "rules": new_rules, "review": summaries}, open(RULES, "w"), indent=1)
     log.append({"at": now.strftime("%Y-%m-%d %H:%M UTC"), "changes": changes or ["no change: no loss pattern held up in both halves"]})
     json.dump(log[-90:], open(LOG, "w"), indent=1)
     print("learn_review:", changes or "no change")
