@@ -341,12 +341,30 @@ VARIANTS = {
     "fifteen_mid": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
     "fifteen_kronos": "uses the Kronos candle forecast's odds instead of the bot's model (5c+ edge)",
     "fifteen_e15": "only bets on a 15c+ edge (Mel, Dec 8 10:21: real money)",
+    "fifteen_fadeq": "quiet-market reversal (paper): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",
     "fifteen_fade": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
 }
 FADE_Z, FADE_LO, FADE_HI = 1.0, 0.25, 0.75
+QUIET_Z, QUIET_VOLR = 1.5, 0.90  # fifteen_regime.py: low third of (60-min typical move / 1-day typical move), cut set on the first half
 
 
-def fade_pick(notes, yes_ask, no_ask):
+def vol_ratio(sym, closes):
+    """Typical 1-min move over the last hour vs over the last day (day value cached 15 min in /tmp)."""
+    path = "/tmp/vol_day.json"
+    try: cache = json.load(open(path))
+    except Exception: cache = {}
+    c = cache.get(sym) or {}
+    if not c or dt.datetime.now(dt.timezone.utc).timestamp() - c.get("at", 0) > 900:
+        day = [x for _, x in coinbase_hist(sym, 1)]
+        r = sorted(abs(math.log(b / a)) for a, b in zip(day[:-1], day[1:]))
+        if len(r) < 600: return None
+        c = {"at": dt.datetime.now(dt.timezone.utc).timestamp(), "sday": r[len(r) // 2]}
+        cache[sym] = c; json.dump(cache, open(path, "w"))
+    r60 = sorted(abs(math.log(b / a)) for a, b in zip(closes[-61:-1], closes[-60:]))
+    return r60[30] / max(c["sday"], 1e-9) if len(r60) >= 60 else None
+
+
+def fade_pick(notes, yes_ask, no_ask, zmin=None):
     """Reversal version: the side against the last 15 minutes' move, when that move is 1+ typical 15-min moves."""
     try:
         sig = float(re.search(r"typical 1-min move ([\d.]+)%", notes).group(1)) / 100
@@ -354,7 +372,7 @@ def fade_pick(notes, yes_ask, no_ask):
     except Exception:
         return None, "skip: no momentum read"
     z = m15 / max(sig * math.sqrt(15), 1e-6)
-    if abs(z) < FADE_Z: return None, f"pass: 15-min move {z:+.1f} typical moves"
+    if abs(z) < (zmin or FADE_Z): return None, f"pass: 15-min move {z:+.1f} typical moves"
     pick = "no" if z > 0 else "yes"; ask = yes_ask if pick == "yes" else no_ask
     if not FADE_LO <= ask <= FADE_HI: return None, f"pass: {pick} costs {ask * 100:.0f}c"
     return (pick, ask, z), ""
@@ -397,9 +415,12 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     options = [("yes", p_up, yes_ask), ("no", 1 - p_up, no_ask)]
     pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
     edge = prob - ask - fee(ask)
-    if key == "fifteen_fade":
+    if key in ("fifteen_fade", "fifteen_fadeq"):
         if left < 3: return "pass: under 3 min left"
-        fp, why = fade_pick(notes, yes_ask, no_ask)
+        if key == "fifteen_fadeq":
+            vr = look.get("vol_ratio")
+            if vr is None or vr > QUIET_VOLR: return f"pass: market not quiet (hour/day move {vr})"
+        fp, why = fade_pick(notes, yes_ask, no_ask, QUIET_Z if key == "fifteen_fadeq" else FADE_Z)
         if not fp: return why
         pick, ask, fade_z = fp; prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
     ok2, why2 = second_bet_ok(prior, pick, ask, edge, now)
@@ -414,7 +435,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         ok = 15 - left >= 7 and edge >= EDGE_MIN
     elif key == "fifteen_mid":
         ok = edge >= EDGE_MIN and 0.45 <= ask < 0.55
-    elif key == "fifteen_fade":
+    elif key in ("fifteen_fade", "fifteen_fadeq"):
         ok = True
     elif key == "fifteen_e15":
         ok = edge >= 0.15
@@ -422,7 +443,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         ok = edge >= 0.10
     if not ok: return f"pass: edge {edge * 100:+.1f}c"
     kelly = edge / (1 - ask)
-    stake = vw["cash"] * MAX_STAKE if key == "fifteen_fade" else min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
+    stake = vw["cash"] * MAX_STAKE if key in ("fifteen_fade", "fifteen_fadeq") else min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
     contracts = math.floor(stake / (ask + fee(ask)))
     if contracts < 1: return "pass: stake under one contract"
     cost = contracts * (ask + fee(ask)); strength = round(min(100, max(1, 30 + edge * 400)))
@@ -433,7 +454,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     vw["next_id"] += 1; vw["cash"] -= cost; vw["open"].append(b)
     note = b["verdict"]
     if live and look.get("ticker") and live_enabled(key):
-        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key, edge=(0.05 + min(0.10, (abs(fade_z) - 1) * 0.10)) if key == "fifteen_fade" else edge)  # fade: 1 typical move -> $1.50, 2+ -> $2.50
+        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key, edge=(0.05 + min(0.10, (abs(fade_z) - 1) * 0.10)) if key in ("fifteen_fade", "fifteen_fadeq") else edge)  # fade: 1 typical move -> $1.50, 2+ -> $2.50
         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": f"{key} {r}"}])[-20:]
         look.setdefault("real_variants", []).append(r)
     return note
@@ -493,6 +514,8 @@ def run():
         if not target:
             look["decision"] = "skip: no target price"; log["looks"].append(look); continue
         p_up, notes = model([c for _, c in bars], float(target), left)
+        try: look["vol_ratio"] = round(vol_ratio(sym, [c for _, c in bars]), 3)
+        except Exception: look["vol_ratio"] = None
         yes_ask, no_ask = (dollars(market, "yes_ask"), dollars(market, "no_ask")) if market else (None, None)
         look.update({"ticker": (market or {}).get("ticker"), "target": float(target), "p_up": round(p_up, 3),
                      "yes_ask": yes_ask, "no_ask": no_ask, "analysis": notes})
