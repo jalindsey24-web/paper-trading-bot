@@ -192,9 +192,12 @@ LIVE_PAUSED = False
 LIVE_SLIP_CENTS = 2  # Dec 7: the first real try (3 contracts at 45c, fill-or-cancel at the ask) missed by moving price
 
 
+LIVE_OFF = {"fifteen"}  # Mel, Dec 8 09:51 UTC: real money only on the 45-55c version; the original keeps paper trading
+
+
 def live_enabled(key="fifteen"):
     import promoter  # moved back to paper if the paper 15-minute bets start losing (Mel, Dec 7)
-    return (not LIVE_PAUSED and promoter.is_real(key) and os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
+    return (not LIVE_PAUSED and key not in LIVE_OFF and promoter.is_real(key) and os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
             and os.environ.get("KALSHI_LIVE_PRIVATE_KEY") and not os.path.exists(os.path.join(HERE, "KILL_SWITCH")))
 
 
