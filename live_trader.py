@@ -39,6 +39,7 @@ CLOSE_MANUAL_ONCE = "2026-12-07"
 LIVE_STRATEGY = "trend_lev"
 # Dec 5 2026: the owner asked for quicker trades alongside the swings. Capital is split between the strategies below, each one gated by
 # its own backtest; targets in the same market are netted into one position.
+EQUAL_ACCESS = True  # Mel, Dec 8 13:20: all strategies share the account equally, strongest signal at opening owns a market
 LIVE_STRATEGIES = {"trend_lev": 0.4, "quick": 0.4, "tsmom": 0.2, "fast9": 0.2}  # fast9: Mel, Dec 8 13:17 (shares are scaled to add up to 1)  # tsmom added Dec 7 (Mel: "turn back on the multi horizon AQR strategy"); 40/40/20 by Sharpe  # gold_season and sol_fng were added Dec 7, then removed the same day: under 10% a year
 MIN_CAGR = 0.10  # Mel's standing rule (Dec 7 2026): a strategy averaging under 10% a year in the backtest is not used
 MAX_GROSS_LEV = None  # Mel, Dec 7 10:49 UTC: "Don't cap the leverage at anything" (was 5x). Each trade still follows the strength rule up to Kalshi's max, liquidation stays 1.5x past the stop, risk tiers and the $100 cap stay
@@ -176,7 +177,7 @@ def main():
 
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     day = now.strftime("%Y-%m-%d")
-    if state.get("day") != day or state.get("start_equity", 0) < 1: state = {"day": day, "start_equity": equity}  # also after first funding
+    if state.get("day") != day or state.get("start_equity", 0) < 1: state = {"day": day, "start_equity": equity, "owners": state.get("owners", {})}  # also after first funding; position owners carry over
 
     pos, err = call("GET", "/margin/positions", sign)
     if err:
@@ -238,9 +239,13 @@ def main():
     log["risk_tier"] = risk_tier
     log["backtest_passed_assets"] = {}
     import promoter  # Mel, Dec 7: strategies move to real money and back on their running paper record
-    shares = {k: LIVE_STRATEGIES.get(k, 0.2) for k in [x.key for x in __import__("strategies").ALL] if promoter.is_real(k)}
-    if sum(shares.values()) > 1: shares = {k: v / sum(shares.values()) for k, v in shares.items()}
+    # Mel, Dec 8 13:20: no fixed shares. Every real strategy uses the whole account equally; when several want the same
+    # market, the one with the strongest signal when it opened owns it and keeps it until its own paper trade closes.
+    shares = {k: 1.0 for k in [x.key for x in __import__("strategies").ALL] if promoter.is_real(k)} if EQUAL_ACCESS else \
+        {k: LIVE_STRATEGIES.get(k, 0.2) for k in [x.key for x in __import__("strategies").ALL] if promoter.is_real(k)}
+    if not EQUAL_ACCESS and sum(shares.values()) > 1: shares = {k: v / sum(shares.values()) for k, v in shares.items()}
     log["promoted"] = shares
+    cands = {}  # symbol -> [(strength, key, position id, signed units, stop distance)]
     for key, share in shares.items():
         st = next((x for x in bt["strategies"] if x["key"] == key), None)
         allowed = set()
@@ -264,8 +269,23 @@ def main():
                 u = min(part * trade_risk_frac(p.get("strength")) * sm / per_unit_risk, part * lev / prices[p["symbol"]])
             else:
                 u = min(part * RISK_PER_TRADE * sm / per_unit_risk, part * MAX_POSITION_FRAC / prices[p["symbol"]]) * lev
+            if EQUAL_ACCESS:
+                cands.setdefault(p["symbol"], []).append((float(p.get("strength") or 0), key, p.get("id"), u if p["side"] == "long" else -u, per_unit_risk))
+                continue
             units_by[p["symbol"]] = units_by.get(p["symbol"], 0.0) + (u if p["side"] == "long" else -u)
             stop_dist[p["symbol"]] = max(stop_dist.get(p["symbol"], 0.0), per_unit_risk)
+    if EQUAL_ACCESS:  # one owner per market: keep the current owner while its trade lasts, else the strongest at opening
+        owners = state.setdefault("owners", {})
+        for sym in list(owners):
+            if sym not in cands or not any(c[1] == owners[sym]["key"] and c[2] == owners[sym]["id"] for c in cands[sym]):
+                owners.pop(sym)  # the owner's own trade closed (or it lost real money access): the market is free again
+        for sym, cs in cands.items():
+            if sym not in owners:
+                best = max(cs, key=lambda c: c[0])
+                owners[sym] = {"key": best[1], "id": best[2], "strength": best[0], "since": str(now)}
+            c = next(c for c in cs if c[1] == owners[sym]["key"] and c[2] == owners[sym]["id"])
+            units_by[sym], stop_dist[sym] = c[3], c[4]
+        log["owners"] = {sym: o["key"] for sym, o in owners.items()}
     if risk_tier is not None and units_by:  # scale everything down so the summed loss at the stops stays within Mel's ceiling
         total_risk = sum(abs(u) * stop_dist.get(sym, 0.0) for sym, u in units_by.items())
         ceiling = equity * risk_tier
