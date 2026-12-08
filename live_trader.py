@@ -140,7 +140,7 @@ def record_fills(sign, log):
     log["fills_total"] = len(seen)
 
 
-PAUSED = True  # Mel, Dec 8 11:55 UTC: pause all real trading; set back to False only on Mel's word
+PAUSED = True  # Mel, Dec 8 11:55 UTC: pause new real trades (close-only); set back to False only on Mel's word
 
 
 def main():
@@ -152,8 +152,6 @@ def main():
         log["notes"].append("No live API key set; nothing to do.")
         json.dump(log, open(OUT, "w"), indent=1); print("live: no key"); return
     enabled = os.environ.get("LIVE_TRADING_ENABLED", "") == "true"
-    if PAUSED:  # Mel, Dec 8 11:55: "Pause trading for right now": plan only, no orders (open positions left as they are)
-        enabled = False; log["notes"].append("PAUSED by the owner: no orders sent, open positions left as they are.")
     kill = os.path.exists(os.path.join(HERE, "KILL_SWITCH"))
     log["enabled"], log["kill_switch"] = enabled, kill
     sign = signer()
@@ -216,7 +214,8 @@ def main():
         log["notes"].append(f"Balance moved by {moved:+.2f} beyond what trades explain: treated as a deposit or withdrawal, not profit or loss.")
     state["last_cash"] = cash
     loss_stop = equity < state["start_equity"] * (1 - DAILY_LOSS_LIMIT)
-    close_only = kill or loss_stop
+    close_only = kill or loss_stop or PAUSED  # Mel, Dec 8 11:59: paused = no new trades, but stops and exits still close
+    if PAUSED: log["notes"].append("PAUSED by the owner: no new trades; open trades still close on stops or when the setup is invalid.")
     log["close_only"] = bool(close_only)
     if loss_stop: log["notes"].append(f"Down more than {DAILY_LOSS_LIMIT:.0%} today: close-only until tomorrow (UTC).")
     markets = find_markets(sign, log)

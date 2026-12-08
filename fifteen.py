@@ -148,17 +148,17 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 # perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
-LIVE_MAX_BET = 2.50     # Mel, Dec 8 10:13 UTC: up to $2.50 per 15-min bet
+LIVE_MAX_BET = 1.50     # Mel, Dec 8 11:58 UTC: max $1.50 per 15-min bet after recent losses
 LIVE_WINDOW_MAX = 99.0  # no per-window cap (back to this morning, Mel Dec 7 23:23; was $5.50)
 LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 99.0, 0.20  # off (back to this morning)
 LIVE_DAY_STOP_OFF_UNTIL = "2026-12-09T00:00:00+00:00"  # Mel, Dec 8 09:57 UTC: daily stop lifted for today, until 7 PM ET Dec 8, then back on
 LIVE_MIN_EDGE = 0.05    # back to any 5c+ edge (Mel, Dec 7 23:23; was 10c)
-LIVE_MIN_BET = 1.50     # Mel, Dec 8 10:15: $1.50 when there's little hope, up to $2.50 when confident (5c edge -> $1.50, 15c+ -> $2.50)
+LIVE_MIN_BET = 1.50     # (flat $1.50 while the max is $1.50) Mel, Dec 8 10:15: $1.50 when there's little hope, up to $2.50 when confident (5c edge -> $1.50, 15c+ -> $2.50)
 
 
 def live_size(edge):
     return round(min(LIVE_MAX_BET, LIVE_MIN_BET + max(0.0, edge - LIVE_MIN_EDGE) / 0.10 * (LIVE_MAX_BET - LIVE_MIN_BET)), 2)
-LIVE_STRAT_WINDOW_MAX = 7.50  # Mel, Dec 8 11:10: window limit per version
+LIVE_STRAT_WINDOW_MAX = 99.0  # off: Mel, Dec 8 11:58 "no certain allocations or requirements" (was $7.50 per version)
 LIVE_DAY_LOSS = 7.50    # stop for the day (UTC) after losing this much
 LIVE_STATE = os.path.join(HERE, "wallets", "fifteen_live.json")
 LIVE_ALLOWED = {("GET", "/portfolio/balance"), ("POST", "/portfolio/events/orders"), ("GET", "/portfolio/fills")}
@@ -194,6 +194,12 @@ LIVE_SLIP_CENTS = 2  # Dec 7: the first real try (3 contracts at 45c, fill-or-ca
 
 
 LIVE_OFF = {"fifteen"}  # Mel, Dec 8 09:51 UTC: real money only on the 45-55c version; the original keeps paper trading
+
+
+def chooser_live():
+    """Real money through the chooser: on whenever real 15-minute bets are not paused (switch and keys present)."""
+    return (not LIVE_PAUSED and os.environ.get("LIVE_TRADING_ENABLED") == "true" and bool(os.environ.get("KALSHI_LIVE_API_KEY_ID"))
+            and bool(os.environ.get("KALSHI_LIVE_PRIVATE_KEY")) and not os.path.exists(os.path.join(HERE, "KILL_SWITCH")))
 
 
 def live_enabled(key="fifteen"):
@@ -346,7 +352,7 @@ VARIANTS = {
     "fifteen_e10": "only bets on a 10c+ edge",
     "fifteen_mid": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
     "fifteen_kronos": "uses the Kronos candle forecast's odds instead of the bot's model (5c+ edge)",
-    "fifteen_o5": "original rule with a 7-minute wait and a 7c+ edge (Mel, Dec 8 11:39: real money)",
+    "fifteen_o5": "original rule as it was: first 5c+ edge, no wait (Mel, Dec 8 11:58)",
     "fifteen_e15": "only bets on a 15c+ edge (Mel, Dec 8 10:21: real money)",
     "fifteen_fade": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
 }
@@ -417,6 +423,68 @@ def second_bet_ok(prior, pick, ask, edge, now=None):
     return False, "already bet this window (no new edge)"
 
 
+# Real-money chooser (Mel, Dec 8 11:58: "allow each strategy to be used as the bot feels best, not with certain allocations
+# or requirements" and "it doesn't need to enter immediately"). Every version still finds its own signals on paper. For real
+# money, on each look the bot takes the signals for one coin and picks the one whose version has done best lately: paper
+# return per $1 over the last CHOOSER_DAYS days, blended with its 30-day real-price test (worth 30 bets) so a few lucky or
+# unlucky bets can't decide it. It skips
+# versions that are clearly losing lately (score under CHOOSER_MIN). It does not have to enter at once: a pick must still be
+# there on a later look (25 s+) at the same or a better price before money goes in; if the price is moving its way it waits a
+# look for the better price. One real position per coin per window (a second only on the same side, 5c+ cheaper).
+CHOOSER_DAYS, CHOOSER_MIN, CHOOSER_CONFIRM_S = 3, -0.05, 25
+_SCORES = {}
+
+
+def chooser_score(key, now):
+    if key in _SCORES: return _SCORES[key]
+    try: cl = json.load(open(os.path.join(HERE, "wallets", f"{key}.json"))).get("closed", [])
+    except Exception: cl = []
+    since = (now - dt.timedelta(days=CHOOSER_DAYS)).isoformat()
+    cl = [b for b in cl if b.get("opened_at", "") >= since and b.get("cost")]
+    cost = sum(b["cost"] for b in cl)
+    r = sum(b.get("pnl", 0) for b in cl) / cost if cost else 0.0
+    # prior: the version's 30-day real-price test (cents per contract, about per $0.50 staked), worth 30 bets of record
+    prior = 0.0
+    try:
+        t = {x["key"]: x for x in json.load(open(os.path.join(HERE, "dashboard", "fifteen_tests.json")))["rows"]}.get(key) or {}
+        if t.get("test_cents_per_bet") is not None and (t.get("test_bets") or 0) >= 100: prior = t["test_cents_per_bet"] / 50
+    except Exception:
+        pass
+    n = len(cl)
+    _SCORES[key] = round((r * n + prior * 30) / (n + 30), 4); return _SCORES[key]
+
+
+def choose_real(look, sym, end, now, live, L, log):
+    cands = look.get("_cands") or []
+    wend = end.isoformat()
+    pend = L.setdefault("chooser_pending", {})
+    for k in [k for k, v in pend.items() if v.get("window_end", "") < now.isoformat()]: pend.pop(k)
+    if not cands: pend.pop(sym, None); return
+    for c in cands: c["score"] = chooser_score(c["key"], now)
+    best = max(cands, key=lambda c: (c["score"], c["edge"]))
+    look["chooser"] = f"best: {best['key']} {best['pick']} at {best['ask'] * 100:.0f}c (recent score {best['score']:+.3f})"
+    if best["score"] < CHOOSER_MIN: look["chooser"] += "; skip: that version is losing lately"; return
+    prior = [b for b in L["open"] if b.get("window_end") == wend and b.get("symbol") == sym]
+    if prior:
+        last = prior[-1]
+        if len(prior) >= MAX_BETS_PER_WINDOW or best["pick"] != last["pick"] or best["ask"] > last.get("limit_cents", 100) / 100 - 0.05:
+            look["chooser"] += "; already in this window"; return
+    p = pend.get(sym)
+    if not p or p.get("window_end") != wend or p.get("key") != best["key"] or p.get("pick") != best["pick"]:
+        pend[sym] = {"window_end": wend, "key": best["key"], "pick": best["pick"], "ask": best["ask"], "at": now.isoformat()}
+        look["chooser"] += "; waiting one more look to confirm"; return
+    if (now - dt.datetime.fromisoformat(p["at"])).total_seconds() < CHOOSER_CONFIRM_S: return
+    if best["ask"] > p["ask"] + 0.01:
+        p.update({"ask": best["ask"], "at": now.isoformat()}); look["chooser"] += "; price got worse, re-checking"; return
+    if best["ask"] <= p["ask"] - 0.02 and not p.get("waited"):
+        p.update({"ask": best["ask"], "at": now.isoformat(), "waited": True}); look["chooser"] += "; price improving, waiting for a better fill"; return
+    pend.pop(sym, None)
+    if not (live and look.get("ticker")): look["chooser"] += "; would bet (real money paused)"; return
+    r = live_bet(L, {**look, "window_end": wend}, best["pick"], best["ask"], log, strategy=best["key"], edge=max(best["edge"], LIVE_MIN_EDGE))
+    L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": f"chooser {best['key']} {r}"}])[-20:]
+    look.setdefault("real_variants", []).append(f"chooser {best['key']}: {r}")
+
+
 def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log):
     """One look for one paper variant: settle-free (run() settles), returns a short decision string."""
     wend = end.isoformat()
@@ -454,7 +522,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     elif key == "fifteen_e15":
         ok = edge >= 0.15
     elif key == "fifteen_o5":
-        ok = 15 - left >= 7 and edge >= 0.07
+        ok = edge >= EDGE_MIN  # Mel, Dec 8 11:58: wait rule off, back to the original 5c+
     else:
         ok = edge >= 0.10
     if not ok: return f"pass: edge {edge * 100:+.1f}c"
@@ -475,10 +543,8 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
          "verdict": f"{pick.upper()} {strength}/100 ({VARIANTS[key]}): model {prob:.0%} vs {ask * 100:.0f}c + fee, edge {edge * 100:.0f}c, {contracts} contracts for ${cost:.2f}."}
     vw["next_id"] += 1; vw["cash"] -= cost; vw["open"].append(b)
     note = b["verdict"]
-    if live and look.get("ticker") and live_enabled(key):
-        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key, edge=0.15 if key == "fifteen_fadeq" else (0.05 + min(0.10, (abs(fade_z) - 1) * 0.10)) if key == "fifteen_fade" else edge)  # fadeq: always the max $2.50 (Mel, Dec 8 10:34)  # fade: 1 typical move -> $1.50, 2+ -> $2.50
-        L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": f"{key} {r}"}])[-20:]
-        look.setdefault("real_variants", []).append(r)
+    if look.get("ticker"):  # Mel, Dec 8 11:58: real bets go through the chooser (choose_real), not per strategy
+        look.setdefault("_cands", []).append({"key": key, "pick": pick, "ask": ask, "edge": edge})
     return note
 
 
@@ -493,7 +559,7 @@ def run():
         vp = os.path.join(HERE, "wallets", f"{k}.json")
         vws[k] = json.load(open(vp)) if os.path.exists(vp) else {"start_cash": START_CASH, "cash": START_CASH, "open": [], "closed": [], "next_id": 1, "rule": VARIANTS[k]}
         settle(vws[k], log)
-    live = bool(live_enabled()) or any(live_enabled(k) for k in VARIANTS)
+    live = bool(live_enabled()) or any(live_enabled(k) for k in VARIANTS) or bool(chooser_live())
     live_main = bool(live_enabled())
     L = json.load(open(LIVE_STATE)) if os.path.exists(LIVE_STATE) else {"open": [], "closed": [], "days": {}}
     real_cash = None
@@ -593,6 +659,9 @@ def run():
             for k, vw in vws.items():
                 try: look.setdefault("variants", {})[k] = variant_step(k, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log)
                 except Exception as e: log["errors"].append(f"variant {k}: {type(e).__name__}")
+            try: choose_real(look, sym, end, now, live, L, log)
+            except Exception as e: log["errors"].append(f"chooser: {type(e).__name__}")
+        look.pop("_cands", None)
         rv = look.pop("real_variants", None)
         if rv: look["real"] = "; ".join(([look["real"]] if look.get("real") else []) + rv)
         log["looks"].append(look)
