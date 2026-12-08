@@ -462,7 +462,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
     vw["next_id"] += 1; vw["cash"] -= cost; vw["open"].append(b)
     note = b["verdict"]
     if live and look.get("ticker") and live_enabled(key):
-        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key, edge=(0.05 + min(0.10, (abs(fade_z) - 1) * 0.10)) if key in ("fifteen_fade", "fifteen_fadeq") else edge)  # fade: 1 typical move -> $1.50, 2+ -> $2.50
+        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key, edge=0.15 if key == "fifteen_fadeq" else (0.05 + min(0.10, (abs(fade_z) - 1) * 0.10)) if key == "fifteen_fade" else edge)  # fadeq: always the max $2.50 (Mel, Dec 8 10:34)  # fade: 1 typical move -> $1.50, 2+ -> $2.50
         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": f"{key} {r}"}])[-20:]
         look.setdefault("real_variants", []).append(r)
     return note
