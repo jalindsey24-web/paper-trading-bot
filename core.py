@@ -468,6 +468,12 @@ def _step(w, strategy, ctxs, bars_since, now, record=True):
         if g and g.get("side") and MANAGE["st_filter"] and ctxs[s].get("st_dir") and ctxs[s]["st_dir"] != (1 if g["side"] == "long" else -1): continue
         if g and g.get("side") and not asset_filter_ok(ctxs[s], g["side"], MANAGE["asset_filters"].get(s, [])): continue
         if g and g.get("side") and MANAGE["ema_filter"] and not ema_ok(ctxs[s], 1 if g["side"] == "long" else -1, MANAGE["ema_filter"]): continue
+        if g and g.get("side") and s not in held:  # learned from losing trades (swing_review.py; never in the backtest)
+            try:
+                import swing_review
+                if swing_review.blocked(strategy.key, s, NAMES.get(s, s), g): continue
+            except Exception:
+                pass
         cd = w.get("cooldown", {}).get(s)
         if g and cd and g.get("side") == cd[0]:
             try:

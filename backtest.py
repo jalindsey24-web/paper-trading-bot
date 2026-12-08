@@ -100,6 +100,9 @@ def main():
         res["benchmark"] = {"name": "Buy and hold, equal weight", "metrics": metrics(bc, [], (dt.date.fromisoformat(bc[-1][0]) - dt.date.fromisoformat(bc[0][0])).days / 365.25),
                             "equity": [[d, round(e, 2)] for d, e in weekly(bc)]}
     json.dump(res, open(OUT, "w"), indent=1)
+    # every closed backtest trade, for the swing loss review (swing_review.py, Mel Dec 8 12:04)
+    json.dump({st.key: [{k: t.get(k) for k in ("symbol", "name", "side", "strength", "leverage", "opened_at", "closed_at", "pnl", "margin", "exit_reason")}
+                        for t in wallets[st.key]["closed"]] for st in ALL}, open(os.path.join(os.path.dirname(OUT), "backtest_trades.json"), "w"))
     for s in res["strategies"] + ([res["benchmark"]] if res["benchmark"] else []):
         m = s["metrics"]
         print(f"{s['name']:<32} return {m['total_return']:+.1%}  maxDD {m['max_drawdown']:.1%}  sharpe {m['sharpe'] or 0:.2f}  trades {m['trades']}")

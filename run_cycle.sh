@@ -20,6 +20,7 @@ last=$(python -c "import json;print(json.load(open('backtest.json'))['generated'
 missing=$(python -c "import json,strategies;have={s['key'] for s in json.load(open('backtest.json'))['strategies']};print(int(any(s.key not in have for s in strategies.ALL)))" 2>/dev/null || echo 1)
 if [ "$last" != "$(date -u +%Y-%m-%d)" ] || [ "${FORCE_BACKTEST:-}" = "1" ] || [ "$missing" = "1" ]; then
   step "Backtest" python backtest.py
+  step "Swing loss review" python swing_review.py
   step "15m backtest" python fifteen.py --backtest
   step "15m Kalshi backtest" python fifteen.py --kalshi-backtest
   step "Day-trade backtest" python daytrade.py --backtest
@@ -49,7 +50,7 @@ fi
 
 lock secure/live.enc $(swing_secure)
 push "Paper trade run $(date -u +'%Y-%m-%d %H:%M UTC')" data dashboard report.json backtest.json secure/live.enc \
-  wallets/trend_lev.json wallets/quick.json wallets/tsmom.json wallets/daytrade.json wallets/retired \
+  wallets/trend_lev.json wallets/quick.json wallets/tsmom.json wallets/fast9.json wallets/daytrade.json wallets/retired \
   demo_trades.json demo_state.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json \
   patterns.json daytrade.json daytrade_backtest.json news.json kalshi_perp_markets.json onchain.json active.json manage.json fear_greed.json \
-  passed_tests.json
+  passed_tests.json backtest_trades.json learned_swing.json learned_swing_log.json
