@@ -518,12 +518,13 @@ def choose_real(look, sym, end, now, live, L, log):
     look.setdefault("real_variants", []).append(f"chooser {best['key']}: {r}")
 
 
-def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log):
-    """One look for one paper variant: settle-free (run() settles), returns a short decision string."""
+def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log, dry=False):
+    """One look for one paper variant: settle-free (run() settles), returns a short decision string.
+    dry=True: only says whether the version has a signal right now (for the real-money chooser), ignoring its paper bets."""
     wend = end.isoformat()
     if 15 - left < EARLY_MINUTES_IN: return f"wait: first {EARLY_MINUTES_IN * 60:.0f} s of the window"
     prior = [b for b in vw["open"] if b["window_end"] == wend and b["symbol"] == sym]
-    if len(prior) >= MAX_BETS_PER_WINDOW: return f"already bet {len(prior)} times this window"
+    if not dry and len(prior) >= MAX_BETS_PER_WINDOW: return f"already bet {len(prior)} times this window"
     if key == "fifteen_kronos":
         p_up = kronos_p(sym, end, now)
         if p_up is None: return "skip: no fresh Kronos forecast"
@@ -538,10 +539,11 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         fp, why = fade_pick(notes, yes_ask, no_ask, QUIET_Z if key == "fifteen_fadeq" else FADE_Z)
         if not fp: return why
         pick, ask, fade_z = fp; prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
-    ok2, why2 = second_bet_ok(prior, pick, ask, 1.0 if key in ("fifteen_fade", "fifteen_fadeq") else edge, now)
-    if not ok2: return why2
+    if not dry:
+        ok2, why2 = second_bet_ok(prior, pick, ask, 1.0 if key in ("fifteen_fade", "fifteen_fadeq") else edge, now)
+        if not ok2: return why2
     hist = vw.setdefault("edge_hist", {}).setdefault(sym, [])
-    hist[:] = [h for h in hist if h[0] >= start.timestamp()] + [[now.timestamp(), edge]]
+    if not dry: hist[:] = [h for h in hist if h[0] >= start.timestamp()] + [[now.timestamp(), edge]]
     if not 0.02 <= ask <= 0.98: return "pass: price out of range"
     if key == "fifteen_peak":
         prev = [h[1] for h in hist if now.timestamp() - 90 <= h[0] <= now.timestamp() - 50]
@@ -565,6 +567,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         if rule: return f"skip: learned from losses ({rule})"
     except Exception:
         pass
+    if dry: return {"key": key, "pick": pick, "ask": ask, "edge": edge}
     kelly = edge / (1 - ask)
     stake = vw["cash"] * MAX_STAKE if key in ("fifteen_fade", "fifteen_fadeq") else min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
     contracts = math.floor(stake / (ask + fee(ask)))
@@ -576,8 +579,6 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
          "verdict": f"{pick.upper()} {strength}/100 ({VARIANTS[key]}): model {prob:.0%} vs {ask * 100:.0f}c + fee, edge {edge * 100:.0f}c, {contracts} contracts for ${cost:.2f}."}
     vw["next_id"] += 1; vw["cash"] -= cost; vw["open"].append(b)
     note = b["verdict"]
-    if look.get("ticker"):  # Mel, Dec 8 11:58: real bets go through the chooser (choose_real), not per strategy
-        look.setdefault("_cands", []).append({"key": key, "pick": pick, "ask": ask, "edge": edge})
     return note
 
 
@@ -690,6 +691,11 @@ def run():
                         pass  # the real-money note stays in fifteen_real.json (encrypted), not in the public log
         if not blackout and left >= MIN_MINUTES_LEFT and yes_ask is not None and no_ask is not None:
             for k, vw in vws.items():
+                if look.get("ticker"):  # Mel, Dec 8 11:58: real bets go through the chooser; every version offers its signal each look
+                    try:
+                        c = variant_step(k, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log, dry=True)
+                        if isinstance(c, dict): look.setdefault("_cands", []).append(c)
+                    except Exception as e: log["errors"].append(f"chooser signal {k}: {type(e).__name__}")
                 try: look.setdefault("variants", {})[k] = variant_step(k, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log)
                 except Exception as e: log["errors"].append(f"variant {k}: {type(e).__name__}")
             try: choose_real(look, sym, end, now, live, L, log)
