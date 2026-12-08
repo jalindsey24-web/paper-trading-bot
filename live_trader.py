@@ -140,6 +140,9 @@ def record_fills(sign, log):
     log["fills_total"] = len(seen)
 
 
+PAUSED = True  # Mel, Dec 8 11:55 UTC: pause all real trading; set back to False only on Mel's word
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     cap = cap_usd()
@@ -149,6 +152,8 @@ def main():
         log["notes"].append("No live API key set; nothing to do.")
         json.dump(log, open(OUT, "w"), indent=1); print("live: no key"); return
     enabled = os.environ.get("LIVE_TRADING_ENABLED", "") == "true"
+    if PAUSED:  # Mel, Dec 8 11:55: "Pause trading for right now": plan only, no orders (open positions left as they are)
+        enabled = False; log["notes"].append("PAUSED by the owner: no orders sent, open positions left as they are.")
     kill = os.path.exists(os.path.join(HERE, "KILL_SWITCH"))
     log["enabled"], log["kill_switch"] = enabled, kill
     sign = signer()
