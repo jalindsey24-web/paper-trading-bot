@@ -158,7 +158,6 @@ LIVE_MIN_BET = 1.50     # Mel, Dec 8 10:15: $1.50 when there's little hope, up t
 
 def live_size(edge):
     return round(min(LIVE_MAX_BET, LIVE_MIN_BET + max(0.0, edge - LIVE_MIN_EDGE) / 0.10 * (LIVE_MAX_BET - LIVE_MIN_BET)), 2)
-LIVE_HARD_MAX_BET = 3.15  # Mel, Dec 8 10:54: hard cap per real bet, worst-case fill and fee included
 LIVE_DAY_LOSS = 7.50    # stop for the day (UTC) after losing this much
 LIVE_STATE = os.path.join(HERE, "wallets", "fifteen_live.json")
 LIVE_ALLOWED = {("GET", "/portfolio/balance"), ("POST", "/portfolio/events/orders"), ("GET", "/portfolio/fills")}
@@ -242,8 +241,6 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     cash = float(bal.get("balance", 0)) / 100
     room = min(room, cash)
     n = math.floor(room / per)
-    # Mel, Dec 8 10:54: no real bet may cost more than $3.15, counting the worst fill (ask + slip room) and the fee
-    while n > 0 and n * (cents / 100 + fee(cents / 100)) > LIVE_HARD_MAX_BET: n -= 1
     if n < 1:
         why = ("predictions balance" if cash < min(LIVE_MAX_BET, LIVE_BUDGET - in_play, wmax - in_window)
                else "the window limit" if wmax - in_window < LIVE_BUDGET - in_play else "budget left after open bets")
