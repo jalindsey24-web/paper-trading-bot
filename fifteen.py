@@ -148,12 +148,12 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 # perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
-LIVE_MAX_BET = 1.50     # most per bet (Mel, Dec 7 23:23: money settings back to this morning)
+LIVE_MAX_BET = 2.50     # Mel, Dec 8 10:13 UTC: up to $2.50 per 15-min bet (flat)
 LIVE_WINDOW_MAX = 99.0  # no per-window cap (back to this morning, Mel Dec 7 23:23; was $5.50)
 LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 99.0, 0.20  # off (back to this morning)
 LIVE_DAY_STOP_OFF_UNTIL = "2026-12-09T00:00:00+00:00"  # Mel, Dec 8 09:57 UTC: daily stop lifted for today, until 7 PM ET Dec 8, then back on
 LIVE_MIN_EDGE = 0.05    # back to any 5c+ edge (Mel, Dec 7 23:23; was 10c)
-LIVE_MIN_BET = 1.50     # flat $1.50 per bet (back to this morning)
+LIVE_MIN_BET = 2.50     # flat $2.50 (Mel, Dec 8 10:13)
 
 
 def live_size(edge):
