@@ -1,0 +1,136 @@
+{
+ "rows": [
+  {
+   "key": "fifteen",
+   "strategy": "Original: first 5c edge",
+   "money": "paper",
+   "test_period": "30 days",
+   "test_bets": 3120,
+   "test_cents_per_bet": -2.99,
+   "test_t": -4.03,
+   "test_passed": false,
+   "paper_bets_14d": 663,
+   "paper_win_rate": 0.472,
+   "paper_return_per_dollar": 0.06,
+   "learned_rules": "none"
+  },
+  {
+   "key": "fifteen_mid",
+   "strategy": "45-55c, 5c+ edge",
+   "money": "real",
+   "test_period": "30 days",
+   "test_bets": 154,
+   "test_cents_per_bet": 0.09,
+   "test_t": 0.02,
+   "test_passed": false,
+   "paper_bets_14d": 167,
+   "paper_win_rate": 0.557,
+   "paper_return_per_dollar": 0.071,
+   "learned_rules": "none"
+  },
+  {
+   "key": "fifteen_e10",
+   "strategy": "10c+ edge",
+   "money": "paper",
+   "test_period": "30 days",
+   "test_bets": 925,
+   "test_cents_per_bet": -0.96,
+   "test_t": -0.71,
+   "test_passed": false,
+   "paper_bets_14d": 403,
+   "paper_win_rate": 0.33,
+   "paper_return_per_dollar": -0.096,
+   "learned_rules": "skip momentum = with the 15-min move"
+  },
+  {
+   "key": "fifteen_e15",
+   "strategy": "15c+ edge",
+   "money": "real",
+   "test_period": "30 days",
+   "test_bets": 219,
+   "test_cents_per_bet": 2.59,
+   "test_t": 0.92,
+   "test_passed": false,
+   "paper_bets_14d": 23,
+   "paper_win_rate": 0.087,
+   "paper_return_per_dollar": -0.826,
+   "learned_rules": "none"
+  },
+  {
+   "key": "fifteen_m7",
+   "strategy": "Wait to minute 7",
+   "money": "paper",
+   "test_period": "30 days",
+   "test_bets": 2595,
+   "test_cents_per_bet": -1.84,
+   "test_t": -2.43,
+   "test_passed": false,
+   "paper_bets_14d": 355,
+   "paper_win_rate": 0.386,
+   "paper_return_per_dollar": -0.065,
+   "learned_rules": "none"
+  },
+  {
+   "key": "fifteen_peak",
+   "strategy": "Wait for the edge to peak",
+   "money": "paper",
+   "test_period": "30 days",
+   "test_bets": 1367,
+   "test_cents_per_bet": -2.21,
+   "test_t": -2.13,
+   "test_passed": false,
+   "paper_bets_14d": 280,
+   "paper_win_rate": 0.429,
+   "paper_return_per_dollar": 0.022,
+   "learned_rules": "skip momentum = with the 15-min move"
+  },
+  {
+   "key": "fifteen_fade",
+   "strategy": "Reversal: bet against a 1+ typical 15-min move",
+   "money": "real",
+   "test_period": "30 days",
+   "test_bets": 784,
+   "test_cents_per_bet": 0.64,
+   "test_t": 0.38,
+   "test_passed": false,
+   "paper_bets_14d": 15,
+   "paper_win_rate": 0.4,
+   "paper_return_per_dollar": 0.047,
+   "learned_rules": "none"
+  },
+  {
+   "key": "fifteen_fadeq",
+   "strategy": "Quiet-market reversal (1.5+ moves, quiet hour)",
+   "money": "real",
+   "test_period": "30 days",
+   "test_bets": 200,
+   "test_cents_per_bet": 8.54,
+   "test_t": 2.44,
+   "test_passed": true,
+   "paper_bets_14d": 6,
+   "paper_win_rate": 0.333,
+   "paper_return_per_dollar": -0.08,
+   "learned_rules": "none"
+  },
+  {
+   "key": "fifteen_kronos",
+   "strategy": "Kronos forecast, 5c+ edge",
+   "money": "paper",
+   "test_period": "8 days",
+   "test_bets": 297,
+   "test_cents_per_bet": 1.4,
+   "test_t": 0.52,
+   "test_passed": false,
+   "paper_bets_14d": 189,
+   "paper_win_rate": 0.402,
+   "paper_return_per_dollar": -0.092,
+   "learned_rules": "skip coin = ETH"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Note",
+   "value": "Test = Kalshi's real 15-min prices with fees, cents per $1 contract; passed = 100+ bets, positive, t >= 2. Real bets by strategy are in the locked Real money data (live_bets, live_strats)."
+  }
+ ]
+}

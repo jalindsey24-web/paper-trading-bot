@@ -36,7 +36,7 @@ if [ -n "$DPW" ]; then
   python - <<'PY' > /tmp/live_bundle.json
 import json, os, datetime
 out = {"generated": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")}
-for n in ["live", "live_positions", "live_fills", "live_bets", "account", "kalshi_positions"]:
+for n in ["live", "live_positions", "live_fills", "live_bets", "live_strats", "account", "kalshi_positions"]:
     p = f"dashboard/{n}.json"
     if os.path.exists(p):
         d = json.load(open(p)); out[n] = d.get("rows", d) if isinstance(d, dict) else d

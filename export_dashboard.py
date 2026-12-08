@@ -150,6 +150,8 @@ if os.path.exists(dbp):
              + [{"tid": f"done-{p['id']}", "status": p["exit_reason"], "asset": p["asset"], "rule": p["rule"], "side": p["side"], "entry": R(p["entry"]), "exit": R(p["exit"]), "pnl": R(p["pnl"]), "opened": p["opened_at"][:16], "verdict": p["verdict"]} for p in dl.get("recent", [])], dm)
 
 # real 15-minute bets (the owner's one-time exception, $15 budget)
+_SN = {"fifteen": "Original (5c+ edge)", "fifteen_mid": "45-55c", "fifteen_e15": "15c+ edge", "fifteen_fade": "Reversal",
+       "fifteen_fadeq": "Quiet-market reversal", "fifteen_e10": "10c+ edge", "fifteen_m7": "Minute 7", "fifteen_peak": "Edge peak", "fifteen_kronos": "Kronos"}
 _flp = os.path.join(HERE, "wallets", "fifteen_live.json")
 _FL = json.load(open(_flp)) if os.path.exists(_flp) else {"open": [], "closed": [], "log": []}
 FL_ = {"pnl": round(sum(b.get("pnl") or 0 for b in _FL["closed"]), 2), "settled": len(_FL["closed"]), "open": len(_FL["open"]),
@@ -159,8 +161,20 @@ _bets = [dict(b, _st="open") for b in _FL["open"]] + [dict(b, _st="won" if b.get
 _bets.sort(key=lambda b: b.get("placed_at") or "", reverse=True)
 dump("live_bets", [{"bid": b.get("order_id") or (b["ticker"] + (b.get("placed_at") or "")), "placed": (b.get("placed_at") or "")[:16].replace("T", " "),
                     "market": b["ticker"], "asset": NAMES_.get(b.get("symbol"), b.get("symbol")), "pick": "UP" if b["pick"] == "yes" else "DOWN",
-                    "contracts": b.get("filled"), "price_cents": b.get("limit_cents"), "cost": b.get("cost"), "status": b["_st"], "pnl": b.get("pnl")}
-                   for b in _bets[:200]])
+                    "contracts": b.get("filled"), "price_cents": b.get("limit_cents"), "cost": b.get("cost"), "status": b["_st"], "pnl": b.get("pnl"),
+                    "strategy": _SN.get(b.get("strategy") or "fifteen", b.get("strategy"))}
+                   for b in _bets[:400]])
+# real 15-minute results per strategy (Mel, Dec 8 11:32)
+_ss = {}
+for b in _FL["closed"] + _FL["open"]:
+    k = b.get("strategy") or "fifteen"; r = _ss.setdefault(k, {"settled": 0, "won": 0, "pnl": 0.0, "cost": 0.0, "open": 0, "last": ""})
+    if b in _FL["open"]: r["open"] += 1
+    else: r["settled"] += 1; r["won"] += bool(b.get("won")); r["pnl"] += b.get("pnl") or 0; r["cost"] += b.get("cost") or 0
+    r["last"] = max(r["last"], (b.get("placed_at") or "")[:16].replace("T", " "))
+dump("live_strats", [{"sid": k, "strategy": _SN.get(k, k), "settled": r["settled"], "won": r["won"],
+                      "win_rate": round(r["won"] / r["settled"], 3) if r["settled"] else None, "pnl": round(r["pnl"], 2),
+                      "staked": round(r["cost"], 2), "return_per_dollar": round(r["pnl"] / r["cost"], 3) if r["cost"] else None,
+                      "open": r["open"], "last_bet": r["last"]} for k, r in sorted(_ss.items())])
 
 # live Kalshi wallet: open positions and every fill
 if os.path.exists(os.path.join(HERE, "live_trades.json")):

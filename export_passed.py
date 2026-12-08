@@ -204,3 +204,56 @@ for i, r in enumerate(summary): r["rsid"] = f"s{i + 1}"
 json.dump({"rows": rows, "meta": meta}, open(os.path.join(OUT, "passed_tests.json"), "w"))
 json.dump({"rows": summary, "meta": meta[:2]}, open(os.path.join(OUT, "research_summary.json"), "w"))
 print(len(rows), "passed rows;", summary)
+
+# 15-minute strategies: each version's test result on Kalshi's real prices next to its running paper record and whether it
+# uses real money (Mel, Dec 8 11:32: dashboard section for 15-minute test data). Real bets per strategy are in the locked bundle.
+def _fifteen_tests():
+    def rule(path, key):
+        try: d = json.load(open(os.path.join(HERE, path)))
+        except Exception: return None
+        for sec in ("rules", "patience", "filters", "base"):
+            if isinstance(d.get(sec), dict) and key in d[sec]: return d[sec][key]
+        return None
+    def kron():
+        try: return json.load(open(os.path.join(HERE, "kronos15.json")))["rules"].get("Kronos: first 5c edge")
+        except Exception: return None
+    tests = {
+        "fifteen": ("Original: first 5c edge", lambda: rule("fifteen_more.json", "now: first 5c edge"), "30 days"),
+        "fifteen_mid": ("45-55c, 5c+ edge", lambda: rule("fifteen_regime.json", "45-55c: no filter"), "30 days"),
+        "fifteen_e10": ("10c+ edge", lambda: rule("fifteen_more.json", "first 10c edge"), "30 days"),
+        "fifteen_e15": ("15c+ edge", lambda: rule("fifteen_more.json", "first 15c edge"), "30 days"),
+        "fifteen_m7": ("Wait to minute 7", lambda: rule("fifteen_more.json", "wait to minute 7, then first 5c edge"), "30 days"),
+        "fifteen_peak": ("Wait for the edge to peak", lambda: rule("fifteen_more.json", "wait for the edge to stop growing (5c+)"), "30 days"),
+        "fifteen_fade": ("Reversal: bet against a 1+ typical 15-min move", lambda: rule("fifteen_scalp.json", "reversal: hold to the end"), "30 days"),
+        "fifteen_fadeq": ("Quiet-market reversal (1.5+ moves, quiet hour)", lambda: rule("fifteen_regime.json", "fade 15-min momentum (1.5+ typical moves) when volatility is low"), "30 days"),
+        "fifteen_kronos": ("Kronos forecast, 5c+ edge", kron, "8 days"),
+    }
+    try: pr = json.load(open(os.path.join(HERE, "promoter.json"))).get("strategies", {})
+    except Exception: pr = {}
+    try: lr = json.load(open(os.path.join(HERE, "learned_rules.json"))).get("rules", {})
+    except Exception: lr = {}
+    import datetime as _dt
+    since = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(days=14)).isoformat()
+    rows = []
+    for key, (name, get, period) in tests.items():
+        r = get() or {}
+        wp = os.path.join(HERE, "wallets", f"{key}.json")
+        cl = [b for b in (json.load(open(wp)).get("closed", []) if os.path.exists(wp) else []) if b.get("opened_at", "") >= since and b.get("cost")]
+        cost = sum(b["cost"] for b in cl)
+        money = (pr.get(key) or {}).get("status", "paper")
+        try:
+            import fifteen as _F
+            if key in _F.LIVE_OFF: money = "paper"
+        except Exception: pass
+        rows.append({"key": key, "strategy": name, "money": money,
+                     "test_period": period, "test_bets": r.get("n"), "test_cents_per_bet": r.get("avg"), "test_t": r.get("t"),
+                     "test_passed": bool(r.get("n", 0) >= 100 and (r.get("avg") or 0) > 0 and (r.get("t") or 0) >= 2),
+                     "paper_bets_14d": len(cl), "paper_win_rate": round(sum(1 for b in cl if b.get("won")) / len(cl), 3) if cl else None,
+                     "paper_return_per_dollar": round(sum(b.get("pnl", 0) for b in cl) / cost, 3) if cost else None,
+                     "learned_rules": "; ".join(f"skip {x['feature']} = {x['value']}" for x in lr.get(key, [])) or "none"})
+    json.dump({"rows": rows, "meta": [{"label": "Note", "value": "Test = Kalshi's real 15-min prices with fees, cents per $1 contract; passed = 100+ bets, positive, t >= 2. Real bets by strategy are in the locked Real money data (live_bets, live_strats)."}]},
+              open(os.path.join(OUT, "fifteen_tests.json"), "w"), indent=1)
+
+
+try: _fifteen_tests()
+except Exception as _e: print("fifteen_tests export:", type(_e).__name__, _e)
