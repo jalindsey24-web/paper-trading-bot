@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Learn from losing 15-minute bets (Mel, Dec 8 11:26: "After losing trades improve the strategy for each bot, learn from
-what went wrong"). Three times a day (12 AM, 7:30 AM, 5 PM ET), for each 15-minute version, the last DAYS days of its paper bets (the same bets real money
+what went wrong"). Every 3 closed 15-minute windows (45 min), for each 15-minute version, the last DAYS days of its paper bets (the same bets real money
 copies) are grouped by what was going on when the bet was placed: coin, side, price, edge, minutes left, whether it went
 with or against the last 15 minutes' move, and time of day (ET). A group becomes a "skip" rule only when it is clearly
 behind the losses, checked so it isn't just bad luck:
@@ -81,7 +81,13 @@ SLOTS_ET = [(0, 0), (7, 30), (17, 0)]  # Mel, Dec 8 11:28: review losses at 12 A
 
 
 def current_slot(now):
-    """The latest review time (ET) that has passed, e.g. '2026-12-08 07:30 ET'."""
+    """Mel, Dec 8 11:49: review every 3 closed 15-minute windows (45 min), on the :00/:45/:30/:15 boundaries."""
+    b = int(now.timestamp()) // 2700 * 2700
+    return dt.datetime.fromtimestamp(b, dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC (every 3 windows)")
+
+
+def current_slot_et(now):
+    """(Old, Dec 8 11:28) The latest review time (ET) that has passed, e.g. '2026-12-08 07:30 ET'."""
     from zoneinfo import ZoneInfo
     et = now.astimezone(ZoneInfo("America/New_York"))
     for back in (0, 1):

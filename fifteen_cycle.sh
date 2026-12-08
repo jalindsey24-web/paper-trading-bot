@@ -12,6 +12,7 @@ if [ "${1:-look}" = "look" ]; then
   python fifteen.py > /tmp/fifteen_out.log 2>&1 || echo "15-minute look failed"
   grep -E "^15m:" /tmp/fifteen_out.log | grep -v "real tries 0, filled 0, skipped 0" || true  # files are committed by "push" every 2 minutes
 else
+  python learn_review.py > /tmp/learn_review.log 2>&1 || echo "loss review failed"  # runs itself once every 3 closed windows
   lock secure/fifteen.enc $(cat secure_fifteen.txt)
-  push "15-minute bot $(date -u +'%Y-%m-%d %H:%M UTC')" secure/fifteen.enc fifteen.json wallets/fifteen.json wallets/fifteen_peak.json wallets/fifteen_m7.json wallets/fifteen_e10.json wallets/fifteen_mid.json wallets/fifteen_kronos.json wallets/fifteen_fade.json wallets/fifteen_e15.json wallets/fifteen_o5.json wallets/fifteen_fadeq.json data/fifteen_l2
+  push "15-minute bot $(date -u +'%Y-%m-%d %H:%M UTC')" secure/fifteen.enc fifteen.json wallets/fifteen.json wallets/fifteen_peak.json wallets/fifteen_m7.json wallets/fifteen_e10.json wallets/fifteen_mid.json wallets/fifteen_kronos.json wallets/fifteen_fade.json wallets/fifteen_e15.json wallets/fifteen_o5.json wallets/fifteen_fadeq.json learned_rules.json learned_log.json data/fifteen_l2
 fi
