@@ -159,6 +159,7 @@ LIVE_MIN_BET = 1.50     # (flat $1.50 while the max is $1.50) Mel, Dec 8 10:15: 
 def live_size(edge):
     return round(min(LIVE_MAX_BET, LIVE_MIN_BET + max(0.0, edge - LIVE_MIN_EDGE) / 0.10 * (LIVE_MAX_BET - LIVE_MIN_BET)), 2)
 LIVE_STRAT_WINDOW_MAX = 99.0  # off: Mel, Dec 8 11:58 "no certain allocations or requirements" (was $7.50 per version)
+LIVE_DAY_STOP_OFF = True  # Mel, Dec 8 16:01 UTC: "Ignore stop loss for now on 15 minute bets" (until Mel says otherwise)
 LIVE_DAY_LOSS = 7.50    # stop for the day (UTC) after losing this much
 LIVE_STATE = os.path.join(HERE, "wallets", "fifteen_live.json")
 LIVE_ALLOWED = {("GET", "/portfolio/balance"), ("POST", "/portfolio/events/orders"), ("GET", "/portfolio/fills")}
@@ -232,7 +233,7 @@ def live_settle(L, log):
 def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     """Place one small real bet mirroring a paper bet. Returns a note."""
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    if L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS and dt.datetime.now(dt.timezone.utc) >= dt.datetime.fromisoformat(LIVE_DAY_STOP_OFF_UNTIL): return f"real: skipped, down ${-L['days'][today]:.2f} today"
+    if not LIVE_DAY_STOP_OFF and L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS and dt.datetime.now(dt.timezone.utc) >= dt.datetime.fromisoformat(LIVE_DAY_STOP_OFF_UNTIL): return f"real: skipped, down ${-L['days'][today]:.2f} today"
     if edge is not None and edge < LIVE_MIN_EDGE: return f"real: skipped, edge under {LIVE_MIN_EDGE * 100:.0f}c"
     in_play = sum(b["cost"] for b in L["open"])
     # the order allows LIVE_SLIP_CENTS over the ask, so a fill can cost a few cents per contract more than the target
