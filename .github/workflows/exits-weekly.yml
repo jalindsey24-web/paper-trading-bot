@@ -1,0 +1,28 @@
+name: Weekly early-exit re-test (no trading)
+# Mel, Dec 8: re-test 15-minute early exits (take profit / sell on reversal) on fresh Kalshi prices every week.
+on:
+  schedule: [{ cron: "23 4 * * 0" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install yfinance cryptography
+      - run: python fifteen_scalp.py || true
+      - name: Commit results
+        run: |
+          git config user.name "paper-trade-bot"
+          git config user.email "paper-trade-bot@users.noreply.github.com"
+          [ -f fifteen_scalp.json ] && git add fifteen_scalp.json
+          git diff --cached --quiet || git commit -m "Weekly early-exit re-test $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs -q && git push && break
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
