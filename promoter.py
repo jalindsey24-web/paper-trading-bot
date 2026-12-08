@@ -22,10 +22,10 @@ MIN_DAYS, WINDOW_DAYS = 30, 60
 PROMOTE_CAGR, DEMOTE_CAGR = 0.10, 0.0
 FIFTEEN_DAYS, FIFTEEN_MIN_BETS = 14, 100
 # real money on Dec 7 2026 when the promoter started: these begin as "real"
-START_REAL = {"trend_lev", "quick", "tsmom", "fifteen", "fifteen_mid", "fifteen_fade", "fifteen_e15", "fifteen_fadeq", "fifteen_o5"}
+START_REAL = {"trend_lev", "quick", "tsmom", "fifteen", "fifteen_mid", "fifteen_fade", "fifteen_e15", "fifteen_fadeq", "fifteen_o5", "fast9"}
 # Mel, Dec 7 12:58 UTC: put the 45-55c 15-minute version on real money right away, alongside the original. Set to real once;
 # after that the normal 15-minute variant rule applies (100+ bets in 14 days: stays real only while profitable and beating the original).
-FORCE_REAL_ONCE = {"fifteen_mid": "2026-12-07", "fifteen_fade": "2026-12-08", "fifteen_e15": "2026-12-08", "fifteen_fadeq": "2026-12-08", "fifteen_o5": "2026-12-08"}  # fadeq: Mel, Dec 8 10:23 "Yes real money"  # fade: Mel, Dec 8 10:11 real-money test
+FORCE_REAL_ONCE = {"fifteen_mid": "2026-12-07", "fifteen_fade": "2026-12-08", "fifteen_e15": "2026-12-08", "fifteen_fadeq": "2026-12-08", "fifteen_o5": "2026-12-08", "fast9": "2026-12-08"}  # fast9: Mel, Dec 8 13:17 "Make that fast trend bot active"  # fadeq: Mel, Dec 8 10:23 "Yes real money"  # fade: Mel, Dec 8 10:11 real-money test
 
 
 def ts(s):
@@ -116,6 +116,7 @@ def is_real(key):
     """True when the promoter has this strategy on real money (no promoter file yet: the Dec 7 set)."""
     if not os.path.exists(STATE): return key in START_REAL
     s = json.load(open(STATE)).get("strategies", {}).get(key)
+    if key in FORCE_REAL_ONCE and (s or {}).get("forced") != FORCE_REAL_ONCE[key]: return True  # owner's order, before the next promoter run
     return (s or {}).get("status", "real" if key in START_REAL else "paper") == "real"
 
 
