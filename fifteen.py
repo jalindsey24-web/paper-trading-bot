@@ -149,8 +149,8 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
 LIVE_MAX_BET = 1.50     # Mel, Dec 8 11:58 UTC: max $1.50 per 15-min bet after recent losses
-LIVE_WINDOW_MAX = 99.0  # no per-window cap (back to this morning, Mel Dec 7 23:23; was $5.50)
-LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 99.0, 0.20  # off (back to this morning)
+LIVE_WINDOW_MAX = 5.50  # Mel, Dec 9 02:50 UTC: $5.50 per 15-min window, all versions and coins together
+LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 5.50, 0.20  # same $5.50 (no bigger window on strong edges)
 LIVE_DAY_STOP_OFF_UNTIL = "2026-12-09T05:00:00+00:00"  # Mel, Dec 8 13:39 UTC: daily stop off for the rest of today, until midnight ET, then back on
 LIVE_MIN_EDGE = 0.05    # back to any 5c+ edge (Mel, Dec 7 23:23; was 10c)
 LIVE_MIN_BET = 1.50     # (flat $1.50 while the max is $1.50) Mel, Dec 8 10:15: $1.50 when there's little hope, up to $2.50 when confident (5c edge -> $1.50, 15c+ -> $2.50)
@@ -244,7 +244,7 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     # the order allows LIVE_SLIP_CENTS over the ask, so a fill can cost a few cents per contract more than the target
     cents = min(99, math.ceil(ask * 100) + LIVE_SLIP_CENTS)
     per = ask + fee(ask)  # Mel, Dec 7 16:05: size on the ask; a fill a little over the target is fine
-    in_window = sum(b["cost"] for b in L["open"] if b.get("ticker") == look["ticker"])
+    in_window = sum(b["cost"] for b in L["open"] if b.get("window_end") == look.get("window_end"))  # whole 15-min window, every coin
     wmax = LIVE_WINDOW_STRONG_MAX if edge is not None and edge >= LIVE_STRONG_EDGE else LIVE_WINDOW_MAX
     room = min(live_size(edge if edge is not None else LIVE_MIN_EDGE), LIVE_BUDGET - in_play, wmax - in_window)
     # Mel, Dec 8 11:10: $7.50 per version per 15-min window (all coins together)
