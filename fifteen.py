@@ -193,7 +193,17 @@ def live_call(method, path, body=None, query=""):
 LIVE_PAUSED = False  # Mel, Dec 8 14:07 UTC: "Turn the 15 min on if it's off" (a brief pause was undone at once)
 # Mel, Dec 9 19:01 UTC: "Stop trading for today" (15-min only; swing stays active). Real 15-min bets resume by themselves at
 # midnight ET. Paper keeps running.
-LIVE_PAUSED = LIVE_PAUSED or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat() < "2026-12-10T05:00:00"
+# (lifted 19:28 UTC: Mel replaced the stop with the busy-market rule below)
+# Mel, Dec 9 19:28 UTC: "only trade whenever it deems there to be enough volume like this morning or the other day when it was
+# winning". Real bets only when the coin's typical 1-minute move is at least BUSY_MIN_MOVE (runs: 0.106% Dec 7, 0.122% Dec 9;
+# slumps 0.074-0.083%). On the original's paper record: 0.10%+ won 45%, +20c per $1 (n 482); under it won 36%, -8c (n 1069).
+# Mel's choice: the 30-day real-price test did not back a volatility filter.
+BUSY_MIN_MOVE = 0.10  # percent
+
+
+def busy(notes):
+    m = re.search(r"typical 1-min move ([\d.]+)%", notes or "")
+    return bool(m) and float(m.group(1)) >= BUSY_MIN_MOVE
 LIVE_SLIP_CENTS = 2  # Dec 7: the first real try (3 contracts at 45c, fill-or-cancel at the ask) missed by moving price
 
 
@@ -602,7 +612,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
          "verdict": f"{pick.upper()} {strength}/100 ({VARIANTS[key]}): model {prob:.0%} vs {ask * 100:.0f}c + fee, edge {edge * 100:.0f}c, {contracts} contracts for ${cost:.2f}."}
     vw["next_id"] += 1; vw["cash"] -= cost; vw["open"].append(b)
     note = b["verdict"]
-    if key in REAL_ONLY and live and look.get("ticker") and sym in LIVE_SYMBOLS and live_enabled(key):  # Mel, Dec 9: real money mirrors these versions' paper bets
+    if key in REAL_ONLY and live and look.get("ticker") and sym in LIVE_SYMBOLS and busy(notes) and live_enabled(key):  # Mel, Dec 9: real money mirrors these versions' paper bets
         r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key, edge=max(edge, LIVE_MIN_EDGE))
         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": f"{key} {r}"}])[-20:]
         look.setdefault("real_variants", []).append(f"{key}: {r}")
@@ -712,7 +722,7 @@ def run():
                                     f"{contracts} contracts for ${cost:.2f}, pays ${contracts:.2f} if right."}
                     w["next_id"] += 1; w["cash"] -= cost; w["open"].append(b); log["placed"].append(b)
                     look["decision"] = b["verdict"]
-                    if live_main and look.get("ticker") and sym in LIVE_SYMBOLS:
+                    if live_main and look.get("ticker") and sym in LIVE_SYMBOLS and busy(notes):
                         look["real"] = live_bet(L, {**look, "window_end": end.isoformat()}, pick, ask, log, edge=edge)
                         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": look["real"]}])[-20:]
                         pass  # the real-money note stays in fifteen_real.json (encrypted), not in the public log
