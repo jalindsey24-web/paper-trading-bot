@@ -194,7 +194,7 @@ LIVE_PAUSED = False  # Mel, Dec 8 14:07 UTC: "Turn the 15 min on if it's off" (a
 LIVE_SLIP_CENTS = 2  # Dec 7: the first real try (3 contracts at 45c, fill-or-cancel at the ask) missed by moving price
 
 
-LIVE_OFF = set()  # was {"fifteen"} (Mel, Dec 8 09:51)
+LIVE_OFF = {"fifteen"}  # Mel, Dec 9 02:47 UTC: "only use passed strategies"; the original failed its test, so no real money (paper continues)
 # Mel, Dec 8 13:32 UTC: "Bet as it did during that stretch of time" / "Whatever model was running then": real money mirrors the
 # original paper wallet (same model and entry code as Dec 7 8 AM-9 PM ET: any 5c+ edge, every 15-s look, no timing rules),
 # at $1.50 a bet with the $15 open limit and daily stop. The chooser and the other versions stay on paper.
