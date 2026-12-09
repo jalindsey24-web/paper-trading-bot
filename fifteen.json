@@ -1,43 +1,76 @@
 {
- "run_at": "2026-12-09 19:43 UTC",
+ "run_at": "2026-12-09 19:45 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
-   "window": "19:30-19:45 UTC",
-   "minutes_left": 1.2,
-   "vol_ratio": 2.004,
-   "ticker": "KXBTC15M-26DEC091445-45",
-   "target": 49560.56,
-   "p_up": 0.947,
-   "yes_ask": 0.997,
-   "no_ask": 0.004,
-   "analysis": "Price 49,835.56 vs target 49,560.56 (+0.55%), 1 min left, typical 1-min move 0.088%. 15-min momentum +0.55%, 60-min -1.81%, 1-min RSI 60.",
-   "decision": "skip: Fed rate decision (FOMC) release, no bets from 15 minutes before to 45 after"
+   "window": "19:45-20:00 UTC",
+   "minutes_left": 14.7,
+   "decision": "skip: no fresh 1-minute prices"
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
-   "window": "19:30-19:45 UTC",
-   "minutes_left": 1.2,
-   "decision": "skip: no fresh 1-minute prices"
+   "window": "19:45-20:00 UTC",
+   "minutes_left": 14.7,
+   "vol_ratio": 2.65,
+   "ticker": null,
+   "target": 1483.17,
+   "p_up": 0.498,
+   "yes_ask": null,
+   "no_ask": null,
+   "analysis": "Price 1,483.17 vs target 1,483.17 (+0.00%), 15 min left, typical 1-min move 0.098%. 15-min momentum +0.38%, 60-min -1.57%, 1-min RSI 54.",
+   "decision": "skip: no Kalshi quote (paper bets need a real price)"
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
-   "window": "19:30-19:45 UTC",
-   "minutes_left": 1.2,
-   "vol_ratio": 1.956,
-   "ticker": "KXSOL15M-26DEC091445-45",
-   "target": 61.054,
-   "p_up": 0.947,
-   "yes_ask": 0.994,
-   "no_ask": 0.007,
-   "analysis": "Price 61.27 vs target 61.05 (+0.35%), 1 min left, typical 1-min move 0.096%. 15-min momentum +0.52%, 60-min -1.31%, 1-min RSI 56.",
-   "decision": "skip: Fed rate decision (FOMC) release, no bets from 15 minutes before to 45 after"
+   "window": "19:45-20:00 UTC",
+   "minutes_left": 14.7,
+   "vol_ratio": 1.958,
+   "ticker": "KXSOL15M-26DEC091500-00",
+   "target": 61.3407,
+   "p_up": 0.09,
+   "yes_ask": 0.42,
+   "no_ask": 0.59,
+   "analysis": "Price 61.04 vs target 61.34 (-0.49%), 15 min left, typical 1-min move 0.096%. 15-min momentum -0.31%, 60-min -1.72%, 1-min RSI 47.",
+   "cb_imb_50": 0.1032,
+   "edge": 0.3,
+   "decision": "NO 100/100: model says 91%, Kalshi asks 59c plus 2c fee, so about 30 cents of edge per contract. 13 contracts for $7.93, pays $13.00 if right.",
+   "variants": {
+    "fifteen_fadeq": "pass: market not quiet (hour/day move 1.958)",
+    "fifteen_peak": "pass: edge +30.0c",
+    "fifteen_m7": "pass: edge +30.0c",
+    "fifteen_e10": "skip: learned from losses (momentum: with the 15-min move)",
+    "fifteen_mid": "pass: edge +30.0c",
+    "fifteen_kronos": "skip: no fresh Kronos forecast",
+    "fifteen_o5": "skip: learned from losses (momentum: with the 15-min move)",
+    "fifteen_e15": "NO 100/100 (only bets on a 15c+ edge (Mel, Dec 8 10:21: real money)): model 91% vs 59c + fee, edge 30c, 10 contracts for $6.10.",
+    "fifteen_book": "pass: book imbalance 0.1032",
+    "fifteen_fade": "pass: 15-min move -0.8 typical moves"
+   }
   }
  ],
- "placed": [],
+ "placed": [
+  {
+   "id": 1552,
+   "symbol": "SOL-USD",
+   "ticker": "KXSOL15M-26DEC091500-00",
+   "pick": "no",
+   "price": 0.59,
+   "contracts": 13,
+   "cost": 7.93,
+   "target": 61.3407,
+   "p_model": 0.91,
+   "edge": 0.3,
+   "strength": 100,
+   "opened_at": "2026-12-09T19:45:20.410963+00:00",
+   "window_end": "2026-12-09T20:00:00+00:00",
+   "closes_at": "2026-12-09T20:00:00+00:00",
+   "analysis": "Price 61.04 vs target 61.34 (-0.49%), 15 min left, typical 1-min move 0.096%. 15-min momentum -0.31%, 60-min -1.72%, 1-min RSI 47.",
+   "verdict": "NO 100/100: model says 91%, Kalshi asks 59c plus 2c fee, so about 30 cents of edge per contract. 13 contracts for $7.93, pays $13.00 if right."
+  }
+ ],
  "errors": [],
  "real_money": true,
  "bet_look": true,
@@ -45,7 +78,7 @@
   "equity": 406.0,
   "start_cash": 1000.0,
   "bets": 1553,
-  "open": 0,
+  "open": 1,
   "win_rate": 0.389,
   "pnl": -602.2
  },
@@ -1201,7 +1234,26 @@
    "settled_by": "Kalshi"
   }
  ],
- "open": [],
+ "open": [
+  {
+   "id": 1552,
+   "symbol": "SOL-USD",
+   "ticker": "KXSOL15M-26DEC091500-00",
+   "pick": "no",
+   "price": 0.59,
+   "contracts": 13,
+   "cost": 7.93,
+   "target": 61.3407,
+   "p_model": 0.91,
+   "edge": 0.3,
+   "strength": 100,
+   "opened_at": "2026-12-09T19:45:20.410963+00:00",
+   "window_end": "2026-12-09T20:00:00+00:00",
+   "closes_at": "2026-12-09T20:00:00+00:00",
+   "analysis": "Price 61.04 vs target 61.34 (-0.49%), 15 min left, typical 1-min move 0.096%. 15-min momentum -0.31%, 60-min -1.72%, 1-min RSI 47.",
+   "verdict": "NO 100/100: model says 91%, Kalshi asks 59c plus 2c fee, so about 30 cents of edge per contract. 13 contracts for $7.93, pays $13.00 if right."
+  }
+ ],
  "variants": {
   "fifteen_fadeq": {
    "rule": "quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",
@@ -1255,7 +1307,7 @@
   "fifteen_e15": {
    "rule": "only bets on a 15c+ edge (Mel, Dec 8 10:21: real money)",
    "bets": 335,
-   "open": 0,
+   "open": 1,
    "pnl": -662.1,
    "won": 107
   },
