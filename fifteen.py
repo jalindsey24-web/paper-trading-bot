@@ -194,14 +194,14 @@ LIVE_PAUSED = False  # Mel, Dec 8 14:07 UTC: "Turn the 15 min on if it's off" (a
 LIVE_SLIP_CENTS = 2  # Dec 7: the first real try (3 contracts at 45c, fill-or-cancel at the ask) missed by moving price
 
 
-LIVE_OFF = {"fifteen"}  # Mel, Dec 9 02:47 UTC: "only use passed strategies"; the original failed its test, so no real money (paper continues)
+LIVE_OFF = set()  # was {"fifteen"} Dec 9 02:47-15:21
 # Mel, Dec 8 13:32 UTC: "Bet as it did during that stretch of time" / "Whatever model was running then": real money mirrors the
 # original paper wallet (same model and entry code as Dec 7 8 AM-9 PM ET: any 5c+ edge, every 15-s look, no timing rules),
 # at $1.50 a bet with the $15 open limit and daily stop. The chooser and the other versions stay on paper.
 ORIGINAL_REAL_ONLY = False  # was True (Dec 8 13:32 - Dec 9 02:50)
 # Mel, Dec 9 02:50 UTC: real 15-min money on exactly these three versions, mirroring their paper bets: the quiet-market
 # reversal, the Kronos version and the 15c+ edge version. Everything else (the original included) is paper only.
-REAL_ONLY = {"fifteen_fadeq", "fifteen_kronos", "fifteen_e15"}
+REAL_ONLY = {"fifteen_fadeq", "fifteen"}  # Mel, Dec 9 15:21 UTC: "apply any passing strategy and use the strategy from the original successful run": the quiet reversal (only pass) + the original as it ran Dec 7; Kronos and 15c+ (not passed) back to paper
 LIVE_SYMBOLS = {"BTC-USD", "ETH-USD", "SOL-USD"}  # BTC-only rule of Dec 8 16:57 replaced by Mel's Dec 9 pick  # Mel, Dec 8 16:57 UTC: real 15-min bets on BTC only for now (ETH/SOL paper only)
 
 
