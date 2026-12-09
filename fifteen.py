@@ -191,6 +191,9 @@ def live_call(method, path, body=None, query=""):
 # on Dec 7 2026 ("Turn on the real trades for 15 min markets ... use whatever is being done in the paper wallet"), after adding
 # money to the predictions balance. Real bets mirror the paper bets, within the limits above. Not backtest-approved.
 LIVE_PAUSED = False  # Mel, Dec 8 14:07 UTC: "Turn the 15 min on if it's off" (a brief pause was undone at once)
+# Mel, Dec 9 19:01 UTC: "Stop trading for today" (15-min only; swing stays active). Real 15-min bets resume by themselves at
+# midnight ET. Paper keeps running.
+LIVE_PAUSED = LIVE_PAUSED or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat() < "2026-12-10T05:00:00"
 LIVE_SLIP_CENTS = 2  # Dec 7: the first real try (3 contracts at 45c, fill-or-cancel at the ask) missed by moving price
 
 
