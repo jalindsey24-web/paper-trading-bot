@@ -1,84 +1,45 @@
 {
- "run_at": "2026-12-09 07:04 UTC",
+ "run_at": "2026-12-09 07:05 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "07:00-07:15 UTC",
-   "minutes_left": 10.5,
-   "vol_ratio": 0.847,
-   "ticker": "KXBTC15M-26DEC090215-15",
-   "target": 47580.72,
-   "p_up": 0.556,
-   "yes_ask": 0.61,
-   "no_ask": 0.4,
-   "analysis": "Price 47,591.80 vs target 47,580.72 (+0.02%), 11 min left, typical 1-min move 0.049%. 15-min momentum +0.33%, 60-min +0.29%, 1-min RSI 67.",
-   "edge": 0.024,
-   "decision": "already bet this window (no new edge)",
-   "variants": {
-    "fifteen_fadeq": "already bet this window (no new edge)",
-    "fifteen_peak": "already bet this window (no new edge)",
-    "fifteen_m7": "pass: edge +2.4c",
-    "fifteen_e10": "already bet this window (no new edge)",
-    "fifteen_mid": "pass: edge +2.4c",
-    "fifteen_kronos": "skip: no fresh Kronos forecast",
-    "fifteen_o5": "already bet this window (no new edge)",
-    "fifteen_e15": "already bet this window (no new edge)",
-    "fifteen_book": "pass: book imbalance None",
-    "fifteen_fade": "already bet this window (no new edge)"
-   }
+   "minutes_left": 9.9,
+   "decision": "skip: no fresh 1-minute prices"
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "07:00-07:15 UTC",
-   "minutes_left": 10.5,
-   "vol_ratio": 1.044,
-   "ticker": "KXETH15M-26DEC090215-15",
-   "target": 1416.05,
-   "p_up": 0.716,
-   "yes_ask": 0.71,
-   "no_ask": 0.3,
-   "analysis": "Price 1,417.51 vs target 1,416.05 (+0.10%), 11 min left, typical 1-min move 0.056%. 15-min momentum +0.31%, 60-min +0.04%, 1-min RSI 64.",
-   "edge": -0.014,
-   "decision": "already bet this window (no new edge)",
-   "variants": {
-    "fifteen_fadeq": "pass: market not quiet (hour/day move 1.044)",
-    "fifteen_peak": "pass: edge -1.4c",
-    "fifteen_m7": "pass: edge -1.4c",
-    "fifteen_e10": "already bet this window (no new edge)",
-    "fifteen_mid": "pass: edge -1.4c",
-    "fifteen_kronos": "skip: no fresh Kronos forecast",
-    "fifteen_o5": "pass: edge -1.4c",
-    "fifteen_e15": "pass: edge -1.4c",
-    "fifteen_book": "pass: book imbalance None",
-    "fifteen_fade": "pass: no costs 15c"
-   }
+   "minutes_left": 9.9,
+   "decision": "skip: no fresh 1-minute prices"
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "07:00-07:15 UTC",
-   "minutes_left": 10.5,
+   "minutes_left": 9.9,
    "vol_ratio": 0.671,
    "ticker": "KXSOL15M-26DEC090215-15",
    "target": 59.4645,
-   "p_up": 0.914,
-   "yes_ask": 0.74,
-   "no_ask": 0.28,
-   "analysis": "Price 59.63 vs target 59.46 (+0.28%), 11 min left, typical 1-min move 0.050%. 15-min momentum +0.39%, 60-min +0.15%, 1-min RSI 69.",
-   "edge": 0.154,
+   "p_up": 0.918,
+   "yes_ask": 0.65,
+   "no_ask": 0.36,
+   "analysis": "Price 59.63 vs target 59.46 (+0.28%), 10 min left, typical 1-min move 0.050%. 15-min momentum +0.39%, 60-min +0.15%, 1-min RSI 69.",
+   "cb_imb_50": 0.1466,
+   "edge": 0.248,
    "decision": "already bet this window (no new edge)",
    "variants": {
     "fifteen_fadeq": "already bet this window (no new edge)",
     "fifteen_peak": "already bet this window (no new edge)",
-    "fifteen_m7": "pass: edge +15.4c",
+    "fifteen_m7": "pass: edge +24.8c",
     "fifteen_e10": "skip: learned from losses (momentum: with the 15-min move)",
     "fifteen_mid": "already bet this window (no new edge)",
     "fifteen_kronos": "skip: no fresh Kronos forecast",
     "fifteen_o5": "skip: learned from losses (side: yes)",
     "fifteen_e15": "skip: learned from losses (coin: SOL)",
-    "fifteen_book": "pass: book imbalance None",
+    "fifteen_book": "pass: book imbalance 0.1466",
     "fifteen_fade": "already bet this window (no new edge)"
    }
   }
@@ -1550,7 +1511,7 @@
   "fifteen_fade": {
    "rule": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
    "bets": 220,
-   "open": 10,
+   "open": 11,
    "pnl": 628.32,
    "won": 110
   }
