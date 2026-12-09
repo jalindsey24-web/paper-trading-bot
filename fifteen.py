@@ -198,8 +198,11 @@ LIVE_OFF = {"fifteen"}  # Mel, Dec 9 02:47 UTC: "only use passed strategies"; th
 # Mel, Dec 8 13:32 UTC: "Bet as it did during that stretch of time" / "Whatever model was running then": real money mirrors the
 # original paper wallet (same model and entry code as Dec 7 8 AM-9 PM ET: any 5c+ edge, every 15-s look, no timing rules),
 # at $1.50 a bet with the $15 open limit and daily stop. The chooser and the other versions stay on paper.
-ORIGINAL_REAL_ONLY = True
-LIVE_SYMBOLS = {"BTC-USD"}  # Mel, Dec 8 16:57 UTC: real 15-min bets on BTC only for now (ETH/SOL paper only)
+ORIGINAL_REAL_ONLY = False  # was True (Dec 8 13:32 - Dec 9 02:50)
+# Mel, Dec 9 02:50 UTC: real 15-min money on exactly these three versions, mirroring their paper bets: the quiet-market
+# reversal, the Kronos version and the 15c+ edge version. Everything else (the original included) is paper only.
+REAL_ONLY = {"fifteen_fadeq", "fifteen_kronos", "fifteen_e15"}
+LIVE_SYMBOLS = {"BTC-USD", "ETH-USD", "SOL-USD"}  # BTC-only rule of Dec 8 16:57 replaced by Mel's Dec 9 pick  # Mel, Dec 8 16:57 UTC: real 15-min bets on BTC only for now (ETH/SOL paper only)
 
 
 def chooser_live():
@@ -211,7 +214,8 @@ def chooser_live():
 def live_enabled(key="fifteen"):
     import promoter  # moved back to paper if the paper 15-minute bets start losing (Mel, Dec 7)
     if ORIGINAL_REAL_ONLY and key != "fifteen": return False
-    return (not LIVE_PAUSED and key not in LIVE_OFF and (promoter.is_real(key) or (ORIGINAL_REAL_ONLY and key == "fifteen")) and os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
+    if REAL_ONLY and key not in REAL_ONLY: return False
+    return (not LIVE_PAUSED and key not in LIVE_OFF and (promoter.is_real(key) or (ORIGINAL_REAL_ONLY and key == "fifteen") or key in REAL_ONLY) and os.environ.get("LIVE_TRADING_ENABLED") == "true" and os.environ.get("KALSHI_LIVE_API_KEY_ID")
             and os.environ.get("KALSHI_LIVE_PRIVATE_KEY") and not os.path.exists(os.path.join(HERE, "KILL_SWITCH")))
 
 
@@ -595,6 +599,10 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
          "verdict": f"{pick.upper()} {strength}/100 ({VARIANTS[key]}): model {prob:.0%} vs {ask * 100:.0f}c + fee, edge {edge * 100:.0f}c, {contracts} contracts for ${cost:.2f}."}
     vw["next_id"] += 1; vw["cash"] -= cost; vw["open"].append(b)
     note = b["verdict"]
+    if key in REAL_ONLY and live and look.get("ticker") and sym in LIVE_SYMBOLS and live_enabled(key):  # Mel, Dec 9: real money mirrors these versions' paper bets
+        r = live_bet(L, {**look, "window_end": wend}, pick, ask, log, strategy=key, edge=max(edge, LIVE_MIN_EDGE))
+        L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": f"{key} {r}"}])[-20:]
+        look.setdefault("real_variants", []).append(f"{key}: {r}")
     return note
 
 
@@ -715,7 +723,7 @@ def run():
                 try: look.setdefault("variants", {})[k] = variant_step(k, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start, end, left, now, live, L, log)
                 except Exception as e: log["errors"].append(f"variant {k}: {type(e).__name__}")
             try:
-                if not ORIGINAL_REAL_ONLY: choose_real(look, sym, end, now, live, L, log)
+                if not ORIGINAL_REAL_ONLY and not REAL_ONLY: choose_real(look, sym, end, now, live, L, log)
             except Exception as e: log["errors"].append(f"chooser: {type(e).__name__}")
         look.pop("_cands", None)
         rv = look.pop("real_variants", None)
