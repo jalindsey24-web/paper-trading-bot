@@ -1,6 +1,24 @@
 {
  "rows": [
   {
+   "rid": "2026-12-10 06:45 UTC-0",
+   "at": "2026-12-10 06:45 UTC",
+   "version": "fifteen_book",
+   "change": "fifteen_book: dropped the rule skipping time (ET) = 6 PM-12 AM (no longer holds)"
+  },
+  {
+   "rid": "2026-12-10 06:45 UTC-1",
+   "at": "2026-12-10 06:45 UTC",
+   "version": "fifteen_e10",
+   "change": "fifteen_e10: now skips bets where time (ET) is 12-6 AM (lost -22% per $1 over 194 bets, held in both halves)"
+  },
+  {
+   "rid": "2026-12-10 06:45 UTC-2",
+   "at": "2026-12-10 06:45 UTC",
+   "version": "fifteen_o5",
+   "change": "fifteen_o5: now skips bets where edge is 10-15c (lost -40% per $1 over 48 bets, held in both halves)"
+  },
+  {
    "rid": "2026-12-10 06:01 UTC-0",
    "at": "2026-12-10 06:01 UTC",
    "version": "fifteen_kronos",
@@ -823,27 +841,18 @@
    "version": "fifteen",
    "rule": "skip coin = ETH",
    "since": "2026-12-10",
-   "bets": 670,
-   "return_per_dollar": -0.172,
-   "t": -3.12
+   "bets": 681,
+   "return_per_dollar": -0.185,
+   "t": -3.41
   },
   {
    "rid": "rule-fifteen-momentum-with the 15-min move",
    "version": "fifteen",
    "rule": "skip momentum = with the 15-min move",
    "since": "2026-12-10",
-   "bets": 950,
-   "return_per_dollar": -0.089,
-   "t": -2.11
-  },
-  {
-   "rid": "rule-fifteen_book-time (ET)-6 PM-12 AM",
-   "version": "fifteen_book",
-   "rule": "skip time (ET) = 6 PM-12 AM",
-   "since": "2026-12-10",
-   "bets": 64,
-   "return_per_dollar": -0.63,
-   "t": -6.58
+   "bets": 956,
+   "return_per_dollar": -0.091,
+   "t": -2.18
   },
   {
    "rid": "rule-fifteen_e10-momentum-with the 15-min move",
@@ -853,6 +862,15 @@
    "bets": 251,
    "return_per_dollar": -0.271,
    "t": -3.33
+  },
+  {
+   "rid": "rule-fifteen_e10-time (ET)-12-6 AM",
+   "version": "fifteen_e10",
+   "rule": "skip time (ET) = 12-6 AM",
+   "since": "2026-12-10",
+   "bets": 194,
+   "return_per_dollar": -0.216,
+   "t": -2.15
   },
   {
    "rid": "rule-fifteen_e15-side-yes",
@@ -1035,6 +1053,15 @@
    "t": -3.62
   },
   {
+   "rid": "rule-fifteen_o5-edge-10-15c",
+   "version": "fifteen_o5",
+   "rule": "skip edge = 10-15c",
+   "since": "2026-12-10",
+   "bets": 48,
+   "return_per_dollar": -0.402,
+   "t": -2.2
+  },
+  {
    "rid": "rule-fifteen_o5-minutes left-6-9",
    "version": "fifteen_o5",
    "rule": "skip minutes left = 6-9",
@@ -1084,17 +1111,17 @@
    "wid": "fifteen-coin: ETH",
    "version": "fifteen",
    "group": "coin: ETH",
-   "bets": 670,
-   "return_per_dollar": -0.172,
-   "t": -3.12
+   "bets": 681,
+   "return_per_dollar": -0.185,
+   "t": -3.41
   },
   {
    "wid": "fifteen-momentum: with the 15-min move",
    "version": "fifteen",
    "group": "momentum: with the 15-min move",
-   "bets": 950,
-   "return_per_dollar": -0.089,
-   "t": -2.11
+   "bets": 956,
+   "return_per_dollar": -0.091,
+   "t": -2.18
   },
   {
    "wid": "fifteen_book-time (ET): 6 PM-12 AM",
@@ -1132,17 +1159,17 @@
    "wid": "fifteen_e10-time (ET): 12-6 AM",
    "version": "fifteen_e10",
    "group": "time (ET): 12-6 AM",
-   "bets": 180,
-   "return_per_dollar": -0.198,
-   "t": -1.86
+   "bets": 194,
+   "return_per_dollar": -0.216,
+   "t": -2.15
   },
   {
    "wid": "fifteen_e10-side: yes",
    "version": "fifteen_e10",
    "group": "side: yes",
-   "bets": 498,
-   "return_per_dollar": -0.121,
-   "t": -1.66
+   "bets": 502,
+   "return_per_dollar": -0.113,
+   "t": -1.56
   },
   {
    "wid": "fifteen_e15-price: 55-70c",
@@ -1180,17 +1207,17 @@
    "wid": "fifteen_fade-edge: 10-15c",
    "version": "fifteen_fade",
    "group": "edge: 10-15c",
-   "bets": 30,
-   "return_per_dollar": -0.3,
-   "t": -1.37
+   "bets": 31,
+   "return_per_dollar": -0.323,
+   "t": -1.52
   },
   {
-   "wid": "fifteen_fade-time (ET): 6 PM-12 AM",
+   "wid": "fifteen_fade-time (ET): 12-6 AM",
    "version": "fifteen_fade",
-   "group": "time (ET): 6 PM-12 AM",
-   "bets": 136,
-   "return_per_dollar": -0.092,
-   "t": -0.97
+   "group": "time (ET): 12-6 AM",
+   "bets": 90,
+   "return_per_dollar": -0.183,
+   "t": -1.47
   },
   {
    "wid": "fifteen_kronos-minutes left: under 6",
