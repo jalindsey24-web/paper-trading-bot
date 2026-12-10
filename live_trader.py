@@ -39,8 +39,8 @@ CLOSE_MANUAL_ONCE = "2026-12-07"
 LIVE_STRATEGY = "trend_lev"
 # Dec 5 2026: the owner asked for quicker trades alongside the swings. Capital is split between the strategies below, each one gated by
 # its own backtest; targets in the same market are netted into one position.
-EQUAL_ACCESS = True  # Mel, Dec 8 13:20: all strategies share the account equally, strongest signal at opening owns a market
-LIVE_STRATEGIES = {"trend_lev": 0.4, "quick": 0.4, "tsmom": 0.2, "fast9": 0.2}  # fast9: Mel, Dec 8 13:17 (shares are scaled to add up to 1)  # tsmom added Dec 7 (Mel: "turn back on the multi horizon AQR strategy"); 40/40/20 by Sharpe  # gold_season and sol_fng were added Dec 7, then removed the same day: under 10% a year
+EQUAL_ACCESS = False  # was True Dec 8 13:20 - Dec 10 10:08 (strongest signal owned each market)
+LIVE_STRATEGIES = {"quick": 0.5, "trend_lev": 1 / 6, "tsmom": 1 / 6, "fast9": 1 / 6}  # Mel, Dec 10 10:08 UTC: Quick 50%, other three share the rest (backtest: Quick 50% + rest, +109%/yr 2nd half, worst drop -16%)
 MIN_CAGR = 0.10  # Mel's standing rule (Dec 7 2026): a strategy averaging under 10% a year in the backtest is not used
 MAX_GROSS_LEV = None  # Mel, Dec 7 10:49 UTC: "Don't cap the leverage at anything" (was 5x). Each trade still follows the strength rule up to Kalshi's max, liquidation stays 1.5x past the stop, risk tiers and the $100 cap stay
 
