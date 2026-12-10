@@ -947,6 +947,8 @@ def check_real():
     for b in L.get("closed", []):
         if b.get("placed_at", "") < "2026-12-07T23:24": continue
         keys = [f"since 23:24 UTC {_strat(b)}", f"hour {b['placed_at'][:13]}"]
+        _pc = (b.get("limit_cents") or 50) - LIVE_SLIP_CENTS
+        keys.append("price band " + ("a under 20c" if _pc < 20 else "b 20-35c" if _pc < 35 else "c 35-50c" if _pc < 50 else "d 50-65c" if _pc < 65 else "e 65c+"))
         if b.get("placed_at", "") >= "2026-12-09T15":  # Dec 9 run vs slump: by stretch, version, coin, side and price
             st = "a 15-17Z run" if b["placed_at"] < "2026-12-09T18" else "b 18Z+ slump"
             pc = (b.get("limit_cents") or 50) - LIVE_SLIP_CENTS
