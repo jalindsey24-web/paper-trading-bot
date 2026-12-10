@@ -1,40 +1,66 @@
 {
- "run_at": "2026-12-10 21:00 UTC",
+ "run_at": "2026-12-10 21:01 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "21:00-21:15 UTC",
-   "minutes_left": 14.8,
-   "vol_ratio": 0.712,
-   "ticker": null,
-   "target": 47247.86,
-   "p_up": 0.498,
-   "yes_ask": null,
-   "no_ask": null,
-   "analysis": "Price 47,247.86 vs target 47,247.86 (+0.00%), 15 min left, typical 1-min move 0.064%. 15-min momentum -0.39%, 60-min -0.34%, 1-min RSI 32.",
-   "decision": "skip: no Kalshi quote (paper bets need a real price)"
+   "minutes_left": 13.5,
+   "decision": "skip: no fresh 1-minute prices"
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "21:00-21:15 UTC",
-   "minutes_left": 14.8,
-   "vol_ratio": 0.983,
-   "ticker": null,
-   "target": 1461.6,
-   "p_up": 0.498,
-   "yes_ask": null,
-   "no_ask": null,
-   "analysis": "Price 1,461.60 vs target 1,461.60 (+0.00%), 15 min left, typical 1-min move 0.079%. 15-min momentum -0.45%, 60-min -0.59%, 1-min RSI 30.",
-   "decision": "skip: no Kalshi quote (paper bets need a real price)"
+   "minutes_left": 13.5,
+   "vol_ratio": 0.982,
+   "ticker": "KXETH15M-26DEC101615-15",
+   "target": 1461.44,
+   "p_up": 0.547,
+   "yes_ask": 0.6,
+   "no_ask": 0.41,
+   "analysis": "Price 1,461.96 vs target 1,461.44 (+0.04%), 14 min left, typical 1-min move 0.079%. 15-min momentum -0.47%, 60-min -0.55%, 1-min RSI 31.",
+   "edge": 0.023,
+   "decision": "already bet this window (no new edge)",
+   "variants": {
+    "fifteen_fadeq": "pass: market not quiet (hour/day move 0.982)",
+    "fifteen_peak": "pass: edge +2.3c",
+    "fifteen_m7": "pass: edge +2.3c",
+    "fifteen_e10": "pass: edge +2.3c",
+    "fifteen_mid": "already bet this window (no new edge)",
+    "fifteen_kronos": "skip: no fresh Kronos forecast",
+    "fifteen_o5": "already bet this window (no new edge)",
+    "fifteen_e15": "pass: edge +2.3c",
+    "fifteen_book": "pass: book imbalance None",
+    "fifteen_fade": "already bet this window (no new edge)"
+   }
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "21:00-21:15 UTC",
-   "minutes_left": 14.8,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 13.5,
+   "vol_ratio": 1.011,
+   "ticker": "KXSOL15M-26DEC101615-15",
+   "target": 58.7918,
+   "p_up": 0.399,
+   "yes_ask": 0.34,
+   "no_ask": 0.67,
+   "analysis": "Price 58.75 vs target 58.79 (-0.07%), 14 min left, typical 1-min move 0.075%. 15-min momentum -0.39%, 60-min -0.85%, 1-min RSI 29.",
+   "edge": 0.039,
+   "decision": "already bet this window (no new edge)",
+   "variants": {
+    "fifteen_fadeq": "pass: market not quiet (hour/day move 1.011)",
+    "fifteen_peak": "pass: edge +3.9c",
+    "fifteen_m7": "pass: edge +3.9c",
+    "fifteen_e10": "pass: edge +3.9c",
+    "fifteen_mid": "already bet this window (no new edge)",
+    "fifteen_kronos": "skip: no fresh Kronos forecast",
+    "fifteen_o5": "pass: edge +3.9c",
+    "fifteen_e15": "pass: edge +3.9c",
+    "fifteen_book": "pass: book imbalance None",
+    "fifteen_fade": "already bet this window (no new edge)"
+   }
   }
  ],
  "placed": [],
@@ -45,7 +71,7 @@
   "equity": 153.68,
   "start_cash": 1000.0,
   "bets": 2279,
-  "open": 10,
+  "open": 12,
   "win_rate": 0.357,
   "pnl": -860.19
  },
@@ -1381,13 +1407,49 @@
    "closes_at": "2026-12-10T21:00:00+00:00",
    "analysis": "Price 58.97 vs target 58.99 (-0.04%), 8 min left, typical 1-min move 0.075%. 15-min momentum +0.03%, 60-min -0.93%, 1-min RSI 33.",
    "verdict": "YES 100/100: model says 43%, Kalshi asks 8c plus 1c fee, so about 34 cents of edge per contract. 29 contracts for $2.61, pays $29.00 if right."
+  },
+  {
+   "id": 2285,
+   "symbol": "SOL-USD",
+   "ticker": "KXSOL15M-26DEC101615-15",
+   "pick": "no",
+   "price": 0.52,
+   "contracts": 4,
+   "cost": 2.16,
+   "target": 58.7918,
+   "p_model": 0.599,
+   "edge": 0.059,
+   "strength": 54,
+   "opened_at": "2026-12-10T21:00:37.180646+00:00",
+   "window_end": "2026-12-10T21:15:00+00:00",
+   "closes_at": "2026-12-10T21:15:00+00:00",
+   "analysis": "Price 58.75 vs target 58.79 (-0.07%), 14 min left, typical 1-min move 0.075%. 15-min momentum -0.39%, 60-min -0.85%, 1-min RSI 29.",
+   "verdict": "NO 54/100: model says 60%, Kalshi asks 52c plus 2c fee, so about 6 cents of edge per contract. 4 contracts for $2.16, pays $4.00 if right."
+  },
+  {
+   "id": 2286,
+   "symbol": "ETH-USD",
+   "ticker": "KXETH15M-26DEC101615-15",
+   "pick": "yes",
+   "price": 0.45,
+   "contracts": 5,
+   "cost": 2.35,
+   "target": 1461.44,
+   "p_model": 0.546,
+   "edge": 0.076,
+   "strength": 60,
+   "opened_at": "2026-12-10T21:00:58.616381+00:00",
+   "window_end": "2026-12-10T21:15:00+00:00",
+   "closes_at": "2026-12-10T21:15:00+00:00",
+   "analysis": "Price 1,461.96 vs target 1,461.44 (+0.04%), 14 min left, typical 1-min move 0.079%. 15-min momentum -0.47%, 60-min -0.55%, 1-min RSI 31.",
+   "verdict": "YES 60/100: model says 55%, Kalshi asks 45c plus 2c fee, so about 8 cents of edge per contract. 5 contracts for $2.35, pays $5.00 if right."
   }
  ],
  "variants": {
   "fifteen_fadeq": {
    "rule": "quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",
    "bets": 73,
-   "open": 0,
+   "open": 1,
    "pnl": 65.56,
    "won": 33
   },
@@ -1415,7 +1477,7 @@
   "fifteen_mid": {
    "rule": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
    "bets": 622,
-   "open": 2,
+   "open": 4,
    "pnl": -100.24,
    "won": 318
   },
@@ -1429,7 +1491,7 @@
   "fifteen_o5": {
    "rule": "original rule as it was: first 5c+ edge, no wait (Mel, Dec 8 11:58)",
    "bets": 393,
-   "open": 2,
+   "open": 3,
    "pnl": -457.64,
    "won": 130
   },
@@ -1450,7 +1512,7 @@
   "fifteen_fade": {
    "rule": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
    "bets": 565,
-   "open": 1,
+   "open": 5,
    "pnl": -257.14,
    "won": 244
   }
