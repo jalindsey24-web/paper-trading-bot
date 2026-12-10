@@ -67,7 +67,7 @@ def load():
             target = F.f(m.get("floor_strike")) or (closes[i0] if i0 is not None else None)
             if not target: continue
             looks = {}
-            for mm in range(2, 13):
+            for mm in range(2, int(os.environ.get("LOOK_LAST_MIN", "12")) + 1):
                 t = start + dt.timedelta(minutes=mm); j = at.get(t - dt.timedelta(minutes=1)); c = by.get(int(t.timestamp()))
                 if j is None or j < 1500 or not c: continue
                 ya = F.f((c.get("yes_ask") or {}).get("close_dollars")); yb = F.f((c.get("yes_bid") or {}).get("close_dollars"))
@@ -82,7 +82,10 @@ def load():
                 sig = max(s60 * 1.4826, 1e-5)
                 pm, _ = F.model(cl, target, 15 - mm)
                 looks[mm] = {"pm": pm, "m15": math.log(p / cl[-16]) / (sig * math.sqrt(15)), "volume": volr, "volatility": s60 / sday,
-                             "efficiency": eff, "s60": s60, "sig": sig, "m60": math.log(p / cl[-61]), "ask": {"yes": ya, "no": 1 - yb}, "mid": (ya + yb) / 2}
+                             "efficiency": eff, "s60": s60, "sig": sig, "m60": math.log(p / cl[-61]),
+                             "r1": math.log(p / cl[-2]), "r3": math.log(p / cl[-4]), "dist": math.log(p / target),
+                             "sig15": (sum(x * x for x in [math.log(b / a) for a, b in zip(cl[-16:-1], cl[-15:])]) / 15) ** 0.5,
+                             "kvol": F.f(c.get("volume_fp") or c.get("volume")) or 0.0, "spread": ya - yb, "ask": {"yes": ya, "no": 1 - yb}, "mid": (ya + yb) / 2}
             wins.append({"end": end.isoformat(), "result": m["result"], "looks": looks})
     wins.sort(key=lambda w: w["end"]); return now, wins
 
