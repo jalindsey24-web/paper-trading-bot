@@ -82,7 +82,7 @@ def load():
                 sig = max(s60 * 1.4826, 1e-5)
                 pm, _ = F.model(cl, target, 15 - mm)
                 looks[mm] = {"pm": pm, "m15": math.log(p / cl[-16]) / (sig * math.sqrt(15)), "volume": volr, "volatility": s60 / sday,
-                             "efficiency": eff, "s60": s60, "ask": {"yes": ya, "no": 1 - yb}, "mid": (ya + yb) / 2}
+                             "efficiency": eff, "s60": s60, "sig": sig, "m60": math.log(p / cl[-61]), "ask": {"yes": ya, "no": 1 - yb}, "mid": (ya + yb) / 2}
             wins.append({"end": end.isoformat(), "result": m["result"], "looks": looks})
     wins.sort(key=lambda w: w["end"]); return now, wins
 

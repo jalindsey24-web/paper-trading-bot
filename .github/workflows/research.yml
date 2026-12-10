@@ -66,6 +66,8 @@ jobs:
         if: ${{ contains(inputs.only, 'switch15') }}
       - run: python fifteen_btc.py || true
         if: ${{ contains(inputs.only, 'btc15') }}
+      - run: python fifteen_longshot2.py || true
+        if: ${{ contains(inputs.only, 'longshot2') }}
       - run: python fifteen_reversal.py || true
         if: ${{ contains(inputs.only, 'reversal15') }}
       - run: python fifteen_quiet_metals.py || true
@@ -84,7 +86,7 @@ jobs:
         run: |
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
-          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json orb.json manage.json active.json bos_rr.json fng_sr.json vwap.json fifteen_flip.json fifteen_more.json sentiment.json reversals.json kronos15.json kalshi_series.json fifteen_metals.json fifteen_calib.json fast_ema.json fifteen_longshot.json fifteen_scalp.json fifteen_regime.json fifteen_reversal.json fifteen_quiet_metals.json fifteen_ideas.json fifteen_switch.json fifteen_btc.json backtest.json backtest_trades.json learned_swing.json learned_swing_log.json dashboard/swing_reviews.json explore_registry.json explore_passed.json dashboard/explorer.json; do [ -f "$f" ] && git add "$f"; done
+          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json orb.json manage.json active.json bos_rr.json fng_sr.json vwap.json fifteen_flip.json fifteen_more.json sentiment.json reversals.json kronos15.json kalshi_series.json fifteen_metals.json fifteen_calib.json fast_ema.json fifteen_longshot.json fifteen_scalp.json fifteen_regime.json fifteen_reversal.json fifteen_quiet_metals.json fifteen_ideas.json fifteen_switch.json fifteen_btc.json fifteen_longshot2.json backtest.json backtest_trades.json learned_swing.json learned_swing_log.json dashboard/swing_reviews.json explore_registry.json explore_passed.json dashboard/explorer.json; do [ -f "$f" ] && git add "$f"; done
           [ -d data/minute ] && git add data/minute
           git diff --cached --quiet || git commit -m "Research backtests $(date -u +'%Y-%m-%d %H:%M UTC')"
           # retry: another run (or a code push) may land first; on a clash this run's fresh data wins
