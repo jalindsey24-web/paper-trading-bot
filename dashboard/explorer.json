@@ -1,6 +1,12 @@
 {
  "runs": [
   {
+   "rid": "2026-12-11 00:01 UTC",
+   "at": "2026-12-11 00:01 UTC",
+   "tested": 480,
+   "passed": 0
+  },
+  {
    "rid": "2026-12-10 00:02 UTC",
    "at": "2026-12-10 00:02 UTC",
    "tested": 800,
@@ -33,6 +39,17 @@
    "passed": false
   },
   {
+   "cid": "SOL-USD|rsi:4:15|asia|1.0:2.0:0",
+   "asset": "Solana",
+   "rule": "RSI(4) beyond 15/85, fade, Asia hours (0-8 UTC); stop 1.0 ATR, target 2.0R; out by day end",
+   "trades": 319,
+   "t": 1.46,
+   "in_sample_t": 1.6,
+   "out_of_sample_t": 0.2,
+   "per_year_pct": 21.6,
+   "passed": false
+  },
+  {
    "cid": "SOL-USD|ema:9:21|asia|1.0:2.0:0",
    "asset": "Solana",
    "rule": "9/21 EMA cross, Asia hours (0-8 UTC); stop 1.0 ATR, target 2.0R; out by day end",
@@ -41,6 +58,28 @@
    "in_sample_t": 0.67,
    "out_of_sample_t": 1.31,
    "per_year_pct": 13.3,
+   "passed": false
+  },
+  {
+   "cid": "ETH-USD|mom:12:2.0|us|2.0:3.0:0",
+   "asset": "Ether",
+   "rule": "12-hour move of 2.0+ typical moves, follow, US hours (13-21 UTC); stop 2.0 ATR, target 3.0R; out by day end",
+   "trades": 157,
+   "t": 1.23,
+   "in_sample_t": 1.96,
+   "out_of_sample_t": -0.8,
+   "per_year_pct": 18.3,
+   "passed": false
+  },
+  {
+   "cid": "SOL-USD|rsi:14:25|asia|2.0:3.0:0",
+   "asset": "Solana",
+   "rule": "RSI(14) beyond 25/75, fade, Asia hours (0-8 UTC); stop 2.0 ATR, target 3.0R; out by day end",
+   "trades": 85,
+   "t": 1.22,
+   "in_sample_t": 0.49,
+   "out_of_sample_t": 1.36,
+   "per_year_pct": 22.4,
    "passed": false
   },
   {
@@ -63,6 +102,17 @@
    "in_sample_t": 1.35,
    "out_of_sample_t": 0.06,
    "per_year_pct": 31.3,
+   "passed": false
+  },
+  {
+   "cid": "SOL-USD|rsi:4:15|asia|1.5:2.0:0",
+   "asset": "Solana",
+   "rule": "RSI(4) beyond 15/85, fade, Asia hours (0-8 UTC); stop 1.5 ATR, target 2.0R; out by day end",
+   "trades": 299,
+   "t": 1.05,
+   "in_sample_t": 0.9,
+   "out_of_sample_t": 0.53,
+   "per_year_pct": 21.3,
    "passed": false
   },
   {
@@ -96,6 +146,17 @@
    "in_sample_t": 0.14,
    "out_of_sample_t": 1.07,
    "per_year_pct": 10.4,
+   "passed": false
+  },
+  {
+   "cid": "SOL-USD|mom:3:1.5|us|0:0:8",
+   "asset": "Solana",
+   "rule": "3-hour move of 1.5+ typical moves, follow, US hours (13-21 UTC); out after 8h; out by day end",
+   "trades": 463,
+   "t": 0.72,
+   "in_sample_t": 1.33,
+   "out_of_sample_t": -0.68,
+   "per_year_pct": 19.4,
    "passed": false
   },
   {
@@ -176,69 +237,14 @@
    "passed": false
   },
   {
-   "cid": "SOL-USD|rsi:14:30|asia|0:0:8",
-   "asset": "Solana",
-   "rule": "RSI(14) beyond 30/70, fade, Asia hours (0-8 UTC); out after 8h; out by day end",
-   "trades": 172,
-   "t": 0.59,
-   "in_sample_t": 0.64,
-   "out_of_sample_t": 0.07,
+   "cid": "ETH-USD|mom:12:2.0|us|0:0:4",
+   "asset": "Ether",
+   "rule": "12-hour move of 2.0+ typical moves, follow, US hours (13-21 UTC); out after 4h; out by day end",
+   "trades": 194,
+   "t": 0.65,
+   "in_sample_t": 1.08,
+   "out_of_sample_t": -0.52,
    "per_year_pct": 9.3,
-   "passed": false
-  },
-  {
-   "cid": "SOL-USD|ema:12:26|europe|1.0:2.0:0",
-   "asset": "Solana",
-   "rule": "12/26 EMA cross, Europe hours (7-14 UTC); stop 1.0 ATR, target 2.0R; out by day end",
-   "trades": 127,
-   "t": 0.57,
-   "in_sample_t": -0.11,
-   "out_of_sample_t": 1.04,
-   "per_year_pct": 4.3,
-   "passed": false
-  },
-  {
-   "cid": "ETH-USD|mom:12:2.0|us|0:0:8",
-   "asset": "Ether",
-   "rule": "12-hour move of 2.0+ typical moves, follow, US hours (13-21 UTC); out after 8h; out by day end",
-   "trades": 150,
-   "t": 0.56,
-   "in_sample_t": 1.2,
-   "out_of_sample_t": -0.58,
-   "per_year_pct": 9.2,
-   "passed": false
-  },
-  {
-   "cid": "ETH-USD|rsi:14:25|asia|2.0:3.0:0",
-   "asset": "Ether",
-   "rule": "RSI(14) beyond 25/75, fade, Asia hours (0-8 UTC); stop 2.0 ATR, target 3.0R; out by day end",
-   "trades": 93,
-   "t": 0.54,
-   "in_sample_t": 0.57,
-   "out_of_sample_t": 0.11,
-   "per_year_pct": 9.2,
-   "passed": false
-  },
-  {
-   "cid": "SOL-USD|ema:9:21|trend_against|1.0:2.0:0",
-   "asset": "Solana",
-   "rule": "9/21 EMA cross, against the 20-day trend; stop 1.0 ATR, target 2.0R; out by day end",
-   "trades": 346,
-   "t": 0.51,
-   "in_sample_t": 0.92,
-   "out_of_sample_t": -0.47,
-   "per_year_pct": 6.3,
-   "passed": false
-  },
-  {
-   "cid": "SOL-USD|ema:12:26|europe|2.0:3.0:0",
-   "asset": "Solana",
-   "rule": "12/26 EMA cross, Europe hours (7-14 UTC); stop 2.0 ATR, target 3.0R; out by day end",
-   "trades": 121,
-   "t": 0.45,
-   "in_sample_t": 0.57,
-   "out_of_sample_t": -0.01,
-   "per_year_pct": 5.8,
    "passed": false
   }
  ],
@@ -246,7 +252,7 @@
  "meta": [
   {
    "label": "Ideas tried",
-   "value": 2400
+   "value": 2880
   },
   {
    "label": "Passed",
