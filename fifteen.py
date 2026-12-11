@@ -149,6 +149,7 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
 LIVE_MAX_BET = 1.50     # Mel, Dec 8 11:58 UTC: max $1.50 per 15-min bet after recent losses
+LIVE_ONE_PER_MARKET = True  # Mel, Dec 11 11:47 UTC: repeat bets stacked to ~$5 per market; back to one $1.50 real bet per coin per window
 LIVE_WINDOW_MAX = 5.50  # Mel, Dec 9 02:50 UTC: $5.50 per 15-min window, all versions and coins together
 LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 5.50, 0.20  # same $5.50 (no bigger window on strong edges)
 LIVE_DAY_STOP_OFF_UNTIL = "2026-12-09T05:00:00+00:00"  # Mel, Dec 8 13:39 UTC: daily stop off for the rest of today, until midnight ET, then back on
@@ -254,6 +255,8 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     if not LIVE_DAY_STOP_OFF and L.get("days", {}).get(today, 0.0) <= -LIVE_DAY_LOSS and dt.datetime.now(dt.timezone.utc) >= dt.datetime.fromisoformat(LIVE_DAY_STOP_OFF_UNTIL): return f"real: skipped, down ${-L['days'][today]:.2f} today"
     if edge is not None and edge < LIVE_MIN_EDGE: return f"real: skipped, edge under {LIVE_MIN_EDGE * 100:.0f}c"
+    if LIVE_ONE_PER_MARKET and any(b.get("ticker") == look.get("ticker") for b in L["open"]):
+        return "real: skipped, already have a real bet in this market this window (one $1.50 bet per coin per window)"
     in_play = sum(b["cost"] for b in L["open"])
     # the order allows LIVE_SLIP_CENTS over the ask, so a fill can cost a few cents per contract more than the target
     cents = min(99, math.ceil(ask * 100) + LIVE_SLIP_CENTS)
