@@ -963,6 +963,10 @@ def check_real():
         r = rec[k]
         if r[3]: print(f"real 15m {k} | settled {r[0]} | won {r[1]} ({r[1] / r[0]:.0%}) | return per $1 {r[2] / r[3]:+.0%}")
     allb = L.get("closed", []) + L.get("open", [])
+    _tk = {}
+    for b in allb:
+        if b.get("placed_at", "") >= "2026-12-10": _tk[b.get("ticker")] = _tk.get(b.get("ticker"), 0) + 1
+    print(f"real 15m since Dec 10: markets {len(_tk)} | bets {sum(_tk.values())} | markets with 2+ bets {sum(1 for v in _tk.values() if v > 1)} | most in one market {max(_tk.values() or [0])} | single bets over $2: {sum(1 for b in allb if b.get('placed_at', '') >= '2026-12-10' and b.get('cost', 0) > 2)}")
     print(f"real 15m bets costing over $3.15: {sum(1 for b in allb if b.get('cost', 0) > 3.15)} of {len(allb)} "
           f"| since 10:00 UTC Dec 8: {sum(1 for b in allb if b.get('cost', 0) > 3.15 and b.get('placed_at', '') >= '2026-12-08T10')}")
     for k, r in by.items():
