@@ -1,65 +1,67 @@
 {
- "run_at": "2026-12-12 02:22 UTC",
+ "run_at": "2026-12-12 02:24 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "02:15-02:30 UTC",
-   "minutes_left": 7.5,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 5.8,
+   "vol_ratio": 0.96,
+   "ticker": "KXBTC15M-26DEC112130-30",
+   "target": 47407.53,
+   "p_up": 0.517,
+   "yes_ask": 0.51,
+   "no_ask": 0.5,
+   "analysis": "Price 47,411.00 vs target 47,407.53 (+0.01%), 6 min left, typical 1-min move 0.065%. 15-min momentum -0.18%, 60-min -0.13%, 1-min RSI 37.",
+   "cb_imb_50": 0.1442,
+   "edge": -0.013,
+   "decision": "already bet this window (no new edge)",
+   "variants": {
+    "fifteen_fadeq": "pass: market not quiet (hour/day move 0.96)",
+    "fifteen_peak": "pass: edge -1.3c",
+    "fifteen_m7": "pass: edge -1.3c",
+    "fifteen_e10": "pass: edge -1.3c",
+    "fifteen_mid": "pass: edge -1.3c",
+    "fifteen_kronos": "skip: learned from losses (edge: 20c+)",
+    "fifteen_o5": "pass: edge -1.3c",
+    "fifteen_e15": "pass: edge -1.3c",
+    "fifteen_book": "pass: book imbalance 0.1442",
+    "fifteen_fade": "pass: 15-min move -0.7 typical moves"
+   }
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "02:15-02:30 UTC",
-   "minutes_left": 7.5,
-   "vol_ratio": 0.773,
-   "ticker": "KXETH15M-26DEC112130-30",
-   "target": 1455.47,
-   "p_up": 0.201,
-   "yes_ask": 0.16,
-   "no_ask": 0.85,
-   "analysis": "Price 1,453.84 vs target 1,455.47 (-0.11%), 7 min left, typical 1-min move 0.049%. 15-min momentum -0.27%, 60-min +0.15%, 1-min RSI 16.",
-   "edge": 0.031,
-   "decision": "already bet this window (no new edge)",
-   "variants": {
-    "fifteen_fadeq": "pass: yes costs 21c",
-    "fifteen_peak": "already bet this window (no new edge)",
-    "fifteen_m7": "pass: edge +3.1c",
-    "fifteen_e10": "already bet this window (no new edge)",
-    "fifteen_mid": "pass: edge +3.1c",
-    "fifteen_kronos": "pass: edge -0.3c",
-    "fifteen_o5": "pass: edge +3.1c",
-    "fifteen_e15": "pass: edge +3.1c",
-    "fifteen_book": "pass: book imbalance None",
-    "fifteen_fade": "pass: yes costs 16c"
-   }
+   "minutes_left": 5.8,
+   "decision": "skip: no fresh 1-minute prices"
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "02:15-02:30 UTC",
-   "minutes_left": 7.5,
+   "minutes_left": 5.8,
    "vol_ratio": 0.99,
    "ticker": "KXSOL15M-26DEC112130-30",
    "target": 57.467,
-   "p_up": 0.263,
-   "yes_ask": 0.21,
-   "no_ask": 0.8,
-   "analysis": "Price 57.39 vs target 57.47 (-0.13%), 7 min left, typical 1-min move 0.077%. 15-min momentum -0.63%, 60-min -0.05%, 1-min RSI 14.",
-   "edge": 0.033,
+   "p_up": 0.297,
+   "yes_ask": 0.38,
+   "no_ask": 0.63,
+   "analysis": "Price 57.41 vs target 57.47 (-0.10%), 6 min left, typical 1-min move 0.077%. 15-min momentum -0.61%, 60-min -0.07%, 1-min RSI 18.",
+   "cb_imb_50": 0.0405,
+   "edge": 0.053,
    "decision": "already bet this window (no new edge)",
    "variants": {
     "fifteen_fadeq": "pass: market not quiet (hour/day move 0.99)",
     "fifteen_peak": "already bet this window (no new edge)",
-    "fifteen_m7": "pass: edge +3.3c",
+    "fifteen_m7": "skip: learned from losses (momentum: with the 15-min move)",
     "fifteen_e10": "already bet this window (no new edge)",
-    "fifteen_mid": "pass: edge +3.3c",
+    "fifteen_mid": "pass: edge +5.3c",
     "fifteen_kronos": "skip: learned from losses (minutes left: 6-9)",
-    "fifteen_o5": "pass: edge +3.3c",
-    "fifteen_e15": "pass: edge +3.3c",
-    "fifteen_book": "pass: book imbalance None",
-    "fifteen_fade": "pass: yes costs 21c"
+    "fifteen_o5": "skip: learned from losses (momentum: with the 15-min move)",
+    "fifteen_e15": "pass: edge +5.3c",
+    "fifteen_book": "pass: book imbalance 0.0405",
+    "fifteen_fade": "already bet this window (no new edge)"
    }
   }
  ],
@@ -68,7 +70,7 @@
  "real_money": true,
  "bet_look": true,
  "summary": {
-  "equity": 34.29,
+  "equity": 34.27,
   "start_cash": 1000.0,
   "bets": 3202,
   "open": 5,
@@ -1323,7 +1325,7 @@
   "fifteen_fadeq": {
    "rule": "quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",
    "bets": 110,
-   "open": 0,
+   "open": 1,
    "pnl": -161.99,
    "won": 45
   },
