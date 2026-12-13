@@ -1,47 +1,40 @@
 {
- "run_at": "2026-12-13 11:09 UTC",
+ "run_at": "2026-12-13 11:11 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "11:00-11:15 UTC",
-   "minutes_left": 5.9,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 3.7,
+   "vol_ratio": 2.087,
+   "ticker": "KXBTC15M-26DEC130615-15",
+   "target": 47667.25,
+   "p_up": 0.887,
+   "yes_ask": 0.58,
+   "no_ask": 0.43,
+   "analysis": "Price 47,714.16 vs target 47,667.25 (+0.10%), 4 min left, typical 1-min move 0.048%. 15-min momentum -0.02%, 60-min -0.44%, 1-min RSI 51.",
+   "decision": "skip: under 4 minutes left"
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "11:00-11:15 UTC",
-   "minutes_left": 5.9,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 3.7,
+   "vol_ratio": 1.355,
+   "ticker": "KXETH15M-26DEC130615-15",
+   "target": 1471.82,
+   "p_up": 0.884,
+   "yes_ask": 0.89,
+   "no_ask": 0.12,
+   "analysis": "Price 1,473.75 vs target 1,471.82 (+0.13%), 4 min left, typical 1-min move 0.052%. 15-min momentum -0.01%, 60-min -0.45%, 1-min RSI 53.",
+   "decision": "skip: under 4 minutes left"
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "11:00-11:15 UTC",
-   "minutes_left": 5.9,
-   "vol_ratio": 1.503,
-   "ticker": "KXSOL15M-26DEC130615-15",
-   "target": 57.4397,
-   "p_up": 0.595,
-   "yes_ask": 0.83,
-   "no_ask": 0.18,
-   "analysis": "Price 57.45 vs target 57.44 (+0.02%), 6 min left, typical 1-min move 0.077%. 15-min momentum -0.07%, 60-min -0.95%, 1-min RSI 41.",
-   "cb_imb_50": 0.2102,
-   "edge": 0.205,
-   "decision": "pass: stake under one contract",
-   "variants": {
-    "fifteen_fadeq": "pass: market not quiet (hour/day move 1.503)",
-    "fifteen_peak": "already bet this window (no new edge)",
-    "fifteen_m7": "already bet this window (no new edge)",
-    "fifteen_e10": "already bet this window (no new edge)",
-    "fifteen_mid": "already bet this window (no new edge)",
-    "fifteen_kronos": "skip: learned from losses (minutes left: 6-9)",
-    "fifteen_o5": "skip: learned from losses (price: under 30c)",
-    "fifteen_e15": "skip: learned from losses (price: under 30c)",
-    "fifteen_book": "already bet this window (no new edge)",
-    "fifteen_fade": "pass: 15-min move -0.2 typical moves"
-   }
+   "minutes_left": 3.7,
+   "decision": "skip: no fresh 1-minute prices"
   }
  ],
  "placed": [],
@@ -1227,7 +1220,7 @@
   "fifteen_m7": {
    "rule": "waits until minute 7, then takes the first 5c edge",
    "bets": 825,
-   "open": 5,
+   "open": 6,
    "pnl": -315.8,
    "won": 289
   },
