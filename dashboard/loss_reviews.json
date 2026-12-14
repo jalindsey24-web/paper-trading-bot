@@ -1,6 +1,12 @@
 {
  "rows": [
   {
+   "rid": "2026-12-14 09:01 UTC-0",
+   "at": "2026-12-14 09:01 UTC",
+   "version": "fifteen",
+   "change": "fifteen: now skips bets where time (ET) is 12-6 AM (lost -13% per $1 over 811 bets, held in both halves)"
+  },
+  {
    "rid": "2026-12-14 08:15 UTC-0",
    "at": "2026-12-14 08:15 UTC",
    "version": "fifteen_book",
@@ -755,12 +761,6 @@
    "at": "2026-12-11 14:16 UTC",
    "version": "all",
    "change": "no change: no loss pattern held up in both halves"
-  },
-  {
-   "rid": "2026-12-11 13:31 UTC-0",
-   "at": "2026-12-11 13:31 UTC",
-   "version": "all",
-   "change": "no change: no loss pattern held up in both halves"
   }
  ],
  "rules": [
@@ -772,6 +772,15 @@
    "bets": 1667,
    "return_per_dollar": -0.149,
    "t": -4.17
+  },
+  {
+   "rid": "rule-fifteen-time (ET)-12-6 AM",
+   "version": "fifteen",
+   "rule": "skip time (ET) = 12-6 AM",
+   "since": "2026-12-14",
+   "bets": 811,
+   "return_per_dollar": -0.126,
+   "t": -2.01
   },
   {
    "rid": "rule-fifteen_book-price-30-45c",
@@ -1075,9 +1084,9 @@
    "wid": "fifteen-time (ET): 12-6 AM",
    "version": "fifteen",
    "group": "time (ET): 12-6 AM",
-   "bets": 808,
-   "return_per_dollar": -0.122,
-   "t": -1.95
+   "bets": 811,
+   "return_per_dollar": -0.126,
+   "t": -2.01
   },
   {
    "wid": "fifteen-price: 70c+",
@@ -1267,17 +1276,17 @@
    "wid": "fifteen_mid-momentum: with the 15-min move",
    "version": "fifteen_mid",
    "group": "momentum: with the 15-min move",
-   "bets": 663,
+   "bets": 665,
    "return_per_dollar": -0.028,
    "t": -0.74
   },
   {
-   "wid": "fifteen_mid-side: yes",
+   "wid": "fifteen_mid-edge: 10-15c",
    "version": "fifteen_mid",
-   "group": "side: yes",
-   "bets": 586,
-   "return_per_dollar": -0.027,
-   "t": -0.65
+   "group": "edge: 10-15c",
+   "bets": 254,
+   "return_per_dollar": -0.044,
+   "t": -0.71
   },
   {
    "wid": "fifteen_o5-coin: SOL",
@@ -1323,9 +1332,9 @@
    "wid": "fifteen_peak-time (ET): 12-6 AM",
    "version": "fifteen_peak",
    "group": "time (ET): 12-6 AM",
-   "bets": 354,
-   "return_per_dollar": -0.084,
-   "t": -1.15
+   "bets": 365,
+   "return_per_dollar": -0.102,
+   "t": -1.41
   }
  ],
  "meta": [
