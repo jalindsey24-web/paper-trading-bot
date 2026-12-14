@@ -1,63 +1,83 @@
 {
- "run_at": "2026-12-14 13:49 UTC",
+ "run_at": "2026-12-14 13:51 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "13:45-14:00 UTC",
-   "minutes_left": 10.4,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 8.3,
+   "vol_ratio": 1.297,
+   "ticker": "KXBTC15M-26DEC140900-00",
+   "target": 46903.29,
+   "p_up": 0.785,
+   "yes_ask": 0.8,
+   "no_ask": 0.21,
+   "analysis": "Price 46,964.37 vs target 46,903.29 (+0.13%), 8 min left, typical 1-min move 0.049%. 15-min momentum +0.05%, 60-min +0.31%, 1-min RSI 61.",
+   "edge": -0.015,
+   "decision": "pass: best edge -1.5 cents (NO at 21c), need 5",
+   "variants": {
+    "fifteen_fadeq": "pass: market not quiet (hour/day move 1.297)",
+    "fifteen_peak": "already bet this window (no new edge)",
+    "fifteen_m7": "pass: edge -1.5c",
+    "fifteen_e10": "already bet this window (no new edge)",
+    "fifteen_mid": "already bet this window (no new edge)",
+    "fifteen_kronos": "skip: no fresh Kronos forecast",
+    "fifteen_o5": "already bet this window (no new edge)",
+    "fifteen_e15": "pass: edge -1.5c",
+    "fifteen_book": "pass: book imbalance None",
+    "fifteen_fade": "pass: 15-min move +0.3 typical moves"
+   }
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "13:45-14:00 UTC",
-   "minutes_left": 10.4,
+   "minutes_left": 8.3,
    "vol_ratio": 1.357,
    "ticker": "KXETH15M-26DEC140900-00",
    "target": 1451.91,
-   "p_up": 0.493,
-   "yes_ask": 0.63,
-   "no_ask": 0.38,
-   "analysis": "Price 1,451.87 vs target 1,451.91 (-0.00%), 10 min left, typical 1-min move 0.053%. 15-min momentum -0.06%, 60-min +0.10%, 1-min RSI 49.",
-   "edge": 0.107,
-   "decision": "pass: stake under one contract",
+   "p_up": 0.87,
+   "yes_ask": 0.84,
+   "no_ask": 0.17,
+   "analysis": "Price 1,454.80 vs target 1,451.91 (+0.20%), 8 min left, typical 1-min move 0.054%. 15-min momentum +0.13%, 60-min +0.15%, 1-min RSI 59.",
+   "edge": 0.02,
+   "decision": "pass: best edge +2.0 cents (YES at 84c), need 5",
    "variants": {
     "fifteen_fadeq": "pass: market not quiet (hour/day move 1.357)",
-    "fifteen_peak": "pass: edge +10.7c",
-    "fifteen_m7": "pass: edge +10.7c",
-    "fifteen_e10": "skip: learned from losses (momentum: with the 15-min move)",
-    "fifteen_mid": "pass: edge +10.7c",
+    "fifteen_peak": "already bet this window (no new edge)",
+    "fifteen_m7": "pass: edge +2.0c",
+    "fifteen_e10": "pass: edge +2.0c",
+    "fifteen_mid": "already bet this window (no new edge)",
     "fifteen_kronos": "skip: no fresh Kronos forecast",
-    "fifteen_o5": "skip: learned from losses (coin: ETH)",
-    "fifteen_e15": "pass: edge +10.7c",
+    "fifteen_o5": "pass: edge +2.0c",
+    "fifteen_e15": "pass: edge +2.0c",
     "fifteen_book": "pass: book imbalance None",
-    "fifteen_fade": "pass: 15-min move -0.3 typical moves"
+    "fifteen_fade": "pass: 15-min move +0.6 typical moves"
    }
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "13:45-14:00 UTC",
-   "minutes_left": 10.4,
+   "minutes_left": 8.3,
    "vol_ratio": 0.999,
    "ticker": "KXSOL15M-26DEC140900-00",
    "target": 57.5223,
-   "p_up": 0.488,
-   "yes_ask": 0.53,
-   "no_ask": 0.48,
-   "analysis": "Price 57.54 vs target 57.52 (+0.03%), 10 min left, typical 1-min move 0.078%. 15-min momentum +0.19%, 60-min +0.56%, 1-min RSI 62.",
-   "edge": 0.012,
-   "decision": "pass: best edge +1.2 cents (NO at 48c), need 5",
+   "p_up": 0.494,
+   "yes_ask": 0.67,
+   "no_ask": 0.34,
+   "analysis": "Price 57.54 vs target 57.52 (+0.03%), 8 min left, typical 1-min move 0.078%. 15-min momentum +0.19%, 60-min +0.56%, 1-min RSI 62.",
+   "edge": 0.146,
+   "decision": "pass: stake under one contract",
    "variants": {
     "fifteen_fadeq": "pass: market not quiet (hour/day move 0.999)",
-    "fifteen_peak": "pass: edge +1.2c",
-    "fifteen_m7": "pass: edge +1.2c",
+    "fifteen_peak": "NO 88/100 (waits until the 5c+ edge stops growing (compared with about a minute earlier)): model 51% vs 34c + fee, edge 15c, 33 contracts for $11.88.",
+    "fifteen_m7": "pass: edge +14.6c",
     "fifteen_e10": "already bet this window (no new edge)",
-    "fifteen_mid": "already bet this window (no new edge)",
+    "fifteen_mid": "pass: edge +14.6c",
     "fifteen_kronos": "skip: no fresh Kronos forecast",
-    "fifteen_o5": "pass: edge +1.2c",
-    "fifteen_e15": "pass: edge +1.2c",
+    "fifteen_o5": "skip: learned from losses (coin: SOL)",
+    "fifteen_e15": "pass: edge +14.6c",
     "fifteen_book": "pass: book imbalance None",
     "fifteen_fade": "pass: 15-min move +0.6 typical moves"
    }
@@ -1238,30 +1258,30 @@
   },
   "fifteen_peak": {
    "rule": "waits until the 5c+ edge stops growing (compared with about a minute earlier)",
-   "bets": 1637,
-   "open": 4,
-   "pnl": -1062.45,
+   "bets": 1640,
+   "open": 3,
+   "pnl": -1099.11,
    "won": 614
   },
   "fifteen_m7": {
    "rule": "waits until minute 7, then takes the first 5c edge",
-   "bets": 994,
-   "open": 1,
-   "pnl": 200.71,
+   "bets": 995,
+   "open": 0,
+   "pnl": 176.63,
    "won": 357
   },
   "fifteen_e10": {
    "rule": "only bets on a 10c+ edge",
-   "bets": 2621,
-   "open": 7,
-   "pnl": -1025.58,
+   "bets": 2625,
+   "open": 6,
+   "pnl": -1030.76,
    "won": 840
   },
   "fifteen_mid": {
    "rule": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
-   "bets": 1288,
-   "open": 5,
-   "pnl": -123.96,
+   "bets": 1289,
+   "open": 4,
+   "pnl": -143.57,
    "won": 658
   },
   "fifteen_kronos": {
@@ -1273,16 +1293,16 @@
   },
   "fifteen_o5": {
    "rule": "original rule as it was: first 5c+ edge, no wait (Mel, Dec 8 11:58)",
-   "bets": 591,
-   "open": 3,
-   "pnl": -797.03,
+   "bets": 592,
+   "open": 2,
+   "pnl": -800.36,
    "won": 194
   },
   "fifteen_e15": {
    "rule": "only bets on a 15c+ edge (Mel, Dec 8 10:21: real money)",
-   "bets": 531,
-   "open": 3,
-   "pnl": -786.09,
+   "bets": 534,
+   "open": 0,
+   "pnl": -797.75,
    "won": 185
   },
   "fifteen_book": {
@@ -1294,9 +1314,9 @@
   },
   "fifteen_fade": {
    "rule": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
-   "bets": 1275,
-   "open": 6,
-   "pnl": -447.49,
+   "bets": 1281,
+   "open": 0,
+   "pnl": -495.32,
    "won": 557
   }
  }
