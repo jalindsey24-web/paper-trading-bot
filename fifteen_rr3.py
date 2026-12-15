@@ -23,11 +23,38 @@ SLIP = 0.01
 ROWS = {}  # version name -> [(window end, net pnl, risk)], read by fifteen_pipeline.py
 
 
+def spot_volr(vols, j):
+    """Coinbase volume of the last 60 min vs the median 60-min volume over the past day (None without a day of bars)."""
+    if j < 1440: return None
+    hv = [sum(vols[j - k * 60 - 59:j - k * 60 + 1]) for k in range(24)]
+    return round(hv[0] / max(sorted(hv)[12], 1e-9), 3)
+
+
+def backfill_sv(wins):
+    """Add spot volume (sv) to cached windows that predate it (Mel, Dec 15: is volume a better quiet-market measure?)."""
+    need = [w for w in wins if any("sv" not in L for L in w["looks"].values())]
+    if not need: return
+    now = dt.datetime.now(dt.timezone.utc)
+    for sym in {w["sym"] for w in need}:
+        first = min(dt.datetime.fromisoformat(w["end"]) for w in need if w["sym"] == sym)
+        bars = R.hist(sym, (now - first).total_seconds() / 86400 + 1.5)
+        at = {t.replace(second=0, microsecond=0): i for i, (t, _, _) in enumerate(bars)}; vols = [v for _, _, v in bars]
+        for w in need:
+            if w["sym"] != sym: continue
+            start = dt.datetime.fromisoformat(w["end"]) - dt.timedelta(minutes=15)
+            for mm, L in w["looks"].items():
+                j = at.get(start + dt.timedelta(minutes=int(mm) - 1))
+                L["sv"] = spot_volr(vols, j) if j is not None else None
+    print("spot volume added to", len(need), "cached windows")
+
+
 def load():
     """Incremental: keeps every window already in the cache and fetches only markets that closed after the cache's last
     window for that coin (full DAYS-day download only when there is no cache)."""
     now = dt.datetime.now(dt.timezone.utc)
     wins = cached() if os.path.exists(CACHE) else []
+    try: backfill_sv(wins)
+    except Exception as e: print("spot volume backfill failed:", e)
     have = {(w["sym"], w["end"]) for w in wins}
     for sym, series in F.SERIES.items():
         mine = [w["end"] for w in wins if w["sym"] == sym]
@@ -36,7 +63,7 @@ def load():
         try: bars = R.hist(sym, hist_days)
         except Exception as e: print(sym, e); continue
         at = {t.replace(second=0, microsecond=0): i for i, (t, _, _) in enumerate(bars)}
-        closes = [c for _, c, _ in bars]
+        closes = [c for _, c, _ in bars]; vols = [v for _, _, v in bars]
         markets, cursor = [], ""
         while True:
             try: r = F.get(f"/markets?series_ticker={series}&status=settled&limit=1000" + (f"&cursor={cursor}" if cursor else ""))
@@ -74,7 +101,7 @@ def load():
                 looks[mm] = {"ya": ya, "yb": yb, "kv": F.f(c.get("volume_fp") or c.get("volume")) or 0.0, "sig": round(sig, 7),
                              "d": round(math.log(p / target), 7), "r1": round(math.log(p / cl[-2]), 7), "r3": round(math.log(p / cl[-4]), 7),
                              "r5": round(math.log(p / cl[-6]), 7), "hi5": round(math.log(max(cl[-6:]) / target), 7),
-                             "lo5": round(math.log(min(cl[-6:]) / target), 7)}
+                             "lo5": round(math.log(min(cl[-6:]) / target), 7), "sv": spot_volr(vols, j)}
             if looks: wins.append({"sym": sym, "end": end.isoformat(), "res": m["result"], "looks": looks}); have.add((sym, end.isoformat()))
     wins.sort(key=lambda w: w["end"])
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
@@ -83,7 +110,9 @@ def load():
 
 
 def cached():
-    with gzip.open(CACHE, "rt") as fh: return json.load(fh)["wins"]
+    with gzip.open(CACHE, "rt") as fh: wins = json.load(fh)["wins"]
+    for w in wins: w["looks"] = {int(k): v for k, v in w["looks"].items()}  # JSON turns the minute keys into strings
+    return wins
 
 
 def asks(L): return {"yes": L["ya"], "no": round(1 - L["yb"], 4)}
