@@ -39,6 +39,11 @@ CLOSE_MANUAL_ONCE = "2026-12-07"
 LIVE_STRATEGY = "trend_lev"
 # Dec 5 2026: the owner asked for quicker trades alongside the swings. Capital is split between the strategies below, each one gated by
 # its own backtest; targets in the same market are netted into one position.
+# Mel, Dec 15 12:09 UTC: "best strategies get most money and if multiple agree then add to that position". Shares follow each
+# strategy's yearly return in the latest backtest (now about Quick 48%, Trend+lev 25%, Fast trend 14%, Time-series momentum 13%);
+# when several hold the same asset and side, their sizes add up into one bigger position (opposite sides net out). Risk tiers
+# and the total-risk ceiling still scale everything. Replaces the fixed Dec 10 split below.
+WEIGHT_BY_RETURN = True
 EQUAL_ACCESS = False  # was True Dec 8 13:20 - Dec 10 10:08 (strongest signal owned each market)
 LIVE_STRATEGIES = {"quick": 0.5, "trend_lev": 1 / 6, "tsmom": 1 / 6, "fast9": 1 / 6}  # Mel, Dec 10 10:08 UTC: Quick 50%, other three share the rest (backtest: Quick 50% + rest, +109%/yr 2nd half, worst drop -16%)
 MIN_CAGR = 0.10  # Mel's standing rule (Dec 7 2026): a strategy averaging under 10% a year in the backtest is not used
@@ -243,6 +248,9 @@ def main():
     # market, the one with the strongest signal when it opened owns it and keeps it until its own paper trade closes.
     shares = {k: 1.0 for k in [x.key for x in __import__("strategies").ALL] if promoter.is_real(k)} if EQUAL_ACCESS else \
         {k: LIVE_STRATEGIES.get(k, 0.2) for k in [x.key for x in __import__("strategies").ALL] if promoter.is_real(k)}
+    if WEIGHT_BY_RETURN and not EQUAL_ACCESS:  # Mel, Dec 15 12:09: best strategies get the most money, re-weighted from each new backtest
+        cg = {k: max(0.0, float(next((x["metrics"].get("cagr") or 0 for x in bt["strategies"] if x["key"] == k), 0))) for k in shares}
+        if sum(cg.values()) > 0: shares = {k: v / sum(cg.values()) for k, v in cg.items()}
     if not EQUAL_ACCESS and sum(shares.values()) > 1: shares = {k: v / sum(shares.values()) for k, v in shares.items()}
     log["promoted"] = shares
     cands = {}  # symbol -> [(strength, key, position id, signed units, stop distance)]
