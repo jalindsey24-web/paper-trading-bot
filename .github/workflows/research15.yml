@@ -1,7 +1,7 @@
 name: 15-min strategy pipeline (data + tests, no trading)
 on:
   schedule:
-    - cron: "17 10 * * *"   # daily; the Claude pipeline task reads the results afterwards
+    - cron: "17 */2 * * *"   # every 2 h: adds only the windows that closed since the last run (cached on branch data15)
   workflow_dispatch:
 permissions:
   contents: write
@@ -9,13 +9,17 @@ concurrency: research15
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install cryptography
-      # 60 days of real Kalshi 1-min bid/ask for every settled BTC/ETH/SOL 15-min market + Coinbase 1-min spot
+      - name: Restore cached price history (branch data15)
+        run: |
+          mkdir -p data
+          git fetch -q --depth 1 origin data15 && git show FETCH_HEAD:rr3_windows.json.gz > data/rr3_windows.json.gz || echo "no cache yet: full download"
+      # real Kalshi 1-min bid/ask for every settled BTC/ETH/SOL 15-min market + Coinbase 1-min spot; only new windows are fetched
       - run: python fifteen_rr3.py
       - run: python fifteen_pipeline.py --cached
       - name: Save data snapshot (branch data15, replaced each day so history does not grow)

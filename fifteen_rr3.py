@@ -24,9 +24,16 @@ ROWS = {}  # version name -> [(window end, net pnl, risk)], read by fifteen_pipe
 
 
 def load():
-    now = dt.datetime.now(dt.timezone.utc); wins = []
+    """Incremental: keeps every window already in the cache and fetches only markets that closed after the cache's last
+    window for that coin (full DAYS-day download only when there is no cache)."""
+    now = dt.datetime.now(dt.timezone.utc)
+    wins = cached() if os.path.exists(CACHE) else []
+    have = {(w["sym"], w["end"]) for w in wins}
     for sym, series in F.SERIES.items():
-        try: bars = R.hist(sym, DAYS + 2)
+        mine = [w["end"] for w in wins if w["sym"] == sym]
+        since = dt.datetime.fromisoformat(max(mine)) if mine else now - dt.timedelta(days=DAYS)
+        hist_days = min(DAYS + 2, (now - since).total_seconds() / 86400 + 1.2)
+        try: bars = R.hist(sym, hist_days)
         except Exception as e: print(sym, e); continue
         at = {t.replace(second=0, microsecond=0): i for i, (t, _, _) in enumerate(bars)}
         closes = [c for _, c, _ in bars]
@@ -36,13 +43,13 @@ def load():
             except Exception as e: print(series, e); time.sleep(3); continue
             markets += r.get("markets", []); cursor = r.get("cursor") or ""
             oldest = min((m.get("close_time") or "9") for m in r.get("markets", [])) if r.get("markets") else ""
-            if not cursor or oldest < (now - dt.timedelta(days=DAYS)).isoformat(): break
+            if not cursor or oldest < since.isoformat(): break
         print(sym, len(bars), "bars", len(markets), "markets", flush=True)
         for m in markets:
             try: end = dt.datetime.fromisoformat(m["close_time"].replace("Z", "+00:00"))
             except Exception: continue
             start = end - dt.timedelta(minutes=15)
-            if start < now - dt.timedelta(days=DAYS) or m.get("result") not in ("yes", "no"): continue
+            if end <= since or (sym, end.isoformat()) in have or m.get("result") not in ("yes", "no"): continue
             cs = None
             for k in range(3):
                 try:
@@ -58,7 +65,7 @@ def load():
             looks = {}
             for mm in range(2, 15):
                 t = start + dt.timedelta(minutes=mm); j = at.get(t - dt.timedelta(minutes=1)); c = by.get(int(t.timestamp()))
-                if j is None or j < 200 or not c: continue
+                if j is None or j < 125 or not c: continue
                 ya = F.f((c.get("yes_ask") or {}).get("close_dollars")); yb = F.f((c.get("yes_bid") or {}).get("close_dollars"))
                 if ya is None or yb is None or ya <= 0: continue
                 cl = closes[:j + 1]; p = cl[-1]
@@ -68,7 +75,7 @@ def load():
                              "d": round(math.log(p / target), 7), "r1": round(math.log(p / cl[-2]), 7), "r3": round(math.log(p / cl[-4]), 7),
                              "r5": round(math.log(p / cl[-6]), 7), "hi5": round(math.log(max(cl[-6:]) / target), 7),
                              "lo5": round(math.log(min(cl[-6:]) / target), 7)}
-            if looks: wins.append({"sym": sym, "end": end.isoformat(), "res": m["result"], "looks": looks})
+            if looks: wins.append({"sym": sym, "end": end.isoformat(), "res": m["result"], "looks": looks}); have.add((sym, end.isoformat()))
     wins.sort(key=lambda w: w["end"])
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     with gzip.open(CACHE, "wt") as fh: json.dump({"generated": now.isoformat(), "days": DAYS, "wins": wins}, fh)
