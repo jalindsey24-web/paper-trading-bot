@@ -21,6 +21,14 @@ jobs:
           git fetch -q --depth 1 origin data15 && git show FETCH_HEAD:rr3_windows.json.gz > data/rr3_windows.json.gz || echo "no cache yet: full download"
       # real Kalshi 1-min bid/ask for every settled BTC/ETH/SOL 15-min market + Coinbase 1-min spot; only new windows are fetched
       - run: python fifteen_rr3.py
+      - name: Real fill costs from the bot's own real 15-min orders (per-contract figures only)
+        env:
+          LIVE_DATA_KEY: ${{ secrets.LIVE_DATA_KEY }}
+        run: |
+          source bot_common.sh
+          unlock secure/fifteen.enc fifteen_real.json
+          python fill_costs.py || true
+          rm -f fifteen_real.json
       - run: python fifteen_pipeline.py --cached
       - name: Save data snapshot (branch data15, replaced each day so history does not grow)
         run: |
@@ -31,7 +39,7 @@ jobs:
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data15
       - name: Commit results
         run: |
-          git add fifteen_rr3.json fifteen_rr3_round2.json fifteen_pipeline.json ideas15/registry.json
+          git add fifteen_rr3.json fifteen_rr3_round2.json fifteen_pipeline.json ideas15/registry.json fill_costs.json
           git diff --cached --quiet || git commit -m "15-min pipeline $(date -u +'%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3 4 5; do
             git pull --rebase -X theirs -q && git push && break

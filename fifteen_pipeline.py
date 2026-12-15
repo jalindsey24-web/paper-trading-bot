@@ -14,6 +14,8 @@ Pass rule (Claude's definition; Mel Dec 15: 3:1 and 25% wins are goals, not gate
      T_BAR = max(2.5, one-sided z at 5% / N) and N = every version ever registered (Bonferroni).
   2. Holdout = last third, never used to choose rules: n >= 50, average net > 0, t >= 1.65.
   3. Forward = windows after the version was first registered (truly unseen): if 50+ trades exist they must be net > 0.
+Real-trade data (Mel, Dec 15): slippage comes from the bot's own real fills (fill_costs.json) once measured, and the bot's
+per-minute snapshots (data/fifteen_l2: Kalshi depth, Coinbase book) are attached to each window as w["snaps"].
 Outputs fifteen_pipeline.json (all results, "live_candidates") and ideas15/registry.json (first-seen dates)."""
 import glob, importlib.util, json, math, os, sys, datetime as dt
 import fifteen_rr3 as M
@@ -55,8 +57,41 @@ def collect(wins):
     return out
 
 
+def real_costs():
+    """Slippage from the bot's own real fills (fill_costs.json): measured cents over the ask once 20+ orders have it,
+    otherwise 1c. Never below 1c."""
+    p = os.path.join(HERE, "fill_costs.json")
+    fc = json.load(open(p)) if os.path.exists(p) else {}
+    if (fc.get("measured_orders") or 0) >= 20 and fc.get("avg_paid_over_ask") is not None:
+        M.SLIP = max(0.01, float(fc["avg_paid_over_ask"]))
+    return {"slip_used": M.SLIP, "real_fills": fc}
+
+
+def attach_snaps(wins):
+    """The bot's own snapshots (data/fifteen_l2, one per coin per minute since Dec 7): Kalshi ask, Kalshi book depth and
+    Coinbase book imbalance. Added to each window as w["snaps"] = [[seconds_into_window, yes_ask, no_ask, k_yes_depth,
+    k_no_depth, cb_imb_10, cb_imb_50], ...] for idea modules; windows before Dec 7 have none."""
+    by = {}
+    for path in sorted(glob.glob(os.path.join(HERE, "data", "fifteen_l2", "*.jsonl"))):
+        for line in open(path):
+            try: r = json.loads(line)
+            except Exception: continue
+            ml = r.get("minutes_left")
+            if ml is None: continue
+            t = dt.datetime.fromisoformat(r["t"]); end = t + dt.timedelta(minutes=ml)
+            end = end.replace(second=0, microsecond=0) + dt.timedelta(minutes=round(end.second / 60))
+            by.setdefault((r["symbol"], end.isoformat()), []).append(
+                [round(900 - ml * 60), r.get("yes_ask"), r.get("no_ask"), r.get("k_yes_depth"), r.get("k_no_depth"), r.get("cb_imb_10"), r.get("cb_imb_50")])
+    n = 0
+    for w in wins:
+        s = by.get((w["sym"], w["end"]))
+        if s: w["snaps"] = sorted(s); n += 1
+    return n
+
+
 def main(wins):
     now = dt.datetime.now(dt.timezone.utc)
+    costs = real_costs(); snapped = attach_snaps(wins)
     reg = json.load(open(REG)) if os.path.exists(REG) else {"versions": {}}
     allrows = collect(wins)
     for k in allrows: reg["versions"].setdefault(k, now.isoformat())
@@ -77,7 +112,7 @@ def main(wins):
     os.makedirs(os.path.dirname(REG), exist_ok=True)
     json.dump(reg, open(REG, "w"), indent=1)
     out = {"generated": now.strftime("%Y-%m-%d %H:%M UTC"), "windows": len(wins), "first": ends[0], "last": ends[-1],
-           "holdout_from": cut, "versions_ever": N, "t_bar": t_bar,
+           "holdout_from": cut, "versions_ever": N, "t_bar": t_bar, "costs": costs, "windows_with_bot_snapshots": snapped,
            "live_candidates": [k for k, v in res.items() if v["passed"]],
            "top": dict(sorted(res.items(), key=lambda kv: -((kv[1]["discovery"]["t"] or -99)))[:40])}
     json.dump(out, open(os.path.join(HERE, "fifteen_pipeline.json"), "w"), indent=1)

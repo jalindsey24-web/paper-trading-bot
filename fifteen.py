@@ -295,7 +295,11 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     filled = float(o.get("fill_count") or 0)
     rec = {"ticker": look["ticker"], "symbol": look["symbol"], "pick": pick, "limit_cents": cents, "asked": n, "filled": filled,
            "cost": round(filled * (cents / 100 + fee(cents / 100)), 2), "window_end": look["window_end"],
-           "placed_at": dt.datetime.now(dt.timezone.utc).isoformat(), "order_id": o.get("order_id"), "error": err, "strategy": strategy}
+           "placed_at": dt.datetime.now(dt.timezone.utc).isoformat(), "order_id": o.get("order_id"), "error": err, "strategy": strategy,
+           # Dec 15 (Mel: use real trades in the tests): the quoted ask and Kalshi's own fill/fee fields, so the pipeline can
+           # measure real fill costs (fill_costs.py)
+           "quoted_ask": round(float(ask), 4),
+           "fill_info": {k: v for k, v in o.items() if any(x in k for x in ("fill", "fee", "cost", "price"))}}
     L.setdefault("log", []).append(rec)
     if filled: L["open"].append(rec)
     return f"real: {'error ' + str(err.get('status')) if err else f'{filled:.0f} of {n} filled at up to {cents}c'}"
