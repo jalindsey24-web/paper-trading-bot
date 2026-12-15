@@ -6,7 +6,7 @@
    "key": "trend_lev",
    "name": "Trend + auto leverage",
    "about": "Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x the stop distance away. More leverage means more risk per trade, not just less margin.",
-   "equity": 10214.175511142595,
+   "equity": 10214.350478013723,
    "cash": 5648.511703781233,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -181,8 +181,8 @@
      "liquidation": 11.128110136985779,
      "best_r": 4.534935854284843,
      "strategy": "trend_lev",
-     "mark": 5.313000202178955,
-     "upnl": 46.347456527508015
+     "mark": 5.311999797821045,
+     "upnl": 46.522423398635446
     }
    ],
    "closed": [
@@ -11878,7 +11878,7 @@
     ],
     [
      "2026-12-15 17:54 UTC",
-     10214.18
+     10214.35
     ]
    ],
    "signals": {
@@ -11994,7 +11994,7 @@
     "HG=F": {
      "side": "short",
      "strength": 59,
-     "stop": 5.71864298411778,
+     "stop": 5.71764257975987,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
@@ -12039,7 +12039,7 @@
    "key": "quick",
    "name": "Quick trend (profit at 2x risk)",
    "about": "The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.",
-   "equity": 10070.611131327665,
+   "equity": 10070.783444203951,
    "cash": 5865.110259544337,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -12213,8 +12213,8 @@
      },
      "liquidation": 11.128110136985779,
      "strategy": "quick",
-     "mark": 5.313000202178955,
-     "upnl": 45.644432522131396
+     "mark": 5.311999797821045,
+     "upnl": 45.816745398417154
     },
     {
      "id": 196,
@@ -31115,7 +31115,7 @@
     ],
     [
      "2026-12-15 17:54 UTC",
-     10070.61
+     10070.78
     ]
    ],
    "signals": {
@@ -31228,8 +31228,8 @@
     "HG=F": {
      "side": "short",
      "strength": 59,
-     "stop": 5.71864298411778,
-     "target": 4.501714638301305,
+     "stop": 5.71764257975987,
+     "target": 4.500714233943395,
      "trail_atr": 3.0,
      "rr": 2.0,
      "analysis": "Copper is at $5.31 (Dec 15). Daily RSI(14) 35 (weak), weekly RSI 29. Price is below its 50-day average ($6.08) and below its 200-day ($6.19). Nearest support $5.27, resistance $5.43. Structure: mixed (lower high, higher low). Last break of structure: down through $6.41 on Sep 14. Nearest open gap above: $5.41 to $5.43 (bearish). Inverse gap acting as resistance: $5.33 to $5.44. Liquidity above: equal highs near $6.73. Liquidity below: stops likely under the swing low $5.30. Swept the swing low $5.30 on Dec 15 and closed back above. Daily Supertrend: down for 38 days, line at $5.72.",
@@ -31273,7 +31273,7 @@
    "key": "tsmom",
    "name": "Multi-horizon trend (AQR-style)",
    "about": "Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.",
-   "equity": 9686.000597845265,
+   "equity": 9686.243702071173,
    "cash": 5626.905577062944,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -31380,8 +31380,8 @@
      "liquidation": 11.226862614154816,
      "best_r": 0.9526926696178507,
      "strategy": "tsmom",
-     "mark": 5.313000202178955,
-     "upnl": 76.42534061713472
+     "mark": 5.311999797821045,
+     "upnl": 76.66844484304306
     },
     {
      "id": 48,
@@ -44797,7 +44797,7 @@
     ],
     [
      "2026-12-15 17:54 UTC",
-     9686.0
+     9686.24
     ]
    ],
    "signals": {
@@ -44910,7 +44910,7 @@
     "HG=F": {
      "side": "short",
      "strength": 42,
-     "stop": 5.651035853794643,
+     "stop": 5.650035449436733,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
@@ -57930,18 +57930,18 @@
    "symbol": "HG=F",
    "name": "Copper",
    "class": "Metals",
-   "price": 5.313000202178955,
+   "price": 5.311999797821045,
    "as_of": "2026-12-15",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 34.562755682723065,
-   "rsi_w": 28.746760021252626,
-   "rsi2": 42.57938746681296,
-   "sma50": 6.076870012283325,
-   "sma200": 6.192917504310608,
+   "rsi": 34.51175057925141,
+   "rsi_w": 28.731345797130572,
+   "rsi2": 42.2873052445208,
+   "sma50": 6.076850004196167,
+   "sma200": 6.192912502288818,
    "support": 5.269999980926514,
    "resistance": 5.428500175476074,
-   "ret63": -0.17390962655009146,
+   "ret63": -0.17406517414621014,
    "cycle_txt": "",
    "structure_txt": "Structure: mixed (lower high, higher low). Last break of structure: down through $6.41 on Sep 14. Nearest open gap above: $5.41 to $5.43 (bearish). Inverse gap acting as resistance: $5.33 to $5.44. Liquidity above: equal highs near $6.73. Liquidity below: stops likely under the swing low $5.30. Swept the swing low $5.30 on Dec 15 and closed back above. Daily Supertrend: down for 38 days, line at $5.72.",
    "series": [
@@ -58663,7 +58663,7 @@
     ],
     [
      "2026-12-15",
-     5.313000202178955
+     5.311999797821045
     ]
    ]
   },
