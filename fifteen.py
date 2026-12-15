@@ -200,6 +200,8 @@ LIVE_PAUSED = False  # Mel, Dec 8 14:07 UTC: "Turn the 15 min on if it's off" (a
 # slumps 0.074-0.083%). On the original's paper record: 0.10%+ won 45%, +20c per $1 (n 482); under it won 36%, -8c (n 1069).
 # Mel's choice: the 30-day real-price test did not back a volatility filter.
 BUSY_MIN_MOVE = 0.10  # percent
+DEEP_LONGSHOT_MAX = 0.03  # Mel, Dec 15 12:06 UTC: the original's bets priced under 3c go to real money in any market (paper: 78 bets, 4 won, +55c per $1, t 0.7; not a passed test)
+DEEP_LONGSHOT_BET = 1.00  # Mel, Dec 15 12:06 UTC: slightly smaller than the usual $1.50 for these
 BUSY_EXEMPT = {"fifteen_fadeq"}  # Mel, Dec 10 12:09 UTC (card): the quiet-market reversal is built for quiet markets, so the busy rule does not apply to it
 
 
@@ -268,6 +270,7 @@ def live_bet(L, look, pick, ask, log, strategy="fifteen", edge=None):
     in_window_strat = sum(b["cost"] for b in L["open"] if b.get("window_end") == look.get("window_end") and b.get("strategy", "fifteen") == strategy)
     room = min(room, LIVE_STRAT_WINDOW_MAX - in_window_strat)
     if same: room = min(room, LIVE_ADDON_BET)
+    if ask < DEEP_LONGSHOT_MAX: room = min(room, DEEP_LONGSHOT_BET)
     if room <= 0: return f"real: skipped, {strategy} already has the ${LIVE_STRAT_WINDOW_MAX:.2f} window limit in play"
     import time
     bal, err = None, None
@@ -731,7 +734,7 @@ def run():
                                     f"{contracts} contracts for ${cost:.2f}, pays ${contracts:.2f} if right."}
                     w["next_id"] += 1; w["cash"] -= cost; w["open"].append(b); log["placed"].append(b)
                     look["decision"] = b["verdict"]
-                    if live_main and look.get("ticker") and sym in LIVE_SYMBOLS and busy(notes):
+                    if live_main and look.get("ticker") and sym in LIVE_SYMBOLS and (busy(notes) or ask < DEEP_LONGSHOT_MAX):
                         look["real"] = live_bet(L, {**look, "window_end": end.isoformat()}, pick, ask, log, edge=edge)
                         L["last_notes"] = (L.get("last_notes", []) + [{"at": now.strftime("%Y-%m-%d %H:%M"), "note": look["real"]}])[-20:]
                         pass  # the real-money note stays in fifteen_real.json (encrypted), not in the public log
