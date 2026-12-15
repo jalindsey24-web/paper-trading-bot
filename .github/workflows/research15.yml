@@ -1,0 +1,36 @@
+name: 15-min strategy pipeline (data + tests, no trading)
+on:
+  schedule:
+    - cron: "17 10 * * *"   # daily; the Claude pipeline task reads the results afterwards
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: research15
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install cryptography
+      # 60 days of real Kalshi 1-min bid/ask for every settled BTC/ETH/SOL 15-min market + Coinbase 1-min spot
+      - run: python fifteen_rr3.py
+      - run: python fifteen_pipeline.py --cached
+      - name: Save data snapshot (branch data15, replaced each day so history does not grow)
+        run: |
+          git config user.name "paper-trade-bot"
+          git config user.email "paper-trade-bot@users.noreply.github.com"
+          tmp=$(mktemp -d); cp data/rr3_windows.json.gz "$tmp/"
+          cd "$tmp" && git init -q && git checkout -q -b data15 && git add rr3_windows.json.gz && git commit -qm "15-min data $(date -u +'%Y-%m-%d')"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data15
+      - name: Commit results
+        run: |
+          git add fifteen_rr3.json fifteen_rr3_round2.json fifteen_pipeline.json ideas15/registry.json
+          git diff --cached --quiet || git commit -m "15-min pipeline $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs -q && git push && break
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done

@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DAYS = int(os.environ.get("STUDY_DAYS", "60"))
 CACHE = os.path.join(HERE, "data", "rr3_windows.json.gz")
 SLIP = 0.01
+ROWS = {}  # version name -> [(window end, net pnl, risk)], read by fifteen_pipeline.py
 
 
 def load():
@@ -145,7 +146,7 @@ def run(wins):
                             if stall and sgn(s) * L["r1"] <= 0: continue  # last minute turned back toward the cheap side
                             if abs(L["d"]) > reach * sig * math.sqrt(left): continue
                             p, r = hold(w, s, a); rows.append((w["end"], p, r)); break
-                    res[f"C1 fade: push {k}+ typical 3-min moves{', stalled' if stall else ''}, strike within {reach} remaining moves, ask <= {int(cap * 100)}c"] = summarize(rows, cut)
+                    ROWS[f"C1 fade: push {k}+ typical 3-min moves{', stalled' if stall else ''}, strike within {reach} remaining moves, ask <= {int(cap * 100)}c"] = rows; res[f"C1 fade: push {k}+ typical 3-min moves{', stalled' if stall else ''}, strike within {reach} remaining moves, ask <= {int(cap * 100)}c"] = summarize(rows, cut)
 
     # Concept 2: convexity bracket, exit early
     for lo, hi in ((0.12, 0.20), (0.15, 0.25), (0.18, 0.25)):
@@ -161,7 +162,7 @@ def run(wins):
                             if not (lo <= a <= hi) or a - R_ < 0.02: continue
                             if sgn(s) * L["r3"] < mom * L["sig"] * math.sqrt(3): continue
                             p, r = bracket(w, s, a, mm, R_, mult); rows.append((w["end"], p, r)); break
-                    res[f"C2 bracket: {int(lo * 100)}-{int(hi * 100)}c, spot pressing {mom}+ typical moves, stop -{int(R_ * 100)}c, target +{int(mult * R_ * 100)}c"] = summarize(rows, cut)
+                    ROWS[f"C2 bracket: {int(lo * 100)}-{int(hi * 100)}c, spot pressing {mom}+ typical moves, stop -{int(R_ * 100)}c, target +{int(mult * R_ * 100)}c"] = rows; res[f"C2 bracket: {int(lo * 100)}-{int(hi * 100)}c, spot pressing {mom}+ typical moves, stop -{int(R_ * 100)}c, target +{int(mult * R_ * 100)}c"] = summarize(rows, cut)
 
     # baselines: every cheap side, hold
     for cap in (0.10, 0.15, 0.20, 0.25):
@@ -173,7 +174,7 @@ def run(wins):
                 A = asks(L); s = "yes" if A["yes"] < A["no"] else "no"; a = A[s]
                 if 0.03 <= a <= cap:
                     p, r = hold(w, s, a); rows.append((w["end"], p, r)); break
-        res[f"baseline: first cheap side <= {int(cap * 100)}c, hold"] = summarize(rows, cut)
+        ROWS[f"baseline: first cheap side <= {int(cap * 100)}c, hold"] = rows; res[f"baseline: first cheap side <= {int(cap * 100)}c, hold"] = summarize(rows, cut)
 
     out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "windows": len(wins),
            "first": wins[0]["end"], "last": wins[-1]["end"], "versions": len(res),
@@ -195,7 +196,7 @@ def run2(wins):
     cut = wins[len(wins) // 2]["end"]; res = {}
     sgn = lambda s: 1 if s == "yes" else -1
     phi = lambda x: 0.5 * (1 + math.erf(x / math.sqrt(2)))
-    def put(name, rows): res[name] = summarize(rows, cut)
+    def put(name, rows): ROWS[name] = rows; res[name] = summarize(rows, cut)
     def cheap(L, lo, hi):
         A = asks(L); s = "yes" if A["yes"] < A["no"] else "no"
         return (s, A[s]) if lo <= A[s] <= hi else (None, None)
