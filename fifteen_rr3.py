@@ -185,6 +185,124 @@ def run(wins):
     return out
 
 
+MAKER_FEE = lambda p: math.ceil(0.0175 * p * (1 - p) * 100) / 100
+
+
+def run2(wins):
+    """Round 2, from the research agent's sources (Dec 15): maker entries, high-volatility hours, settlement-averaging
+    fair value late in the window, favorites control, reversal after a big previous window."""
+    import bisect
+    cut = wins[len(wins) // 2]["end"]; res = {}
+    sgn = lambda s: 1 if s == "yes" else -1
+    phi = lambda x: 0.5 * (1 + math.erf(x / math.sqrt(2)))
+    def put(name, rows): res[name] = summarize(rows, cut)
+    def cheap(L, lo, hi):
+        A = asks(L); s = "yes" if A["yes"] < A["no"] else "no"
+        return (s, A[s]) if lo <= A[s] <= hi else (None, None)
+
+    # 1. maker entry: rest a bid at the cheap side's bid; filled only if a later minute's ask comes down to it (within 3 min)
+    def maker_rows(sig_rule, lo, hi, wait=3):
+        rows = []
+        for w in wins:
+            for mm in range(2, 11):
+                L = w["looks"].get(mm)
+                if not L: continue
+                A = asks(L); s = "yes" if A["yes"] < A["no"] else "no"
+                b = bids(L)[s]
+                if not (lo <= b <= hi) or not sig_rule(L, s, mm): continue
+                filled = any(w["looks"].get(k) and asks(w["looks"][k])[s] <= b for k in range(mm + 1, min(mm + wait, 14) + 1))
+                if filled:
+                    paid = b + MAKER_FEE(b) + 0.0
+                    rows.append((w["end"], (1.0 if w["res"] == s else 0.0) - paid, paid))
+                break
+            # one attempt per window
+        return rows
+    rules = {"any": lambda L, s, mm: True,
+             "spot pressing 1+ typical moves toward it": lambda L, s, mm: sgn(s) * L["r3"] >= L["sig"] * math.sqrt(3),
+             "spot pushed 1.5+ moves away then stalled": lambda L, s, mm: -sgn(s) * L["r3"] >= 1.5 * L["sig"] * math.sqrt(3) and sgn(s) * L["r1"] > 0}
+    for nm, f in rules.items():
+        for lo, hi in ((0.05, 0.12), (0.12, 0.25)):
+            put(f"R2 maker bid, cheap side {int(lo*100)}-{int(hi*100)}c, {nm}, hold", maker_rows(f, lo, hi))
+
+    # trailing 7-day median volatility per coin (for the high-volatility filter)
+    hist = {}
+    def vol_ratio(w, L):
+        h = hist.setdefault(w["sym"], [])
+        if len(h) < 300: return None
+        xs = sorted(h[-672:]); return L["sig"] / xs[len(xs) // 2]
+    def is_wkday_hot(w):
+        t = dt.datetime.fromisoformat(w["end"]); return t.weekday() < 5 and t.hour in (13, 14, 15, 16, 0)
+
+    hot = {k: [] for k in ("any hour", "hot hours")}
+    late_rows = {e: [] for e in (0.04, 0.08)}
+    fav = []
+    for w in wins:
+        L3 = w["looks"].get(3)
+        if L3:
+            vr = vol_ratio(w, L3)
+            for mm in range(3, 12):
+                L = w["looks"].get(mm)
+                if not L: continue
+                s, a = cheap(L, 0.12, 0.25)
+                if s is None: continue
+                if vr is not None and vr >= 1.3:
+                    p_, r_ = hold(w, s, a); hot["any hour"].append((w["end"], p_, r_))
+                    if is_wkday_hot(w): hot["hot hours"].append((w["end"], p_, r_))
+                break
+            hist.setdefault(w["sym"], []).append(L3["sig"])
+        # 4. settlement-averaging fair value, last minutes (11-14)
+        for mm in range(11, 15):
+            L = w["looks"].get(mm)
+            if not L: continue
+            t = 15 - mm; se = L["sig"] * math.sqrt(max(t - 2 / 3, 0.1))
+            pu = phi(L["d"] / se); A = asks(L)
+            done = False
+            for e in late_rows:
+                for s in ("yes", "no"):
+                    pr = pu if s == "yes" else 1 - pu; a = A[s]
+                    if 0.03 <= a <= 0.25 and pr - a - F.fee(a) >= e:
+                        p_, r_ = hold(w, s, a); late_rows[e].append((w["end"], p_, r_)); done = True; break
+            if done: break
+        # 2. favorites control: 2-5 min left, ask 75-92c
+        for mm in range(10, 14):
+            L = w["looks"].get(mm)
+            if not L: continue
+            A = asks(L); s = "yes" if A["yes"] > A["no"] else "no"
+            if 0.75 <= A[s] <= 0.92:
+                p_, r_ = hold(w, s, A[s]); fav.append((w["end"], p_, r_)); break
+    put("R2 cheap side 12-25c when volatility 1.3x+ its 7-day median, hold", hot["any hour"])
+    put("R2 cheap side 12-25c when volatility 1.3x+ AND weekday 13-16/00 UTC, hold", hot["hot hours"])
+    for e, rows in late_rows.items(): put(f"R2 averaging-adjusted fair value, minutes 11-14, cheap side <=25c with {int(e*100)}c+ edge, hold", rows)
+    put("R2 control: favorite 75-92c with 2-5 min left, hold (not 3:1)", fav)
+
+    # 5. reversal after a big previous window (same coin), first 3 minutes, ask <= 45c (not 3:1)
+    prev = {}; moves = {}
+    for w in wins:
+        last = max(w["looks"]) if w["looks"] else None
+        moves.setdefault(w["sym"], []).append(abs(w["looks"][last]["d"]) / w["looks"][last]["sig"] if last else 0)
+    thr = {k: sorted(v[:len(v) // 2])[int(len(v) // 2 * 0.9)] for k, v in moves.items() if len(v) > 20}
+    rows = []
+    for w in wins:
+        pw = prev.get(w["sym"]); prev[w["sym"]] = w
+        if not pw or not pw["looks"] or w["sym"] not in thr: continue
+        Lp = pw["looks"][max(pw["looks"])]
+        if abs(Lp["d"]) / Lp["sig"] < thr[w["sym"]]: continue
+        s = "no" if Lp["d"] > 0 else "yes"
+        for mm in (2, 3):
+            L = w["looks"].get(mm)
+            if L and asks(L)[s] <= 0.45:
+                p_, r_ = hold(w, s, asks(L)[s]); rows.append((w["end"], p_, r_)); break
+    put("R2 fade a top-10% previous window move, first 3 min, ask <= 45c (not 3:1)", rows)
+
+    out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "windows": len(wins),
+           "passed": [k for k, v in res.items() if v.get("passed")], "rules": dict(sorted(res.items(), key=lambda kv: -(kv[1].get("avg_c") or -1e9)))}
+    json.dump(out, open(os.path.join(HERE, "fifteen_rr3_round2.json"), "w"), indent=1)
+    for k, v in out["rules"].items(): print(k, v)
+    print("passed:", out["passed"])
+    return out
+
+
 if __name__ == "__main__":
     import sys
-    run(cached() if "--cached" in sys.argv else load())
+    W = cached() if "--cached" in sys.argv else load()
+    run(W); run2(W)
