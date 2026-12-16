@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Real 15-minute fill costs for the strategy pipeline (Mel, Dec 15: use the real trades in the tests).
-Reads fifteen_real.json (decrypted only inside GitHub Actions) and writes fill_costs.json with per-contract figures only:
+Reads wallets/fifteen_live.json (decrypted only inside GitHub Actions) and writes fill_costs.json with per-contract figures only:
 order fill rate, cents paid over the quoted ask, fee per contract. No balances or dollar totals (the repo is public).
 Orders before Dec 15 did not record the quoted ask or the actual fill price, so they count only toward the fill rate;
 for those the limit (ask + LIVE_SLIP_CENTS) is the most that could have been paid."""
@@ -16,7 +16,7 @@ def num(v):
 
 
 def main():
-    p = os.path.join(HERE, "fifteen_real.json")
+    p = F.LIVE_STATE  # wallets/fifteen_live.json holds the real order log
     if not os.path.exists(p): print("no real 15-min records here (key not set?)"); return
     log = json.load(open(p)).get("log", [])
     sent = [r for r in log if not r.get("error")]
