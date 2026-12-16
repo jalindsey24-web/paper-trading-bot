@@ -635,6 +635,11 @@ def run():
     now = dt.datetime.now(dt.timezone.utc)
     os.makedirs(os.path.dirname(WALLET), exist_ok=True)
     w = json.load(open(WALLET)) if os.path.exists(WALLET) else {"start_cash": START_CASH, "cash": START_CASH, "open": [], "closed": [], "next_id": 1}
+    if not w.get("refill_2026_12_16"):  # Mel, Dec 16 19:21 UTC (card): refill the original's paper wallet to $1,000 so its paper
+        # bets, and the real bets that mirror them, resume (it had $1.54 left). Past record kept; the refill is logged.
+        add = round(START_CASH - w["cash"], 2)
+        w["cash"] = float(START_CASH); w["refill_2026_12_16"] = True
+        w.setdefault("refills", []).append({"at": now.isoformat(), "added": add, "why": "Mel, Dec 16: refill to $1,000"})
     log = {"run_at": now.strftime("%Y-%m-%d %H:%M UTC"), "looks": [], "placed": [], "errors": []}
     settle(w, log)
     vws = {}
