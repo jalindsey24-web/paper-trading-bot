@@ -6,7 +6,7 @@
    "key": "trend_lev",
    "name": "Trend + auto leverage",
    "about": "Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x the stop distance away. More leverage means more risk per trade, not just less margin.",
-   "equity": 10553.280620478883,
+   "equity": 10552.357494708389,
    "cash": 5648.511703781233,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -116,8 +116,8 @@
      "liquidation": 4483.642112999977,
      "best_r": 0.48041625323443754,
      "strategy": "trend_lev",
-     "mark": 3642.800048828125,
-     "upnl": 216.21807220593303
+     "mark": 3643.39990234375,
+     "upnl": 215.29494643543916
     },
     {
      "id": 9,
@@ -13882,7 +13882,7 @@
     ],
     [
      "2026-12-16 17:08 UTC",
-     10553.28
+     10552.36
     ]
    ],
    "signals": {
@@ -13960,12 +13960,12 @@
     "GC=F": {
      "side": "short",
      "strength": 59,
-     "stop": 3977.1715087890625,
+     "stop": 3977.7713623046875,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
      "analysis": "Gold is at $3,643 (Dec 16). Daily RSI(14) 39 (weak), weekly RSI 37. Price is below its 50-day average ($3,911) and below its 200-day ($4,326). Nearest support $3,425, resistance $3,958. Structure: lower highs and lower lows (bearish). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 67 days, line at $3,867.",
-     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -17% over 3 months, -17% over 6. Initial stop $3,977 (3 ATR), trailing; no fixed target. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
+     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 6-month momentum, price vs 200-day, 50-day vs 200-day. Against: none. Momentum is -17% over 3 months, -17% over 6. Initial stop $3,978 (3 ATR), trailing; no fixed target. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -14046,7 +14046,7 @@
    "key": "quick",
    "name": "Quick trend (profit at 2x risk)",
    "about": "The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.",
-   "equity": 10348.2205784914,
+   "equity": 10347.511781433233,
    "cash": 5865.110259544337,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -14256,8 +14256,8 @@
      },
      "liquidation": 4674.629954177802,
      "strategy": "quick",
-     "mark": 3642.800048828125,
-     "upnl": 174.05222868190486
+     "mark": 3643.39990234375,
+     "upnl": 173.34343162373804
     }
    ],
    "closed": [
@@ -35126,7 +35126,7 @@
     ],
     [
      "2026-12-16 17:08 UTC",
-     10348.22
+     10347.51
     ]
    ],
    "signals": {
@@ -35201,12 +35201,12 @@
     "GC=F": {
      "side": "short",
      "strength": 59,
-     "stop": 3977.1715087890625,
-     "target": 2974.05712890625,
+     "stop": 3977.7713623046875,
+     "target": 2974.656982421875,
      "trail_atr": 3.0,
      "rr": 2.0,
      "analysis": "Gold is at $3,643 (Dec 16). Daily RSI(14) 39 (weak), weekly RSI 37. Price is below its 50-day average ($3,911) and below its 200-day ($4,326). Nearest support $3,425, resistance $3,958. Structure: lower highs and lower lows (bearish). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 67 days, line at $3,867.",
-     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -17% over 3 months, -17% over 6. Initial stop $3,977 (3 ATR), trailing; takes profit at $2,974 (2x risk). Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
+     "verdict": "SHORT 59/100. Trend readings for: 3-month momentum, 1-month momentum, price vs 50-day, 20-day vs 50-day. Against: none. Momentum is -17% over 3 months, -17% over 6. Initial stop $3,978 (3 ATR), trailing; takes profit at $2,975 (2x risk). Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
      "entry_strength": 68,
      "confluence": {
       "agree": [
@@ -35287,7 +35287,7 @@
    "key": "tsmom",
    "name": "Multi-horizon trend (AQR-style)",
    "about": "Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.",
-   "equity": 9890.68882987672,
+   "equity": 9889.603892256937,
    "cash": 4147.104605523855,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -35465,8 +35465,8 @@
      },
      "liquidation": 4485.333064809946,
      "strategy": "tsmom",
-     "mark": 3642.800048828125,
-     "upnl": 89.52921134978723
+     "mark": 3643.39990234375,
+     "upnl": 88.44427373000333
     }
    ],
    "closed": [
@@ -50889,7 +50889,7 @@
     ],
     [
      "2026-12-16 17:08 UTC",
-     9890.69
+     9889.6
     ]
    ],
    "signals": {
@@ -50964,12 +50964,12 @@
     "GC=F": {
      "side": "short",
      "strength": 60,
-     "stop": 3921.4429321289062,
+     "stop": 3922.0427856445312,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
      "analysis": "Gold is at $3,643 (Dec 16). Daily RSI(14) 39 (weak), weekly RSI 37. Price is below its 50-day average ($3,911) and below its 200-day ($4,326). Nearest support $3,425, resistance $3,958. Structure: lower highs and lower lows (bearish). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 67 days, line at $3,867.",
-     "verdict": "SHORT 60/100. Returns: 1-month -5%, 3-month -17%, 12-month -16%. All three point down. Stop $3,921 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
+     "verdict": "SHORT 60/100. Returns: 1-month -5%, 3-month -17%, 12-month -16%. All three point down. Stop $3,922 (2.5 ATR, trailing); exits when the vote flips. Confluence 2 of 7 (1/3/12-month momentum, 200-day trend); against: cycle.",
      "entry_strength": 70,
      "confluence": {
       "agree": [
@@ -64547,18 +64547,18 @@
    "symbol": "GC=F",
    "name": "Gold",
    "class": "Metals",
-   "price": 3642.800048828125,
+   "price": 3643.39990234375,
    "as_of": "2026-12-16",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 39.44980697347236,
-   "rsi_w": 37.17137517266294,
-   "rsi2": 18.107166945829377,
-   "sma50": 3911.2939990234377,
-   "sma200": 4325.565498046875,
+   "rsi": 39.48329505862146,
+   "rsi_w": 37.18390302558774,
+   "rsi2": 18.186500089538598,
+   "sma50": 3911.30599609375,
+   "sma200": 4325.568497314453,
    "support": 3425.199951171875,
    "resistance": 3958.285714285714,
-   "ret63": -0.17203448255196718,
+   "ret63": -0.1718981429176748,
    "cycle_txt": "Gold tends to be seasonally strong from December to February.",
    "structure_txt": "Structure: lower highs and lower lows (bearish). Last break of structure: down through $3,879 on Nov 16. Nearest open fair value gap below: $3,589 to $3,635 (bullish). Nearest open gap above: $3,927 to $3,990 (bearish). Inverse gap acting as support: $3,638 to $3,722. Liquidity above: equal highs near $4,165. Liquidity below: stops likely under the swing low $3,425. Daily Supertrend: down for 67 days, line at $3,867.",
    "series": [
@@ -65280,7 +65280,7 @@
     ],
     [
      "2026-12-16",
-     3642.800048828125
+     3643.39990234375
     ]
    ]
   },
