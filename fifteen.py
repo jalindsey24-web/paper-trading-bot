@@ -218,7 +218,8 @@ LIVE_OFF = set()  # was {"fifteen"} Dec 9 02:47-15:21
 ORIGINAL_REAL_ONLY = False  # was True (Dec 8 13:32 - Dec 9 02:50)
 # Mel, Dec 9 02:50 UTC: real 15-min money on exactly these three versions, mirroring their paper bets: the quiet-market
 # reversal, the Kronos version and the 15c+ edge version. Everything else (the original included) is paper only.
-REAL_ONLY = {"fifteen_fadeq", "fifteen"}  # Mel, Dec 9 15:21 UTC: "apply any passing strategy and use the strategy from the original successful run": the quiet reversal (only pass) + the original as it ran Dec 7; Kronos and 15c+ (not passed) back to paper
+REAL_ONLY = {"fifteen_fadeq"}  # Mel, Dec 16 19:22 UTC: "don't use the strategy that lost the entire wallet ... just use the ones that are good": the original ("fifteen") is off real money (paper continues)
+_REAL_ONLY_BEFORE_DEC16 = {"fifteen_fadeq", "fifteen"}  # Mel, Dec 9 15:21 UTC: "apply any passing strategy and use the strategy from the original successful run": the quiet reversal (only pass) + the original as it ran Dec 7; Kronos and 15c+ (not passed) back to paper
 LIVE_SYMBOLS = {"BTC-USD", "ETH-USD", "SOL-USD"}  # BTC-only rule of Dec 8 16:57 replaced by Mel's Dec 9 pick  # Mel, Dec 8 16:57 UTC: real 15-min bets on BTC only for now (ETH/SOL paper only)
 
 
@@ -396,6 +397,7 @@ VARIANTS = {
 }
 FADE_Z, FADE_LO, FADE_HI = 1.0, 0.25, 0.75
 QUIET_Z, QUIET_VOLR = 1.5, 0.90
+FADEQ_QUIET_ONLY = False  # Mel, Dec 16 19:22 UTC: "if a set up for the quiet reversal appears in busy markets take it anyway"
 
 
 def promoter_real(key):
@@ -578,7 +580,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
     if key in ("fifteen_fade", "fifteen_fadeq"):
         if left < 3: return "pass: under 3 min left"
-        if key == "fifteen_fadeq":
+        if key == "fifteen_fadeq" and FADEQ_QUIET_ONLY:
             vr = look.get("vol_ratio")
             if vr is None or vr > QUIET_VOLR: return f"pass: market not quiet (hour/day move {vr})"
         fp, why = fade_pick(notes, yes_ask, no_ask, QUIET_Z if key == "fifteen_fadeq" else FADE_Z)
