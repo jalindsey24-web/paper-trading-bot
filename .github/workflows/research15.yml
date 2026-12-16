@@ -26,16 +26,16 @@ jobs:
           LIVE_DATA_KEY: ${{ secrets.LIVE_DATA_KEY }}
         run: |
           source bot_common.sh
-          unlock secure/fifteen.enc fifteen_real.json
+          unlock secure/fifteen.enc wallets/fifteen_live.json
           python fill_costs.py || true
-          rm -f fifteen_real.json
+          rm -f wallets/fifteen_live.json
       - run: python fifteen_pipeline.py --cached
       - name: Save data snapshot (branch data15, replaced each day so history does not grow)
         run: |
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
           tmp=$(mktemp -d); cp data/rr3_windows.json.gz "$tmp/"
-          cd "$tmp" && git init -q && git checkout -q -b data15 && git add rr3_windows.json.gz && git commit -qm "15-min data $(date -u +'%Y-%m-%d')"
+          cd "$tmp" && git init -q && git checkout -q -b data15 && git add rr3_windows.json.gz && git -c user.name=paper-trade-bot -c user.email=paper-trade-bot@users.noreply.github.com commit -qm "15-min data $(date -u +'%Y-%m-%d')"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data15
       - name: Commit results
         run: |
