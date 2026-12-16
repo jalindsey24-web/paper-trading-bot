@@ -30,22 +30,35 @@ def spot_volr(vols, j):
     return round(hv[0] / max(sorted(hv)[12], 1e-9), 3)
 
 
+def spot_moves(cl):
+    """15- and 60-minute spot log moves and the 60-min/1-day typical-move ratio (the live quiet-reversal's quiet measure)."""
+    out = {"m15": round(math.log(cl[-1] / cl[-16]), 7) if len(cl) > 16 else None,
+           "m60": round(math.log(cl[-1] / cl[-61]), 7) if len(cl) > 61 else None, "vr": None}
+    if len(cl) > 1441:
+        r60 = sorted(abs(math.log(b / a)) for a, b in zip(cl[-61:-1], cl[-60:]))
+        rd = sorted(abs(math.log(b / a)) for a, b in zip(cl[-1441:-1], cl[-1440:]))
+        out["vr"] = round(r60[30] / max(rd[720], 1e-9), 3)
+    return out
+
+
 def backfill_sv(wins):
     """Add spot volume (sv) to cached windows that predate it (Mel, Dec 15: is volume a better quiet-market measure?)."""
-    need = [w for w in wins if any("sv" not in L for L in w["looks"].values())]
+    need = [w for w in wins if any("sv" not in L or "m15" not in L for L in w["looks"].values())]
     if not need: return
     now = dt.datetime.now(dt.timezone.utc)
     for sym in {w["sym"] for w in need}:
         first = min(dt.datetime.fromisoformat(w["end"]) for w in need if w["sym"] == sym)
         bars = R.hist(sym, (now - first).total_seconds() / 86400 + 1.5)
         at = {t.replace(second=0, microsecond=0): i for i, (t, _, _) in enumerate(bars)}; vols = [v for _, _, v in bars]
+        closes = [c for _, c, _ in bars]
         for w in need:
             if w["sym"] != sym: continue
             start = dt.datetime.fromisoformat(w["end"]) - dt.timedelta(minutes=15)
             for mm, L in w["looks"].items():
                 j = at.get(start + dt.timedelta(minutes=int(mm) - 1))
                 L["sv"] = spot_volr(vols, j) if j is not None else None
-    print("spot volume added to", len(need), "cached windows")
+                L.update(spot_moves(closes[max(0, j - 1442):j + 1]) if j is not None else {"m15": None, "m60": None, "vr": None})
+    print("spot volume/moves added to", len(need), "cached windows")
 
 
 def load():
@@ -101,7 +114,7 @@ def load():
                 looks[mm] = {"ya": ya, "yb": yb, "kv": F.f(c.get("volume_fp") or c.get("volume")) or 0.0, "sig": round(sig, 7),
                              "d": round(math.log(p / target), 7), "r1": round(math.log(p / cl[-2]), 7), "r3": round(math.log(p / cl[-4]), 7),
                              "r5": round(math.log(p / cl[-6]), 7), "hi5": round(math.log(max(cl[-6:]) / target), 7),
-                             "lo5": round(math.log(min(cl[-6:]) / target), 7), "sv": spot_volr(vols, j)}
+                             "lo5": round(math.log(min(cl[-6:]) / target), 7), "sv": spot_volr(vols, j), **spot_moves(cl[-1443:])}
             if looks: wins.append({"sym": sym, "end": end.isoformat(), "res": m["result"], "looks": looks}); have.add((sym, end.isoformat()))
     wins.sort(key=lambda w: w["end"])
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
