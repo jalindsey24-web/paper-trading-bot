@@ -146,7 +146,7 @@ def record_fills(sign, log):
     log["fills_total"] = len(seen)
 
 
-PAUSED = True  # Mel, Dec 15 12:16 UTC: "Turn off swing trading for now" = close-only (stops/exits still close open trades); resume only on Mel's word
+PAUSED = False  # Mel, Dec 16 16:56 UTC: "Turn on swing trading again and focus on making the most profit possible" (was paused Dec 15 12:16 UTC)
 
 
 def main():
