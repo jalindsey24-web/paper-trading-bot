@@ -397,7 +397,7 @@ VARIANTS = {
 }
 FADE_Z, FADE_LO, FADE_HI = 1.0, 0.25, 0.75
 QUIET_Z, QUIET_VOLR = 1.5, 0.90
-FADEQ_QUIET_ONLY = False  # Mel, Dec 16 19:22 UTC: "if a set up for the quiet reversal appears in busy markets take it anyway"
+FADEQ_QUIET_ONLY = True  # Mel, Dec 17 02:48 UTC (card): back to quiet markets only (60-day test: quiet +2.3c/bet on 1,111, busy -2.3c on 2,111). Was False from Dec 16 19:22.
 
 
 def promoter_real(key):
