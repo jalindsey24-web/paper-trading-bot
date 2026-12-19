@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 00:00 UTC",
+ "generated": "2026-12-19 00:01 UTC",
  "start": "2022-07-17",
  "end": "2026-12-19",
  "years": 4.424366872005476,
@@ -17,16 +17,16 @@
    "name": "Trend + auto leverage",
    "about": "Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x the stop distance away. More leverage means more risk per trade, not just less margin.",
    "metrics": {
-    "total_return": 5.978002455826689,
-    "cagr": 0.5513185457044321,
+    "total_return": 5.976524116750214,
+    "cagr": 0.5512442560393342,
     "max_drawdown": -0.3847188666068162,
-    "sharpe": 1.2019252032566161,
+    "sharpe": 1.2018171977590983,
     "trades": 379,
     "win_rate": 0.39577836411609496,
     "profit_factor": 1.631299184120639,
     "avg_win": 907.126875197969,
     "avg_loss": -364.2421422766913,
-    "end_equity": 69735.92317761065,
+    "end_equity": 69721.14913003468,
     "avg_leverage": 1.9653825857519789,
     "liquidations": 0
    },
@@ -995,7 +995,7 @@
     ],
     [
      "2026-12-19",
-     69735.92
+     69721.15
     ]
    ]
   },
@@ -1004,16 +1004,16 @@
    "name": "Quick trend (profit at 2x risk)",
    "about": "The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.",
    "metrics": {
-    "total_return": 21.329075526189712,
-    "cagr": 1.0177770009756655,
+    "total_return": 21.31602640787881,
+    "cagr": 1.0175104190484947,
     "max_drawdown": -0.3672327151834648,
-    "sharpe": 1.6451253708721871,
+    "sharpe": 1.6448513339013793,
     "trades": 782,
     "win_rate": 0.38107416879795397,
     "profit_factor": 2.485996531476491,
     "avg_win": 1136.6813832998087,
     "avg_loss": -281.51992050461,
-    "end_equity": 223230.68493199884,
+    "end_equity": 223100.22885400828,
     "avg_leverage": 2.086329923273657,
     "liquidations": 0
    },
@@ -1982,7 +1982,7 @@
     ],
     [
      "2026-12-19",
-     223230.68
+     223100.23
     ]
    ]
   },
@@ -1991,16 +1991,16 @@
    "name": "Multi-horizon trend (AQR-style)",
    "about": "Time-series momentum as in Hurst, Ooi & Pedersen's 'A Century of Evidence on Trend-Following' (AQR): equal votes from the 1-, 3- and 12-month returns. Long when most are up, short when most are down. Size is set by volatility (a 2.5 ATR stop at about 1% risk), so quiet and wild markets carry similar risk. Exits when the vote flips.",
    "metrics": {
-    "total_return": 1.7569635552970784,
-    "cagr": 0.2576120158383073,
+    "total_return": 1.7557158718377113,
+    "cagr": 0.2574833554041278,
     "max_drawdown": -0.3091069255078175,
-    "sharpe": 0.970453483742971,
+    "sharpe": 0.9700695973037793,
     "trades": 797,
     "win_rate": 0.2998745294855709,
-    "profit_factor": 1.389259791274377,
+    "profit_factor": 1.389195186845274,
     "avg_win": 275.43339657129064,
-    "avg_loss": -84.91742834801991,
-    "end_equity": 27569.635552970783,
+    "avg_loss": -84.92137742733665,
+    "end_equity": 27557.15871837711,
     "avg_leverage": 1.5360225846925972,
     "liquidations": 0
    },
@@ -2038,7 +2038,7 @@
     {
      "asset": "Ether",
      "trades": 150,
-     "pnl": -506.55198031838495,
+     "pnl": -508.75556657712974,
      "wins": 38
     }
    ],
@@ -2969,7 +2969,7 @@
     ],
     [
      "2026-12-19",
-     27569.64
+     27557.16
     ]
    ]
   },
@@ -2978,16 +2978,16 @@
    "name": "Fast trend (9/20 EMA + anchored VWAP)",
    "about": "Daily: long when price is above its 9-day and 20-day EMAs and its VWAP anchored at the last 9/20 cross, short when below all three, flat otherwise. Leverage scales with how far apart the 9 and 20 EMAs are (strength). Crypto only. 2.5 ATR stop; exits when the setup no longer holds.",
    "metrics": {
-    "total_return": 2.3136804722187025,
-    "cagr": 0.31099534358863634,
+    "total_return": 2.3124204066406997,
+    "cagr": 0.31088265071433896,
     "max_drawdown": -0.26343863286947966,
-    "sharpe": 1.1772723662238913,
+    "sharpe": 1.1769252510064963,
     "trades": 373,
     "win_rate": 0.3136729222520107,
     "profit_factor": 1.7167097688902473,
     "avg_win": 346.41905291704336,
     "avg_loss": -92.22545106202776,
-    "end_equity": 33133.47867969144,
+    "end_equity": 33120.879288677796,
     "avg_leverage": 1.3793297587131368,
     "liquidations": 0
    },
@@ -3938,7 +3938,7 @@
     ],
     [
      "2026-12-19",
-     33133.48
+     33120.88
     ]
    ]
   }
@@ -3946,16 +3946,16 @@
  "benchmark": {
   "name": "Buy and hold, equal weight",
   "metrics": {
-   "total_return": 0.9642835215819119,
-   "cagr": 0.17588059179132554,
+   "total_return": 0.9655548991079155,
+   "cagr": 0.17606319245827096,
    "max_drawdown": -0.5447652992485426,
-   "sharpe": 0.5996421105783434,
+   "sharpe": 0.6000170333199261,
    "trades": 0,
    "win_rate": null,
    "profit_factor": null,
    "avg_win": null,
    "avg_loss": null,
-   "end_equity": 19642.83521581912
+   "end_equity": 19655.548991079155
   },
   "equity": [
    [
@@ -4832,7 +4832,7 @@
    ],
    [
     "2026-12-19",
-    19642.84
+    19655.55
    ]
   ]
  }
