@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-20 06:59 UTC",
- "windows": 18441,
+ "generated": "2026-12-20 08:51 UTC",
+ "windows": 18465,
  "first": "2026-10-16T12:15:00+00:00",
- "last": "2026-12-20T06:45:00+00:00",
- "holdout_from": "2026-11-28T16:45:00+00:00",
+ "last": "2026-12-20T08:45:00+00:00",
+ "holdout_from": "2026-11-28T18:00:00+00:00",
  "versions_ever": 197,
  "t_bar": 3.48,
  "costs": {
@@ -21,7 +21,7 @@
    "note": "avg_paid_over_ask is measured only on orders from Dec 15 on; older orders had a limit of ask + slip_cap"
   }
  },
- "windows_with_bot_snapshots": 3619,
+ "windows_with_bot_snapshots": 3643,
  "live_candidates": [
   "wave7: quiet reversal, low Coinbase volume AND Asia hours"
  ],
@@ -544,8 +544,8 @@
     "avg_c": -0.75,
     "per_dollar_risked": -0.021,
     "t": -0.45,
-    "half1_c": 1.41,
-    "half2_c": -5.36,
+    "half1_c": 1.33,
+    "half2_c": -5.2,
     "max_loss_streak": 17,
     "max_dd_c": -2062.4,
     "total_c": -608.1,
@@ -553,14 +553,14 @@
     "passed": false
    },
    "discovery": {
-    "n": 551,
-    "avg_c": 1.41,
-    "t": 0.69
+    "n": 552,
+    "avg_c": 1.33,
+    "t": 0.65
    },
    "holdout": {
-    "n": 259,
-    "avg_c": -5.36,
-    "t": -1.87
+    "n": 258,
+    "avg_c": -5.2,
+    "t": -1.82
    },
    "forward": {
     "n": 74,
@@ -844,17 +844,17 @@
   },
   "busy_rule: original, busy move AND Kalshi volume top half": {
    "full": {
-    "n": 1036,
-    "win": 0.264,
+    "n": 1037,
+    "win": 0.265,
     "rr": 2.52,
-    "avg_c": -1.51,
-    "per_dollar_risked": -0.054,
-    "t": -1.23,
+    "avg_c": -1.49,
+    "per_dollar_risked": -0.053,
+    "t": -1.22,
     "half1_c": 0.16,
-    "half2_c": -2.69,
+    "half2_c": -2.65,
     "max_loss_streak": 19,
-    "max_dd_c": -2779.2,
-    "total_c": -1566.7,
+    "max_dd_c": -2758.2,
+    "total_c": -1545.7,
     "meets_goal": false,
     "passed": false
    },
@@ -864,9 +864,9 @@
     "t": 0.08
    },
    "holdout": {
-    "n": 607,
-    "avg_c": -2.69,
-    "t": -1.74
+    "n": 608,
+    "avg_c": -2.65,
+    "t": -1.72
    },
    "forward": {
     "n": 102,
@@ -878,85 +878,51 @@
   },
   "wave3: quiet reversal replica: fade 1.5+ typical 15-min moves, 25-75c, any": {
    "full": {
-    "n": 3326,
+    "n": 3330,
     "win": 0.445,
     "rr": 1.22,
     "avg_c": -0.61,
-    "per_dollar_risked": -0.013,
-    "t": -0.72,
-    "half1_c": -0.2,
-    "half2_c": -1.37,
+    "per_dollar_risked": -0.014,
+    "t": -0.73,
+    "half1_c": -0.21,
+    "half2_c": -1.38,
     "max_loss_streak": 35,
     "max_dd_c": -4656.0,
-    "total_c": -2019.0,
+    "total_c": -2047.0,
     "meets_goal": false,
     "passed": false
    },
    "discovery": {
-    "n": 2170,
-    "avg_c": -0.2,
-    "t": -0.19
+    "n": 2172,
+    "avg_c": -0.21,
+    "t": -0.2
    },
    "holdout": {
-    "n": 1156,
-    "avg_c": -1.37,
-    "t": -0.97
+    "n": 1158,
+    "avg_c": -1.38,
+    "t": -0.98
    },
    "forward": {
-    "n": 190,
-    "avg_c": 3.77,
-    "t": 1.1
-   },
-   "passed": false,
-   "meets_goal_3to1_25pct": false
-  },
-  "R2 averaging-adjusted fair value, minutes 11-14, cheap side <=25c with 8c+ edge, hold": {
-   "full": {
-    "n": 2004,
-    "win": 0.168,
-    "rr": 5.09,
-    "avg_c": 0.35,
-    "per_dollar_risked": 0.021,
-    "t": 0.42,
-    "half1_c": -0.26,
-    "half2_c": 2.24,
-    "max_loss_streak": 37,
-    "max_dd_c": -1866.7,
-    "total_c": 696.8,
-    "meets_goal": false,
-    "passed": false
-   },
-   "discovery": {
-    "n": 1516,
-    "avg_c": -0.26,
-    "t": -0.28
-   },
-   "holdout": {
-    "n": 488,
-    "avg_c": 2.24,
-    "t": 1.29
-   },
-   "forward": {
-    "n": 108,
-    "avg_c": 3.54,
-    "t": 0.92
+    "n": 194,
+    "avg_c": 3.55,
+    "t": 1.05
    },
    "passed": false,
    "meets_goal_3to1_25pct": false
   },
   "C1 fade: push 2.5+ typical 3-min moves, strike within 1.0 remaining moves, ask <= 15c": {
    "full": {
-    "n": 11,
-    "win": 0.091,
-    "rr": 5.29,
-    "avg_c": -6.73,
-    "per_dollar_risked": -0.425,
-    "t": -0.75,
+    "n": 12,
+    "win": 0.083,
+    "rr": 5.25,
+    "avg_c": -7.58,
+    "per_dollar_risked": -0.476,
+    "t": -0.92,
     "half1_c": -3.75,
-    "half2_c": -14.67,
-    "max_loss_streak": 7,
-    "max_dd_c": -110.0,
-    "total_c": -74.0,
+    "half2_c": -15.25,
+    "max_loss_streak": 8,
+    "max_dd_c": -127.0,
+    "total_c": -91.0,
     "meets_goal": false,
     "passed": false
    },
@@ -966,31 +932,65 @@
     "t": -0.3
    },
    "holdout": {
-    "n": 3,
-    "avg_c": -14.67,
-    "t": -12.2
+    "n": 4,
+    "avg_c": -15.25,
+    "t": -14.79
    },
    "forward": {
-    "n": 1,
+    "n": 2,
     "avg_c": -17.0,
     "t": null
    },
    "passed": false,
    "meets_goal_3to1_25pct": false
   },
+  "R2 averaging-adjusted fair value, minutes 11-14, cheap side <=25c with 8c+ edge, hold": {
+   "full": {
+    "n": 2007,
+    "win": 0.167,
+    "rr": 5.09,
+    "avg_c": 0.32,
+    "per_dollar_risked": 0.02,
+    "t": 0.39,
+    "half1_c": -0.28,
+    "half2_c": 2.2,
+    "max_loss_streak": 37,
+    "max_dd_c": -1866.7,
+    "total_c": 649.0,
+    "meets_goal": false,
+    "passed": false
+   },
+   "discovery": {
+    "n": 1518,
+    "avg_c": -0.28,
+    "t": -0.3
+   },
+   "holdout": {
+    "n": 489,
+    "avg_c": 2.2,
+    "t": 1.28
+   },
+   "forward": {
+    "n": 111,
+    "avg_c": 3.01,
+    "t": 0.8
+   },
+   "passed": false,
+   "meets_goal_3to1_25pct": false
+  },
   "busy5: busy by vr > 0.90: favourite 62-88c while Kalshi's implied volatility is 2.0x+ the real one (fair 3c+ over cost)": {
    "full": {
-    "n": 301,
-    "win": 0.734,
+    "n": 302,
+    "win": 0.735,
     "rr": 0.31,
-    "avg_c": -2.66,
-    "per_dollar_risked": -0.035,
-    "t": -1.08,
+    "avg_c": -2.53,
+    "per_dollar_risked": -0.033,
+    "t": -1.03,
     "half1_c": -1.07,
-    "half2_c": -5.8,
+    "half2_c": -5.4,
     "max_loss_streak": 9,
     "max_dd_c": -1027.0,
-    "total_c": -800.0,
+    "total_c": -765.0,
     "meets_goal": false,
     "passed": false
    },
@@ -1000,14 +1000,14 @@
     "t": -0.37
    },
    "holdout": {
-    "n": 101,
-    "avg_c": -5.8,
-    "t": -1.28
+    "n": 102,
+    "avg_c": -5.4,
+    "t": -1.2
    },
    "forward": {
-    "n": 15,
-    "avg_c": -8.13,
-    "t": -0.73
+    "n": 16,
+    "avg_c": -5.44,
+    "t": -0.51
    },
    "passed": false,
    "meets_goal_3to1_25pct": false
@@ -1114,6 +1114,40 @@
    "passed": false,
    "meets_goal_3to1_25pct": true
   },
+  "busy5: busy by vr > 0.90: late favorite, spot 1.5+ remaining moves past strike, 75-92c": {
+   "full": {
+    "n": 421,
+    "win": 0.895,
+    "rr": 0.11,
+    "avg_c": -0.92,
+    "per_dollar_risked": -0.01,
+    "t": -0.62,
+    "half1_c": -1.03,
+    "half2_c": -0.7,
+    "max_loss_streak": 3,
+    "max_dd_c": -824.2,
+    "total_c": -386.9,
+    "meets_goal": false,
+    "passed": false
+   },
+   "discovery": {
+    "n": 281,
+    "avg_c": -1.03,
+    "t": -0.56
+   },
+   "holdout": {
+    "n": 140,
+    "avg_c": -0.7,
+    "t": -0.27
+   },
+   "forward": {
+    "n": 17,
+    "avg_c": 4.98,
+    "t": 0.8
+   },
+   "passed": false,
+   "meets_goal_3to1_25pct": false
+  },
   "C1 fade: push 1.5+ typical 3-min moves, strike within 0.5 remaining moves, ask <= 20c": {
    "full": {
     "n": 8,
@@ -1178,40 +1212,6 @@
     "n": 0,
     "avg_c": null,
     "t": null
-   },
-   "passed": false,
-   "meets_goal_3to1_25pct": false
-  },
-  "busy5: busy by vr > 0.90: late favorite, spot 1.5+ remaining moves past strike, 75-92c": {
-   "full": {
-    "n": 421,
-    "win": 0.895,
-    "rr": 0.11,
-    "avg_c": -0.92,
-    "per_dollar_risked": -0.01,
-    "t": -0.62,
-    "half1_c": -1.07,
-    "half2_c": -0.63,
-    "max_loss_streak": 3,
-    "max_dd_c": -824.2,
-    "total_c": -386.9,
-    "meets_goal": false,
-    "passed": false
-   },
-   "discovery": {
-    "n": 280,
-    "avg_c": -1.07,
-    "t": -0.58
-   },
-   "holdout": {
-    "n": 141,
-    "avg_c": -0.63,
-    "t": -0.25
-   },
-   "forward": {
-    "n": 17,
-    "avg_c": 4.98,
-    "t": 0.8
    },
    "passed": false,
    "meets_goal_3to1_25pct": false
@@ -1286,17 +1286,17 @@
   },
   "wave3: quiet reversal replica: fade 2.0+ typical 15-min moves, 25-75c, any": {
    "full": {
-    "n": 1504,
-    "win": 0.436,
+    "n": 1505,
+    "win": 0.435,
     "rr": 1.2,
-    "avg_c": -1.78,
-    "per_dollar_risked": -0.039,
-    "t": -1.45,
+    "avg_c": -1.81,
+    "per_dollar_risked": -0.04,
+    "t": -1.47,
     "half1_c": -1.07,
-    "half2_c": -3.09,
+    "half2_c": -3.15,
     "max_loss_streak": 21,
     "max_dd_c": -3787.0,
-    "total_c": -2684.0,
+    "total_c": -2720.0,
     "meets_goal": false,
     "passed": false
    },
@@ -1306,14 +1306,14 @@
     "t": -0.69
    },
    "holdout": {
-    "n": 532,
-    "avg_c": -3.09,
-    "t": -1.52
+    "n": 533,
+    "avg_c": -3.15,
+    "t": -1.55
    },
    "forward": {
-    "n": 99,
-    "avg_c": 5.39,
-    "t": 1.17
+    "n": 100,
+    "avg_c": 4.98,
+    "t": 1.08
    },
    "passed": false,
    "meets_goal_3to1_25pct": false
