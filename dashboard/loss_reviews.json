@@ -1,6 +1,12 @@
 {
  "rows": [
   {
+   "rid": "2026-12-20 03:00 UTC-0",
+   "at": "2026-12-20 03:00 UTC",
+   "version": "fifteen_kronos",
+   "change": "fifteen_kronos: now skips bets where minutes left is under 6 (lost -47% per $1 over 78 bets, held in both halves)"
+  },
+  {
    "rid": "2026-12-20 02:16 UTC-0",
    "at": "2026-12-20 02:16 UTC",
    "version": "fifteen_kronos",
@@ -659,12 +665,6 @@
    "at": "2026-12-17 08:16 UTC",
    "version": "all",
    "change": "no change: no loss pattern held up in both halves"
-  },
-  {
-   "rid": "2026-12-17 07:31 UTC-0",
-   "at": "2026-12-17 07:31 UTC",
-   "version": "all",
-   "change": "no change: no loss pattern held up in both halves"
   }
  ],
  "rules": [
@@ -673,18 +673,18 @@
    "version": "fifteen",
    "rule": "skip momentum = with the 15-min move",
    "since": "2026-12-18",
-   "bets": 2543,
-   "return_per_dollar": -0.131,
-   "t": -4.34
+   "bets": 2544,
+   "return_per_dollar": -0.132,
+   "t": -4.35
   },
   {
    "rid": "rule-fifteen-coin-ETH",
    "version": "fifteen",
    "rule": "skip coin = ETH",
    "since": "2026-12-19",
-   "bets": 1964,
-   "return_per_dollar": -0.089,
-   "t": -2.1
+   "bets": 1966,
+   "return_per_dollar": -0.09,
+   "t": -2.12
   },
   {
    "rid": "rule-fifteen-price-30-45c",
@@ -817,9 +817,9 @@
    "version": "fifteen_kronos",
    "rule": "skip edge = 20c+",
    "since": "2026-12-10",
-   "bets": 455,
-   "return_per_dollar": -0.14,
-   "t": -2.33
+   "bets": 457,
+   "return_per_dollar": -0.138,
+   "t": -2.3
   },
   {
    "rid": "rule-fifteen_kronos-time (ET)-12-6 PM",
@@ -865,6 +865,15 @@
    "bets": 171,
    "return_per_dollar": -0.235,
    "t": -2.34
+  },
+  {
+   "rid": "rule-fifteen_kronos-minutes left-under 6",
+   "version": "fifteen_kronos",
+   "rule": "skip minutes left = under 6",
+   "since": "2026-12-20",
+   "bets": 78,
+   "return_per_dollar": -0.47,
+   "t": -4.2
   },
   {
    "rid": "rule-fifteen_m7-coin-ETH",
@@ -1016,9 +1025,9 @@
    "wid": "fifteen-momentum: with the 15-min move",
    "version": "fifteen",
    "group": "momentum: with the 15-min move",
-   "bets": 2543,
-   "return_per_dollar": -0.131,
-   "t": -4.34
+   "bets": 2544,
+   "return_per_dollar": -0.132,
+   "t": -4.35
   },
   {
    "wid": "fifteen-price: 30-45c",
@@ -1032,9 +1041,9 @@
    "wid": "fifteen-minutes left: 10+",
    "version": "fifteen",
    "group": "minutes left: 10+",
-   "bets": 3746,
+   "bets": 3747,
    "return_per_dollar": -0.05,
-   "t": -2.12
+   "t": -2.13
   },
   {
    "wid": "fifteen_book-momentum: with the 15-min move",
@@ -1117,20 +1126,20 @@
    "t": -2.04
   },
   {
+   "wid": "fifteen_fade-time (ET): 6 PM-12 AM",
+   "version": "fifteen_fade",
+   "group": "time (ET): 6 PM-12 AM",
+   "bets": 648,
+   "return_per_dollar": -0.044,
+   "t": -0.93
+  },
+  {
    "wid": "fifteen_fade-edge: 20c+",
    "version": "fifteen_fade",
    "group": "edge: 20c+",
-   "bets": 200,
-   "return_per_dollar": -0.085,
-   "t": -0.91
-  },
-  {
-   "wid": "fifteen_fade-price: 55-70c",
-   "version": "fifteen_fade",
-   "group": "price: 55-70c",
-   "bets": 186,
-   "return_per_dollar": -0.045,
-   "t": -0.75
+   "bets": 204,
+   "return_per_dollar": -0.083,
+   "t": -0.89
   },
   {
    "wid": "fifteen_fadeq-side: yes",
@@ -1160,9 +1169,9 @@
    "wid": "fifteen_kronos-minutes left: under 6",
    "version": "fifteen_kronos",
    "group": "minutes left: under 6",
-   "bets": 76,
-   "return_per_dollar": -0.49,
-   "t": -4.3
+   "bets": 78,
+   "return_per_dollar": -0.47,
+   "t": -4.2
   },
   {
    "wid": "fifteen_kronos-coin: ETH",
@@ -1224,9 +1233,9 @@
    "wid": "fifteen_mid-momentum: with the 15-min move",
    "version": "fifteen_mid",
    "group": "momentum: with the 15-min move",
-   "bets": 1039,
+   "bets": 1040,
    "return_per_dollar": -0.03,
-   "t": -0.96
+   "t": -0.99
   },
   {
    "wid": "fifteen_o5-coin: SOL",
@@ -1264,17 +1273,17 @@
    "wid": "fifteen_peak-edge: 20c+",
    "version": "fifteen_peak",
    "group": "edge: 20c+",
-   "bets": 192,
-   "return_per_dollar": -0.202,
-   "t": -1.66
+   "bets": 195,
+   "return_per_dollar": -0.206,
+   "t": -1.72
   },
   {
    "wid": "fifteen_peak-price: 30-45c",
    "version": "fifteen_peak",
    "group": "price: 30-45c",
-   "bets": 931,
-   "return_per_dollar": -0.036,
-   "t": -0.87
+   "bets": 932,
+   "return_per_dollar": -0.037,
+   "t": -0.9
   }
  ],
  "meta": [
