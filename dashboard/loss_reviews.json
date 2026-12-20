@@ -1,6 +1,12 @@
 {
  "rows": [
   {
+   "rid": "2026-12-20 08:16 UTC-0",
+   "at": "2026-12-20 08:16 UTC",
+   "version": "fifteen_fade",
+   "change": "fifteen_fade: now skips bets where time (ET) is 12-6 AM (lost -15% per $1 over 302 bets, held in both halves)"
+  },
+  {
    "rid": "2026-12-20 07:30 UTC-0",
    "at": "2026-12-20 07:30 UTC",
    "version": "all",
@@ -659,12 +665,6 @@
    "at": "2026-12-17 13:30 UTC",
    "version": "all",
    "change": "no change: no loss pattern held up in both halves"
-  },
-  {
-   "rid": "2026-12-17 12:45 UTC-0",
-   "at": "2026-12-17 12:45 UTC",
-   "version": "all",
-   "change": "no change: no loss pattern held up in both halves"
   }
  ],
  "rules": [
@@ -682,9 +682,9 @@
    "version": "fifteen",
    "rule": "skip coin = ETH",
    "since": "2026-12-19",
-   "bets": 1974,
+   "bets": 1975,
    "return_per_dollar": -0.094,
-   "t": -2.21
+   "t": -2.23
   },
   {
    "rid": "rule-fifteen-price-30-45c",
@@ -793,6 +793,15 @@
    "bets": 66,
    "return_per_dollar": -0.399,
    "t": -2.92
+  },
+  {
+   "rid": "rule-fifteen_fade-time (ET)-12-6 AM",
+   "version": "fifteen_fade",
+   "rule": "skip time (ET) = 12-6 AM",
+   "since": "2026-12-20",
+   "bets": 302,
+   "return_per_dollar": -0.153,
+   "t": -2.28
   },
   {
    "rid": "rule-fifteen_fadeq-side-yes",
@@ -1041,9 +1050,9 @@
    "wid": "fifteen-coin: ETH",
    "version": "fifteen",
    "group": "coin: ETH",
-   "bets": 1974,
+   "bets": 1975,
    "return_per_dollar": -0.094,
-   "t": -2.21
+   "t": -2.23
   },
   {
    "wid": "fifteen_book-momentum: with the 15-min move",
@@ -1121,9 +1130,9 @@
    "wid": "fifteen_fade-time (ET): 12-6 AM",
    "version": "fifteen_fade",
    "group": "time (ET): 12-6 AM",
-   "bets": 293,
-   "return_per_dollar": -0.127,
-   "t": -1.85
+   "bets": 302,
+   "return_per_dollar": -0.153,
+   "t": -2.28
   },
   {
    "wid": "fifteen_fade-time (ET): 6 PM-12 AM",
@@ -1233,9 +1242,9 @@
    "wid": "fifteen_mid-momentum: with the 15-min move",
    "version": "fifteen_mid",
    "group": "momentum: with the 15-min move",
-   "bets": 1047,
-   "return_per_dollar": -0.032,
-   "t": -1.03
+   "bets": 1048,
+   "return_per_dollar": -0.031,
+   "t": -1.0
   },
   {
    "wid": "fifteen_o5-coin: SOL",
