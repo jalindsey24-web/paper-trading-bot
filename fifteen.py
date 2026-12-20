@@ -202,7 +202,7 @@ LIVE_PAUSED = False  # Mel, Dec 8 14:07 UTC: "Turn the 15 min on if it's off" (a
 BUSY_MIN_MOVE = 0.10  # percent
 DEEP_LONGSHOT_MAX = 0.03  # Mel, Dec 15 12:06 UTC: the original's bets priced under 3c go to real money in any market (paper: 78 bets, 4 won, +55c per $1, t 0.7; not a passed test)
 DEEP_LONGSHOT_BET = 1.00  # Mel, Dec 15 12:06 UTC: slightly smaller than the usual $1.50 for these
-BUSY_EXEMPT = {"fifteen_fadeq"}  # Mel, Dec 10 12:09 UTC (card): the quiet-market reversal is built for quiet markets, so the busy rule does not apply to it
+BUSY_EXEMPT = {"fifteen_fadeq", "fifteen_fadeqa"}  # Mel, Dec 10 12:09 UTC (card): the quiet-market reversal is built for quiet markets, so the busy rule does not apply to it
 
 
 def busy(notes):
@@ -218,7 +218,7 @@ LIVE_OFF = set()  # was {"fifteen"} Dec 9 02:47-15:21
 ORIGINAL_REAL_ONLY = False  # was True (Dec 8 13:32 - Dec 9 02:50)
 # Mel, Dec 9 02:50 UTC: real 15-min money on exactly these three versions, mirroring their paper bets: the quiet-market
 # reversal, the Kronos version and the 15c+ edge version. Everything else (the original included) is paper only.
-REAL_ONLY = {"fifteen_fadeq"}  # Mel, Dec 16 19:22 UTC: "don't use the strategy that lost the entire wallet ... just use the ones that are good": the original ("fifteen") is off real money (paper continues)
+REAL_ONLY = {"fifteen_fadeq", "fifteen_fadeqa"}  # fadeqa: passed the 15-min pipeline Dec 20 (Mel, Dec 15: passes go to real money right away). Mel, Dec 16 19:22 UTC: "don't use the strategy that lost the entire wallet ... just use the ones that are good": the original ("fifteen") is off real money (paper continues)
 _REAL_ONLY_BEFORE_DEC16 = {"fifteen_fadeq", "fifteen"}  # Mel, Dec 9 15:21 UTC: "apply any passing strategy and use the strategy from the original successful run": the quiet reversal (only pass) + the original as it ran Dec 7; Kronos and 15c+ (not passed) back to paper
 LIVE_SYMBOLS = {"BTC-USD", "ETH-USD", "SOL-USD"}  # BTC-only rule of Dec 8 16:57 replaced by Mel's Dec 9 pick  # Mel, Dec 8 16:57 UTC: real 15-min bets on BTC only for now (ETH/SOL paper only)
 
@@ -384,6 +384,7 @@ def settle(w, log):
 # use one with the original once it does better). Each has its own paper wallet; the promoter moves one to real money when
 # its paper record over the last 14 days is profitable AND beats the original 15-minute bot's per-dollar return.
 VARIANTS = {
+    "fifteen_fadeqa": "quiet reversal, low volume, Asia hours (passed the 15-min pipeline Dec 20: +10.9c/bet on 261, t 3.68; holdout +9.8c on 91, t 2.0): quiet-market reversal only when the window ends 00:00-07:45 UTC and Coinbase volume over the last hour is under the past day's median hour",
     "fifteen_fadeq": "quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",  # checked first on every look (Mel, Dec 8 10:32), then all trade as normal
     "fifteen_peak": "waits until the 5c+ edge stops growing (compared with about a minute earlier)",
     "fifteen_m7": "waits until minute 7, then takes the first 5c edge",
@@ -397,6 +398,7 @@ VARIANTS = {
 }
 FADE_Z, FADE_LO, FADE_HI = 1.0, 0.25, 0.75
 QUIET_Z, QUIET_VOLR = 1.5, 0.90
+ASIA_END_HOUR, LOWVOL_SV = 8, 1.0  # fifteen_fadeqa (ideas15/wave7.py): window end hour < 8 UTC, spot volume ratio < 1.0
 FADEQ_QUIET_ONLY = True  # Mel, Dec 17 02:48 UTC (card): back to quiet markets only (60-day test: quiet +2.3c/bet on 1,111, busy -2.3c on 2,111). Was False from Dec 16 19:22.
 
 
@@ -422,6 +424,37 @@ def vol_ratio(sym, closes):
         cache[sym] = c; json.dump(cache, open(path, "w"))
     r60 = sorted(abs(math.log(b / a)) for a, b in zip(closes[-61:-1], closes[-60:]))
     return r60[30] / max(c["sday"], 1e-9) if len(r60) >= 60 else None
+
+
+def spot_vol_ratio(sym):
+    """Coinbase volume of the last 60 min vs the median 60-min volume over the past day (as fifteen_rr3.spot_volr; cached 2 min)."""
+    path = "/tmp/vol_spot.json"
+    try: cache = json.load(open(path))
+    except Exception: cache = {}
+    c = cache.get(sym) or {}
+    now = dt.datetime.now(dt.timezone.utc).timestamp()
+    if c and now - c.get("at", 0) < 120: return c.get("sv")
+    import time as _t
+    end = dt.datetime.now(dt.timezone.utc).replace(second=0, microsecond=0); out = {}; t = end
+    while t > end - dt.timedelta(days=1.05):
+        s = t - dt.timedelta(minutes=300)
+        req = urllib.request.Request(f"https://api.exchange.coinbase.com/products/{sym}/candles?granularity=60&start={s.isoformat()}&end={t.isoformat()}",
+                                     headers={"Accept": "application/json", "User-Agent": "paper-trading-bot"})
+        rows = []
+        for k in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=15) as r: rows = json.load(r); break
+            except Exception: _t.sleep(1 + k)
+        for ts, _l, _h, _o, _c, v, *_ in rows: out[int(ts)] = float(v)
+        t = s; _t.sleep(0.12)
+    vols = [out[k] for k in sorted(out) if k < end.timestamp()]  # completed 1-min bars only, like the test
+    sv = None
+    if len(vols) >= 1440:
+        j = len(vols) - 1
+        hv = [sum(vols[j - k * 60 - 59:j - k * 60 + 1]) for k in range(24)]
+        sv = round(hv[0] / max(sorted(hv)[12], 1e-9), 3)
+    cache[sym] = {"at": now, "sv": sv}; json.dump(cache, open(path, "w"))
+    return sv
 
 
 def fade_pick(notes, yes_ask, no_ask, zmin=None):
@@ -578,16 +611,21 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         pick = "yes" if imb > 0 else "no"; ask = yes_ask if pick == "yes" else no_ask
         if not 0.05 <= ask <= 0.90: return f"pass: {pick} costs {ask * 100:.0f}c"
         prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
-    if key in ("fifteen_fade", "fifteen_fadeq"):
+    if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa"):
         if left < 3: return "pass: under 3 min left"
-        if key == "fifteen_fadeq" and FADEQ_QUIET_ONLY:
+        if key == "fifteen_fadeqa" and end.hour >= ASIA_END_HOUR: return "pass: outside Asia hours (windows ending 00:00-07:45 UTC)"
+        if key == "fifteen_fadeqa" or (key == "fifteen_fadeq" and FADEQ_QUIET_ONLY):
             vr = look.get("vol_ratio")
             if vr is None or vr > QUIET_VOLR: return f"pass: market not quiet (hour/day move {vr})"
-        fp, why = fade_pick(notes, yes_ask, no_ask, QUIET_Z if key == "fifteen_fadeq" else FADE_Z)
+        fp, why = fade_pick(notes, yes_ask, no_ask, QUIET_Z if key in ("fifteen_fadeq", "fifteen_fadeqa") else FADE_Z)
         if not fp: return why
+        if key == "fifteen_fadeqa":
+            try: sv = spot_vol_ratio(sym)
+            except Exception: sv = None
+            if sv is None or sv >= LOWVOL_SV: return f"pass: Coinbase hour volume {sv} of the day's median hour"
         pick, ask, fade_z = fp; prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
     if not dry:
-        ok2, why2 = second_bet_ok(prior, pick, ask, 1.0 if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_book") else edge, now)
+        ok2, why2 = second_bet_ok(prior, pick, ask, 1.0 if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa", "fifteen_book") else edge, now)
         if not ok2: return why2
     hist = vw.setdefault("edge_hist", {}).setdefault(sym, [])
     if not dry: hist[:] = [h for h in hist if h[0] >= start.timestamp()] + [[now.timestamp(), edge]]
@@ -599,7 +637,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         ok = 15 - left >= 7 and edge >= EDGE_MIN
     elif key == "fifteen_mid":
         ok = edge >= EDGE_MIN and 0.45 <= ask < 0.55
-    elif key in ("fifteen_fade", "fifteen_fadeq", "fifteen_book"):
+    elif key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa", "fifteen_book"):
         ok = True
     elif key == "fifteen_e15":
         ok = edge >= 0.15
@@ -616,7 +654,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         pass
     if dry: return {"key": key, "pick": pick, "ask": ask, "edge": edge}
     kelly = edge / (1 - ask)
-    stake = vw["cash"] * MAX_STAKE if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_book") else min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
+    stake = vw["cash"] * MAX_STAKE if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa", "fifteen_book") else min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
     contracts = math.floor(stake / (ask + fee(ask)))
     if contracts < 1: return "pass: stake under one contract"
     cost = contracts * (ask + fee(ask)); strength = round(min(100, max(1, 30 + edge * 400)))

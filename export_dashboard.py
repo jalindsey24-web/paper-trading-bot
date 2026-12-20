@@ -151,7 +151,7 @@ if os.path.exists(dbp):
 
 # real 15-minute bets (the owner's one-time exception, $15 budget)
 _SN = {"fifteen": "Original (5c+ edge)", "fifteen_mid": "45-55c", "fifteen_e15": "15c+ edge", "fifteen_o5": "Original (5c+, as it was)", "fifteen_fade": "Reversal",
-       "fifteen_fadeq": "Quiet-market reversal", "fifteen_e10": "10c+ edge", "fifteen_m7": "Minute 7", "fifteen_peak": "Edge peak", "fifteen_kronos": "Kronos"}
+       "fifteen_fadeq": "Quiet-market reversal", "fifteen_fadeqa": "Quiet reversal, low volume, Asia hours", "fifteen_e10": "10c+ edge", "fifteen_m7": "Minute 7", "fifteen_peak": "Edge peak", "fifteen_kronos": "Kronos"}
 _flp = os.path.join(HERE, "wallets", "fifteen_live.json")
 _FL = json.load(open(_flp)) if os.path.exists(_flp) else {"open": [], "closed": [], "log": []}
 FL_ = {"pnl": round(sum(b.get("pnl") or 0 for b in _FL["closed"]), 2), "settled": len(_FL["closed"]), "open": len(_FL["open"]),
