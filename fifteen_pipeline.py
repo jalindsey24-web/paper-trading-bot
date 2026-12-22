@@ -107,8 +107,14 @@ def main(wins):
         ok_d = sd["n"] >= 150 and (sd["avg_c"] or 0) > 0 and (sd["t"] or 0) >= t_bar
         ok_h = sh["n"] >= 50 and (sh["avg_c"] or 0) > 0 and (sh["t"] or 0) >= 1.65
         ok_f = sf["n"] < 50 or (sf["avg_c"] or 0) > 0
-        res[k] = {"full": full, "discovery": sd, "holdout": sh, "forward": sf, "passed": bool(ok_d and ok_h and ok_f),
-                  "meets_goal_3to1_25pct": full.get("meets_goal", False)}
+        passed_now = bool(ok_d and ok_h and ok_f)
+        if passed_now: reg.setdefault("passed", {}).setdefault(k, now.isoformat())
+        # Once a version has passed and gone live, the growing data moves the 2/3 split; it is then judged on what came
+        # after its pass (stays a candidate unless 50+ later bets average <= 0), not re-tested on a shifting split.
+        pa = reg.get("passed", {}).get(k); sp = st([p for e, p, _ in rows if e >= pa]) if pa else None
+        kept = bool(pa) and (sp["n"] < 50 or (sp["avg_c"] or 0) > 0)
+        res[k] = {"full": full, "discovery": sd, "holdout": sh, "forward": sf, "passed": passed_now or kept, "passed_now": passed_now,
+                  "passed_at": pa, "since_pass": sp, "meets_goal_3to1_25pct": full.get("meets_goal", False)}
     os.makedirs(os.path.dirname(REG), exist_ok=True)
     json.dump(reg, open(REG, "w"), indent=1)
     out = {"generated": now.strftime("%Y-%m-%d %H:%M UTC"), "windows": len(wins), "first": ends[0], "last": ends[-1],
