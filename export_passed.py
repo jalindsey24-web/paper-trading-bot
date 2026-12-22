@@ -275,7 +275,20 @@ def _fifteen_tests():
                      "test_passed": bool(v.get("passed") or v.get("passed_now") or name in live),
                      "holdout_bets": h.get("n"), "holdout_cents_per_bet": h.get("avg_c"), "holdout_t": h.get("t"),
                      "paper_bets_14d": None, "paper_win_rate": None, "paper_return_per_dollar": None, "learned_rules": None})
+    # paper combo bets (Mel, Dec 22: "paper trade combos also ... have the results separately"); prices are assumed
+    try: cw = json.load(open(os.path.join(HERE, "wallets", "fifteen_combo.json")))
+    except Exception: cw = {}
+    cnames = {"lean3": "All three coins lean the same way"}
+    cnames.update({k: v[0] for k, v in tests.items()})
+    opn = {}
+    for c in cw.get("open", []): opn[c.get("strategy", "lean3")] = opn.get(c.get("strategy", "lean3"), 0) + 1
+    for k in sorted(set(cw.get("by_strategy", {})) | set(opn), key=lambda k: (k != "lean3", k)):
+        v = cw.get("by_strategy", {}).get(k, {})
+        rows.append({"key": f"combo-{k}", "group": "combo", "version": k, "strategy": cnames.get(k, k), "money": "paper",
+                     "combo_bets": v.get("bets", 0), "combo_won": v.get("won", 0), "combo_open": opn.get(k, 0),
+                     "combo_pnl_cautious": v.get("pnl_cautious", 0), "combo_pnl_multiplied": v.get("pnl_multiplied", 0)})
     meta = [{"label": "Note", "value": "Test = Kalshi's real 15-min prices with fees, cents per $1 contract; passed = 100+ bets, positive, t >= 2. Real bets by strategy are in the locked Real money data (live_bets, live_strats)."}]
+    if cw: meta.append({"label": "Combo", "value": f"Paper only, $10 a combo. Kalshi's real combo prices aren't read yet, so prices are assumed: cautious = the cheapest leg's ask (the most a fair combo could cost); multiplied = the legs' asks multiplied (only right if the coins moved independently, so it flatters results). Started {str((cw.get('closed') or cw.get('open') or [{}])[0].get('opened_at', ''))[:16].replace('T', ' ')} UTC."})
     if p: meta.append({"label": "Pipeline", "value": f"Last pipeline run {p.get('generated')}: {p.get('versions_ever')} ideas tested so far on {p.get('windows')} windows; ideas need a t-stat of {p.get('t_bar')} or more and must hold on later data (from {str(p.get('holdout_from', ''))[:10]})."})
     json.dump({"rows": rows, "meta": meta},
               open(os.path.join(OUT, "fifteen_tests.json"), "w"), indent=1)
