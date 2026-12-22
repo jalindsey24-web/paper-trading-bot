@@ -207,6 +207,16 @@ print(len(rows), "passed rows;", summary)
 
 # 15-minute strategies: each version's test result on Kalshi's real prices next to its running paper record and whether it
 # uses real money (Mel, Dec 8 11:32: dashboard section for 15-minute test data). Real bets per strategy are in the locked bundle.
+def _pipe():
+    try: return json.load(open(os.path.join(HERE, "fifteen_pipeline.json")))
+    except Exception: return {}
+def _pipe_period():
+    p = _pipe(); return f"{str(p.get('first', ''))[:10]} to {str(p.get('last', ''))[:10]}" if p else "pipeline"
+def _pipe_rule(name):
+    v = (_pipe().get("top") or {}).get(name) or {}
+    f, h = v.get("full") or {}, v.get("holdout") or {}
+    return {"n": f.get("n"), "avg": f.get("avg_c"), "t": f.get("t"), "win": f.get("win"), "h_n": h.get("n"), "h_avg": h.get("avg_c"), "h_t": h.get("t")} if f else None
+
 def _fifteen_tests():
     def rule(path, key):
         try: d = json.load(open(os.path.join(HERE, path)))
@@ -228,6 +238,7 @@ def _fifteen_tests():
         "fifteen_fade": ("Reversal: bet against a 1+ typical 15-min move", lambda: rule("fifteen_scalp.json", "reversal: hold to the end"), "30 days"),
         "fifteen_fadeq": ("Quiet-market reversal (1.5+ moves, quiet hour)", lambda: rule("fifteen_regime.json", "fade 15-min momentum (1.5+ typical moves) when volatility is low"), "30 days"),
         "fifteen_kronos": ("Kronos forecast, 5c+ edge", kron, "8 days"),
+        "fifteen_fadeqa": ("Quiet reversal, low volume, Asia hours", lambda: _pipe_rule("wave7: quiet reversal, low Coinbase volume AND Asia hours"), _pipe_period()),
     }
     try: pr = json.load(open(os.path.join(HERE, "promoter.json"))).get("strategies", {})
     except Exception: pr = {}
@@ -245,14 +256,28 @@ def _fifteen_tests():
         try:
             import fifteen as _F
             if key in _F.LIVE_OFF: money = "paper"
+            if getattr(_F, "REAL_ONLY", None): money = "real" if key in _F.REAL_ONLY and key not in _F.LIVE_OFF else "paper"  # real bets only go to REAL_ONLY versions
         except Exception: pass
         rows.append({"key": key, "strategy": name, "money": money,
                      "test_period": period, "test_bets": r.get("n"), "test_cents_per_bet": r.get("avg"), "test_t": r.get("t"),
                      "test_passed": bool(r.get("n", 0) >= 100 and (r.get("avg") or 0) > 0 and (r.get("t") or 0) >= 2),
                      "paper_bets_14d": len(cl), "paper_win_rate": round(sum(1 for b in cl if b.get("won")) / len(cl), 3) if cl else None,
                      "paper_return_per_dollar": round(sum(b.get("pnl", 0) for b in cl) / cost, 3) if cost else None,
-                     "learned_rules": "; ".join(f"skip {x['feature']} = {x['value']}" for x in lr.get(key, [])) or "none"})
-    json.dump({"rows": rows, "meta": [{"label": "Note", "value": "Test = Kalshi's real 15-min prices with fees, cents per $1 contract; passed = 100+ bets, positive, t >= 2. Real bets by strategy are in the locked Real money data (live_bets, live_strats)."}]},
+                     "learned_rules": "; ".join(f"skip {x['feature']} = {x['value']}" for x in lr.get(key, [])) or "none",
+                     "group": "version", "test_win_rate": r.get("win"), "holdout_bets": r.get("h_n"), "holdout_cents_per_bet": r.get("h_avg"), "holdout_t": r.get("h_t")})
+    # the 15-min strategy pipeline's latest results (Mel, Dec 22: show new 15-min data on the dashboard), best first
+    p = _pipe(); live = set(p.get("live_candidates") or [])
+    top = sorted((p.get("top") or {}).items(), key=lambda kv: -((kv[1].get("full") or {}).get("t") or -99))
+    for i, (name, v) in enumerate(top[:25]):
+        f, h = v.get("full") or {}, v.get("holdout") or {}
+        rows.append({"key": f"pipe-{i:02d}", "group": "pipeline", "strategy": name, "money": "real" if name in live else "test",
+                     "test_period": _pipe_period(), "test_bets": f.get("n"), "test_cents_per_bet": f.get("avg_c"), "test_t": f.get("t"), "test_win_rate": f.get("win"),
+                     "test_passed": bool(v.get("passed") or v.get("passed_now") or name in live),
+                     "holdout_bets": h.get("n"), "holdout_cents_per_bet": h.get("avg_c"), "holdout_t": h.get("t"),
+                     "paper_bets_14d": None, "paper_win_rate": None, "paper_return_per_dollar": None, "learned_rules": None})
+    meta = [{"label": "Note", "value": "Test = Kalshi's real 15-min prices with fees, cents per $1 contract; passed = 100+ bets, positive, t >= 2. Real bets by strategy are in the locked Real money data (live_bets, live_strats)."}]
+    if p: meta.append({"label": "Pipeline", "value": f"Last pipeline run {p.get('generated')}: {p.get('versions_ever')} ideas tested so far on {p.get('windows')} windows; ideas need a t-stat of {p.get('t_bar')} or more and must hold on later data (from {str(p.get('holdout_from', ''))[:10]})."})
+    json.dump({"rows": rows, "meta": meta},
               open(os.path.join(OUT, "fifteen_tests.json"), "w"), indent=1)
 
 
