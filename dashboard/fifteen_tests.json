@@ -104,7 +104,7 @@
    "test_cents_per_bet": -1.84,
    "test_t": -2.43,
    "test_passed": false,
-   "paper_bets_14d": 1866,
+   "paper_bets_14d": 1865,
    "paper_win_rate": 0.343,
    "paper_return_per_dollar": -0.007,
    "learned_rules": "skip time (ET) = 6 PM-12 AM",
@@ -123,9 +123,9 @@
    "test_cents_per_bet": -2.21,
    "test_t": -2.13,
    "test_passed": false,
-   "paper_bets_14d": 3260,
-   "paper_win_rate": 0.371,
-   "paper_return_per_dollar": -0.028,
+   "paper_bets_14d": 3259,
+   "paper_win_rate": 0.37,
+   "paper_return_per_dollar": -0.029,
    "learned_rules": "skip price = 30-45c",
    "group": "version",
    "test_win_rate": null,
@@ -269,6 +269,25 @@
   {
    "key": "pipe-03",
    "group": "pipeline",
+   "strategy": "wave14: quiet reversal, away from the 60-min VWAP, Asia hours, low volume",
+   "money": "test",
+   "test_period": "2026-10-16 to 2026-12-22",
+   "test_bets": 348,
+   "test_cents_per_bet": 10.27,
+   "test_t": 4.03,
+   "test_win_rate": 0.52,
+   "test_passed": false,
+   "holdout_bets": 84,
+   "holdout_cents_per_bet": 12.62,
+   "holdout_t": 2.47,
+   "paper_bets_14d": null,
+   "paper_win_rate": null,
+   "paper_return_per_dollar": null,
+   "learned_rules": null
+  },
+  {
+   "key": "pipe-04",
+   "group": "pipeline",
    "strategy": "wave8: quiet reversal, low volume, Asia hours widened to 22-08 UTC",
    "money": "test",
    "test_period": "2026-10-16 to 2026-12-22",
@@ -286,7 +305,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-04",
+   "key": "pipe-05",
    "group": "pipeline",
    "strategy": "wave8: quiet reversal, Asia hours, volume under 1.2x the day's median hour",
    "money": "test",
@@ -305,7 +324,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-05",
+   "key": "pipe-06",
    "group": "pipeline",
    "strategy": "wave8: quiet reversal, low volume, Asia hours, quiet ratio up to 1.0",
    "money": "test",
@@ -324,7 +343,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-06",
+   "key": "pipe-07",
    "group": "pipeline",
    "strategy": "wave8: quiet reversal, low volume, Asia hours, contract 20-80c",
    "money": "test",
@@ -343,7 +362,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-07",
+   "key": "pipe-08",
    "group": "pipeline",
    "strategy": "wave12: live rule + Kalshi volume under median",
    "money": "test",
@@ -362,7 +381,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-08",
+   "key": "pipe-09",
    "group": "pipeline",
    "strategy": "wave10: quiet reversal, low volume, any hour, side 50-75c",
    "money": "test",
@@ -381,7 +400,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-09",
+   "key": "pipe-10",
    "group": "pipeline",
    "strategy": "wave12: live rule + last 5 min under a third of the move",
    "money": "test",
@@ -400,7 +419,26 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-10",
+   "key": "pipe-11",
+   "group": "pipeline",
+   "strategy": "wave14: quiet reversal, away from the day's VWAP, any hour, low volume",
+   "money": "test",
+   "test_period": "2026-10-16 to 2026-12-22",
+   "test_bets": 656,
+   "test_cents_per_bet": 6.19,
+   "test_t": 3.31,
+   "test_win_rate": 0.498,
+   "test_passed": false,
+   "holdout_bets": 194,
+   "holdout_cents_per_bet": 4.62,
+   "holdout_t": 1.37,
+   "paper_bets_14d": null,
+   "paper_win_rate": null,
+   "paper_return_per_dollar": null,
+   "learned_rules": null
+  },
+  {
+   "key": "pipe-12",
    "group": "pipeline",
    "strategy": "wave6: quiet reversal, Asia hours 00-08 UTC",
    "money": "test",
@@ -419,7 +457,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-11",
+   "key": "pipe-13",
    "group": "pipeline",
    "strategy": "wave12: live rule + pulled back half a typical move from the 5-min extreme",
    "money": "test",
@@ -438,7 +476,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-12",
+   "key": "pipe-14",
    "group": "pipeline",
    "strategy": "wave13: live rule + price stretched 3+ typical moves past the 20-min EMA",
    "money": "test",
@@ -457,7 +495,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-13",
+   "key": "pipe-15",
    "group": "pipeline",
    "strategy": "wave4: quiet reversal + Coinbase volume under day median (sv < 1.0)",
    "money": "test",
@@ -476,7 +514,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-14",
+   "key": "pipe-16",
    "group": "pipeline",
    "strategy": "wave10: quiet reversal, any volume, any hour, side 50-75c",
    "money": "test",
@@ -495,7 +533,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-15",
+   "key": "pipe-17",
    "group": "pipeline",
    "strategy": "wave8: quiet reversal, low volume, Asia hours, smaller moves (1.25+ typical)",
    "money": "test",
@@ -514,7 +552,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-16",
+   "key": "pipe-18",
    "group": "pipeline",
    "strategy": "wave7: quiet reversal, low Coinbase volume, contract 35-65c",
    "money": "test",
@@ -533,7 +571,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-17",
+   "key": "pipe-19",
    "group": "pipeline",
    "strategy": "wave3: quiet reversal replica: fade 1.5+ typical 15-min moves, 25-75c, quiet only",
    "money": "test",
@@ -552,7 +590,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-18",
+   "key": "pipe-20",
    "group": "pipeline",
    "strategy": "wave6: quiet reversal, skip the first window of each hour",
    "money": "test",
@@ -571,7 +609,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-19",
+   "key": "pipe-21",
    "group": "pipeline",
    "strategy": "wave4: quiet reversal + move stalling (last minute back toward strike)",
    "money": "test",
@@ -590,7 +628,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-20",
+   "key": "pipe-22",
    "group": "pipeline",
    "strategy": "wave8: quiet reversal, all loosened (22-08 UTC, 1.25+ moves, volume <1.2x, ratio <=1.0)",
    "money": "test",
@@ -609,7 +647,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-21",
+   "key": "pipe-23",
    "group": "pipeline",
    "strategy": "wave4: quiet reversal + contract 35-65c",
    "money": "test",
@@ -628,7 +666,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-22",
+   "key": "pipe-24",
    "group": "pipeline",
    "strategy": "wave6: quiet reversal, weekends only",
    "money": "test",
@@ -641,44 +679,6 @@
    "holdout_bets": 123,
    "holdout_cents_per_bet": 4.75,
    "holdout_t": 1.1,
-   "paper_bets_14d": null,
-   "paper_win_rate": null,
-   "paper_return_per_dollar": null,
-   "learned_rules": null
-  },
-  {
-   "key": "pipe-23",
-   "group": "pipeline",
-   "strategy": "wave9: high-confidence reversal, side under 50c, 1.5+ moves, quiet hour, low volume, Asia hours",
-   "money": "test",
-   "test_period": "2026-10-16 to 2026-12-22",
-   "test_bets": 763,
-   "test_cents_per_bet": 2.48,
-   "test_t": 1.71,
-   "test_win_rate": 0.262,
-   "test_passed": false,
-   "holdout_bets": 186,
-   "holdout_cents_per_bet": -0.75,
-   "holdout_t": -0.27,
-   "paper_bets_14d": null,
-   "paper_win_rate": null,
-   "paper_return_per_dollar": null,
-   "learned_rules": null
-  },
-  {
-   "key": "pipe-24",
-   "group": "pipeline",
-   "strategy": "wave4: quiet reversal + entry by minute 6",
-   "money": "test",
-   "test_period": "2026-10-16 to 2026-12-22",
-   "test_bets": 1172,
-   "test_cents_per_bet": 2.33,
-   "test_t": 1.66,
-   "test_win_rate": 0.462,
-   "test_passed": false,
-   "holdout_bets": 365,
-   "holdout_cents_per_bet": 3.19,
-   "holdout_t": 1.29,
    "paper_bets_14d": null,
    "paper_win_rate": null,
    "paper_return_per_dollar": null,
@@ -704,7 +704,7 @@
    "money": "paper",
    "combo_bets": 56,
    "combo_won": 42,
-   "combo_open": 36,
+   "combo_open": 51,
    "combo_pnl_cautious": 55.38,
    "combo_pnl_multiplied": 237.04
   },
@@ -716,7 +716,7 @@
    "money": "paper",
    "combo_bets": 100,
    "combo_won": 84,
-   "combo_open": 84,
+   "combo_open": 104,
    "combo_pnl_cautious": 211.37,
    "combo_pnl_multiplied": 995.58
   },
@@ -752,7 +752,7 @@
    "money": "paper",
    "combo_bets": 1,
    "combo_won": 0,
-   "combo_open": 0,
+   "combo_open": 1,
    "combo_pnl_cautious": -10.0,
    "combo_pnl_multiplied": -10.0
   },
@@ -828,7 +828,7 @@
   },
   {
    "label": "Pipeline",
-   "value": "Last pipeline run 2026-12-22 20:55 UTC: 225 ideas tested so far on 19185 windows; ideas need a t-stat of 3.51 or more and must hold on later data (from 2026-11-30)."
+   "value": "Last pipeline run 2026-12-22 21:22 UTC: 227 ideas tested so far on 19185 windows; ideas need a t-stat of 3.51 or more and must hold on later data (from 2026-11-30)."
   }
  ]
 }
