@@ -1,0 +1,18 @@
+name: Kalshi combo check (read-only, no trading)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python combo_check.py
+      - run: |
+          git config user.name "paper-trade-bot"; git config user.email "paper-trade-bot@users.noreply.github.com"
+          git add combo_check.json; git diff --cached --quiet || git commit -m "Combo check $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done
