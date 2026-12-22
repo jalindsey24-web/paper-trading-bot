@@ -41,6 +41,39 @@ def spot_moves(cl):
     return out
 
 
+def trend_fields(bars, j):
+    """Price vs 9/20/50-min EMAs (1-min closes), vs 60-min VWAP and vs VWAP since 00:00 UTC, as log ratios
+    (Mel, Dec 22: test VWAP and EMAs as 15-min filters). bars = [(time, close, volume)], j = index of the last closed bar."""
+    if j is None or j < 300: return {"e9": None, "e20": None, "e50": None, "vw60": None, "vwd": None}
+    p = bars[j][1]; out = {}
+    for n in (9, 20, 50):
+        a = 2 / (n + 1); e = bars[j - 299][1]
+        for k in range(j - 298, j + 1): e += a * (bars[k][1] - e)
+        out[f"e{n}"] = round(math.log(p / e), 7)
+    pv = sum(c * v for _, c, v in bars[j - 59:j + 1]); vv = sum(v for _, _, v in bars[j - 59:j + 1])
+    out["vw60"] = round(math.log(p / (pv / vv)), 7) if vv > 0 else None
+    day = bars[j][0].date(); k = j; pv = vv = 0.0
+    while k >= 0 and bars[k][0].date() == day: pv += bars[k][1] * bars[k][2]; vv += bars[k][2]; k -= 1
+    out["vwd"] = round(math.log(p / (pv / vv)), 7) if vv > 0 else None
+    return out
+
+
+def backfill_trend(wins):
+    """Add EMA/VWAP fields to cached windows that predate them (one-time Coinbase refetch per coin)."""
+    need = [w for w in wins if any("vwd" not in L for L in w["looks"].values())]
+    if not need: return
+    now = dt.datetime.now(dt.timezone.utc)
+    for sym in {w["sym"] for w in need}:
+        first = min(dt.datetime.fromisoformat(w["end"]) for w in need if w["sym"] == sym)
+        bars = R.hist(sym, (now - first).total_seconds() / 86400 + 1.5)
+        at = {t.replace(second=0, microsecond=0): i for i, (t, _, _) in enumerate(bars)}
+        for w in need:
+            if w["sym"] != sym: continue
+            start = dt.datetime.fromisoformat(w["end"]) - dt.timedelta(minutes=15)
+            for mm, L in w["looks"].items(): L.update(trend_fields(bars, at.get(start + dt.timedelta(minutes=int(mm) - 1))))
+    print("EMA/VWAP fields added to", len(need), "cached windows")
+
+
 def backfill_sv(wins):
     """Add spot volume (sv) to cached windows that predate it (Mel, Dec 15: is volume a better quiet-market measure?)."""
     need = [w for w in wins if any("sv" not in L or "m15" not in L for L in w["looks"].values())]
@@ -68,6 +101,8 @@ def load():
     wins = cached() if os.path.exists(CACHE) else []
     try: backfill_sv(wins)
     except Exception as e: print("spot volume backfill failed:", e)
+    try: backfill_trend(wins)
+    except Exception as e: print("EMA/VWAP backfill failed:", e)
     have = {(w["sym"], w["end"]) for w in wins}
     for sym, series in F.SERIES.items():
         mine = [w["end"] for w in wins if w["sym"] == sym]
@@ -114,7 +149,7 @@ def load():
                 looks[mm] = {"ya": ya, "yb": yb, "kv": F.f(c.get("volume_fp") or c.get("volume")) or 0.0, "sig": round(sig, 7),
                              "d": round(math.log(p / target), 7), "r1": round(math.log(p / cl[-2]), 7), "r3": round(math.log(p / cl[-4]), 7),
                              "r5": round(math.log(p / cl[-6]), 7), "hi5": round(math.log(max(cl[-6:]) / target), 7),
-                             "lo5": round(math.log(min(cl[-6:]) / target), 7), "sv": spot_volr(vols, j), **spot_moves(cl[-1443:])}
+                             "lo5": round(math.log(min(cl[-6:]) / target), 7), "sv": spot_volr(vols, j), **spot_moves(cl[-1443:]), **trend_fields(bars, j)}
             if looks: wins.append({"sym": sym, "end": end.isoformat(), "res": m["result"], "looks": looks}); have.add((sym, end.isoformat()))
     wins.sort(key=lambda w: w["end"])
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
