@@ -202,7 +202,7 @@ LIVE_PAUSED = False  # Mel, Dec 8 14:07 UTC: "Turn the 15 min on if it's off" (a
 BUSY_MIN_MOVE = 0.10  # percent
 DEEP_LONGSHOT_MAX = 0.03  # Mel, Dec 15 12:06 UTC: the original's bets priced under 3c go to real money in any market (paper: 78 bets, 4 won, +55c per $1, t 0.7; not a passed test)
 DEEP_LONGSHOT_BET = 1.00  # Mel, Dec 15 12:06 UTC: slightly smaller than the usual $1.50 for these
-BUSY_EXEMPT = {"fifteen_fadeq", "fifteen_fadeqa"}  # Mel, Dec 10 12:09 UTC (card): the quiet-market reversal is built for quiet markets, so the busy rule does not apply to it
+BUSY_EXEMPT = {"fifteen_fadeq", "fifteen_fadeqa", "fifteen_fadeqv"}  # Mel, Dec 10 12:09 UTC (card): the quiet-market reversal is built for quiet markets, so the busy rule does not apply to it
 
 
 def busy(notes):
@@ -218,7 +218,7 @@ LIVE_OFF = set()  # was {"fifteen"} Dec 9 02:47-15:21
 ORIGINAL_REAL_ONLY = False  # was True (Dec 8 13:32 - Dec 9 02:50)
 # Mel, Dec 9 02:50 UTC: real 15-min money on exactly these three versions, mirroring their paper bets: the quiet-market
 # reversal, the Kronos version and the 15c+ edge version. Everything else (the original included) is paper only.
-REAL_ONLY = {"fifteen_fadeq", "fifteen_fadeqa"}  # fadeqa: passed the 15-min pipeline Dec 20 (Mel, Dec 15: passes go to real money right away). Mel, Dec 16 19:22 UTC: "don't use the strategy that lost the entire wallet ... just use the ones that are good": the original ("fifteen") is off real money (paper continues)
+REAL_ONLY = {"fifteen_fadeq", "fifteen_fadeqa", "fifteen_fadeqv"}  # fadeqv: passed Dec 22 (wave13). fadeqa: passed the 15-min pipeline Dec 20 (Mel, Dec 15: passes go to real money right away). Mel, Dec 16 19:22 UTC: "don't use the strategy that lost the entire wallet ... just use the ones that are good": the original ("fifteen") is off real money (paper continues)
 _REAL_ONLY_BEFORE_DEC16 = {"fifteen_fadeq", "fifteen"}  # Mel, Dec 9 15:21 UTC: "apply any passing strategy and use the strategy from the original successful run": the quiet reversal (only pass) + the original as it ran Dec 7; Kronos and 15c+ (not passed) back to paper
 LIVE_SYMBOLS = {"BTC-USD", "ETH-USD", "SOL-USD"}  # BTC-only rule of Dec 8 16:57 replaced by Mel's Dec 9 pick  # Mel, Dec 8 16:57 UTC: real 15-min bets on BTC only for now (ETH/SOL paper only)
 
@@ -384,6 +384,7 @@ def settle(w, log):
 # use one with the original once it does better). Each has its own paper wallet; the promoter moves one to real money when
 # its paper record over the last 14 days is profitable AND beats the original 15-minute bot's per-dollar return.
 VARIANTS = {
+    "fifteen_fadeqv": "quiet reversal, low volume, Asia hours, move pushed price away from the day's VWAP (passed the 15-min pipeline Dec 22: +13.0c/bet on 218, t 3.97; holdout +11.2c on 66, t 1.94)",
     "fifteen_fadeqa": "quiet reversal, low volume, Asia hours (passed the 15-min pipeline Dec 20: +10.9c/bet on 261, t 3.68; holdout +9.8c on 91, t 2.0): quiet-market reversal only when the window ends 00:00-07:45 UTC and Coinbase volume over the last hour is under the past day's median hour",
     "fifteen_fadeq": "quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",  # checked first on every look (Mel, Dec 8 10:32), then all trade as normal
     "fifteen_peak": "waits until the 5c+ edge stops growing (compared with about a minute earlier)",
@@ -426,14 +427,15 @@ def vol_ratio(sym, closes):
     return r60[30] / max(c["sday"], 1e-9) if len(r60) >= 60 else None
 
 
-def spot_vol_ratio(sym):
-    """Coinbase volume of the last 60 min vs the median 60-min volume over the past day (as fifteen_rr3.spot_volr; cached 2 min)."""
+def spot_vol_ratio(sym, want_vwap=False):
+    """Coinbase volume of the last 60 min vs the median 60-min volume over the past day (as fifteen_rr3.spot_volr; cached 2 min).
+    want_vwap=True returns (sv, day_vwap): volume-weighted price of completed 1-min bars since 00:00 UTC (as fifteen_rr3.trend_fields vwd)."""
     path = "/tmp/vol_spot.json"
     try: cache = json.load(open(path))
     except Exception: cache = {}
     c = cache.get(sym) or {}
     now = dt.datetime.now(dt.timezone.utc).timestamp()
-    if c and now - c.get("at", 0) < 120: return c.get("sv")
+    if c and now - c.get("at", 0) < 120: return (c.get("sv"), c.get("vwap")) if want_vwap else c.get("sv")
     import time as _t
     end = dt.datetime.now(dt.timezone.utc).replace(second=0, microsecond=0); out = {}; t = end
     while t > end - dt.timedelta(days=1.05):
@@ -445,16 +447,20 @@ def spot_vol_ratio(sym):
             try:
                 with urllib.request.urlopen(req, timeout=15) as r: rows = json.load(r); break
             except Exception: _t.sleep(1 + k)
-        for ts, _l, _h, _o, _c, v, *_ in rows: out[int(ts)] = float(v)
+        for ts, _l, _h, _o, _c, v, *_ in rows: out[int(ts)] = (float(v), float(_c))
         t = s; _t.sleep(0.12)
-    vols = [out[k] for k in sorted(out) if k < end.timestamp()]  # completed 1-min bars only, like the test
+    keys = [k for k in sorted(out) if k < end.timestamp()]  # completed 1-min bars only, like the test
+    vols = [out[k][0] for k in keys]
+    day0 = end.replace(hour=0, minute=0).timestamp()
+    pv = sum(out[k][0] * out[k][1] for k in keys if k >= day0); vv = sum(out[k][0] for k in keys if k >= day0)
+    vwap = pv / vv if vv > 0 else None
     sv = None
     if len(vols) >= 1440:
         j = len(vols) - 1
         hv = [sum(vols[j - k * 60 - 59:j - k * 60 + 1]) for k in range(24)]
         sv = round(hv[0] / max(sorted(hv)[12], 1e-9), 3)
-    cache[sym] = {"at": now, "sv": sv}; json.dump(cache, open(path, "w"))
-    return sv
+    cache[sym] = {"at": now, "sv": sv, "vwap": vwap}; json.dump(cache, open(path, "w"))
+    return (sv, vwap) if want_vwap else sv
 
 
 def fade_pick(notes, yes_ask, no_ask, zmin=None):
@@ -611,21 +617,25 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         pick = "yes" if imb > 0 else "no"; ask = yes_ask if pick == "yes" else no_ask
         if not 0.05 <= ask <= 0.90: return f"pass: {pick} costs {ask * 100:.0f}c"
         prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
-    if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa"):
+    if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa", "fifteen_fadeqv"):
         if left < 3: return "pass: under 3 min left"
-        if key == "fifteen_fadeqa" and end.hour >= ASIA_END_HOUR: return "pass: outside Asia hours (windows ending 00:00-07:45 UTC)"
-        if key == "fifteen_fadeqa" or (key == "fifteen_fadeq" and FADEQ_QUIET_ONLY):
+        if key in ("fifteen_fadeqa", "fifteen_fadeqv") and end.hour >= ASIA_END_HOUR: return "pass: outside Asia hours (windows ending 00:00-07:45 UTC)"
+        if key in ("fifteen_fadeqa", "fifteen_fadeqv") or (key == "fifteen_fadeq" and FADEQ_QUIET_ONLY):
             vr = look.get("vol_ratio")
             if vr is None or vr > QUIET_VOLR: return f"pass: market not quiet (hour/day move {vr})"
-        fp, why = fade_pick(notes, yes_ask, no_ask, QUIET_Z if key in ("fifteen_fadeq", "fifteen_fadeqa") else FADE_Z)
+        fp, why = fade_pick(notes, yes_ask, no_ask, QUIET_Z if key in ("fifteen_fadeq", "fifteen_fadeqa", "fifteen_fadeqv") else FADE_Z)
         if not fp: return why
-        if key == "fifteen_fadeqa":
-            try: sv = spot_vol_ratio(sym)
-            except Exception: sv = None
+        if key in ("fifteen_fadeqa", "fifteen_fadeqv"):
+            try: sv, vwap = spot_vol_ratio(sym, want_vwap=True)
+            except Exception: sv, vwap = None, None
             if sv is None or sv >= LOWVOL_SV: return f"pass: Coinbase hour volume {sv} of the day's median hour"
+            if key == "fifteen_fadeqv":  # ideas15/wave13.py: the move pushed price AWAY from the day's VWAP (pick fades it)
+                px = look.get("spot")
+                if not vwap or not px: return "pass: no day VWAP / price"
+                if (px > vwap) != (fp[0] == "no"): return f"pass: move not away from the day's VWAP ({px:.6g} vs {vwap:.6g})"
         pick, ask, fade_z = fp; prob = p_up if pick == "yes" else 1 - p_up; edge = prob - ask - fee(ask)
     if not dry:
-        ok2, why2 = second_bet_ok(prior, pick, ask, 1.0 if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa", "fifteen_book") else edge, now)
+        ok2, why2 = second_bet_ok(prior, pick, ask, 1.0 if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa", "fifteen_fadeqv", "fifteen_book") else edge, now)
         if not ok2: return why2
     hist = vw.setdefault("edge_hist", {}).setdefault(sym, [])
     if not dry: hist[:] = [h for h in hist if h[0] >= start.timestamp()] + [[now.timestamp(), edge]]
@@ -637,7 +647,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         ok = 15 - left >= 7 and edge >= EDGE_MIN
     elif key == "fifteen_mid":
         ok = edge >= EDGE_MIN and 0.45 <= ask < 0.55
-    elif key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa", "fifteen_book"):
+    elif key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa", "fifteen_fadeqv", "fifteen_book"):
         ok = True
     elif key == "fifteen_e15":
         ok = edge >= 0.15
@@ -654,7 +664,7 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
         pass
     if dry: return {"key": key, "pick": pick, "ask": ask, "edge": edge}
     kelly = edge / (1 - ask)
-    stake = vw["cash"] * MAX_STAKE if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa", "fifteen_book") else min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
+    stake = vw["cash"] * MAX_STAKE if key in ("fifteen_fade", "fifteen_fadeq", "fifteen_fadeqa", "fifteen_fadeqv", "fifteen_book") else min(vw["cash"] * MAX_STAKE, vw["cash"] * kelly * KELLY_FRAC)
     contracts = math.floor(stake / (ask + fee(ask)))
     if contracts < 1: return "pass: stake under one contract"
     cost = contracts * (ask + fee(ask)); strength = round(min(100, max(1, 30 + edge * 400)))
@@ -850,6 +860,7 @@ def run():
         if not target:
             look["decision"] = "skip: no target price"; log["looks"].append(look); continue
         p_up, notes = model([c for _, c in bars], float(target), left)
+        look["spot"] = bars[-1][1]
         try: look["vol_ratio"] = round(vol_ratio(sym, [c for _, c in bars]), 3)
         except Exception: look["vol_ratio"] = None
         yes_ask, no_ask = (dollars(market, "yes_ask"), dollars(market, "no_ask")) if market else (None, None)
