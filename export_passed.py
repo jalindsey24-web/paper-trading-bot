@@ -278,7 +278,7 @@ def _fifteen_tests():
     # paper combo bets (Mel, Dec 22: "paper trade combos also ... have the results separately"); prices are assumed
     try: cw = json.load(open(os.path.join(HERE, "wallets", "fifteen_combo.json")))
     except Exception: cw = {}
-    cnames = {"lean3": "All three coins lean the same way"}
+    cnames = {"lean3": "All three coins lean the same way", "lean2_btc_eth": "BTC + ETH lean the same way", "lean2_btc_sol": "BTC + SOL lean the same way", "lean2_eth_sol": "ETH + SOL lean the same way", "all_coins_pairs": "Any 2 coins lean the same way (all Kalshi coins)", "all_coins_triples": "Any 3 coins lean the same way (all Kalshi coins)"}
     cnames.update({k: v[0] for k, v in tests.items()})
     opn = {}
     for c in cw.get("open", []): opn[c.get("strategy", "lean3")] = opn.get(c.get("strategy", "lean3"), 0) + 1

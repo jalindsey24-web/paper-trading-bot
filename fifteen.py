@@ -673,6 +673,23 @@ def variant_step(key, vw, sym, look, p_up, yes_ask, no_ask, target, notes, start
 
 COMBO_WALLET = os.path.join(HERE, "wallets", "fifteen_combo.json")
 COMBO_LO, COMBO_HI, COMBO_STAKE = 0.60, 0.95, 10.0
+COMBO_OTHER = ["KXXRP15M", "KXDOGE15M", "KXADA15M", "KXBCH15M", "KXBNB15M", "KXHYPE15M", "KXTON15M", "KXNEAR15M", "KXZEC15M"]
+
+
+def other_coin_quotes(end):
+    """Quotes for the other coins' 15-min markets closing at `end` (paper combos only), read in parallel with short
+    timeouts so the live look is not slowed much; called at most once per window."""
+    import concurrent.futures as cf
+    def one(series):
+        try:
+            req = urllib.request.Request(API + f"/markets?series_ticker={series}&status=open&limit=20", headers={"Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=4) as r: ms = json.load(r).get("markets", [])
+            for m in ms:
+                if m.get("close_time") and abs((dt.datetime.fromisoformat(m["close_time"].replace("Z", "+00:00")) - end).total_seconds()) < 90:
+                    ya, na = dollars(m, "yes_ask"), dollars(m, "no_ask")
+                    if ya and na: return {"symbol": series[2:-3], "ticker": m["ticker"], "yes_ask": ya, "no_ask": na}
+        except Exception: return None
+    with cf.ThreadPoolExecutor(9) as ex: return [q for q in ex.map(one, COMBO_OTHER) if q]
 
 
 def combo_step(looks, end, left, now, vws=None):
@@ -688,12 +705,15 @@ def combo_step(looks, end, left, now, vws=None):
     Never real money: not in VARIANTS, the promoter or REAL_ONLY."""
     cw = json.load(open(COMBO_WALLET)) if os.path.exists(COMBO_WALLET) else {"start_cash": 1000.0, "open": [], "closed": [], "next_id": 1,
         "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c from minute 5; prices assumed (cautious = cheapest leg, multiplied = product)"}
-    for c in list(cw["open"]):  # settle from Kalshi results once all three legs have settled
+    got = {}
+    for c in list(cw["open"]):  # settle from Kalshi results once every leg has settled
         if now < dt.datetime.fromisoformat(c["window_end"]) + dt.timedelta(minutes=2): continue
         res = []
         for leg in c["legs"]:
-            try: res.append(get(f"/markets/{leg['ticker']}").get("market", {}).get("result"))
-            except Exception: res.append(None)
+            if leg["ticker"] not in got:
+                try: got[leg["ticker"]] = get(f"/markets/{leg['ticker']}").get("market", {}).get("result")
+                except Exception: got[leg["ticker"]] = None
+            res.append(got[leg["ticker"]])
         if any(r not in ("yes", "no") for r in res): continue
         won = all(r == c["side"] for r in res)
         for k in ("cautious", "multiplied"):
@@ -702,15 +722,39 @@ def combo_step(looks, end, left, now, vws=None):
     wend = end.isoformat()
     legs = {l.get("symbol"): l for l in looks if l.get("ticker") and l.get("yes_ask") is not None and l.get("no_ask") is not None}
     note = "no combo"
-    if 15 - left >= 5 and left >= 2 and len(legs) == 3 and not any(c["window_end"] == wend for c in cw["open"] + cw["closed"][-5:]):
+    # Mel, Dec 22: "Make it so a combo can be just 2 coins too": each pair leaning the same way has its own record too
+    sets = {"lean3": ("BTC-USD", "ETH-USD", "SOL-USD"), "lean2_btc_eth": ("BTC-USD", "ETH-USD"),
+            "lean2_btc_sol": ("BTC-USD", "SOL-USD"), "lean2_eth_sol": ("ETH-USD", "SOL-USD")}
+    if 15 - left >= 5 and left >= 2:
+        for key, coins in sets.items():
+            if any(s not in legs for s in coins) or any(c.get("strategy", "lean3") == key and c["window_end"] == wend for c in cw["open"] + cw["closed"][-20:]): continue
+            for side in ("yes", "no"):
+                asks = [legs[s][f"{side}_ask"] for s in coins]
+                if all(COMBO_LO <= a <= COMBO_HI for a in asks):
+                    prod = 1.0
+                    for a in asks: prod *= a
+                    c = {"id": cw["next_id"], "strategy": key, "window_end": wend, "side": side, "opened_at": now.isoformat(), "stake": COMBO_STAKE,
+                         "legs": [{"symbol": s, "ticker": legs[s]["ticker"], "ask": legs[s][f"{side}_ask"]} for s in coins],
+                         "price_cautious": round(min(asks), 4), "price_multiplied": round(prod, 4), "price_assumed": True}
+                    cw["next_id"] += 1; cw["open"].append(c); note = f"paper combo {key} {side.upper()} at {min(asks) * 100:.0f}c cautious / {prod * 100:.0f}c multiplied"
+                    break
+    # Mel, Dec 22: "include all coins for combos so it can catch all possible combos": once per window from minute 5,
+    # every pair and every triple among ALL Kalshi 15-min coins leaning the same side at 60-95c, recorded under two
+    # keys by size (all_coins_pairs / all_coins_triples; legs kept per combo for a per-pair breakdown later).
+    import itertools
+    if 15 - left >= 5 and left >= 2 and cw.get("all_checked") != wend:
+        cw["all_checked"] = wend
+        allq = [{"symbol": l["symbol"].replace("-USD", ""), "ticker": l["ticker"], "yes_ask": l["yes_ask"], "no_ask": l["no_ask"]} for l in legs.values()] + other_coin_quotes(end)
         for side in ("yes", "no"):
-            asks = [legs[s][f"{side}_ask"] for s in ("BTC-USD", "ETH-USD", "SOL-USD") if s in legs]
-            if len(asks) == 3 and all(COMBO_LO <= a <= COMBO_HI for a in asks):
-                c = {"id": cw["next_id"], "window_end": wend, "side": side, "opened_at": now.isoformat(), "stake": COMBO_STAKE,
-                     "legs": [{"symbol": s, "ticker": legs[s]["ticker"], "ask": legs[s][f"{side}_ask"]} for s in ("BTC-USD", "ETH-USD", "SOL-USD")],
-                     "price_cautious": round(min(asks), 4), "price_multiplied": round(asks[0] * asks[1] * asks[2], 4), "price_assumed": True}
-                cw["next_id"] += 1; cw["open"].append(c); note = f"paper combo all {side.upper()} at {min(asks) * 100:.0f}c cautious / {c['price_multiplied'] * 100:.0f}c multiplied"
-                break
+            lean = [q for q in allq if COMBO_LO <= q[f"{side}_ask"] <= COMBO_HI]
+            for size, key in ((2, "all_coins_pairs"), (3, "all_coins_triples")):
+                for grp in itertools.combinations(lean, size):
+                    asks = [q[f"{side}_ask"] for q in grp]; prod = 1.0
+                    for a in asks: prod *= a
+                    cw["open"].append({"id": cw["next_id"], "strategy": key, "window_end": wend, "side": side, "opened_at": now.isoformat(), "stake": COMBO_STAKE,
+                                       "legs": [{"symbol": q["symbol"], "ticker": q["ticker"], "ask": q[f"{side}_ask"]} for q in grp],
+                                       "price_cautious": round(min(asks), 4), "price_multiplied": round(prod, 4), "price_assumed": True})
+                    cw["next_id"] += 1
     for c in cw["open"] + cw["closed"]: c.setdefault("strategy", "lean3")
     for key, vw in (vws or {}).items():
         mine = [b for b in vw["open"] if b["window_end"] == wend and b.get("ticker")]
@@ -729,7 +773,7 @@ def combo_step(looks, end, left, now, vws=None):
     done = cw["closed"]
     by = {}
     for c in done: by.setdefault(c["strategy"], []).append(c)
-    cw["by_strategy"] = {k: {"bets": len(v), "won": sum(1 for c in v if c["won"]), "pnl_cautious": round(sum(c["pnl_cautious"] for c in v), 2),
+    cw["by_strategy"] = {k: {"bets": len(v), "windows": len({c["window_end"] for c in v}), "won": sum(1 for c in v if c["won"]), "pnl_cautious": round(sum(c["pnl_cautious"] for c in v), 2),
                              "pnl_multiplied": round(sum(c["pnl_multiplied"] for c in v), 2)} for k, v in by.items()}
     cw["summary"] = {"bets": len(done), "won": sum(1 for c in done if c["won"]), "open": len(cw["open"]),
                      "pnl_cautious": round(sum(c["pnl_cautious"] for c in done), 2), "pnl_multiplied": round(sum(c["pnl_multiplied"] for c in done), 2)}
