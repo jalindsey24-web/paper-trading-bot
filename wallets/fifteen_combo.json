@@ -303,6 +303,54 @@
    "price_cautious": 0.45,
    "price_multiplied": 0.2205,
    "price_assumed": true
+  },
+  {
+   "id": 1305,
+   "strategy": "fifteen_peak",
+   "window_end": "2026-12-22T23:45:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-22T23:36:26.115056+00:00",
+   "minute": 6.4,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC221845-45",
+     "ask": 0.48
+    },
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC221845-45",
+     "ask": 0.48
+    }
+   ],
+   "price_cautious": 0.48,
+   "price_multiplied": 0.2304,
+   "price_assumed": true
+  },
+  {
+   "id": 1306,
+   "strategy": "lean2_btc_sol",
+   "window_end": "2026-12-22T23:45:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-22T23:36:47.386799+00:00",
+   "minute": 6.8,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC221845-45",
+     "ask": 0.6
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC221845-45",
+     "ask": 0.65
+    }
+   ],
+   "price_cautious": 0.6,
+   "price_multiplied": 0.39,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -45231,7 +45279,7 @@
    "won": true
   }
  ],
- "next_id": 1305,
+ "next_id": 1307,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-22T23:15:00+00:00": [
@@ -45463,10 +45511,11 @@
    "all_coins_triples|yes|BNB+DOGE+XRP",
    "all_coins_pairs|no|HYPE+NEAR",
    "all_coins_pairs|no|NEAR+ZEC",
-   "all_coins_triples|no|HYPE+NEAR+ZEC"
+   "all_coins_triples|no|HYPE+NEAR+ZEC",
+   "lean2_btc_sol|no"
   ]
  },
- "all_checked": "2026-12-22T23:45:00+00:00|4",
+ "all_checked": "2026-12-22T23:45:00+00:00|6",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 405,
@@ -45563,7 +45612,7 @@
  "summary": {
   "bets": 1292,
   "won": 793,
-  "open": 12,
+  "open": 14,
   "pnl_cautious": -1117.56,
   "pnl_multiplied": 6841.14
  }
