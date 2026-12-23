@@ -9,7 +9,7 @@
    "test_cents_per_bet": -2.99,
    "test_t": -4.03,
    "test_passed": false,
-   "paper_bets_14d": 4270,
+   "paper_bets_14d": 4269,
    "paper_win_rate": 0.265,
    "paper_return_per_dollar": -0.075,
    "learned_rules": "skip coin = SOL; skip side = no; skip momentum = with the 15-min move",
@@ -85,9 +85,9 @@
    "test_cents_per_bet": 2.59,
    "test_t": 0.92,
    "test_passed": false,
-   "paper_bets_14d": 583,
-   "paper_win_rate": 0.374,
-   "paper_return_per_dollar": -0.121,
+   "paper_bets_14d": 582,
+   "paper_win_rate": 0.373,
+   "paper_return_per_dollar": -0.125,
    "learned_rules": "skip side = yes; skip time (ET) = 12-6 PM; skip minutes left = under 6",
    "group": "version",
    "test_win_rate": null,
@@ -611,6 +611,25 @@
   {
    "key": "pipe-21",
    "group": "pipeline",
+   "strategy": "wave21: weekend daytime: live rule + move pushed price away from the day's VWAP",
+   "money": "test",
+   "test_period": "2026-10-16 to 2026-12-23",
+   "test_bets": 167,
+   "test_cents_per_bet": 7.46,
+   "test_t": 2.01,
+   "test_win_rate": 0.533,
+   "test_passed": false,
+   "holdout_bets": 54,
+   "holdout_cents_per_bet": 10.3,
+   "holdout_t": 1.58,
+   "paper_bets_14d": null,
+   "paper_win_rate": null,
+   "paper_return_per_dollar": null,
+   "learned_rules": null
+  },
+  {
+   "key": "pipe-22",
+   "group": "pipeline",
    "strategy": "wave15: live base + fade a 2+ typical 5-min move",
    "money": "test",
    "test_period": "2026-10-16 to 2026-12-23",
@@ -628,7 +647,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-22",
+   "key": "pipe-23",
    "group": "pipeline",
    "strategy": "wave3: quiet reversal replica: fade 1.5+ typical 15-min moves, 25-75c, quiet only",
    "money": "test",
@@ -647,7 +666,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-23",
+   "key": "pipe-24",
    "group": "pipeline",
    "strategy": "wave6: quiet reversal, skip the first window of each hour",
    "money": "test",
@@ -660,25 +679,6 @@
    "holdout_bets": 288,
    "holdout_cents_per_bet": 4.31,
    "holdout_t": 1.55,
-   "paper_bets_14d": null,
-   "paper_win_rate": null,
-   "paper_return_per_dollar": null,
-   "learned_rules": null
-  },
-  {
-   "key": "pipe-24",
-   "group": "pipeline",
-   "strategy": "wave4: quiet reversal + move stalling (last minute back toward strike)",
-   "money": "test",
-   "test_period": "2026-10-16 to 2026-12-23",
-   "test_bets": 719,
-   "test_cents_per_bet": 3.26,
-   "test_t": 1.82,
-   "test_win_rate": 0.494,
-   "test_passed": false,
-   "holdout_bets": 243,
-   "holdout_cents_per_bet": 2.39,
-   "holdout_t": 0.79,
    "paper_bets_14d": null,
    "paper_win_rate": null,
    "paper_return_per_dollar": null,
@@ -888,7 +888,7 @@
   },
   {
    "label": "Pipeline",
-   "value": "Last pipeline run 2026-12-23 16:41 UTC: 255 ideas tested so far on 19403 windows; ideas need a t-stat of 3.55 or more and must hold on later data (from 2026-11-30)."
+   "value": "Last pipeline run 2026-12-23 16:44 UTC: 257 ideas tested so far on 19403 windows; ideas need a t-stat of 3.55 or more and must hold on later data (from 2026-11-30)."
   }
  ]
 }
