@@ -218,7 +218,7 @@ LIVE_OFF = set()  # was {"fifteen"} Dec 9 02:47-15:21
 ORIGINAL_REAL_ONLY = False  # was True (Dec 8 13:32 - Dec 9 02:50)
 # Mel, Dec 9 02:50 UTC: real 15-min money on exactly these three versions, mirroring their paper bets: the quiet-market
 # reversal, the Kronos version and the 15c+ edge version. Everything else (the original included) is paper only.
-REAL_ONLY = {"fifteen_fadeq", "fifteen_fadeqa", "fifteen_fadeqv"}  # fadeqv: passed Dec 22 (wave13). fadeqa: passed the 15-min pipeline Dec 20 (Mel, Dec 15: passes go to real money right away). Mel, Dec 16 19:22 UTC: "don't use the strategy that lost the entire wallet ... just use the ones that are good": the original ("fifteen") is off real money (paper continues)
+REAL_ONLY = {"fifteen_fadeqa", "fifteen_fadeqv"}  # Mel, Dec 23 15:21 UTC: "trade with the strategies that passed": fifteen_fadeq (any-hour quiet reversal, never passed the pipeline) off real money, paper continues.  # fadeqv: passed Dec 22 (wave13). fadeqa: passed the 15-min pipeline Dec 20 (Mel, Dec 15: passes go to real money right away). Mel, Dec 16 19:22 UTC: "don't use the strategy that lost the entire wallet ... just use the ones that are good": the original ("fifteen") is off real money (paper continues)
 _REAL_ONLY_BEFORE_DEC16 = {"fifteen_fadeq", "fifteen"}  # Mel, Dec 9 15:21 UTC: "apply any passing strategy and use the strategy from the original successful run": the quiet reversal (only pass) + the original as it ran Dec 7; Kronos and 15c+ (not passed) back to paper
 LIVE_SYMBOLS = {"BTC-USD", "ETH-USD", "SOL-USD"}  # BTC-only rule of Dec 8 16:57 replaced by Mel's Dec 9 pick  # Mel, Dec 8 16:57 UTC: real 15-min bets on BTC only for now (ETH/SOL paper only)
 
