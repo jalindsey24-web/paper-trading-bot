@@ -2421,6 +2421,54 @@
    "price_cautious": 0.17,
    "price_multiplied": 0.0289,
    "price_assumed": true
+  },
+  {
+   "id": 13005,
+   "strategy": "fifteen_peak",
+   "window_end": "2026-12-24T00:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-23T23:55:38.806943+00:00",
+   "minute": 10.6,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC231900-00",
+     "ask": 0.078
+    },
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC231900-00",
+     "ask": 0.031
+    }
+   ],
+   "price_cautious": 0.031,
+   "price_multiplied": 0.0024,
+   "price_assumed": true
+  },
+  {
+   "id": 13006,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-24T00:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-23T23:56:00.797455+00:00",
+   "minute": 11.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-26DEC231900-00",
+     "ask": 0.73
+    },
+    {
+     "symbol": "XRP",
+     "ticker": "KXXRP15M-26DEC231900-00",
+     "ask": 0.66
+    }
+   ],
+   "price_cautious": 0.66,
+   "price_multiplied": 0.4818,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -451618,7 +451666,7 @@
    "won": true
   }
  ],
- "next_id": 13005,
+ "next_id": 13007,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-23T23:30:00+00:00": [
@@ -451955,10 +452003,11 @@
    "all_coins_triples|yes|BNB+SOL+XRP",
    "all_coins_triples|yes|HYPE+SOL+XRP",
    "all_coins_triples|yes|NEAR+SOL+XRP",
-   "all_coins_triples|yes|SOL+XRP+ZEC"
+   "all_coins_triples|yes|SOL+XRP+ZEC",
+   "all_coins_pairs|no|BTC+XRP"
   ]
  },
- "all_checked": "2026-12-24T00:00:00+00:00|8",
+ "all_checked": "2026-12-24T00:00:00+00:00|11",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 4128,
@@ -452076,7 +452125,7 @@
  "summary": {
   "bets": 12915,
   "won": 7441,
-  "open": 89,
+  "open": 91,
   "pnl_cautious": -16534.24,
   "pnl_multiplied": 58517.24
  }
