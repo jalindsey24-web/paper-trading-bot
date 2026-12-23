@@ -66,7 +66,7 @@ def binance(coin):
 def alpaca(coin):
     d = pd.concat([pd.read_pickle(f"/tmp/w/{coin}_{y}.pkl") for y in range(2021, 2027)])
     t = d.t.dt.tz_localize(None).to_numpy().astype("datetime64[m]").astype(float)
-    x = d[["open", "high", "low", "close", "volume"]].to_numpy(); m = pd.Series(x[:, 3]).rolling(31, center=True, min_periods=1).median().to_numpy()[:, None]
+    x = d[["open", "high", "low", "close", "volume"]].to_numpy(copy=True); m = pd.Series(x[:, 3]).rolling(31, center=True, min_periods=1).median().to_numpy()[:, None]
     x[:, :4] = np.clip(x[:, :4], m * .97, m * 1.03)  # drop bad prints
     ft = np.arange(t[0] // 480 + 1, t[-1] // 480) * 480
     return np.c_[t, x], np.c_[ft, np.full(len(ft), np.nan)]  # nan = assumed
