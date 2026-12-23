@@ -27,6 +27,7 @@ if [ "$last" != "$(date -u +%Y-%m-%d)" ] || [ "${FORCE_BACKTEST:-}" = "1" ] || [
   step "Day-trade backtest" python daytrade.py --backtest
 fi
 step "Day-trade explorer (paper)" python explore_day.py --live
+step "4-hour breakout (paper only, not seen by the promoter)" python breakout4h.py
 step "Learn" python learn.py
 step "Patterns" python patterns.py
 step "Dashboard export" python export_dashboard.py
@@ -55,4 +56,4 @@ push "Paper trade run $(date -u +'%Y-%m-%d %H:%M UTC')" data dashboard report.js
   wallets/trend_lev.json wallets/quick.json wallets/tsmom.json wallets/fast9.json wallets/daytrade.json wallets/retired \
   demo_trades.json demo_state.json fifteen_backtest.json fifteen_params.json fifteen_kalshi_backtest.json learned.json journal.json \
   patterns.json daytrade.json daytrade_backtest.json news.json kalshi_perp_markets.json onchain.json active.json manage.json fear_greed.json \
-  passed_tests.json backtest_trades.json learned_swing.json learned_swing_log.json explore_registry.json explore_passed.json wallets/explore.json
+  passed_tests.json backtest_trades.json learned_swing.json learned_swing_log.json explore_registry.json explore_passed.json wallets/explore.json wallets/breakout4h.json

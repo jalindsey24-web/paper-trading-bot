@@ -91,6 +91,9 @@ jobs:
         run: |
           pip install -q numpy pandas numba ta-lib
           python perps_freqtrade.py
+      - name: 4-hour breakout paper wallet check (writes nothing back)
+        if: ${{ contains(inputs.only, 'breakout4h') }}
+        run: python breakout4h.py && cat wallets/breakout4h.json && rm wallets/breakout4h.json
       - name: Commit results
         run: |
           git config user.name "paper-trade-bot"
