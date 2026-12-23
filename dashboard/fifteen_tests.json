@@ -9,9 +9,9 @@
    "test_cents_per_bet": -2.99,
    "test_t": -4.03,
    "test_passed": false,
-   "paper_bets_14d": 4279,
-   "paper_win_rate": 0.266,
-   "paper_return_per_dollar": -0.07,
+   "paper_bets_14d": 4272,
+   "paper_win_rate": 0.265,
+   "paper_return_per_dollar": -0.073,
    "learned_rules": "skip coin = SOL; skip side = no; skip momentum = with the 15-min move",
    "group": "version",
    "test_win_rate": null,
@@ -28,9 +28,9 @@
    "test_cents_per_bet": 0.09,
    "test_t": 0.02,
    "test_passed": false,
-   "paper_bets_14d": 1875,
+   "paper_bets_14d": 1874,
    "paper_win_rate": 0.483,
-   "paper_return_per_dollar": -0.057,
+   "paper_return_per_dollar": -0.058,
    "learned_rules": "skip side = yes; skip coin = ETH",
    "group": "version",
    "test_win_rate": 0.526,
@@ -47,9 +47,9 @@
    "test_cents_per_bet": -0.96,
    "test_t": -0.71,
    "test_passed": false,
-   "paper_bets_14d": 3467,
-   "paper_win_rate": 0.282,
-   "paper_return_per_dollar": -0.039,
+   "paper_bets_14d": 3464,
+   "paper_win_rate": 0.281,
+   "paper_return_per_dollar": -0.041,
    "learned_rules": "skip time (ET) = 12-6 AM",
    "group": "version",
    "test_win_rate": null,
@@ -66,9 +66,9 @@
    "test_cents_per_bet": -2.99,
    "test_t": -4.03,
    "test_passed": false,
-   "paper_bets_14d": 635,
-   "paper_win_rate": 0.365,
-   "paper_return_per_dollar": -0.102,
+   "paper_bets_14d": 634,
+   "paper_win_rate": 0.366,
+   "paper_return_per_dollar": -0.1,
    "learned_rules": "skip price = under 30c; skip edge = under 10c; skip momentum = against the 15-min move; skip time (ET) = 12-6 PM; skip minutes left = under 6; skip time (ET) = 12-6 AM; skip side = yes; skip coin = SOL",
    "group": "version",
    "test_win_rate": null,
@@ -85,9 +85,9 @@
    "test_cents_per_bet": 2.59,
    "test_t": 0.92,
    "test_passed": false,
-   "paper_bets_14d": 582,
-   "paper_win_rate": 0.376,
-   "paper_return_per_dollar": -0.114,
+   "paper_bets_14d": 581,
+   "paper_win_rate": 0.375,
+   "paper_return_per_dollar": -0.119,
    "learned_rules": "skip side = yes; skip time (ET) = 12-6 PM; skip minutes left = under 6",
    "group": "version",
    "test_win_rate": null,
@@ -123,9 +123,9 @@
    "test_cents_per_bet": -2.21,
    "test_t": -2.13,
    "test_passed": false,
-   "paper_bets_14d": 3238,
+   "paper_bets_14d": 3237,
    "paper_win_rate": 0.361,
-   "paper_return_per_dollar": -0.051,
+   "paper_return_per_dollar": -0.05,
    "learned_rules": "skip price = 30-45c; skip time (ET) = 12-6 AM",
    "group": "version",
    "test_win_rate": null,
@@ -142,9 +142,9 @@
    "test_cents_per_bet": -0.38,
    "test_t": -0.37,
    "test_passed": false,
-   "paper_bets_14d": 2481,
+   "paper_bets_14d": 2480,
    "paper_win_rate": 0.43,
-   "paper_return_per_dollar": -0.03,
+   "paper_return_per_dollar": -0.029,
    "learned_rules": "skip time (ET) = 6 PM-12 AM; skip time (ET) = 12-6 AM",
    "group": "version",
    "test_win_rate": 0.442,
@@ -516,6 +516,25 @@
   {
    "key": "pipe-16",
    "group": "pipeline",
+   "strategy": "wave17: daytime: FADE a 1.5+ move while volume keeps building (added after the follow version lost)",
+   "money": "test",
+   "test_period": "2026-10-16 to 2026-12-23",
+   "test_bets": 110,
+   "test_cents_per_bet": 11.9,
+   "test_t": 2.58,
+   "test_win_rate": 0.564,
+   "test_passed": false,
+   "holdout_bets": 53,
+   "holdout_cents_per_bet": 5.53,
+   "holdout_t": 0.8,
+   "paper_bets_14d": null,
+   "paper_win_rate": null,
+   "paper_return_per_dollar": null,
+   "learned_rules": null
+  },
+  {
+   "key": "pipe-17",
+   "group": "pipeline",
    "strategy": "wave4: quiet reversal + Coinbase volume under day median (sv < 1.0)",
    "money": "test",
    "test_period": "2026-10-16 to 2026-12-23",
@@ -533,7 +552,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-17",
+   "key": "pipe-18",
    "group": "pipeline",
    "strategy": "wave10: quiet reversal, any volume, any hour, side 50-75c",
    "money": "test",
@@ -552,7 +571,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-18",
+   "key": "pipe-19",
    "group": "pipeline",
    "strategy": "wave7: quiet reversal, low Coinbase volume, contract 35-65c",
    "money": "test",
@@ -571,7 +590,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-19",
+   "key": "pipe-20",
    "group": "pipeline",
    "strategy": "wave8: quiet reversal, low volume, Asia hours, smaller moves (1.25+ typical)",
    "money": "test",
@@ -590,7 +609,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-20",
+   "key": "pipe-21",
    "group": "pipeline",
    "strategy": "wave15: live base + fade a 2+ typical 5-min move",
    "money": "test",
@@ -609,7 +628,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-21",
+   "key": "pipe-22",
    "group": "pipeline",
    "strategy": "wave3: quiet reversal replica: fade 1.5+ typical 15-min moves, 25-75c, quiet only",
    "money": "test",
@@ -628,7 +647,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-22",
+   "key": "pipe-23",
    "group": "pipeline",
    "strategy": "wave6: quiet reversal, skip the first window of each hour",
    "money": "test",
@@ -647,7 +666,7 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-23",
+   "key": "pipe-24",
    "group": "pipeline",
    "strategy": "wave4: quiet reversal + move stalling (last minute back toward strike)",
    "money": "test",
@@ -666,35 +685,16 @@
    "learned_rules": null
   },
   {
-   "key": "pipe-24",
-   "group": "pipeline",
-   "strategy": "wave6: quiet reversal, weekends only",
-   "money": "test",
-   "test_period": "2026-10-16 to 2026-12-23",
-   "test_bets": 501,
-   "test_cents_per_bet": 3.7,
-   "test_t": 1.72,
-   "test_win_rate": 0.475,
-   "test_passed": false,
-   "holdout_bets": 123,
-   "holdout_cents_per_bet": 4.75,
-   "holdout_t": 1.1,
-   "paper_bets_14d": null,
-   "paper_win_rate": null,
-   "paper_return_per_dollar": null,
-   "learned_rules": null
-  },
-  {
    "key": "combo-lean3",
    "group": "combo",
    "version": "lean3",
    "strategy": "All three coins lean the same way",
    "money": "paper",
-   "combo_bets": 91,
-   "combo_won": 55,
+   "combo_bets": 92,
+   "combo_won": 56,
    "combo_open": 1,
-   "combo_pnl_cautious": -47.29,
-   "combo_pnl_multiplied": 868.22
+   "combo_pnl_cautious": -43.0,
+   "combo_pnl_multiplied": 883.69
   },
   {
    "key": "combo-all_coins_pairs",
@@ -702,11 +702,11 @@
    "version": "all_coins_pairs",
    "strategy": "Any 2 coins lean the same way (all Kalshi coins)",
    "money": "paper",
-   "combo_bets": 2987,
-   "combo_won": 1958,
-   "combo_open": 39,
-   "combo_pnl_cautious": -508.87,
-   "combo_pnl_multiplied": 9856.55
+   "combo_bets": 3026,
+   "combo_won": 1994,
+   "combo_open": 28,
+   "combo_pnl_cautious": -355.33,
+   "combo_pnl_multiplied": 10194.54
   },
   {
    "key": "combo-all_coins_triples",
@@ -714,11 +714,11 @@
    "version": "all_coins_triples",
    "strategy": "Any 3 coins lean the same way (all Kalshi coins)",
    "money": "paper",
-   "combo_bets": 5873,
-   "combo_won": 3652,
-   "combo_open": 76,
-   "combo_pnl_cautious": -3734.7,
-   "combo_pnl_multiplied": 40136.45
+   "combo_bets": 5949,
+   "combo_won": 3727,
+   "combo_open": 56,
+   "combo_pnl_cautious": -3360.78,
+   "combo_pnl_multiplied": 41324.39
   },
   {
    "key": "combo-fifteen_book",
@@ -798,11 +798,11 @@
    "version": "fifteen_m7",
    "strategy": "Wait to minute 7",
    "money": "paper",
-   "combo_bets": 42,
+   "combo_bets": 43,
    "combo_won": 12,
-   "combo_open": 1,
-   "combo_pnl_cautious": -96.93,
-   "combo_pnl_multiplied": 551.58
+   "combo_open": 0,
+   "combo_pnl_cautious": -106.93,
+   "combo_pnl_multiplied": 541.58
   },
   {
    "key": "combo-fifteen_mid",
@@ -846,11 +846,11 @@
    "version": "lean2_btc_eth",
    "strategy": "BTC + ETH lean the same way",
    "money": "paper",
-   "combo_bets": 94,
-   "combo_won": 62,
+   "combo_bets": 95,
+   "combo_won": 63,
    "combo_open": 1,
-   "combo_pnl_cautious": 28.7,
-   "combo_pnl_multiplied": 472.29
+   "combo_pnl_cautious": 35.37,
+   "combo_pnl_multiplied": 485.44
   },
   {
    "key": "combo-lean2_btc_sol",
@@ -858,11 +858,11 @@
    "version": "lean2_btc_sol",
    "strategy": "BTC + SOL lean the same way",
    "money": "paper",
-   "combo_bets": 101,
-   "combo_won": 62,
+   "combo_bets": 102,
+   "combo_won": 63,
    "combo_open": 1,
-   "combo_pnl_cautious": -49.99,
-   "combo_pnl_multiplied": 353.6
+   "combo_pnl_cautious": -45.7,
+   "combo_pnl_multiplied": 361.68
   },
   {
    "key": "combo-lean2_eth_sol",
@@ -870,11 +870,11 @@
    "version": "lean2_eth_sol",
    "strategy": "ETH + SOL lean the same way",
    "money": "paper",
-   "combo_bets": 99,
-   "combo_won": 63,
+   "combo_bets": 100,
+   "combo_won": 64,
    "combo_open": 1,
-   "combo_pnl_cautious": -16.78,
-   "combo_pnl_multiplied": 393.89
+   "combo_pnl_cautious": -12.49,
+   "combo_pnl_multiplied": 404.01
   }
  ],
  "meta": [
@@ -888,7 +888,7 @@
   },
   {
    "label": "Pipeline",
-   "value": "Last pipeline run 2026-12-23 15:23 UTC: 237 ideas tested so far on 19403 windows; ideas need a t-stat of 3.53 or more and must hold on later data (from 2026-11-30)."
+   "value": "Last pipeline run 2026-12-23 16:32 UTC: 243 ideas tested so far on 19403 windows; ideas need a t-stat of 3.53 or more and must hold on later data (from 2026-11-30)."
   }
  ]
 }
