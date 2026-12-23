@@ -148,13 +148,13 @@ def dollars(m, name):  # Kalshi sends either cents (yes_ask) or dollar strings (
 # perpetuals mirror (LIVE_TRADING_ENABLED). Hard limits, enforced here:
 LIVE_HOST = "https://api.elections.kalshi.com"   # Kalshi's event-contract exchange
 LIVE_BUDGET = 15.0      # most real money ever in open 15-minute bets
-LIVE_MAX_BET = 1.50     # Mel, Dec 8 11:58 UTC: max $1.50 per 15-min bet after recent losses
+LIVE_MAX_BET = 2.00     # Mel, Dec 23 15:31 UTC: "Bet sizing $2 per trade".  Was: Mel, Dec 8 11:58 UTC: max $1.50 per 15-min bet after recent losses
 LIVE_ADDON_BET = 0.50  # Mel, Dec 11 12:08 UTC: first real bet in a market $1.50, each later same-side add-on (5c cheaper) $0.50; $5.50 window limit
 LIVE_WINDOW_MAX = 5.50  # Mel, Dec 9 02:50 UTC: $5.50 per 15-min window, all versions and coins together
 LIVE_WINDOW_STRONG_MAX, LIVE_STRONG_EDGE = 5.50, 0.20  # same $5.50 (no bigger window on strong edges)
 LIVE_DAY_STOP_OFF_UNTIL = "2026-12-09T05:00:00+00:00"  # Mel, Dec 8 13:39 UTC: daily stop off for the rest of today, until midnight ET, then back on
 LIVE_MIN_EDGE = 0.05    # back to any 5c+ edge (Mel, Dec 7 23:23; was 10c)
-LIVE_MIN_BET = 1.50     # (flat $1.50 while the max is $1.50) Mel, Dec 8 10:15: $1.50 when there's little hope, up to $2.50 when confident (5c edge -> $1.50, 15c+ -> $2.50)
+LIVE_MIN_BET = 2.00     # (flat $2 per Mel Dec 23) Mel, Dec 8 10:15: $1.50 when there's little hope, up to $2.50 when confident (5c edge -> $1.50, 15c+ -> $2.50)
 
 
 def live_size(edge):
