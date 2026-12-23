@@ -2421,6 +2421,155 @@
    "price_cautious": 0.86,
    "price_multiplied": 0.7526,
    "price_assumed": true
+  },
+  {
+   "id": 1842,
+   "strategy": "fifteen_o5",
+   "window_end": "2026-12-23T01:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-23T00:45:19.390218+00:00",
+   "minute": 0.3,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC222000-00",
+     "ask": 0.5
+    },
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC222000-00",
+     "ask": 0.51
+    }
+   ],
+   "price_cautious": 0.5,
+   "price_multiplied": 0.255,
+   "price_assumed": true
+  },
+  {
+   "id": 1843,
+   "strategy": "fifteen_mid",
+   "window_end": "2026-12-23T01:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-23T00:45:51.171432+00:00",
+   "minute": 0.9,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC222000-00",
+     "ask": 0.5
+    },
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC222000-00",
+     "ask": 0.51
+    }
+   ],
+   "price_cautious": 0.5,
+   "price_multiplied": 0.255,
+   "price_assumed": true
+  },
+  {
+   "id": 1844,
+   "strategy": "lean3",
+   "window_end": "2026-12-23T01:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-23T00:46:46.020704+00:00",
+   "minute": 1.8,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC222000-00",
+     "ask": 0.66
+    },
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC222000-00",
+     "ask": 0.67
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC222000-00",
+     "ask": 0.64
+    }
+   ],
+   "price_cautious": 0.64,
+   "price_multiplied": 0.283,
+   "price_assumed": true
+  },
+  {
+   "id": 1845,
+   "strategy": "lean2_btc_eth",
+   "window_end": "2026-12-23T01:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-23T00:46:46.020704+00:00",
+   "minute": 1.8,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC222000-00",
+     "ask": 0.66
+    },
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC222000-00",
+     "ask": 0.67
+    }
+   ],
+   "price_cautious": 0.66,
+   "price_multiplied": 0.4422,
+   "price_assumed": true
+  },
+  {
+   "id": 1846,
+   "strategy": "lean2_btc_sol",
+   "window_end": "2026-12-23T01:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-23T00:46:46.020704+00:00",
+   "minute": 1.8,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC222000-00",
+     "ask": 0.66
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC222000-00",
+     "ask": 0.64
+    }
+   ],
+   "price_cautious": 0.64,
+   "price_multiplied": 0.4224,
+   "price_assumed": true
+  },
+  {
+   "id": 1847,
+   "strategy": "lean2_eth_sol",
+   "window_end": "2026-12-23T01:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-23T00:46:46.020704+00:00",
+   "minute": 1.8,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC222000-00",
+     "ask": 0.67
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC222000-00",
+     "ask": 0.64
+    }
+   ],
+   "price_cautious": 0.64,
+   "price_multiplied": 0.4288,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -63343,130 +63492,9 @@
    "won": false
   }
  ],
- "next_id": 1842,
+ "next_id": 1848,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
-  "2026-12-23T00:15:00+00:00": [
-   "all_coins_pairs|yes|BNB+SOL",
-   "lean3|yes",
-   "lean2_btc_eth|yes",
-   "lean2_btc_sol|yes",
-   "lean2_eth_sol|yes",
-   "all_coins_pairs|no|DOGE+XRP",
-   "all_coins_pairs|no|HYPE+XRP",
-   "all_coins_pairs|no|XRP+ZEC",
-   "all_coins_pairs|no|DOGE+HYPE",
-   "all_coins_pairs|no|DOGE+ZEC",
-   "all_coins_pairs|no|HYPE+ZEC",
-   "all_coins_triples|no|DOGE+HYPE+XRP",
-   "all_coins_triples|no|DOGE+XRP+ZEC",
-   "all_coins_triples|no|HYPE+XRP+ZEC",
-   "all_coins_triples|no|DOGE+HYPE+ZEC",
-   "lean2_btc_eth|no",
-   "all_coins_pairs|no|BTC+ETH",
-   "all_coins_pairs|no|BTC+XRP",
-   "all_coins_pairs|no|BTC+DOGE",
-   "all_coins_pairs|no|BTC+HYPE",
-   "all_coins_pairs|no|BTC+ZEC",
-   "all_coins_pairs|no|ETH+XRP",
-   "all_coins_pairs|no|DOGE+ETH",
-   "all_coins_pairs|no|ETH+HYPE",
-   "all_coins_pairs|no|ETH+ZEC",
-   "all_coins_triples|no|BTC+ETH+XRP",
-   "all_coins_triples|no|BTC+DOGE+ETH",
-   "all_coins_triples|no|BTC+ETH+HYPE",
-   "all_coins_triples|no|BTC+ETH+ZEC",
-   "all_coins_triples|no|BTC+DOGE+XRP",
-   "all_coins_triples|no|BTC+HYPE+XRP",
-   "all_coins_triples|no|BTC+XRP+ZEC",
-   "all_coins_triples|no|BTC+DOGE+HYPE",
-   "all_coins_triples|no|BTC+DOGE+ZEC",
-   "all_coins_triples|no|BTC+HYPE+ZEC",
-   "all_coins_triples|no|DOGE+ETH+XRP",
-   "all_coins_triples|no|ETH+HYPE+XRP",
-   "all_coins_triples|no|ETH+XRP+ZEC",
-   "all_coins_triples|no|DOGE+ETH+HYPE",
-   "all_coins_triples|no|DOGE+ETH+ZEC",
-   "all_coins_triples|no|ETH+HYPE+ZEC",
-   "lean3|no",
-   "lean2_btc_sol|no",
-   "lean2_eth_sol|no",
-   "all_coins_pairs|no|BTC+SOL",
-   "all_coins_pairs|no|BTC+NEAR",
-   "all_coins_pairs|no|ETH+SOL",
-   "all_coins_pairs|no|ETH+NEAR",
-   "all_coins_pairs|no|SOL+XRP",
-   "all_coins_pairs|no|DOGE+SOL",
-   "all_coins_pairs|no|HYPE+SOL",
-   "all_coins_pairs|no|NEAR+SOL",
-   "all_coins_pairs|no|SOL+ZEC",
-   "all_coins_pairs|no|NEAR+XRP",
-   "all_coins_pairs|no|DOGE+NEAR",
-   "all_coins_pairs|no|HYPE+NEAR",
-   "all_coins_pairs|no|NEAR+ZEC",
-   "all_coins_triples|no|BTC+ETH+SOL",
-   "all_coins_triples|no|BTC+ETH+NEAR",
-   "all_coins_triples|no|BTC+SOL+XRP",
-   "all_coins_triples|no|BTC+DOGE+SOL",
-   "all_coins_triples|no|BTC+HYPE+SOL",
-   "all_coins_triples|no|BTC+NEAR+SOL",
-   "all_coins_triples|no|BTC+SOL+ZEC",
-   "all_coins_triples|no|BTC+NEAR+XRP",
-   "all_coins_triples|no|BTC+DOGE+NEAR",
-   "all_coins_triples|no|BTC+HYPE+NEAR",
-   "all_coins_triples|no|BTC+NEAR+ZEC",
-   "all_coins_triples|no|ETH+SOL+XRP",
-   "all_coins_triples|no|DOGE+ETH+SOL",
-   "all_coins_triples|no|ETH+HYPE+SOL",
-   "all_coins_triples|no|ETH+NEAR+SOL",
-   "all_coins_triples|no|ETH+SOL+ZEC",
-   "all_coins_triples|no|ETH+NEAR+XRP",
-   "all_coins_triples|no|DOGE+ETH+NEAR",
-   "all_coins_triples|no|ETH+HYPE+NEAR",
-   "all_coins_triples|no|ETH+NEAR+ZEC",
-   "all_coins_triples|no|DOGE+SOL+XRP",
-   "all_coins_triples|no|HYPE+SOL+XRP",
-   "all_coins_triples|no|NEAR+SOL+XRP",
-   "all_coins_triples|no|SOL+XRP+ZEC",
-   "all_coins_triples|no|DOGE+HYPE+SOL",
-   "all_coins_triples|no|DOGE+NEAR+SOL",
-   "all_coins_triples|no|DOGE+SOL+ZEC",
-   "all_coins_triples|no|HYPE+NEAR+SOL",
-   "all_coins_triples|no|HYPE+SOL+ZEC",
-   "all_coins_triples|no|NEAR+SOL+ZEC",
-   "all_coins_triples|no|DOGE+NEAR+XRP",
-   "all_coins_triples|no|HYPE+NEAR+XRP",
-   "all_coins_triples|no|NEAR+XRP+ZEC",
-   "all_coins_triples|no|DOGE+HYPE+NEAR",
-   "all_coins_triples|no|DOGE+NEAR+ZEC",
-   "all_coins_triples|no|HYPE+NEAR+ZEC",
-   "all_coins_pairs|no|BNB+XRP",
-   "all_coins_pairs|no|BNB+DOGE",
-   "all_coins_pairs|no|BNB+HYPE",
-   "all_coins_pairs|no|BNB+NEAR",
-   "all_coins_pairs|no|BNB+ZEC",
-   "all_coins_triples|no|BNB+DOGE+XRP",
-   "all_coins_triples|no|BNB+HYPE+XRP",
-   "all_coins_triples|no|BNB+NEAR+XRP",
-   "all_coins_triples|no|BNB+XRP+ZEC",
-   "all_coins_triples|no|BNB+DOGE+HYPE",
-   "all_coins_triples|no|BNB+DOGE+NEAR",
-   "all_coins_triples|no|BNB+DOGE+ZEC",
-   "all_coins_triples|no|BNB+HYPE+NEAR",
-   "all_coins_triples|no|BNB+HYPE+ZEC",
-   "all_coins_triples|no|BNB+NEAR+ZEC",
-   "all_coins_pairs|no|BNB+BTC",
-   "all_coins_pairs|no|BNB+SOL",
-   "all_coins_triples|no|BNB+BTC+SOL",
-   "all_coins_triples|no|BNB+BTC+XRP",
-   "all_coins_triples|no|BNB+BTC+DOGE",
-   "all_coins_triples|no|BNB+BTC+HYPE",
-   "all_coins_triples|no|BNB+BTC+NEAR",
-   "all_coins_triples|no|BNB+SOL+XRP",
-   "all_coins_triples|no|BNB+DOGE+SOL",
-   "all_coins_triples|no|BNB+HYPE+SOL",
-   "all_coins_triples|no|BNB+NEAR+SOL"
-  ],
   "2026-12-23T00:30:00+00:00": [
    "lean3|no",
    "lean2_btc_eth|no",
@@ -63682,9 +63710,15 @@
    "all_coins_triples|no|BTC+DOGE+NEAR",
    "all_coins_triples|no|BNB+BTC+NEAR",
    "all_coins_triples|no|BTC+HYPE+NEAR"
+  ],
+  "2026-12-23T01:00:00+00:00": [
+   "lean3|no",
+   "lean2_btc_eth|no",
+   "lean2_btc_sol|no",
+   "lean2_eth_sol|no"
   ]
  },
- "all_checked": "2026-12-23T00:45:00+00:00|13",
+ "all_checked": "2026-12-23T01:00:00+00:00|1",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 552,
@@ -63781,7 +63815,7 @@
  "summary": {
   "bets": 1752,
   "won": 1100,
-  "open": 89,
+  "open": 95,
   "pnl_cautious": -1005.69,
   "pnl_multiplied": 10157.5
  }
