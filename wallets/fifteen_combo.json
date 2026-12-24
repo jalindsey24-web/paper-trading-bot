@@ -1644,6 +1644,83 @@
    "price_cautious": 0.64,
    "price_multiplied": 0.3988,
    "price_assumed": true
+  },
+  {
+   "id": 16617,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-24T08:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-24T07:51:07.046105+00:00",
+   "minute": 6.1,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC240300-00",
+     "ask": 0.63
+    },
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-26DEC240300-00",
+     "ask": 0.8
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.504,
+   "price_assumed": true
+  },
+  {
+   "id": 16618,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-24T08:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-24T07:51:07.046105+00:00",
+   "minute": 6.1,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC240300-00",
+     "ask": 0.63
+    },
+    {
+     "symbol": "ZEC",
+     "ticker": "KXZEC15M-26DEC240300-00",
+     "ask": 0.69
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.4347,
+   "price_assumed": true
+  },
+  {
+   "id": 16619,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-24T08:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-24T07:51:07.046105+00:00",
+   "minute": 6.1,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC240300-00",
+     "ask": 0.63
+    },
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-26DEC240300-00",
+     "ask": 0.8
+    },
+    {
+     "symbol": "ZEC",
+     "ticker": "KXZEC15M-26DEC240300-00",
+     "ask": 0.69
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.3478,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -577097,7 +577174,7 @@
    "won": false
   }
  ],
- "next_id": 16617,
+ "next_id": 16620,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-24T07:30:00+00:00": [
@@ -577355,10 +577432,13 @@
    "all_coins_triples|yes|NEAR+SOL+XRP",
    "all_coins_triples|yes|BNB+DOGE+XRP",
    "all_coins_triples|yes|DOGE+NEAR+XRP",
-   "all_coins_triples|yes|BNB+NEAR+XRP"
+   "all_coins_triples|yes|BNB+NEAR+XRP",
+   "all_coins_pairs|no|ETH+HYPE",
+   "all_coins_pairs|no|ETH+ZEC",
+   "all_coins_triples|no|ETH+HYPE+ZEC"
   ]
  },
- "all_checked": "2026-12-24T08:00:00+00:00|5",
+ "all_checked": "2026-12-24T08:00:00+00:00|7",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 5332,
@@ -577490,7 +577570,7 @@
  "summary": {
   "bets": 16555,
   "won": 9429,
-  "open": 61,
+  "open": 64,
   "pnl_cautious": -22727.22,
   "pnl_multiplied": 71193.22
  }
