@@ -5798,6 +5798,83 @@
    "price_cautious": 0.66,
    "price_multiplied": 0.4708,
    "price_assumed": true
+  },
+  {
+   "id": 21942,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-24T21:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-24T20:57:01.578482+00:00",
+   "minute": 12.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC241600-00",
+     "ask": 0.938
+    },
+    {
+     "symbol": "NEAR",
+     "ticker": "KXNEAR15M-26DEC241600-00",
+     "ask": 0.62
+    }
+   ],
+   "price_cautious": 0.62,
+   "price_multiplied": 0.5816,
+   "price_assumed": true
+  },
+  {
+   "id": 21943,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-24T21:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-24T20:57:01.578482+00:00",
+   "minute": 12.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-26DEC241600-00",
+     "ask": 0.74
+    },
+    {
+     "symbol": "NEAR",
+     "ticker": "KXNEAR15M-26DEC241600-00",
+     "ask": 0.62
+    }
+   ],
+   "price_cautious": 0.62,
+   "price_multiplied": 0.4588,
+   "price_assumed": true
+  },
+  {
+   "id": 21944,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-24T21:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-24T20:57:01.578482+00:00",
+   "minute": 12.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC241600-00",
+     "ask": 0.938
+    },
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-26DEC241600-00",
+     "ask": 0.74
+    },
+    {
+     "symbol": "NEAR",
+     "ticker": "KXNEAR15M-26DEC241600-00",
+     "ask": 0.62
+    }
+   ],
+   "price_cautious": 0.62,
+   "price_multiplied": 0.4304,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -760965,7 +761042,7 @@
    "won": true
   }
  ],
- "next_id": 21942,
+ "next_id": 21945,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-24T20:30:00+00:00": [
@@ -761408,10 +761485,13 @@
    "all_coins_triples|yes|HYPE+XRP+ZEC",
    "all_coins_triples|yes|BNB+DOGE+HYPE",
    "all_coins_triples|yes|DOGE+HYPE+ZEC",
-   "all_coins_triples|yes|BNB+HYPE+ZEC"
+   "all_coins_triples|yes|BNB+HYPE+ZEC",
+   "all_coins_pairs|yes|ETH+NEAR",
+   "all_coins_pairs|yes|HYPE+NEAR",
+   "all_coins_triples|yes|ETH+HYPE+NEAR"
   ]
  },
- "all_checked": "2026-12-24T21:00:00+00:00|10",
+ "all_checked": "2026-12-24T21:00:00+00:00|12",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 7050,
@@ -761543,7 +761623,7 @@
  "summary": {
   "bets": 21729,
   "won": 11902,
-  "open": 212,
+  "open": 215,
   "pnl_cautious": -37702.88,
   "pnl_multiplied": 76845.44
  }
