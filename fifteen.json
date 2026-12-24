@@ -1,53 +1,58 @@
 {
- "run_at": "2026-12-24 15:13 UTC",
+ "run_at": "2026-12-24 15:15 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
-   "window": "15:00-15:15 UTC",
-   "minutes_left": 1.9,
-   "spot": 49616.07,
-   "vol_ratio": 1.715,
-   "ticker": "KXBTC15M-26DEC241015-15",
-   "target": 49010.62,
-   "p_up": 0.947,
-   "yes_ask": 1.0,
-   "no_ask": 0.001,
-   "analysis": "Price 49,616.07 vs target 49,010.62 (+1.24%), 2 min left, typical 1-min move 0.080%. 15-min momentum +1.40%, 60-min +2.28%, 1-min RSI 88.",
-   "cb_imb_50": -0.3084,
-   "decision": "skip: under 4 minutes left"
+   "window": "15:15-15:30 UTC",
+   "minutes_left": 14.9,
+   "decision": "skip: no fresh 1-minute prices"
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
-   "window": "15:00-15:15 UTC",
-   "minutes_left": 1.9,
+   "window": "15:15-15:30 UTC",
+   "minutes_left": 14.9,
    "spot": 1593.87,
    "vol_ratio": 1.904,
-   "ticker": "KXETH15M-26DEC241015-15",
-   "target": 1575.06,
-   "p_up": 0.947,
-   "yes_ask": 1.0,
-   "no_ask": 0.001,
-   "analysis": "Price 1,593.87 vs target 1,575.06 (+1.19%), 2 min left, typical 1-min move 0.089%. 15-min momentum +1.33%, 60-min +1.85%, 1-min RSI 83.",
-   "cb_imb_50": 0.0095,
-   "decision": "skip: under 4 minutes left"
+   "ticker": null,
+   "target": 1593.87,
+   "p_up": 0.498,
+   "yes_ask": null,
+   "no_ask": null,
+   "analysis": "Price 1,593.87 vs target 1,593.87 (+0.00%), 15 min left, typical 1-min move 0.089%. 15-min momentum +1.33%, 60-min +1.85%, 1-min RSI 83.",
+   "decision": "skip: no Kalshi quote (paper bets need a real price)"
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
-   "window": "15:00-15:15 UTC",
-   "minutes_left": 1.9,
+   "window": "15:15-15:30 UTC",
+   "minutes_left": 14.9,
    "spot": 61.83,
    "vol_ratio": 1.32,
-   "ticker": "KXSOL15M-26DEC241015-15",
-   "target": 61.082,
-   "p_up": 0.947,
-   "yes_ask": 1.0,
-   "no_ask": 0.001,
-   "analysis": "Price 61.83 vs target 61.08 (+1.22%), 2 min left, typical 1-min move 0.074%. 15-min momentum +1.20%, 60-min +2.14%, 1-min RSI 85.",
-   "cb_imb_50": -0.0826,
-   "decision": "skip: under 4 minutes left"
+   "ticker": "KXSOL15M-26DEC241030-30",
+   "target": 62.0882,
+   "p_up": 0.071,
+   "yes_ask": 0.52,
+   "no_ask": 0.49,
+   "analysis": "Price 61.83 vs target 62.09 (-0.42%), 15 min left, typical 1-min move 0.074%. 15-min momentum +1.20%, 60-min +2.14%, 1-min RSI 85.",
+   "cb_imb_50": 0.2936,
+   "edge": 0.419,
+   "decision": "pass: stake under one contract",
+   "variants": {
+    "fifteen_fadeqv": "pass: outside Asia hours (windows ending 00:00-07:45 UTC)",
+    "fifteen_fadeqa": "pass: outside Asia hours (windows ending 00:00-07:45 UTC)",
+    "fifteen_fadeq": "pass: market not quiet (hour/day move 1.32)",
+    "fifteen_peak": "pass: edge +41.9c",
+    "fifteen_m7": "pass: edge +41.9c",
+    "fifteen_e10": "pass: stake under one contract",
+    "fifteen_mid": "NO 100/100 (only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)): model 93% vs 49c + fee, edge 42c, 7 contracts for $3.57.",
+    "fifteen_kronos": "skip: no fresh Kronos forecast",
+    "fifteen_o5": "skip: learned from losses (momentum: against the 15-min move)",
+    "fifteen_e15": "skip: learned from losses (momentum: against the 15-min move)",
+    "fifteen_book": "skip: learned from losses (edge: under 10c)",
+    "fifteen_fade": "NO 100/100 (reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)): model 93% vs 49c + fee, edge 42c, 1 contracts for $0.51."
+   }
   }
  ],
  "placed": [],
@@ -1269,7 +1274,7 @@
   "fifteen_mid": {
    "rule": "only bets on a 5c+ edge when the contract costs 45-55c (Mel, Dec 7)",
    "bets": 2323,
-   "open": 0,
+   "open": 1,
    "pnl": -927.02,
    "won": 1141
   },
@@ -1304,7 +1309,7 @@
   "fifteen_fade": {
    "rule": "reversal: bets AGAINST a 15-min move of 1+ typical moves, contract 25-75c, no model edge needed (Mel, Dec 8: real-money test)",
    "bets": 2949,
-   "open": 10,
+   "open": 11,
    "pnl": -843.03,
    "won": 1269
   }
