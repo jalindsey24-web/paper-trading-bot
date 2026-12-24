@@ -1,50 +1,95 @@
 {
- "run_at": "2026-12-24 05:30 UTC",
+ "run_at": "2026-12-24 05:32 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "05:30-05:45 UTC",
-   "minutes_left": 14.8,
+   "minutes_left": 12.7,
    "spot": 47413.18,
    "vol_ratio": 0.739,
    "ticker": "KXBTC15M-26DEC240045-45",
    "target": 47392.63,
-   "p_up": 0.618,
-   "yes_ask": 0.49,
-   "no_ask": 0.52,
-   "analysis": "Price 47,413.18 vs target 47,392.63 (+0.04%), 15 min left, typical 1-min move 0.038%. 15-min momentum +0.47%, 60-min +0.52%, 1-min RSI 85.",
-   "cb_imb_50": 0.0396,
-   "edge": 0.108,
+   "p_up": 0.628,
+   "yes_ask": 0.79,
+   "no_ask": 0.22,
+   "analysis": "Price 47,413.18 vs target 47,392.63 (+0.04%), 13 min left, typical 1-min move 0.038%. 15-min momentum +0.47%, 60-min +0.52%, 1-min RSI 85.",
+   "edge": 0.132,
    "decision": "pass: stake under one contract",
    "variants": {
-    "fifteen_fadeqv": "NO 1/100 (quiet reversal, low volume, Asia hours, move pushed price away from the day's VWAP (passed the 15-min pipeline Dec 22: +13.0c/bet on 218, t 3.97; holdout +11.2c on 66, t 1.94)): model 38% vs 52c + fee, edge -16c, 30 contracts for $16.20.",
-    "fifteen_fadeqa": "NO 1/100 (quiet reversal, low volume, Asia hours (passed the 15-min pipeline Dec 20: +10.9c/bet on 261, t 3.68; holdout +9.8c on 91, t 2.0): quiet-market reversal only when the window ends 00:00-07:45 UTC and Coinbase volume over the last hour is under the past day's median hour): model 38% vs 52c + fee, edge -16c, 40 contracts for $21.60.",
-    "fifteen_fadeq": "NO 1/100 (quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)): model 38% vs 52c + fee, edge -16c, 24 contracts for $12.96.",
-    "fifteen_peak": "pass: edge +10.8c",
-    "fifteen_m7": "pass: edge +10.8c",
+    "fifteen_fadeqv": "pass: no costs 22c",
+    "fifteen_fadeqa": "pass: no costs 22c",
+    "fifteen_fadeq": "pass: no costs 22c",
+    "fifteen_peak": "pass: edge +13.2c",
+    "fifteen_m7": "pass: edge +13.2c",
     "fifteen_e10": "skip: learned from losses (time (ET): 12-6 AM)",
-    "fifteen_mid": "skip: learned from losses (side: yes)",
+    "fifteen_mid": "pass: edge +13.2c",
     "fifteen_kronos": "skip: no fresh Kronos forecast",
-    "fifteen_o5": "skip: learned from losses (time (ET): 12-6 AM)",
-    "fifteen_e15": "pass: edge +10.8c",
-    "fifteen_book": "pass: book imbalance 0.0396",
-    "fifteen_fade": "skip: learned from losses (time (ET): 12-6 AM)"
+    "fifteen_o5": "skip: learned from losses (momentum: against the 15-min move)",
+    "fifteen_e15": "pass: edge +13.2c",
+    "fifteen_book": "pass: book imbalance None",
+    "fifteen_fade": "pass: no costs 22c"
    }
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "05:30-05:45 UTC",
-   "minutes_left": 14.8,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 12.7,
+   "spot": 1539.57,
+   "vol_ratio": 0.929,
+   "ticker": "KXETH15M-26DEC240045-45",
+   "target": 1538.75,
+   "p_up": 0.627,
+   "yes_ask": 0.69,
+   "no_ask": 0.32,
+   "analysis": "Price 1,539.57 vs target 1,538.75 (+0.05%), 13 min left, typical 1-min move 0.046%. 15-min momentum +0.40%, 60-min +0.55%, 1-min RSI 75.",
+   "edge": 0.033,
+   "decision": "pass: best edge +3.3 cents (NO at 32c), need 5",
+   "variants": {
+    "fifteen_fadeqv": "pass: market not quiet (hour/day move 0.929)",
+    "fifteen_fadeqa": "pass: market not quiet (hour/day move 0.929)",
+    "fifteen_fadeq": "pass: market not quiet (hour/day move 0.929)",
+    "fifteen_peak": "pass: edge +3.3c",
+    "fifteen_m7": "pass: edge +3.3c",
+    "fifteen_e10": "pass: edge +3.3c",
+    "fifteen_mid": "pass: edge +3.3c",
+    "fifteen_kronos": "skip: no fresh Kronos forecast",
+    "fifteen_o5": "pass: edge +3.3c",
+    "fifteen_e15": "pass: edge +3.3c",
+    "fifteen_book": "pass: book imbalance None",
+    "fifteen_fade": "skip: learned from losses (time (ET): 12-6 AM)"
+   }
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "05:30-05:45 UTC",
-   "minutes_left": 14.8,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 12.7,
+   "spot": 59.42,
+   "vol_ratio": 0.663,
+   "ticker": "KXSOL15M-26DEC240045-45",
+   "target": 59.3963,
+   "p_up": 0.586,
+   "yes_ask": 0.73,
+   "no_ask": 0.28,
+   "analysis": "Price 59.42 vs target 59.40 (+0.04%), 13 min left, typical 1-min move 0.050%. 15-min momentum +0.30%, 60-min +0.51%, 1-min RSI 79.",
+   "edge": 0.114,
+   "decision": "pass: stake under one contract",
+   "variants": {
+    "fifteen_fadeqv": "NO 75/100 (quiet reversal, low volume, Asia hours, move pushed price away from the day's VWAP (passed the 15-min pipeline Dec 22: +13.0c/bet on 218, t 3.97; holdout +11.2c on 66, t 1.94)): model 41% vs 28c + fee, edge 11c, 51 contracts for $15.30.",
+    "fifteen_fadeqa": "NO 75/100 (quiet reversal, low volume, Asia hours (passed the 15-min pipeline Dec 20: +10.9c/bet on 261, t 3.68; holdout +9.8c on 91, t 2.0): quiet-market reversal only when the window ends 00:00-07:45 UTC and Coinbase volume over the last hour is under the past day's median hour): model 41% vs 28c + fee, edge 11c, 68 contracts for $20.40.",
+    "fifteen_fadeq": "NO 75/100 (quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)): model 41% vs 28c + fee, edge 11c, 40 contracts for $12.00.",
+    "fifteen_peak": "pass: edge +11.4c",
+    "fifteen_m7": "pass: edge +11.4c",
+    "fifteen_e10": "skip: learned from losses (time (ET): 12-6 AM)",
+    "fifteen_mid": "pass: edge +11.4c",
+    "fifteen_kronos": "skip: no fresh Kronos forecast",
+    "fifteen_o5": "skip: learned from losses (momentum: against the 15-min move)",
+    "fifteen_e15": "pass: edge +11.4c",
+    "fifteen_book": "pass: book imbalance None",
+    "fifteen_fade": "skip: learned from losses (time (ET): 12-6 AM)"
+   }
   }
  ],
  "placed": [],
@@ -53,11 +98,11 @@
  "bet_look": true,
  "combo": {
   "note": "no combo",
-  "bets": 15447,
-  "won": 8748,
+  "bets": 15574,
+  "won": 8870,
   "open": 127,
-  "pnl_cautious": -21975.42,
-  "pnl_multiplied": 65800.25
+  "pnl_cautious": -21352.07,
+  "pnl_multiplied": 67548.05
  },
  "summary": {
   "equity": 1.49,
@@ -1224,21 +1269,21 @@
   "fifteen_fadeqv": {
    "rule": "quiet reversal, low volume, Asia hours, move pushed price away from the day's VWAP (passed the 15-min pipeline Dec 22: +13.0c/bet on 218, t 3.97; holdout +11.2c on 66, t 1.94)",
    "bets": 5,
-   "open": 7,
+   "open": 11,
    "pnl": -63.14,
    "won": 1
   },
   "fifteen_fadeqa": {
    "rule": "quiet reversal, low volume, Asia hours (passed the 15-min pipeline Dec 20: +10.9c/bet on 261, t 3.68; holdout +9.8c on 91, t 2.0): quiet-market reversal only when the window ends 00:00-07:45 UTC and Coinbase volume over the last hour is under the past day's median hour",
    "bets": 33,
-   "open": 7,
+   "open": 11,
    "pnl": 247.81,
    "won": 20
   },
   "fifteen_fadeq": {
    "rule": "quiet-market reversal (real money, Mel Dec 8 10:23): bets AGAINST a 15-min move of 1.5+ typical moves when the last hour is quieter than the day (passed the 30-day test)",
    "bets": 220,
-   "open": 7,
+   "open": 11,
    "pnl": -267.21,
    "won": 94
   },
