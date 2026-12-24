@@ -96,9 +96,6 @@ jobs:
         run: |
           pip install -q numpy pandas numba ta-lib
           python vibe_data.py
-      - name: TEMP dry run
-        if: ${{ contains(inputs.only, 'dryrank') }}
-        run: python coinrank.py && python -c "import json;w=json.load(open('wallets/coinrank.json'));print([(p['coin'],p['side'],p['entry'],round(p['stake']),p['why']) for p in w['open']])"
       - name: Commit results
         run: |
           git config user.name "paper-trade-bot"
