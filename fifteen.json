@@ -1,50 +1,50 @@
 {
- "run_at": "2026-12-24 12:55 UTC",
+ "run_at": "2026-12-24 12:57 UTC",
  "looks": [
   {
    "symbol": "BTC-USD",
    "series": "KXBTC15M",
    "window": "12:45-13:00 UTC",
-   "minutes_left": 4.9,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 2.7,
+   "spot": 48453.06,
+   "vol_ratio": 0.879,
+   "ticker": "KXBTC15M-26DEC240800-00",
+   "target": 48442.01,
+   "p_up": 0.595,
+   "yes_ask": 0.74,
+   "no_ask": 0.27,
+   "analysis": "Price 48,453.06 vs target 48,442.01 (+0.02%), 3 min left, typical 1-min move 0.056%. 15-min momentum +0.07%, 60-min +0.40%, 1-min RSI 50.",
+   "decision": "skip: under 4 minutes left"
   },
   {
    "symbol": "ETH-USD",
    "series": "KXETH15M",
    "window": "12:45-13:00 UTC",
-   "minutes_left": 4.9,
-   "spot": 1565.33,
-   "vol_ratio": 0.93,
+   "minutes_left": 2.7,
+   "spot": 1566.23,
+   "vol_ratio": 0.849,
    "ticker": "KXETH15M-26DEC240800-00",
    "target": 1566.23,
-   "p_up": 0.327,
-   "yes_ask": 0.35,
-   "no_ask": 0.66,
-   "analysis": "Price 1,565.33 vs target 1,566.23 (-0.06%), 5 min left, typical 1-min move 0.058%. 15-min momentum +0.03%, 60-min +0.31%, 1-min RSI 44.",
-   "cb_imb_50": 0.3169,
-   "edge": -0.007,
-   "decision": "pass: best edge -0.7 cents (NO at 66c), need 5",
-   "variants": {
-    "fifteen_fadeqv": "pass: outside Asia hours (windows ending 00:00-07:45 UTC)",
-    "fifteen_fadeqa": "pass: outside Asia hours (windows ending 00:00-07:45 UTC)",
-    "fifteen_fadeq": "pass: market not quiet (hour/day move 0.93)",
-    "fifteen_peak": "pass: edge -0.7c",
-    "fifteen_m7": "already bet this window (no new edge)",
-    "fifteen_e10": "pass: edge -0.7c",
-    "fifteen_mid": "pass: edge -0.7c",
-    "fifteen_kronos": "pass: edge -1.3c",
-    "fifteen_o5": "pass: edge -0.7c",
-    "fifteen_e15": "pass: edge -0.7c",
-    "fifteen_book": "skip: learned from losses (side: yes)",
-    "fifteen_fade": "pass: 15-min move +0.1 typical moves"
-   }
+   "p_up": 0.498,
+   "yes_ask": 0.68,
+   "no_ask": 0.33,
+   "analysis": "Price 1,566.23 vs target 1,566.23 (+0.00%), 3 min left, typical 1-min move 0.057%. 15-min momentum -0.03%, 60-min +0.32%, 1-min RSI 49.",
+   "decision": "skip: under 4 minutes left"
   },
   {
    "symbol": "SOL-USD",
    "series": "KXSOL15M",
    "window": "12:45-13:00 UTC",
-   "minutes_left": 4.9,
-   "decision": "skip: no fresh 1-minute prices"
+   "minutes_left": 2.7,
+   "spot": 60.58,
+   "vol_ratio": 0.665,
+   "ticker": "KXSOL15M-26DEC240800-00",
+   "target": 60.4993,
+   "p_up": 0.907,
+   "yes_ask": 0.978,
+   "no_ask": 0.023,
+   "analysis": "Price 60.58 vs target 60.50 (+0.13%), 3 min left, typical 1-min move 0.049%. 15-min momentum +0.08%, 60-min +0.23%, 1-min RSI 60.",
+   "decision": "skip: under 4 minutes left"
   }
  ],
  "placed": [],
@@ -55,7 +55,7 @@
   "note": "no combo",
   "bets": 17920,
   "won": 9979,
-  "open": 132,
+  "open": 162,
   "pnl_cautious": -28043.94,
   "pnl_multiplied": 70398.24
  },
@@ -1252,7 +1252,7 @@
   "fifteen_m7": {
    "rule": "waits until minute 7, then takes the first 5c edge",
    "bets": 2740,
-   "open": 3,
+   "open": 5,
    "pnl": -978.9,
    "won": 941
   },
