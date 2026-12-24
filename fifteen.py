@@ -1112,6 +1112,12 @@ def check_real():
     b, e = live_call("GET", "/portfolio/balance")
     cash = float(b["balance"]) / 100 if b and b.get("balance") is not None else None
     print("balance readable:", cash is not None, "| error:", (e or {}).get("status"))
+    _cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).isoformat()
+    _byw = {}
+    for _b in L.get("closed", []) + L.get("open", []):
+        if str(_b.get("window_end", "")) >= _cut: _byw.setdefault(_b["window_end"][:16], []).append(float(_b.get("cost") or 0))
+    for _w, _cs in sorted(_byw.items()):  # yes/no only: did the shared window limit hold (no amounts printed)
+        print("real 15m window", _w, "| bets", len(_cs), "| total stake within the $6 window limit (+50c fill room):", sum(_cs) <= LIVE_WINDOW_MAX + 0.5)
     if cash is not None: print("predictions balance covers one $1.50 bet:", cash >= 1.5, "| covers one 50c contract:", cash >= 0.52)
     # results by strategy (Mel, Dec 7 15:33). Older bets carry no strategy tag: matched to the paper bet placed in the same
     # market within 60 s (45-55c version's paper wallet first, else the original). Counts and percentages only.
