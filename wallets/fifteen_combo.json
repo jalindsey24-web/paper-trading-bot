@@ -2397,6 +2397,30 @@
    "price_cautious": 0.66,
    "price_multiplied": 0.3373,
    "price_assumed": true
+  },
+  {
+   "id": 27165,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-25T08:45:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-25T08:35:07.558531+00:00",
+   "minute": 5.1,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC250345-45",
+     "ask": 0.65
+    },
+    {
+     "symbol": "NEAR",
+     "ticker": "KXNEAR15M-26DEC250345-45",
+     "ask": 0.72
+    }
+   ],
+   "price_cautious": 0.65,
+   "price_multiplied": 0.468,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -943529,7 +943553,7 @@
    "won": true
   }
  ],
- "next_id": 27165,
+ "next_id": 27166,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-25T08:15:00+00:00": [
@@ -943788,10 +943812,11 @@
    "all_coins_triples|yes|HYPE+XRP+ZEC",
    "all_coins_triples|yes|BNB+DOGE+ZEC",
    "all_coins_triples|yes|DOGE+HYPE+ZEC",
-   "all_coins_triples|yes|BNB+HYPE+ZEC"
+   "all_coins_triples|yes|BNB+HYPE+ZEC",
+   "all_coins_pairs|no|DOGE+NEAR"
   ]
  },
- "all_checked": "2026-12-25T08:45:00+00:00|3",
+ "all_checked": "2026-12-25T08:45:00+00:00|5",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 8811,
@@ -943923,7 +943948,7 @@
  "summary": {
   "bets": 27076,
   "won": 15021,
-  "open": 88,
+  "open": 89,
   "pnl_cautious": -45060.15,
   "pnl_multiplied": 95307.44
  }
