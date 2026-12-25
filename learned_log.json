@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-22 23:16 UTC",
-  "changes": [
-   "no change: no loss pattern held up in both halves"
-  ]
- },
- {
   "at": "2026-12-23 00:01 UTC",
   "changes": [
    "fifteen_book: dropped the rule skipping momentum = with the 15-min move (no longer holds)",
@@ -749,6 +743,16 @@
   "changes": [
    "fifteen_o5: dropped the rule skipping time (ET) = 12-6 PM (no longer holds)",
    "fifteen_o5: dropped the rule skipping minutes left = 6-9 (no longer holds)"
+  ]
+ },
+ {
+  "at": "2026-12-25 18:45 UTC",
+  "changes": [
+   "fifteen_book: now skips bets where coin is SOL (lost -19% per $1 over 231 bets, held in both halves)",
+   "fifteen_book: now skips bets where minutes left is under 6 (lost -48% per $1 over 55 bets, held in both halves)",
+   "fifteen_e10: now skips bets where edge is 15-20c (lost -16% per $1 over 571 bets, held in both halves)",
+   "fifteen_fade: dropped the rule skipping coin = BTC (no longer holds)",
+   "fifteen_peak: dropped the rule skipping coin = BTC (no longer holds)"
   ]
  }
 ]
