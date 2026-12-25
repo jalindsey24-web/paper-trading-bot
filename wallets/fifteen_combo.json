@@ -2421,6 +2421,83 @@
    "price_cautious": 0.68,
    "price_multiplied": 0.629,
    "price_assumed": true
+  },
+  {
+   "id": 33606,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-25T23:30:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-25T23:24:00.015703+00:00",
+   "minute": 9.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC251830-30",
+     "ask": 0.941
+    },
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-26DEC251830-30",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.5928,
+   "price_assumed": true
+  },
+  {
+   "id": 33607,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-25T23:30:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-25T23:24:00.015703+00:00",
+   "minute": 9.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BNB",
+     "ticker": "KXBNB15M-26DEC251830-30",
+     "ask": 0.947
+    },
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-26DEC251830-30",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.5966,
+   "price_assumed": true
+  },
+  {
+   "id": 33608,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-25T23:30:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-25T23:24:00.015703+00:00",
+   "minute": 9.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC251830-30",
+     "ask": 0.941
+    },
+    {
+     "symbol": "BNB",
+     "ticker": "KXBNB15M-26DEC251830-30",
+     "ask": 0.947
+    },
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-26DEC251830-30",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.5614,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -1167307,7 +1167384,7 @@
    "won": true
   }
  ],
- "next_id": 33606,
+ "next_id": 33609,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-25T23:00:00+00:00": [
@@ -1167644,10 +1167721,13 @@
    "all_coins_triples|no|BNB+DOGE+ZEC",
    "all_coins_triples|no|DOGE+NEAR+ZEC",
    "all_coins_triples|no|BNB+NEAR+ZEC",
-   "all_coins_pairs|no|HYPE+SOL"
+   "all_coins_pairs|no|HYPE+SOL",
+   "all_coins_pairs|no|DOGE+HYPE",
+   "all_coins_pairs|no|BNB+HYPE",
+   "all_coins_triples|no|BNB+DOGE+HYPE"
   ]
  },
- "all_checked": "2026-12-25T23:30:00+00:00|8",
+ "all_checked": "2026-12-25T23:30:00+00:00|10",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 10949,
@@ -1167779,7 +1167859,7 @@
  "summary": {
   "bets": 33516,
   "won": 19024,
-  "open": 89,
+  "open": 92,
   "pnl_cautious": -49395.47,
   "pnl_multiplied": 128844.9
  }
