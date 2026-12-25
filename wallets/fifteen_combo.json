@@ -1122,6 +1122,88 @@
    "price_cautious": 0.6,
    "price_multiplied": 0.2772,
    "price_assumed": true
+  },
+  {
+   "id": 26421,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-25T06:30:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-25T06:26:09.683907+00:00",
+   "minute": 11.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-26DEC250130-30",
+     "ask": 0.61
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC250130-30",
+     "ask": 0.86
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.5246,
+   "price_assumed": true
+  },
+  {
+   "id": 26422,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-25T06:30:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-25T06:26:09.683907+00:00",
+   "minute": 11.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-26DEC250130-30",
+     "ask": 0.61
+    },
+    {
+     "symbol": "XRP",
+     "ticker": "KXXRP15M-26DEC250130-30",
+     "ask": 0.87
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC250130-30",
+     "ask": 0.86
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.4564,
+   "price_assumed": true
+  },
+  {
+   "id": 26423,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-25T06:30:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-25T06:26:09.683907+00:00",
+   "minute": 11.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-26DEC250130-30",
+     "ask": 0.61
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC250130-30",
+     "ask": 0.86
+    },
+    {
+     "symbol": "BNB",
+     "ticker": "KXBNB15M-26DEC250130-30",
+     "ask": 0.86
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.4512,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -918251,7 +918333,7 @@
    "won": false
   }
  ],
- "next_id": 26421,
+ "next_id": 26424,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-25T06:00:00+00:00": [
@@ -918518,10 +918600,13 @@
    "all_coins_triples|no|HYPE+NEAR+SOL",
    "all_coins_triples|no|HYPE+SOL+ZEC",
    "all_coins_triples|no|NEAR+SOL+ZEC",
-   "all_coins_triples|no|HYPE+NEAR+ZEC"
+   "all_coins_triples|no|HYPE+NEAR+ZEC",
+   "all_coins_pairs|yes|BTC+DOGE",
+   "all_coins_triples|yes|BTC+DOGE+XRP",
+   "all_coins_triples|yes|BNB+BTC+DOGE"
   ]
  },
- "all_checked": "2026-12-25T06:30:00+00:00|9",
+ "all_checked": "2026-12-25T06:30:00+00:00|11",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 8541,
@@ -918653,7 +918738,7 @@
  "summary": {
   "bets": 26377,
   "won": 14621,
-  "open": 43,
+  "open": 46,
   "pnl_cautious": -44016.68,
   "pnl_multiplied": 93002.11
  }
