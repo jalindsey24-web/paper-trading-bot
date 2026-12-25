@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-25 14:53 UTC",
- "windows": 19953,
+ "generated": "2026-12-25 16:51 UTC",
+ "windows": 19977,
  "first": "2026-10-16T12:15:00+00:00",
- "last": "2026-12-25T14:45:00+00:00",
- "holdout_from": "2026-12-02T04:45:00+00:00",
+ "last": "2026-12-25T16:45:00+00:00",
+ "holdout_from": "2026-12-02T06:00:00+00:00",
  "versions_ever": 272,
  "t_bar": 3.56,
  "costs": {
@@ -21,7 +21,7 @@
    "note": "avg_paid_over_ask is measured only on orders from Dec 15 on; older orders had a limit of ask + slip_cap"
   }
  },
- "windows_with_bot_snapshots": 5131,
+ "windows_with_bot_snapshots": 5155,
  "live_candidates": [
   "wave13: live rule + move pushed price away from the day's VWAP",
   "wave7: quiet reversal, low Coinbase volume AND Asia hours"
@@ -407,17 +407,17 @@
   },
   "wave14: quiet reversal, away from the day's VWAP, any hour, low volume": {
    "full": {
-    "n": 682,
-    "win": 0.496,
+    "n": 683,
+    "win": 0.495,
     "rr": 1.31,
-    "avg_c": 5.79,
-    "per_dollar_risked": 0.132,
-    "t": 3.16,
+    "avg_c": 5.72,
+    "per_dollar_risked": 0.131,
+    "t": 3.12,
     "half1_c": 6.52,
-    "half2_c": 4.21,
+    "half2_c": 4.0,
     "max_loss_streak": 13,
     "max_dd_c": -623.0,
-    "total_c": 3951.0,
+    "total_c": 3910.0,
     "meets_goal": false,
     "passed": true
    },
@@ -427,14 +427,14 @@
     "t": 2.91
    },
    "holdout": {
-    "n": 215,
-    "avg_c": 4.21,
-    "t": 1.32
+    "n": 216,
+    "avg_c": 4.0,
+    "t": 1.25
    },
    "forward": {
-    "n": 26,
-    "avg_c": -4.23,
-    "t": -0.44
+    "n": 27,
+    "avg_c": -5.59,
+    "t": -0.6
    },
    "passed": false,
    "passed_now": false,
@@ -814,17 +814,17 @@
   },
   "wave4: quiet reversal + Coinbase volume under day median (sv < 1.0)": {
    "full": {
-    "n": 962,
-    "win": 0.471,
+    "n": 963,
+    "win": 0.47,
     "rr": 1.32,
-    "avg_c": 3.66,
-    "per_dollar_risked": 0.084,
-    "t": 2.37,
+    "avg_c": 3.61,
+    "per_dollar_risked": 0.083,
+    "t": 2.34,
     "half1_c": 3.86,
-    "half2_c": 3.19,
+    "half2_c": 3.05,
     "max_loss_streak": 13,
     "max_dd_c": -1003.0,
-    "total_c": 3517.0,
+    "total_c": 3476.0,
     "meets_goal": false,
     "passed": false
    },
@@ -834,14 +834,14 @@
     "t": 2.07
    },
    "holdout": {
-    "n": 298,
-    "avg_c": 3.19,
-    "t": 1.16
+    "n": 299,
+    "avg_c": 3.05,
+    "t": 1.11
    },
    "forward": {
-    "n": 105,
-    "avg_c": -1.7,
-    "t": -0.35
+    "n": 106,
+    "avg_c": -2.07,
+    "t": -0.43
    },
    "passed": false,
    "passed_now": false,
@@ -962,17 +962,17 @@
   },
   "wave4: quiet reversal + move stalling (last minute back toward strike)": {
    "full": {
-    "n": 738,
-    "win": 0.492,
+    "n": 739,
+    "win": 0.491,
     "rr": 1.18,
-    "avg_c": 3.04,
-    "per_dollar_risked": 0.066,
-    "t": 1.72,
+    "avg_c": 2.98,
+    "per_dollar_risked": 0.065,
+    "t": 1.69,
     "half1_c": 3.8,
-    "half2_c": 1.58,
+    "half2_c": 1.41,
     "max_loss_streak": 8,
     "max_dd_c": -1004.0,
-    "total_c": 2244.0,
+    "total_c": 2203.0,
     "meets_goal": false,
     "passed": false
    },
@@ -982,14 +982,14 @@
     "t": 1.72
    },
    "holdout": {
-    "n": 252,
-    "avg_c": 1.58,
-    "t": 0.53
+    "n": 253,
+    "avg_c": 1.41,
+    "t": 0.48
    },
    "forward": {
-    "n": 111,
-    "avg_c": 0.15,
-    "t": 0.03
+    "n": 112,
+    "avg_c": -0.21,
+    "t": -0.05
    },
    "passed": false,
    "passed_now": false,
@@ -1034,43 +1034,6 @@
    "since_pass": null,
    "meets_goal_3to1_25pct": false
   },
-  "wave2: streak fade: after 3+ same results, minute 2, other side ask <= 45c": {
-   "full": {
-    "n": 76,
-    "win": 0.553,
-    "rr": 1.15,
-    "avg_c": 8.7,
-    "per_dollar_risked": 0.187,
-    "t": 1.52,
-    "half1_c": 10.79,
-    "half2_c": 2.85,
-    "max_loss_streak": 5,
-    "max_dd_c": -281.0,
-    "total_c": 661.0,
-    "meets_goal": false,
-    "passed": false
-   },
-   "discovery": {
-    "n": 56,
-    "avg_c": 10.79,
-    "t": 1.63
-   },
-   "holdout": {
-    "n": 20,
-    "avg_c": 2.85,
-    "t": 0.25
-   },
-   "forward": {
-    "n": 10,
-    "avg_c": -17.5,
-    "t": -1.14
-   },
-   "passed": false,
-   "passed_now": false,
-   "passed_at": null,
-   "since_pass": null,
-   "meets_goal_3to1_25pct": false
-  },
   "wave12: live rule + last 3 min turned against the move": {
    "full": {
     "n": 139,
@@ -1101,6 +1064,43 @@
     "n": 6,
     "avg_c": -23.17,
     "t": -1.21
+   },
+   "passed": false,
+   "passed_now": false,
+   "passed_at": null,
+   "since_pass": null,
+   "meets_goal_3to1_25pct": false
+  },
+  "wave2: streak fade: after 3+ same results, minute 2, other side ask <= 45c": {
+   "full": {
+    "n": 76,
+    "win": 0.553,
+    "rr": 1.15,
+    "avg_c": 8.7,
+    "per_dollar_risked": 0.187,
+    "t": 1.52,
+    "half1_c": 9.81,
+    "half2_c": 5.37,
+    "max_loss_streak": 5,
+    "max_dd_c": -281.0,
+    "total_c": 661.0,
+    "meets_goal": false,
+    "passed": false
+   },
+   "discovery": {
+    "n": 57,
+    "avg_c": 9.81,
+    "t": 1.49
+   },
+   "holdout": {
+    "n": 19,
+    "avg_c": 5.37,
+    "t": 0.46
+   },
+   "forward": {
+    "n": 10,
+    "avg_c": -17.5,
+    "t": -1.14
    },
    "passed": false,
    "passed_now": false,
@@ -1184,17 +1184,17 @@
   },
   "wave7: quiet reversal, low Coinbase volume, contract 35-65c": {
    "full": {
-    "n": 511,
-    "win": 0.536,
+    "n": 512,
+    "win": 0.535,
     "rr": 1.03,
-    "avg_c": 4.22,
-    "per_dollar_risked": 0.085,
-    "t": 1.96,
+    "avg_c": 4.13,
+    "per_dollar_risked": 0.084,
+    "t": 1.93,
     "half1_c": 3.45,
-    "half2_c": 5.91,
+    "half2_c": 5.62,
     "max_loss_streak": 7,
     "max_dd_c": -837.0,
-    "total_c": 2158.0,
+    "total_c": 2117.0,
     "meets_goal": false,
     "passed": false
    },
@@ -1204,14 +1204,14 @@
     "t": 1.33
    },
    "holdout": {
-    "n": 161,
-    "avg_c": 5.91,
-    "t": 1.54
+    "n": 162,
+    "avg_c": 5.62,
+    "t": 1.47
    },
    "forward": {
-    "n": 56,
-    "avg_c": -5.29,
-    "t": -0.77
+    "n": 57,
+    "avg_c": -5.91,
+    "t": -0.88
    },
    "passed": false,
    "passed_now": false,
@@ -1221,17 +1221,17 @@
   },
   "wave6: quiet reversal, skip the first window of each hour": {
    "full": {
-    "n": 992,
-    "win": 0.478,
+    "n": 993,
+    "win": 0.477,
     "rr": 1.24,
-    "avg_c": 2.96,
-    "per_dollar_risked": 0.066,
-    "t": 1.94,
+    "avg_c": 2.91,
+    "per_dollar_risked": 0.065,
+    "t": 1.91,
     "half1_c": 2.35,
-    "half2_c": 4.36,
+    "half2_c": 4.21,
     "max_loss_streak": 11,
     "max_dd_c": -985.0,
-    "total_c": 2932.0,
+    "total_c": 2891.0,
     "meets_goal": false,
     "passed": false
    },
@@ -1241,14 +1241,14 @@
     "t": 1.28
    },
    "holdout": {
-    "n": 300,
-    "avg_c": 4.36,
-    "t": 1.6
+    "n": 301,
+    "avg_c": 4.21,
+    "t": 1.54
    },
    "forward": {
-    "n": 110,
-    "avg_c": 4.32,
-    "t": 0.91
+    "n": 111,
+    "avg_c": 3.91,
+    "t": 0.83
    },
    "passed": false,
    "passed_now": false,
@@ -1295,17 +1295,17 @@
   },
   "wave9: high-confidence reversal, side under 50c, 1.5+ moves, quiet hour, low volume": {
    "full": {
-    "n": 1997,
+    "n": 1998,
     "win": 0.251,
     "rr": 3.16,
-    "avg_c": 0.94,
-    "per_dollar_risked": 0.039,
-    "t": 1.05,
+    "avg_c": 0.92,
+    "per_dollar_risked": 0.038,
+    "t": 1.02,
     "half1_c": 1.34,
-    "half2_c": 0.01,
+    "half2_c": -0.06,
     "max_loss_streak": 27,
     "max_dd_c": -1739.6,
-    "total_c": 1885.2,
+    "total_c": 1844.2,
     "meets_goal": true,
     "passed": false
    },
@@ -1315,14 +1315,14 @@
     "t": 1.24
    },
    "holdout": {
-    "n": 588,
-    "avg_c": 0.01,
-    "t": 0.0
+    "n": 589,
+    "avg_c": -0.06,
+    "t": -0.04
    },
    "forward": {
-    "n": 68,
-    "avg_c": -4.18,
-    "t": -0.97
+    "n": 69,
+    "avg_c": -4.71,
+    "t": -1.1
    },
    "passed": false,
    "passed_now": false,
