@@ -2570,6 +2570,59 @@
    "price_cautious": 0.64,
    "price_multiplied": 0.5696,
    "price_assumed": true
+  },
+  {
+   "id": 42190,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-26T17:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-26T16:58:10.216212+00:00",
+   "minute": 13.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-26DEC261200-00",
+     "ask": 0.71
+    },
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-26DEC261200-00",
+     "ask": 0.87
+    }
+   ],
+   "price_cautious": 0.71,
+   "price_multiplied": 0.6177,
+   "price_assumed": true
+  },
+  {
+   "id": 42191,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-26T17:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-26T16:58:10.216212+00:00",
+   "minute": 13.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC261200-00",
+     "ask": 0.85
+    },
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-26DEC261200-00",
+     "ask": 0.71
+    },
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-26DEC261200-00",
+     "ask": 0.87
+    }
+   ],
+   "price_cautious": 0.71,
+   "price_multiplied": 0.525,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -1465822,7 +1465875,7 @@
    "won": false
   }
  ],
- "next_id": 42190,
+ "next_id": 42192,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-26T16:30:00+00:00": [
@@ -1466163,10 +1466216,12 @@
    "lean3|yes",
    "lean2_btc_sol|yes",
    "lean2_eth_sol|yes",
-   "all_coins_pairs|yes|ETH+SOL"
+   "all_coins_pairs|yes|ETH+SOL",
+   "all_coins_pairs|yes|HYPE+SOL",
+   "all_coins_triples|yes|ETH+HYPE+SOL"
   ]
  },
- "all_checked": "2026-12-26T17:00:00+00:00|12",
+ "all_checked": "2026-12-26T17:00:00+00:00|13",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 13761,
@@ -1466298,7 +1466353,7 @@
  "summary": {
   "bets": 42094,
   "won": 23867,
-  "open": 95,
+  "open": 97,
   "pnl_cautious": -62996.27,
   "pnl_multiplied": 160354.95
  }
