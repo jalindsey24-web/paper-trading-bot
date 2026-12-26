@@ -96,6 +96,131 @@
    "price_cautious": 0.62,
    "price_multiplied": 0.3906,
    "price_assumed": true
+  },
+  {
+   "id": 42647,
+   "strategy": "fifteen_mid",
+   "window_end": "2026-12-26T18:30:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-26T18:18:15.435288+00:00",
+   "minute": 3.3,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC261330-30",
+     "ask": 0.49
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC261330-30",
+     "ask": 0.48
+    }
+   ],
+   "price_cautious": 0.48,
+   "price_multiplied": 0.2352,
+   "price_assumed": true
+  },
+  {
+   "id": 42648,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-26T18:30:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-26T18:19:02.027350+00:00",
+   "minute": 4.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-26DEC261330-30",
+     "ask": 0.64
+    },
+    {
+     "symbol": "XRP",
+     "ticker": "KXXRP15M-26DEC261330-30",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.4032,
+   "price_assumed": true
+  },
+  {
+   "id": 42649,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-26T18:30:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-26T18:19:02.027350+00:00",
+   "minute": 4.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-26DEC261330-30",
+     "ask": 0.64
+    },
+    {
+     "symbol": "ZEC",
+     "ticker": "KXZEC15M-26DEC261330-30",
+     "ask": 0.61
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.3904,
+   "price_assumed": true
+  },
+  {
+   "id": 42650,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-26T18:30:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-26T18:19:02.027350+00:00",
+   "minute": 4.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "XRP",
+     "ticker": "KXXRP15M-26DEC261330-30",
+     "ask": 0.63
+    },
+    {
+     "symbol": "ZEC",
+     "ticker": "KXZEC15M-26DEC261330-30",
+     "ask": 0.61
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.3843,
+   "price_assumed": true
+  },
+  {
+   "id": 42651,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-26T18:30:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-26T18:19:02.027350+00:00",
+   "minute": 4.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-26DEC261330-30",
+     "ask": 0.64
+    },
+    {
+     "symbol": "XRP",
+     "ticker": "KXXRP15M-26DEC261330-30",
+     "ask": 0.63
+    },
+    {
+     "symbol": "ZEC",
+     "ticker": "KXZEC15M-26DEC261330-30",
+     "ask": 0.61
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.246,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -1482280,7 +1482405,7 @@
    "won": true
   }
  ],
- "next_id": 42647,
+ "next_id": 42652,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-26T18:00:00+00:00": [
@@ -1482498,10 +1482623,14 @@
   "2026-12-26T18:30:00+00:00": [
    "all_coins_pairs|no|HYPE+NEAR",
    "all_coins_pairs|no|NEAR+SOL",
-   "lean2_eth_sol|no"
+   "lean2_eth_sol|no",
+   "all_coins_pairs|yes|BTC+XRP",
+   "all_coins_pairs|yes|BTC+ZEC",
+   "all_coins_pairs|yes|XRP+ZEC",
+   "all_coins_triples|yes|BTC+XRP+ZEC"
   ]
  },
- "all_checked": "2026-12-26T18:30:00+00:00|2",
+ "all_checked": "2026-12-26T18:30:00+00:00|4",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 13962,
@@ -1482633,7 +1482762,7 @@
  "summary": {
   "bets": 42642,
   "won": 24211,
-  "open": 4,
+  "open": 9,
   "pnl_cautious": -63164.13,
   "pnl_multiplied": 163994.56
  }
