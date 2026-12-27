@@ -2320,6 +2320,155 @@
    "price_cautious": 0.64,
    "price_multiplied": 0.2957,
    "price_assumed": true
+  },
+  {
+   "id": 46733,
+   "strategy": "lean2_btc_eth",
+   "window_end": "2026-12-27T02:45:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-27T02:32:58.436555+00:00",
+   "minute": 3.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC262145-45",
+     "ask": 0.66
+    },
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC262145-45",
+     "ask": 0.62
+    }
+   ],
+   "price_cautious": 0.62,
+   "price_multiplied": 0.4092,
+   "price_assumed": true
+  },
+  {
+   "id": 46734,
+   "strategy": "fifteen_o5",
+   "window_end": "2026-12-27T02:45:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-27T02:32:58.436555+00:00",
+   "minute": 3.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC262145-45",
+     "ask": 0.35
+    },
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC262145-45",
+     "ask": 0.39
+    }
+   ],
+   "price_cautious": 0.35,
+   "price_multiplied": 0.1365,
+   "price_assumed": true
+  },
+  {
+   "id": 46735,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-27T02:45:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-27T02:33:10.305608+00:00",
+   "minute": 3.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC262145-45",
+     "ask": 0.62
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC262145-45",
+     "ask": 0.68
+    }
+   ],
+   "price_cautious": 0.62,
+   "price_multiplied": 0.4216,
+   "price_assumed": true
+  },
+  {
+   "id": 46736,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-27T02:45:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-27T02:33:10.305608+00:00",
+   "minute": 3.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC262145-45",
+     "ask": 0.62
+    },
+    {
+     "symbol": "BNB",
+     "ticker": "KXBNB15M-26DEC262145-45",
+     "ask": 0.69
+    }
+   ],
+   "price_cautious": 0.62,
+   "price_multiplied": 0.4278,
+   "price_assumed": true
+  },
+  {
+   "id": 46737,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-27T02:45:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-27T02:33:10.305608+00:00",
+   "minute": 3.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC262145-45",
+     "ask": 0.68
+    },
+    {
+     "symbol": "BNB",
+     "ticker": "KXBNB15M-26DEC262145-45",
+     "ask": 0.69
+    }
+   ],
+   "price_cautious": 0.68,
+   "price_multiplied": 0.4692,
+   "price_assumed": true
+  },
+  {
+   "id": 46738,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-27T02:45:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-27T02:33:10.305608+00:00",
+   "minute": 3.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC262145-45",
+     "ask": 0.62
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC262145-45",
+     "ask": 0.68
+    },
+    {
+     "symbol": "BNB",
+     "ticker": "KXBNB15M-26DEC262145-45",
+     "ask": 0.69
+    }
+   ],
+   "price_cautious": 0.62,
+   "price_multiplied": 0.2909,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -1624001,7 +1624150,7 @@
    "won": false
   }
  ],
- "next_id": 46733,
+ "next_id": 46739,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-27T02:15:00+00:00": [
@@ -1624499,10 +1624648,15 @@
    "all_coins_triples|no|BNB+HYPE+NEAR",
    "all_coins_triples|no|BNB+HYPE+ZEC",
    "all_coins_triples|no|BNB+NEAR+ZEC",
-   "all_coins_triples|no|HYPE+NEAR+ZEC"
+   "all_coins_triples|no|HYPE+NEAR+ZEC",
+   "lean2_btc_eth|yes",
+   "all_coins_pairs|yes|DOGE+ETH",
+   "all_coins_pairs|yes|BNB+ETH",
+   "all_coins_pairs|yes|BNB+DOGE",
+   "all_coins_triples|yes|BNB+DOGE+ETH"
   ]
  },
- "all_checked": "2026-12-27T02:45:00+00:00|2",
+ "all_checked": "2026-12-27T02:45:00+00:00|4",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 15255,
@@ -1624634,7 +1624788,7 @@
  "summary": {
   "bets": 46647,
   "won": 26706,
-  "open": 85,
+  "open": 91,
   "pnl_cautious": -66009.71,
   "pnl_multiplied": 183980.91
  }
