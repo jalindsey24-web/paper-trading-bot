@@ -2416,6 +2416,59 @@
    "price_cautious": 0.68,
    "price_multiplied": 0.3522,
    "price_assumed": true
+  },
+  {
+   "id": 52242,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-27T14:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-27T13:51:11.357688+00:00",
+   "minute": 6.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-26DEC270900-00",
+     "ask": 0.63
+    },
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-26DEC270900-00",
+     "ask": 0.7
+    },
+    {
+     "symbol": "NEAR",
+     "ticker": "KXNEAR15M-26DEC270900-00",
+     "ask": 0.74
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.3263,
+   "price_assumed": true
+  },
+  {
+   "id": 52243,
+   "strategy": "fifteen_m7",
+   "window_end": "2026-12-27T14:00:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-27T13:52:27.827154+00:00",
+   "minute": 7.5,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC270900-00",
+     "ask": 0.13
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC270900-00",
+     "ask": 0.12
+    }
+   ],
+   "price_cautious": 0.12,
+   "price_multiplied": 0.0156,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -1815806,7 +1815859,7 @@
    "won": true
   }
  ],
- "next_id": 52242,
+ "next_id": 52244,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-27T13:30:00+00:00": [
@@ -1816136,10 +1816189,11 @@
    "all_coins_triples|yes|BTC+HYPE+NEAR",
    "all_coins_triples|yes|BTC+NEAR+ZEC",
    "all_coins_triples|yes|DOGE+ETH+NEAR",
-   "all_coins_triples|yes|BNB+DOGE+NEAR"
+   "all_coins_triples|yes|BNB+DOGE+NEAR",
+   "all_coins_triples|yes|BTC+NEAR+SOL"
   ]
  },
- "all_checked": "2026-12-27T14:00:00+00:00|5",
+ "all_checked": "2026-12-27T14:00:00+00:00|8",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 17033,
@@ -1816271,7 +1816325,7 @@
  "summary": {
   "bets": 52152,
   "won": 29877,
-  "open": 89,
+  "open": 91,
   "pnl_cautious": -73750.38,
   "pnl_multiplied": 204748.98
  }
