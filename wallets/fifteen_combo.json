@@ -1947,6 +1947,59 @@
    "price_cautious": 0.64,
    "price_multiplied": 0.5349,
    "price_assumed": true
+  },
+  {
+   "id": 51472,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-27T12:15:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-27T12:12:05.952588+00:00",
+   "minute": 12.1,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC270715-15",
+     "ask": 0.7
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC270715-15",
+     "ask": 0.66
+    }
+   ],
+   "price_cautious": 0.66,
+   "price_multiplied": 0.462,
+   "price_assumed": true
+  },
+  {
+   "id": 51473,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-27T12:15:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-27T12:12:05.952588+00:00",
+   "minute": 12.1,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC270715-15",
+     "ask": 0.7
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC270715-15",
+     "ask": 0.66
+    },
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-26DEC270715-15",
+     "ask": 0.87
+    }
+   ],
+   "price_cautious": 0.66,
+   "price_multiplied": 0.4019,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -1789125,7 +1789178,7 @@
    "won": false
   }
  ],
- "next_id": 51472,
+ "next_id": 51474,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-27T11:45:00+00:00": [
@@ -1789516,10 +1789569,12 @@
    "all_coins_triples|yes|DOGE+HYPE+NEAR",
    "all_coins_pairs|yes|ETH+HYPE",
    "all_coins_pairs|yes|ETH+NEAR",
-   "all_coins_triples|yes|ETH+HYPE+NEAR"
+   "all_coins_triples|yes|ETH+HYPE+NEAR",
+   "all_coins_pairs|yes|DOGE+ETH",
+   "all_coins_triples|yes|DOGE+ETH+HYPE"
   ]
  },
- "all_checked": "2026-12-27T12:15:00+00:00|11",
+ "all_checked": "2026-12-27T12:15:00+00:00|13",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 16786,
@@ -1789651,7 +1789706,7 @@
  "summary": {
   "bets": 51398,
   "won": 29398,
-  "open": 73,
+  "open": 75,
   "pnl_cautious": -73251.4,
   "pnl_multiplied": 201216.87
  }
