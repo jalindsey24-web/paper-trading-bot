@@ -5,6 +5,10 @@ halves. Here each minute a buy rests `off` under, and a sell `off` over, the PRE
 (no outside feed). A fill needs a trade strictly through the order. Exit: an order resting at the pre-spike middle price, or
 cross the spread after `mins`. Fees 0.02% resting, 0.12% crossing. Gold and silver are where the idea came from; every other
 market is a fresh test of it.
+
+WICKS=check   were the spike prices really on the order book?
+WICKS=robust  harder versions of the result for the two markets in PAIR (default GOLD,SILVER)
+Results: kalshi_perps_wicks_{markets,check,metals,indexes}.txt
 """
 import datetime as dt, glob, json, os, sys, time
 import numpy as np, pandas as pd
@@ -71,7 +75,7 @@ def check():
 def robust():
     """Harder versions of the gold and silver result, and how far trades go against the position (what leverage it can bear)."""
     from zoneinfo import ZoneInfo
-    fetch(["USTECH100", "US500", "US2000"]); X = {n: load(n) for n in ("USTECH100", "US500")}; out = {}
+    A, B = os.environ.get("PAIR", "GOLD,SILVER").split(","); fetch([A, B]); X = {n: load(n) for n in (A, B)}; out = {}
     news = {}
     for n, x in X.items():
         et = pd.to_datetime(x.index, unit="s", utc=True).tz_convert(ZoneInfo("America/New_York")); m = et.hour * 60 + et.minute
@@ -85,8 +89,8 @@ def robust():
             for lab, kw in tests.items():
                 if mins != 15 and lab not in ("as is", "all together"): continue
                 tr = {n: run(x, off, mins, **(dict(skip=news[n]) if kw == "news" else kw)) for n, x in X.items()}
-                k = f"{off:.2%} {mins}m {lab}"; out[k] = {"both": summary(tr["USTECH100"] + tr["US500"], span), "USTECH100": summary(tr["USTECH100"], span), "US500": summary(tr["US500"], span)}
-                b = out[k]["both"]; print(f"{k:52s}", {q: b.get(q) for q in ("n", "days", "bp", "t", "win", "first", "last", "worst", "sum_pct")}, "| us100", out[k]["USTECH100"].get("n"), out[k]["USTECH100"].get("bp"), "| us500", out[k]["US500"].get("n"), out[k]["US500"].get("bp"))
+                k = f"{off:.2%} {mins}m {lab}"; out[k] = {"both": summary(tr[A] + tr[B], span), A: summary(tr[A], span), B: summary(tr[B], span)}
+                b = out[k]["both"]; print(f"{k:52s}", {q: b.get(q) for q in ("n", "days", "bp", "t", "win", "first", "last", "worst", "sum_pct")}, f"| {A}", out[k][A].get("n"), out[k][A].get("bp"), f"| {B}", out[k][B].get("n"), out[k][B].get("bp"))
     print("\nAgainst the position, worst price while open, % of entry")
     for off in (.01, .015, .02):
         ad = []
@@ -111,8 +115,8 @@ def summary(tr, span):
 
 
 if __name__ == "__main__":
-    if os.environ.get("WICKS", "robust") == "robust": robust(); sys.exit()
-    if "check" in os.environ.get("WICKS", "check"): check(); sys.exit()
+    if os.environ.get("WICKS") == "robust": robust(); sys.exit()
+    if os.environ.get("WICKS") == "check": check(); sys.exit()
     if "--no-fetch" not in sys.argv: fetch()
     names = sorted(os.path.basename(f)[4:-8] for f in glob.glob(f"{D}/m_*.npz")); res = {}; pooled = {}
     for n in names:
