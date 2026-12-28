@@ -332,6 +332,54 @@
    "price_cautious": 0.61,
    "price_multiplied": 0.3843,
    "price_assumed": true
+  },
+  {
+   "id": 63776,
+   "strategy": "fifteen_mid",
+   "window_end": "2026-12-28T14:15:00+00:00",
+   "side": "no",
+   "opened_at": "2026-12-28T14:04:46.111956+00:00",
+   "minute": 4.8,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC280915-15",
+     "ask": 0.5
+    },
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC280915-15",
+     "ask": 0.48
+    }
+   ],
+   "price_cautious": 0.48,
+   "price_multiplied": 0.24,
+   "price_assumed": true
+  },
+  {
+   "id": 63777,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-28T14:15:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-28T14:05:11.818834+00:00",
+   "minute": 5.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-26DEC280915-15",
+     "ask": 0.61
+    },
+    {
+     "symbol": "NEAR",
+     "ticker": "KXNEAR15M-26DEC280915-15",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.3843,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -2218140,7 +2218188,7 @@
    "won": true
   }
  ],
- "next_id": 63776,
+ "next_id": 63778,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-28T13:45:00+00:00": [
@@ -2218407,10 +2218455,11 @@
    "all_coins_triples|no|HYPE+XRP+ZEC",
    "all_coins_triples|no|DOGE+HYPE+ZEC",
    "lean2_eth_sol|yes",
-   "all_coins_pairs|yes|ETH+SOL"
+   "all_coins_pairs|yes|ETH+SOL",
+   "all_coins_pairs|yes|NEAR+SOL"
   ]
  },
- "all_checked": "2026-12-28T14:15:00+00:00|4",
+ "all_checked": "2026-12-28T14:15:00+00:00|6",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 20787,
@@ -2218549,7 +2218598,7 @@
  "summary": {
   "bets": 63762,
   "won": 37037,
-  "open": 13,
+  "open": 15,
   "pnl_cautious": -82313.8,
   "pnl_multiplied": 266308.23
  }
