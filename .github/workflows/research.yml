@@ -96,6 +96,16 @@ jobs:
         run: |
           pip install -q numpy pandas numba ta-lib
           python vibe_data.py
+      - name: Kalshi perpetuals history
+        if: ${{ contains(inputs.only, 'kperps') }}
+        run: |
+          pip install -q numpy
+          python kalshi_perps_data.py
+          du -sh data/kperps
+      - name: Keep the Kalshi perpetuals history
+        if: ${{ contains(inputs.only, 'kperps') }}
+        uses: actions/upload-artifact@v4
+        with: { name: kperps, path: data/kperps, retention-days: 14 }
       - name: Commit results
         run: |
           git config user.name "paper-trade-bot"
