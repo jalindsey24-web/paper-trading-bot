@@ -3,8 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       only: { description: "daytrade to skip the 15-minute tests", required: false, default: "" }  # "", daytrade, research, structure, mtf, orb, sentiment, reversals (comma-separate to combine)
+      data_run: { description: "run id that saved the Kalshi perpetuals history (kpedge only)", required: false, default: "" }
 permissions:
   contents: write
+  actions: read  # lets the pricing-gap test read history saved by an earlier run
 concurrency: research-${{ inputs.only }}
 jobs:
   run:
@@ -106,11 +108,20 @@ jobs:
         if: ${{ contains(inputs.only, 'kperps') }}
         uses: actions/upload-artifact@v4
         with: { name: kperps, path: data/kperps, retention-days: 14 }
+      - name: Fetch saved Kalshi perpetuals history
+        if: ${{ contains(inputs.only, 'kpedge') }}
+        uses: actions/download-artifact@v4
+        with: { name: kperps, path: data/kperps, run-id: "${{ inputs.data_run }}", github-token: "${{ github.token }}" }
+      - name: Kalshi perpetuals pricing edges
+        if: ${{ contains(inputs.only, 'kpedge') }}
+        run: |
+          pip install -q numpy pandas
+          python kalshi_perps_edges.py 2>&1 | tee kalshi_perps_edges.txt
       - name: Commit results
         run: |
           git config user.name "paper-trade-bot"
           git config user.email "paper-trade-bot@users.noreply.github.com"
-          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json orb.json manage.json active.json bos_rr.json fng_sr.json vwap.json fifteen_flip.json fifteen_more.json sentiment.json reversals.json kronos15.json kalshi_series.json fifteen_metals.json fifteen_calib.json fast_ema.json fifteen_longshot.json fifteen_scalp.json fifteen_regime.json fifteen_reversal.json fifteen_quiet_metals.json fifteen_ideas.json fifteen_switch.json fifteen_btc.json fifteen_longshot2.json fifteen_longshot3.json fifteen_rr3.json fifteen_rr3_round2.json backtest.json backtest_trades.json learned_swing.json learned_swing_log.json dashboard/swing_reviews.json explore_registry.json explore_passed.json dashboard/explorer.json perps_freqtrade.json; do [ -f "$f" ] && git add "$f"; done
+          for f in fifteen_kalshi_backtest.json fifteen_backtest.json fifteen_params.json daytrade_backtest.json research.json structure.json mtf.json orb.json manage.json active.json bos_rr.json fng_sr.json vwap.json fifteen_flip.json fifteen_more.json sentiment.json reversals.json kronos15.json kalshi_series.json fifteen_metals.json fifteen_calib.json fast_ema.json fifteen_longshot.json fifteen_scalp.json fifteen_regime.json fifteen_reversal.json fifteen_quiet_metals.json fifteen_ideas.json fifteen_switch.json fifteen_btc.json fifteen_longshot2.json fifteen_longshot3.json fifteen_rr3.json fifteen_rr3_round2.json backtest.json backtest_trades.json learned_swing.json learned_swing_log.json dashboard/swing_reviews.json explore_registry.json explore_passed.json dashboard/explorer.json perps_freqtrade.json kalshi_perps_edges.json kalshi_perps_edges.txt; do [ -f "$f" ] && git add "$f"; done
           [ -d data/minute ] && git add data/minute
           [ -d data/vibe ] && git add data/vibe
           git diff --cached --quiet || git commit -m "Research backtests $(date -u +'%Y-%m-%d %H:%M UTC')"
