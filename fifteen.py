@@ -122,10 +122,35 @@ def coinbase_hist(sym, days):
     return [(dt.datetime.fromtimestamp(k, dt.timezone.utc), out[k]) for k in sorted(out)]
 
 
+def coinbase_last(sym):
+    """Coinbase's last trade price right now (ticker endpoint, public, no key)."""
+    req = urllib.request.Request(f"https://api.exchange.coinbase.com/products/{sym}/ticker",
+                                 headers={"Accept": "application/json", "User-Agent": "paper-trading-bot"})
+    with urllib.request.urlopen(req, timeout=8) as r:
+        return float(json.load(r)["price"])
+
+
+def fresh_bars(bars, last, now):
+    """Coinbase's candles endpoint runs 1-2 minutes behind (Dec 28 check: the bot's odds matched the price from 1-3 minutes
+    earlier). Bring the series up to now: carry the last close through any missing minutes, then end on the live price, so
+    bars[-1] is the price now and bars[-16] is 15 minutes ago, as in the backtests."""
+    if not bars or last is None: return bars
+    out = list(bars)
+    cur = now.replace(second=0, microsecond=0)
+    t = out[-1][0]
+    while t + dt.timedelta(minutes=1) < cur:
+        t += dt.timedelta(minutes=1); out.append((t, out[-1][1]))
+    if out[-1][0] >= cur: out[-1] = (out[-1][0], last)
+    else: out.append((cur, last))
+    return out
+
+
 def prices_1m(sym):
     try:
         bars = coinbase_1m(sym)
-        if len(bars) >= 30: return bars
+        if len(bars) >= 30:
+            try: return fresh_bars(bars, coinbase_last(sym), dt.datetime.now(dt.timezone.utc))
+            except Exception: return bars
     except Exception:
         pass
     return yahoo_1m(sym)
