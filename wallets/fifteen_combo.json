@@ -284,6 +284,54 @@
    "price_cautious": 0.6,
    "price_multiplied": 0.2412,
    "price_assumed": true
+  },
+  {
+   "id": 63774,
+   "strategy": "lean2_eth_sol",
+   "window_end": "2026-12-28T14:15:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-28T14:04:12.647334+00:00",
+   "minute": 4.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC280915-15",
+     "ask": 0.61
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC280915-15",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.3843,
+   "price_assumed": true
+  },
+  {
+   "id": 63775,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-28T14:15:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-28T14:04:12.647334+00:00",
+   "minute": 4.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC280915-15",
+     "ask": 0.61
+    },
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-26DEC280915-15",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.3843,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -2218092,7 +2218140,7 @@
    "won": true
   }
  ],
- "next_id": 63774,
+ "next_id": 63776,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-28T13:45:00+00:00": [
@@ -2218357,10 +2218405,12 @@
    "all_coins_triples|no|DOGE+HYPE+XRP",
    "all_coins_triples|no|DOGE+XRP+ZEC",
    "all_coins_triples|no|HYPE+XRP+ZEC",
-   "all_coins_triples|no|DOGE+HYPE+ZEC"
+   "all_coins_triples|no|DOGE+HYPE+ZEC",
+   "lean2_eth_sol|yes",
+   "all_coins_pairs|yes|ETH+SOL"
   ]
  },
- "all_checked": "2026-12-28T14:15:00+00:00|2",
+ "all_checked": "2026-12-28T14:15:00+00:00|4",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 20787,
@@ -2218499,7 +2218549,7 @@
  "summary": {
   "bets": 63762,
   "won": 37037,
-  "open": 11,
+  "open": 13,
   "pnl_cautious": -82313.8,
   "pnl_multiplied": 266308.23
  }
