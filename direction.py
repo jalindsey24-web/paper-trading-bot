@@ -412,8 +412,12 @@ def loop(minutes=340, on_window=None):
                 if m == 0: time.sleep(max(0, 25 - time.time() % 60))  # Kalshi's new market has no quotes in its first seconds
                 for c, p in ps.items():
                     row = {"c": c, "end": start + 15, "m": m, "p": round(p, 4), "at": int(time.time())}
-                    try: row["tk"], ya, yb = quote(c, start + 15)
-                    except Exception: ya = yb = None
+                    ya = yb = None
+                    while True:  # a new market can take most of its first minute to show quotes
+                        try: row["tk"], ya, yb = quote(c, start + 15)
+                        except Exception: pass
+                        if (ya and yb is not None) or m > 0 or time.time() % 60 > 52 or int(time.time() // 60) != start: break
+                        time.sleep(4)
                     if ya and yb is not None and ya > yb:
                         row["ya"], row["yb"] = ya, yb
                         if stack:

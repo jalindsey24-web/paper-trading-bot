@@ -3,8 +3,6 @@ on:
   schedule:
     - cron: "41 * * * *"   # one run is always waiting (concurrency below) and takes over when the current one ends
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-7fkt4u]   # test runs while this is being built
 permissions:
   contents: write
 concurrency: direction15-${{ github.ref_name }}
