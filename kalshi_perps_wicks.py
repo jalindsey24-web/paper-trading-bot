@@ -16,9 +16,9 @@ SNDK TSLA PLTR ORCL AAPL NFLX GOOGL AMZN MSFT SPCX ANT LTC SUI AAVE UNI WLD VVV 
 META = json.load(open(f"{D}/meta.json"))
 
 
-def fetch():
+def fetch(names=MORE):
     first = {os.path.basename(f)[2:-4]: int(np.load(f)["a"][0, 0]) for f in glob.glob(f"{D}/h_*.npz")}
-    for n in MORE:
+    for n in names:
         t = f"KX{n}PERP"
         if t not in first or os.path.exists(f"{D}/m_{t}.npz"): continue
         try: np.savez_compressed(f"{D}/m_{t}.npz", a=candles(t, 1, first[t], META["end"])); print("fetched", n, flush=True)
@@ -71,7 +71,7 @@ def check():
 def robust():
     """Harder versions of the gold and silver result, and how far trades go against the position (what leverage it can bear)."""
     from zoneinfo import ZoneInfo
-    X = {n: load(n) for n in ("GOLD", "SILVER")}; out = {}
+    fetch(["USTECH100", "US500", "US2000"]); X = {n: load(n) for n in ("USTECH100", "US500")}; out = {}
     news = {}
     for n, x in X.items():
         et = pd.to_datetime(x.index, unit="s", utc=True).tz_convert(ZoneInfo("America/New_York")); m = et.hour * 60 + et.minute
@@ -85,8 +85,8 @@ def robust():
             for lab, kw in tests.items():
                 if mins != 15 and lab not in ("as is", "all together"): continue
                 tr = {n: run(x, off, mins, **(dict(skip=news[n]) if kw == "news" else kw)) for n, x in X.items()}
-                k = f"{off:.2%} {mins}m {lab}"; out[k] = {"both": summary(tr["GOLD"] + tr["SILVER"], span), "GOLD": summary(tr["GOLD"], span), "SILVER": summary(tr["SILVER"], span)}
-                b = out[k]["both"]; print(f"{k:52s}", {q: b.get(q) for q in ("n", "days", "bp", "t", "win", "first", "last", "worst", "sum_pct")}, "| gold", out[k]["GOLD"].get("n"), out[k]["GOLD"].get("bp"), "| silver", out[k]["SILVER"].get("n"), out[k]["SILVER"].get("bp"))
+                k = f"{off:.2%} {mins}m {lab}"; out[k] = {"both": summary(tr["USTECH100"] + tr["US500"], span), "USTECH100": summary(tr["USTECH100"], span), "US500": summary(tr["US500"], span)}
+                b = out[k]["both"]; print(f"{k:52s}", {q: b.get(q) for q in ("n", "days", "bp", "t", "win", "first", "last", "worst", "sum_pct")}, "| us100", out[k]["USTECH100"].get("n"), out[k]["USTECH100"].get("bp"), "| us500", out[k]["US500"].get("n"), out[k]["US500"].get("bp"))
     print("\nAgainst the position, worst price while open, % of entry")
     for off in (.01, .015, .02):
         ad = []
