@@ -51,6 +51,22 @@ def run(x, off, mins, stop=None):
     return out
 
 
+def check():
+    """Were the spike prices really on the order book? When a sweep trades down to a price, the best bid must fall there too
+    (bid low <= trade low). A print far from the market while the quotes never moved is not a fill a resting order could get."""
+    for n in ("GOLD", "SILVER"):
+        x = load(n)
+        for off in (.0075, .015):
+            real, ghost = [], []
+            for r in run(x, off, 60):
+                if not r[1]: continue
+                c = x.loc[r[0]]; d = r[1]; f0 = (x.bid_c.get(r[0] - 60, np.nan) + x.ask_c.get(r[0] - 60, np.nan)) / 2; pe = r[5]
+                moved = (c.bid_l <= pe) if d > 0 else (c.ask_h >= pe); (real if moved else ghost).append(r)
+                b = lambda v: f"{(v / f0 - 1) * 1e4:+.0f}"
+                if off == .015 or n == "GOLD": print(n, off, dt.datetime.fromtimestamp(r[0], dt.timezone.utc).strftime("%a %m-%d %H:%M"), "buy " if d > 0 else "sell", "BOOK MOVED" if moved else "ghost", f"net {r[2] * 1e4:.0f}bp {r[3]}m | bp from fair: trade low {b(c.px_l)} high {b(c.px_h)} close {b(c.px_c)} mean {b(c.px_mean)}; bid low {b(c.bid_l)}; ask high {b(c.ask_h)}; ${c.volume_usd:,.0f}")
+            for lab, q in (("book moved", real), ("ghost", ghost)): print("==", n, off, lab, summary(q, (x.index[0], x.index[-1])))
+
+
 def summary(tr, span):
     tr = [r for r in tr if r[1]]
     if len(tr) < 3: return dict(n=len(tr))
@@ -61,6 +77,7 @@ def summary(tr, span):
 
 
 if __name__ == "__main__":
+    if "check" in os.environ.get("WICKS", "check"): check(); sys.exit()
     if "--no-fetch" not in sys.argv: fetch()
     names = sorted(os.path.basename(f)[4:-8] for f in glob.glob(f"{D}/m_*.npz")); res = {}; pooled = {}
     for n in names:
