@@ -116,12 +116,14 @@ jobs:
         if: ${{ contains(inputs.only, 'kpedge') }}
         run: |
           pip install -q numpy pandas
-          python kalshi_perps_edges.py 2>&1 | tee kalshi_perps_edges.txt
+          python ${{ contains(inputs.only, 'wicks') && 'kalshi_perps_wicks.py' || 'kalshi_perps_edges.py' }} 2>&1 | tee ${{ contains(inputs.only, 'wicks') && 'kalshi_perps_wicks.txt' || 'kalshi_perps_edges.txt' }}
       - name: Save the pricing-edge results
         if: ${{ contains(inputs.only, 'kpedge') }}
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |  # through the API: a git pull here downloads the whole history and takes many minutes
-          for f in kalshi_perps_edges.json kalshi_perps_edges.txt; do
+          for f in kalshi_perps_edges.json kalshi_perps_edges.txt kalshi_perps_wicks.json kalshi_perps_wicks.txt; do
+            git diff --quiet -- "$f" 2>/dev/null && git ls-files --error-unmatch "$f" >/dev/null 2>&1 && continue
+            [ -f "$f" ] || continue
             sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=$GITHUB_REF_NAME" --jq .sha 2>/dev/null | grep -E '^[0-9a-f]{40}$' || true)
             jq -n --rawfile c <(base64 -w0 "$f") --arg b "$GITHUB_REF_NAME" --arg s "$sha" --arg m "Kalshi perpetuals pricing-edge results" \
               '{message:$m,branch:$b,content:$c} + (if $s=="" then {} else {sha:$s} end)' | gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$f" --input - > /dev/null
