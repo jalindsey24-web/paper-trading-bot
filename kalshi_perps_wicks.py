@@ -32,16 +32,17 @@ def load(name):
     return x
 
 
-def run(x, off, mins, stop=None):
+def run(x, off, mins, stop=None, stale=1, through=0.0, give=0.0, skip=None):
     """One position at a time per market. Returns a list of trades."""
     bid, ask, lo, hi = (x[c].to_numpy() for c in ("bid_c", "ask_c", "px_l", "px_h")); mid = (bid + ask) / 2; t = x.index.to_numpy(); vol = x.volume_usd.to_numpy(); out = []
-    fair = np.r_[np.nan, mid[:-1]]; prev_ask, prev_bid = np.r_[np.nan, ask[:-1]], np.r_[np.nan, bid[:-1]]
+    fair = np.r_[np.full(stale, np.nan), mid[:-stale]]; prev_ask, prev_bid = np.r_[np.nan, ask[:-1]], np.r_[np.nan, bid[:-1]]
     buy, sell = fair * (1 - off), fair * (1 + off)
-    b, s = (lo < buy) & (buy < prev_ask), (hi > sell) & (sell > prev_bid); nxt = 0
+    b, s = (lo < buy * (1 - through)) & (buy < prev_ask), (hi > sell * (1 + through)) & (sell > prev_bid); nxt = 0
+    if skip is not None: b, s = b & ~skip, s & ~skip
     for i in np.nonzero(b | s)[0]:
         if i < nxt or i + mins + 1 >= len(t): continue
         if b[i] and s[i]: out.append((t[i], 0, 0.0, 0, vol[i], fair[i])); nxt = i + 1; continue  # both sides hit in one minute: count nothing
-        d = 1 if b[i] else -1; pe = buy[i] if d > 0 else sell[i]; tgt = fair[i]; z = None
+        d = 1 if b[i] else -1; pe = buy[i] if d > 0 else sell[i]; tgt = fair[i] * (1 - d * give); z = None
         for j in range(i + 1, i + mins + 1):
             if stop and np.isfinite(mid[j]) and d * (mid[j] / pe - 1) < -stop: z, p, fee = j, (bid[j] if d > 0 else ask[j]), MAKER + TAKER; break
             if (hi[j] > tgt) if d > 0 else (lo[j] < tgt): z, p, fee = j, tgt, 2 * MAKER; break
@@ -67,6 +68,39 @@ def check():
             for lab, q in (("book moved", real), ("ghost", ghost)): print("==", n, off, lab, summary(q, (x.index[0], x.index[-1])))
 
 
+def robust():
+    """Harder versions of the gold and silver result, and how far trades go against the position (what leverage it can bear)."""
+    from zoneinfo import ZoneInfo
+    X = {n: load(n) for n in ("GOLD", "SILVER")}; out = {}
+    news = {}
+    for n, x in X.items():
+        et = pd.to_datetime(x.index, unit="s", utc=True).tz_convert(ZoneInfo("America/New_York")); m = et.hour * 60 + et.minute
+        news[n] = np.isin(m, [h * 60 + q + k for h, q in ((8, 30), (10, 0), (14, 0)) for k in range(0, 4)])  # candles are labelled by their end
+    span = (min(x.index[0] for x in X.values()), max(x.index[-1] for x in X.values()))
+    tests = {"as is": {}, "order 3 min old": dict(stale=3), "order 5 min old": dict(stale=5), "price must go 0.10% past the order": dict(through=.001), "price must go 0.30% past": dict(through=.003),
+             "sell back 0.10% short of fair": dict(give=.001), "skip 8:30, 10:00, 14:00 ET news": "news", "stop 1%": dict(stop=.01), "stop 3%": dict(stop=.03),
+             "all together": dict(stale=3, through=.001, give=.001)}
+    for off in (.0075, .01, .015, .02, .03):
+        for mins in (5, 15, 60):
+            for lab, kw in tests.items():
+                if mins != 15 and lab not in ("as is", "all together"): continue
+                tr = {n: run(x, off, mins, **(dict(skip=news[n]) if kw == "news" else kw)) for n, x in X.items()}
+                k = f"{off:.2%} {mins}m {lab}"; out[k] = {"both": summary(tr["GOLD"] + tr["SILVER"], span), "GOLD": summary(tr["GOLD"], span), "SILVER": summary(tr["SILVER"], span)}
+                b = out[k]["both"]; print(f"{k:52s}", {q: b.get(q) for q in ("n", "days", "bp", "t", "win", "first", "last", "worst", "sum_pct")}, "| gold", out[k]["GOLD"].get("n"), out[k]["GOLD"].get("bp"), "| silver", out[k]["SILVER"].get("n"), out[k]["SILVER"].get("bp"))
+    print("\nAgainst the position, worst price while open, % of entry")
+    for off in (.01, .015, .02):
+        ad = []
+        for n, x in X.items():
+            for r in run(x, off, 15):
+                if not r[1]: continue
+                w = x.loc[r[0]:r[0] + 60 * r[3]]; ad.append(((w.px_l.min() / r[5] - 1) if r[1] > 0 else (1 - w.px_h.max() / r[5])) * 100)
+        print(off, "n", len(ad), "median", round(float(np.median(ad)), 2), "p10", round(float(np.percentile(ad, 10)), 2), "worst", [round(float(q), 2) for q in sorted(ad)[:5]])
+    print("\nBy month (1.00%, 15m)")
+    for n, x in X.items():
+        q = pd.DataFrame([r for r in run(x, .01, 15) if r[1]]); g = q.groupby(pd.to_datetime(q[0], unit="s").dt.strftime("%Y-%m"))[2]; print(n, {a: (len(b), round(float(b.sum() * 100), 1)) for a, b in g})
+    json.dump(out, open("kalshi_perps_wicks.json", "w"), indent=1)
+
+
 def summary(tr, span):
     tr = [r for r in tr if r[1]]
     if len(tr) < 3: return dict(n=len(tr))
@@ -77,6 +111,7 @@ def summary(tr, span):
 
 
 if __name__ == "__main__":
+    if os.environ.get("WICKS", "robust") == "robust": robust(); sys.exit()
     if "check" in os.environ.get("WICKS", "check"): check(); sys.exit()
     if "--no-fetch" not in sys.argv: fetch()
     names = sorted(os.path.basename(f)[4:-8] for f in glob.glob(f"{D}/m_*.npz")); res = {}; pooled = {}
