@@ -1,0 +1,41 @@
+name: 15-min direction model (learns and predicts, paper only)
+on:
+  schedule:
+    - cron: "41 * * * *"   # one run is always waiting (concurrency below) and takes over when the current one ends
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: direction15-${{ github.ref_name }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      STATE_BRANCH: ${{ github.ref_name == 'main' && 'direction15' || 'direction15-test' }}
+      LOOP_MINUTES: ${{ github.ref_name == 'main' && '340' || '34' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy scipy lightgbm
+      - name: Restore what it has learned (state branch) and the Kalshi price history (branch data15)
+        run: |
+          mkdir -p data/direction
+          git fetch -q --depth 1 origin "$STATE_BRANCH" && git archive FETCH_HEAD | tar x -C data/direction || echo "first run: nothing learned yet"
+          git fetch -q --depth 1 origin data15 && git show FETCH_HEAD:rr3_windows.json.gz > data/rr3_windows.json.gz || echo "no Kalshi price history"
+          cat > /tmp/save.sh <<'EOF'
+          set -e
+          tmp=$(mktemp -d); cp -r "$GITHUB_WORKSPACE/data/direction/." "$tmp/"; rm -f "$tmp"/*.tmp; cd "$tmp"
+          git init -q; git checkout -q -b s; git add -A
+          git -c user.name=paper-trade-bot -c user.email=paper-trade-bot@users.noreply.github.com commit -qm "Direction model $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "s:$STATE_BRANCH"; rm -rf "$tmp"
+          EOF
+      - name: Learn from every closed window, then predict live
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIRECTION_SAVE: bash /tmp/save.sh
+        run: |
+          # with a model already saved, predictions start at once and the new one is picked up when it is ready
+          if [ -f data/direction/models.json ]; then (python -u direction.py learn 2>&1 | sed 's/^/learn: /') & else python -u direction.py learn; fi
+          python -u direction.py loop "$LOOP_MINUTES"
+          wait; bash /tmp/save.sh
