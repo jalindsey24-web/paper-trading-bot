@@ -817,6 +817,11 @@ def run():
         w.setdefault("refills", []).append({"at": now.isoformat(), "added": add, "why": "Mel, Dec 28: refill to $1,000"})
     log = {"run_at": now.strftime("%Y-%m-%d %H:%M UTC"), "looks": [], "placed": [], "errors": []}
     settle(w, log)
+    try:  # Mel, Dec 28: the original learns from its results (fifteen_learner.py). Without its learner it does not bet.
+        import fifteen_learner
+        LR = fifteen_learner.Live(); LR.settle(get, now)
+    except Exception as e:
+        LR = None; log["errors"].append(f"learner: {type(e).__name__}")
     vws = {}
     for k in VARIANTS:
         vp = os.path.join(HERE, "wallets", f"{k}.json")
@@ -886,32 +891,43 @@ def run():
         elif yes_ask is None or no_ask is None:
             look["decision"] = "skip: no Kalshi quote (paper bets need a real price)"
         else:
-            options = [("yes", p_up, yes_ask), ("no", 1 - p_up, no_ask)]
+            closes = [c for _, c in bars]; LK = p0 = None
+            if LR:  # the original's plain odds, as in the learner's test (fifteen_ml.py)
+                LK = fifteen_learner.live_look(closes, yes_ask, no_ask, float(target), look["vol_ratio"]); p0 = fifteen_learner.raw_p(LK["d"], LK["sig"], left)
+            options = [("yes", p0, yes_ask), ("no", 1 - p0, no_ask)] if LR else [("yes", p_up, yes_ask), ("no", 1 - p_up, no_ask)]
             pick, prob, ask = max(options, key=lambda o: o[1] - o[2] - fee(o[2]))
             edge = prob - ask - fee(ask)
+            seen = LR.judged(look["ticker"]) if LR else None
             look["edge"] = round(edge, 3)
             early_ok = (min(100, max(1, 30 + edge * 400)) > EARLY_STRENGTH and (1 - ask - fee(ask)) >= EARLY_PAYOFF * (ask + fee(ask)))
             if not bet_look:
                 look["decision"] = f"watching: bets are decided every {BET_EVERY_S // 60} minutes (best now {pick.upper()} at {ask * 100:.0f}c, edge {edge * 100:+.1f}c)"
-            elif prior and not second_bet_ok(prior, pick, ask, edge, now)[0]:
-                look["decision"] = second_bet_ok(prior, pick, ask, edge, now)[1]
+            elif prior:
+                look["decision"] = "already bet this window"
+            elif seen:  # one judgement per coin and window, as tested
+                look["decision"] = f"skip: learned from past results ({seen['pick'].upper()} wins about {seen['q']:.1%}, needs over {seen['cost']:.1%})"
             elif edge < EDGE_MIN or not 0.02 <= ask <= 0.98:
                 look["decision"] = f"pass: best edge {edge * 100:+.1f} cents ({pick.upper()} at {ask * 100:.0f}c), need {EDGE_MIN * 100:.0f}"
+            elif not LR:
+                look["decision"] = "skip: the learner is unavailable"
             else:
-                kelly = edge / (1 - ask)
+                J = LR.judge(sym, look["ticker"], end, left, LK, pick, prob, ask + fee(ask) + fifteen_learner.SLIP); q = J["q"]
+                kelly = max(q - ask - fee(ask), 0) / (1 - ask)  # sized on the learned chance, not the model's claim
                 stake = min(w["cash"] * MAX_STAKE, w["cash"] * kelly * KELLY_FRAC)
                 contracts = math.floor(stake / (ask + fee(ask)))
-                if contracts < 1:
+                if not J["took"]:
+                    look["decision"] = f"skip: learned from past results ({pick.upper()} wins about {q:.1%}, needs over {J['cost']:.1%})"
+                elif contracts < 1:
                     look["decision"] = "pass: stake under one contract"
                 else:
                     strength = round(min(100, max(1, 30 + edge * 400)))
                     cost = contracts * (ask + fee(ask))
                     b = {"id": w["next_id"], "symbol": sym, "ticker": look["ticker"], "pick": pick, "price": ask, "contracts": contracts,
-                         "cost": round(cost, 2), "target": float(target), "p_model": round(prob, 3), "edge": round(edge, 3),
+                         "cost": round(cost, 2), "target": float(target), "p_model": round(prob, 3), "p_learned": q, "edge": round(edge, 3),
                          "strength": strength, "opened_at": now.isoformat(), "window_end": end.isoformat(), "closes_at": end.isoformat(),
                          "analysis": notes,
                          "verdict": f"{pick.upper()} {strength}/100: model says {prob:.0%}, Kalshi asks {ask * 100:.0f}c plus "
-                                    f"{fee(ask) * 100:.0f}c fee, so about {edge * 100:.0f} cents of edge per contract. "
+                                    f"{fee(ask) * 100:.0f}c fee. Learned from {LR.m.n:,} past results, bets like this win about {q:.0%}. "
                                     f"{contracts} contracts for ${cost:.2f}, pays ${contracts:.2f} if right."}
                     w["next_id"] += 1; w["cash"] -= cost; w["open"].append(b); log["placed"].append(b)
                     look["decision"] = b["verdict"]
@@ -944,6 +960,10 @@ def run():
                       "pnl": round(sum(b["pnl"] for b in done), 2)}
     log["recent"] = done[-50:][::-1]
     log["open"] = w["open"]
+    if LR:
+        log["learner"] = LR.summary()
+        try: LR.save()
+        except Exception as e: log["errors"].append(f"learner save: {type(e).__name__}")
     json.dump(w, open(WALLET, "w"), indent=1)
     for k, vw in vws.items():
         json.dump(vw, open(os.path.join(HERE, "wallets", f"{k}.json"), "w"), indent=1)
