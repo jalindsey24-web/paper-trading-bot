@@ -810,6 +810,11 @@ def run():
         add = round(START_CASH - w["cash"], 2)
         w["cash"] = float(START_CASH); w["refill_2026_12_16"] = True
         w.setdefault("refills", []).append({"at": now.isoformat(), "added": add, "why": "Mel, Dec 16: refill to $1,000"})
+    if not w.get("refill_2026_12_28"):  # Mel, Dec 28 02:36 UTC: "Refill it": second refill of the original's paper wallet (it had $1.49 left).
+        # Paper only: the original isn't in REAL_ONLY, so no real bets follow.
+        add = round(START_CASH - w["cash"], 2)
+        w["cash"] = float(START_CASH); w["refill_2026_12_28"] = True
+        w.setdefault("refills", []).append({"at": now.isoformat(), "added": add, "why": "Mel, Dec 28: refill to $1,000"})
     log = {"run_at": now.strftime("%Y-%m-%d %H:%M UTC"), "looks": [], "placed": [], "errors": []}
     settle(w, log)
     vws = {}
