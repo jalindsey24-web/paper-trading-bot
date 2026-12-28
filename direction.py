@@ -58,11 +58,6 @@ def alpaca_bars(coin, start, end):
         q["page_token"] = r["next_page_token"]
 
 
-def coinbase_bars(coin, start_min, end_min):
-    s, e = (dt.datetime.fromtimestamp(m * 60, UTC).isoformat().replace("+00:00", "Z") for m in (start_min, end_min))
-    return [(int(t) // 60, o, h, l, c) for t, l, h, o, c, *_ in _json(f"https://api.exchange.coinbase.com/products/{coin}-USD/candles?granularity=60&start={s}&end={e}", 3)]
-
-
 def ffill(x, limit=10):
     idx = np.where(~np.isnan(x), np.arange(len(x)), 0); np.maximum.accumulate(idx, out=idx)
     y = x[idx]; y[np.arange(len(x)) - idx > limit] = np.nan
@@ -330,18 +325,22 @@ def learn(G=None, t0=None, n=None):
 
 # ---------- live ----------
 class Prices:
-    """Rolling minute prices from Coinbase, enough for the 1-day features."""
+    """Rolling minute prices for the 1-day features, from the same source the model is trained on. Alpaca has each minute
+    within about a second of its close; Coinbase's candles came 1-2 minutes late in the first live test (Dec 28), so they
+    are not used."""
     def __init__(self): self.rows = {c: {} for c in COINS}
 
     def update(self, last_min):
-        for c in COINS:
-            have = self.rows[c]; a = max(max(have) - 2 if have else 0, last_min - WARMUP - 60)
-            while a <= last_min:
-                b = min(a + 290, last_min)
-                for r in coinbase_bars(c, a, b): have[r[0]] = r
-                a = b + 1
+        def one(c):
+            have = self.rows[c]
+            for k in range(3):
+                a = max(have) - 2 if have else last_min - WARMUP - 60
+                for r in alpaca_bars(c, dt.datetime.fromtimestamp(a * 60, UTC), dt.datetime.fromtimestamp(last_min * 60 + 59, UTC)): have[r[0]] = r
+                if have and max(have) >= last_min: break
+                time.sleep(2)
             for k in [k for k in have if k < last_min - WARMUP - 120]: del have[k]
-            if not have or last_min - max(have) > 3: raise RuntimeError(f"{c}: no fresh prices")
+            if not have or last_min - max(have) > 1: raise RuntimeError(f"{c}: prices are not current")
+        with ThreadPoolExecutor(3) as ex: list(ex.map(one, COINS))
 
     def grid(self, start_min, m):
         t0 = start_min - WARMUP; n = WARMUP + max(m, 1)
@@ -410,6 +409,7 @@ def loop(minutes=340, on_window=None):
             done.add((start, m))
             try:
                 prices.update(start + m - 1); ps, stack = live_predict(models, prices, start, m, fear_greed_history())
+                if m == 0: time.sleep(max(0, 25 - time.time() % 60))  # Kalshi's new market has no quotes in its first seconds
                 for c, p in ps.items():
                     row = {"c": c, "end": start + 15, "m": m, "p": round(p, 4), "at": int(time.time())}
                     try: row["tk"], ya, yb = quote(c, start + 15)
