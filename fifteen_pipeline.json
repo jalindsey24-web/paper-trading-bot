@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-29 09:03 UTC",
- "windows": 21036,
+ "generated": "2026-12-29 10:59 UTC",
+ "windows": 21057,
  "first": "2026-10-16T12:15:00+00:00",
- "last": "2026-12-29T09:00:00+00:00",
- "holdout_from": "2026-12-04T18:45:00+00:00",
+ "last": "2026-12-29T10:45:00+00:00",
+ "holdout_from": "2026-12-04T20:00:00+00:00",
  "versions_ever": 274,
  "t_bar": 3.56,
  "costs": {
@@ -21,7 +21,7 @@
    "note": "avg_paid_over_ask is measured only on orders from Dec 15 on; older orders had a limit of ask + slip_cap"
   }
  },
- "windows_with_bot_snapshots": 6214,
+ "windows_with_bot_snapshots": 6235,
  "live_candidates": [
   "wave13: live rule + move pushed price away from the day's VWAP",
   "wave7: quiet reversal, low Coinbase volume AND Asia hours"
@@ -1330,6 +1330,43 @@
    "since_pass": null,
    "meets_goal_3to1_25pct": false
   },
+  "wave17: daytime: fade when price is 2x further from VWAP than usual for that hour": {
+   "full": {
+    "n": 484,
+    "win": 0.5,
+    "rr": 1.13,
+    "avg_c": 2.85,
+    "per_dollar_risked": 0.06,
+    "t": 1.26,
+    "half1_c": 3.47,
+    "half2_c": 1.55,
+    "max_loss_streak": 10,
+    "max_dd_c": -1010.0,
+    "total_c": 1380.0,
+    "meets_goal": false,
+    "passed": false
+   },
+   "discovery": {
+    "n": 329,
+    "avg_c": 3.47,
+    "t": 1.28
+   },
+   "holdout": {
+    "n": 155,
+    "avg_c": 1.55,
+    "t": 0.37
+   },
+   "forward": {
+    "n": 23,
+    "avg_c": 4.39,
+    "t": 0.42
+   },
+   "passed": false,
+   "passed_now": false,
+   "passed_at": null,
+   "since_pass": null,
+   "meets_goal_3to1_25pct": false
+  },
   "wave3: model first edge in band 15-99c": {
    "full": {
     "n": 341,
@@ -1471,43 +1508,6 @@
     "n": 0,
     "avg_c": null,
     "t": null
-   },
-   "passed": false,
-   "passed_now": false,
-   "passed_at": null,
-   "since_pass": null,
-   "meets_goal_3to1_25pct": false
-  },
-  "wave17: daytime: fade when price is 2x further from VWAP than usual for that hour": {
-   "full": {
-    "n": 484,
-    "win": 0.5,
-    "rr": 1.13,
-    "avg_c": 2.85,
-    "per_dollar_risked": 0.06,
-    "t": 1.26,
-    "half1_c": 3.17,
-    "half2_c": 2.2,
-    "max_loss_streak": 10,
-    "max_dd_c": -1010.0,
-    "total_c": 1380.0,
-    "meets_goal": false,
-    "passed": false
-   },
-   "discovery": {
-    "n": 327,
-    "avg_c": 3.17,
-    "t": 1.17
-   },
-   "holdout": {
-    "n": 157,
-    "avg_c": 2.2,
-    "t": 0.53
-   },
-   "forward": {
-    "n": 23,
-    "avg_c": 4.39,
-    "t": 0.42
    },
    "passed": false,
    "passed_now": false,
