@@ -3293,6 +3293,59 @@
    "price_cautious": 0.6,
    "price_multiplied": 0.359,
    "price_assumed": true
+  },
+  {
+   "id": 85046,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-30T10:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-30T09:57:11.003587+00:00",
+   "minute": 12.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "XRP",
+     "ticker": "KXXRP15M-26DEC300500-00",
+     "ask": 0.69
+    },
+    {
+     "symbol": "BNB",
+     "ticker": "KXBNB15M-26DEC300500-00",
+     "ask": 0.65
+    }
+   ],
+   "price_cautious": 0.65,
+   "price_multiplied": 0.4485,
+   "price_assumed": true
+  },
+  {
+   "id": 85047,
+   "strategy": "all_coins_triples",
+   "window_end": "2026-12-30T10:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-30T09:57:11.003587+00:00",
+   "minute": 12.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "XRP",
+     "ticker": "KXXRP15M-26DEC300500-00",
+     "ask": 0.69
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC300500-00",
+     "ask": 0.86
+    },
+    {
+     "symbol": "BNB",
+     "ticker": "KXBNB15M-26DEC300500-00",
+     "ask": 0.65
+    }
+   ],
+   "price_cautious": 0.65,
+   "price_multiplied": 0.3857,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -2957882,7 +2957935,7 @@
    "won": false
   }
  ],
- "next_id": 85046,
+ "next_id": 85048,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-30T09:30:00+00:00": [
@@ -2958270,10 +2958323,12 @@
    "all_coins_triples|yes|BNB+DOGE+HYPE",
    "all_coins_pairs|yes|BNB+NEAR",
    "all_coins_triples|yes|BNB+DOGE+NEAR",
-   "all_coins_triples|yes|BNB+HYPE+NEAR"
+   "all_coins_triples|yes|BNB+HYPE+NEAR",
+   "all_coins_pairs|yes|BNB+XRP",
+   "all_coins_triples|yes|BNB+DOGE+XRP"
   ]
  },
- "all_checked": "2026-12-30T10:00:00+00:00|10",
+ "all_checked": "2026-12-30T10:00:00+00:00|12",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 27659,
@@ -2958412,7 +2958467,7 @@
  "summary": {
   "bets": 84923,
   "won": 48773,
-  "open": 122,
+  "open": 124,
   "pnl_cautious": -117183.92,
   "pnl_multiplied": 343665.8
  }
