@@ -48,6 +48,54 @@
    "price_cautious": 0.6,
    "price_multiplied": 0.402,
    "price_assumed": true
+  },
+  {
+   "id": 81929,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-30T03:15:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-30T03:04:11.609747+00:00",
+   "minute": 4.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-26DEC292215-15",
+     "ask": 0.65
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-26DEC292215-15",
+     "ask": 0.62
+    }
+   ],
+   "price_cautious": 0.62,
+   "price_multiplied": 0.403,
+   "price_assumed": true
+  },
+  {
+   "id": 81930,
+   "strategy": "all_coins_pairs",
+   "window_end": "2026-12-30T03:15:00+00:00",
+   "side": "yes",
+   "opened_at": "2026-12-30T03:05:14.969262+00:00",
+   "minute": 5.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-26DEC292215-15",
+     "ask": 0.66
+    },
+    {
+     "symbol": "NEAR",
+     "ticker": "KXNEAR15M-26DEC292215-15",
+     "ask": 0.68
+    }
+   ],
+   "price_cautious": 0.66,
+   "price_multiplied": 0.4488,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -2850258,7 +2850306,7 @@
    "won": true
   }
  ],
- "next_id": 81929,
+ "next_id": 81931,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2026-12-30T02:45:00+00:00": [
@@ -2850508,10 +2850556,12 @@
   ],
   "2026-12-30T03:15:00+00:00": [
    "lean2_eth_sol|yes",
-   "all_coins_pairs|yes|BNB+DOGE"
+   "all_coins_pairs|yes|BNB+DOGE",
+   "all_coins_pairs|yes|DOGE+SOL",
+   "all_coins_pairs|yes|NEAR+SOL"
   ]
  },
- "all_checked": "2026-12-30T03:15:00+00:00|3",
+ "all_checked": "2026-12-30T03:15:00+00:00|5",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 26686,
@@ -2850650,7 +2850700,7 @@
  "summary": {
   "bets": 81926,
   "won": 46975,
-  "open": 2,
+  "open": 4,
   "pnl_cautious": -114128.44,
   "pnl_multiplied": 330336.35
  }
