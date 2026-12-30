@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-30 08:59 UTC",
- "windows": 21321,
+ "generated": "2026-12-30 10:54 UTC",
+ "windows": 21345,
  "first": "2026-10-16T12:15:00+00:00",
- "last": "2026-12-30T08:45:00+00:00",
- "holdout_from": "2026-12-05T10:45:00+00:00",
+ "last": "2026-12-30T10:45:00+00:00",
+ "holdout_from": "2026-12-05T12:00:00+00:00",
  "versions_ever": 274,
  "t_bar": 3.56,
  "costs": {
@@ -21,7 +21,7 @@
    "note": "avg_paid_over_ask is measured only on orders from Dec 15 on; older orders had a limit of ask + slip_cap"
   }
  },
- "windows_with_bot_snapshots": 6496,
+ "windows_with_bot_snapshots": 6520,
  "live_candidates": [
   "wave13: live rule + move pushed price away from the day's VWAP",
   "wave7: quiet reversal, low Coinbase volume AND Asia hours"
@@ -962,17 +962,17 @@
   },
   "wave4: quiet reversal + Coinbase volume under day median (sv < 1.0)": {
    "full": {
-    "n": 1016,
+    "n": 1017,
     "win": 0.471,
     "rr": 1.3,
-    "avg_c": 3.4,
-    "per_dollar_risked": 0.078,
-    "t": 2.26,
+    "avg_c": 3.35,
+    "per_dollar_risked": 0.077,
+    "t": 2.23,
     "half1_c": 3.36,
-    "half2_c": 3.49,
+    "half2_c": 3.34,
     "max_loss_streak": 13,
     "max_dd_c": -1003.0,
-    "total_c": 3455.0,
+    "total_c": 3411.0,
     "meets_goal": false,
     "passed": false
    },
@@ -982,14 +982,14 @@
     "t": 1.86
    },
    "holdout": {
-    "n": 314,
-    "avg_c": 3.49,
-    "t": 1.29
+    "n": 315,
+    "avg_c": 3.34,
+    "t": 1.23
    },
    "forward": {
-    "n": 159,
-    "avg_c": -1.51,
-    "t": -0.39
+    "n": 160,
+    "avg_c": -1.78,
+    "t": -0.45
    },
    "passed": false,
    "passed_now": false,
@@ -999,17 +999,17 @@
   },
   "wave4: quiet reversal + move stalling (last minute back toward strike)": {
    "full": {
-    "n": 782,
-    "win": 0.496,
+    "n": 785,
+    "win": 0.497,
     "rr": 1.17,
-    "avg_c": 3.22,
-    "per_dollar_risked": 0.069,
-    "t": 1.88,
+    "avg_c": 3.33,
+    "per_dollar_risked": 0.072,
+    "t": 1.94,
     "half1_c": 3.91,
-    "half2_c": 1.92,
+    "half2_c": 2.24,
     "max_loss_streak": 8,
     "max_dd_c": -1004.0,
-    "total_c": 2520.0,
+    "total_c": 2614.0,
     "meets_goal": false,
     "passed": false
    },
@@ -1019,14 +1019,14 @@
     "t": 1.83
    },
    "holdout": {
-    "n": 269,
-    "avg_c": 1.92,
-    "t": 0.67
+    "n": 272,
+    "avg_c": 2.24,
+    "t": 0.78
    },
    "forward": {
-    "n": 155,
-    "avg_c": 1.89,
-    "t": 0.49
+    "n": 158,
+    "avg_c": 2.45,
+    "t": 0.64
    },
    "passed": false,
    "passed_now": false,
@@ -1145,43 +1145,6 @@
    "since_pass": null,
    "meets_goal_3to1_25pct": false
   },
-  "busy5: busy by typical 1-min move 0.10%+: late favorite, spot 1.5+ remaining moves past strike, 75-92c": {
-   "full": {
-    "n": 65,
-    "win": 0.938,
-    "rr": 0.1,
-    "avg_c": 3.09,
-    "per_dollar_risked": 0.034,
-    "t": 1.05,
-    "half1_c": 5.04,
-    "half2_c": -1.3,
-    "max_loss_streak": 1,
-    "max_dd_c": -154.0,
-    "total_c": 200.8,
-    "meets_goal": false,
-    "passed": false
-   },
-   "discovery": {
-    "n": 45,
-    "avg_c": 5.04,
-    "t": 1.7
-   },
-   "holdout": {
-    "n": 20,
-    "avg_c": -1.3,
-    "t": -0.19
-   },
-   "forward": {
-    "n": 4,
-    "avg_c": 11.07,
-    "t": 7.29
-   },
-   "passed": false,
-   "passed_now": false,
-   "passed_at": null,
-   "since_pass": null,
-   "meets_goal_3to1_25pct": false
-  },
   "wave15: live base + fade a 2+ typical 5-min move": {
    "full": {
     "n": 123,
@@ -1293,19 +1256,56 @@
    "since_pass": null,
    "meets_goal_3to1_25pct": false
   },
+  "wave6: quiet reversal, weekends only": {
+   "full": {
+    "n": 540,
+    "win": 0.476,
+    "rr": 1.28,
+    "avg_c": 3.5,
+    "per_dollar_risked": 0.079,
+    "t": 1.69,
+    "half1_c": 3.48,
+    "half2_c": 3.54,
+    "max_loss_streak": 9,
+    "max_dd_c": -1022.0,
+    "total_c": 1889.0,
+    "meets_goal": false,
+    "passed": false
+   },
+   "discovery": {
+    "n": 386,
+    "avg_c": 3.48,
+    "t": 1.42
+   },
+   "holdout": {
+    "n": 154,
+    "avg_c": 3.54,
+    "t": 0.92
+   },
+   "forward": {
+    "n": 78,
+    "avg_c": 4.99,
+    "t": 0.9
+   },
+   "passed": false,
+   "passed_now": false,
+   "passed_at": null,
+   "since_pass": null,
+   "meets_goal_3to1_25pct": false
+  },
   "wave17: daytime: fade when price is 2x further from VWAP than usual for that hour": {
    "full": {
-    "n": 486,
-    "win": 0.5,
+    "n": 487,
+    "win": 0.499,
     "rr": 1.13,
-    "avg_c": 2.89,
-    "per_dollar_risked": 0.061,
-    "t": 1.28,
+    "avg_c": 2.77,
+    "per_dollar_risked": 0.059,
+    "t": 1.23,
     "half1_c": 3.67,
-    "half2_c": 1.13,
+    "half2_c": 0.75,
     "max_loss_streak": 10,
     "max_dd_c": -1010.0,
-    "total_c": 1406.0,
+    "total_c": 1351.0,
     "meets_goal": false,
     "passed": false
    },
@@ -1315,14 +1315,14 @@
     "t": 1.38
    },
    "holdout": {
-    "n": 149,
-    "avg_c": 1.13,
-    "t": 0.26
+    "n": 150,
+    "avg_c": 0.75,
+    "t": 0.18
    },
    "forward": {
-    "n": 25,
-    "avg_c": 5.08,
-    "t": 0.51
+    "n": 26,
+    "avg_c": 2.77,
+    "t": 0.28
    },
    "passed": false,
    "passed_now": false,
@@ -1332,17 +1332,17 @@
   },
   "wave7: quiet reversal, low Coinbase volume, contract 35-65c": {
    "full": {
-    "n": 553,
-    "win": 0.53,
+    "n": 554,
+    "win": 0.529,
     "rr": 1.02,
-    "avg_c": 3.44,
-    "per_dollar_risked": 0.07,
-    "t": 1.67,
+    "avg_c": 3.36,
+    "per_dollar_risked": 0.068,
+    "t": 1.63,
     "half1_c": 3.39,
-    "half2_c": 3.56,
+    "half2_c": 3.3,
     "max_loss_streak": 7,
     "max_dd_c": -837.0,
-    "total_c": 1905.0,
+    "total_c": 1861.0,
     "meets_goal": false,
     "passed": false
    },
@@ -1352,14 +1352,14 @@
     "t": 1.35
    },
    "holdout": {
-    "n": 179,
-    "avg_c": 3.56,
-    "t": 0.98
+    "n": 180,
+    "avg_c": 3.3,
+    "t": 0.91
    },
    "forward": {
-    "n": 98,
-    "avg_c": -5.6,
-    "t": -1.11
+    "n": 99,
+    "avg_c": -5.99,
+    "t": -1.2
    },
    "passed": false,
    "passed_now": false,
@@ -1367,36 +1367,36 @@
    "since_pass": null,
    "meets_goal_3to1_25pct": false
   },
-  "wave6: quiet reversal, weekends only": {
+  "wave6: quiet reversal, skip the first window of each hour": {
    "full": {
-    "n": 540,
+    "n": 1044,
     "win": 0.476,
-    "rr": 1.28,
-    "avg_c": 3.5,
-    "per_dollar_risked": 0.079,
-    "t": 1.69,
-    "half1_c": 3.21,
-    "half2_c": 4.2,
-    "max_loss_streak": 9,
-    "max_dd_c": -1022.0,
-    "total_c": 1889.0,
+    "rr": 1.23,
+    "avg_c": 2.6,
+    "per_dollar_risked": 0.058,
+    "t": 1.75,
+    "half1_c": 2.12,
+    "half2_c": 3.74,
+    "max_loss_streak": 11,
+    "max_dd_c": -985.0,
+    "total_c": 2713.0,
     "meets_goal": false,
     "passed": false
    },
    "discovery": {
-    "n": 384,
-    "avg_c": 3.21,
-    "t": 1.31
+    "n": 735,
+    "avg_c": 2.12,
+    "t": 1.2
    },
    "holdout": {
-    "n": 156,
-    "avg_c": 4.2,
-    "t": 1.09
+    "n": 309,
+    "avg_c": 3.74,
+    "t": 1.38
    },
    "forward": {
-    "n": 78,
-    "avg_c": 4.99,
-    "t": 0.9
+    "n": 162,
+    "avg_c": 1.58,
+    "t": 0.41
    },
    "passed": false,
    "passed_now": false,
@@ -1478,36 +1478,36 @@
    "since_pass": null,
    "meets_goal_3to1_25pct": false
   },
-  "wave6: quiet reversal, skip the first window of each hour": {
+  "wave11: quiet reversal, 15-min spike against the hour's direction, low volume": {
    "full": {
-    "n": 1043,
-    "win": 0.477,
-    "rr": 1.23,
-    "avg_c": 2.64,
-    "per_dollar_risked": 0.059,
-    "t": 1.78,
-    "half1_c": 1.97,
-    "half2_c": 4.23,
-    "max_loss_streak": 11,
-    "max_dd_c": -985.0,
-    "total_c": 2757.0,
+    "n": 195,
+    "win": 0.467,
+    "rr": 1.26,
+    "avg_c": 2.27,
+    "per_dollar_risked": 0.051,
+    "t": 0.66,
+    "half1_c": 4.37,
+    "half2_c": -2.47,
+    "max_loss_streak": 9,
+    "max_dd_c": -519.0,
+    "total_c": 442.0,
     "meets_goal": false,
     "passed": false
    },
    "discovery": {
-    "n": 733,
-    "avg_c": 1.97,
-    "t": 1.11
+    "n": 135,
+    "avg_c": 4.37,
+    "t": 1.06
    },
    "holdout": {
-    "n": 310,
-    "avg_c": 4.23,
-    "t": 1.56
+    "n": 60,
+    "avg_c": -2.47,
+    "t": -0.4
    },
    "forward": {
-    "n": 161,
-    "avg_c": 1.86,
-    "t": 0.48
+    "n": 15,
+    "avg_c": -6.6,
+    "t": -0.59
    },
    "passed": false,
    "passed_now": false,
