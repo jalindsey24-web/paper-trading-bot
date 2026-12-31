@@ -6,7 +6,7 @@
    "key": "trend_lev",
    "name": "Trend + auto leverage",
    "about": "Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x the stop distance away. More leverage means more risk per trade, not just less margin.",
-   "equity": 9811.951741499071,
+   "equity": 9812.27308459644,
    "cash": 2673.3252983868933,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -175,8 +175,8 @@
      },
      "liquidation": 2254.1576945889474,
      "strategy": "trend_lev",
-     "mark": 1596.25,
-     "upnl": 75.41061176067117
+     "mark": 1596.0799560546875,
+     "upnl": 75.72904016203469
     },
     {
      "id": 13,
@@ -214,8 +214,8 @@
      },
      "liquidation": 76096.54395801728,
      "strategy": "trend_lev",
-     "mark": 49382.46875,
-     "upnl": 100.43051436180959
+     "mark": 49382.41015625,
+     "upnl": 100.43342905781446
     }
    ],
    "closed": [
@@ -45317,14 +45317,14 @@
     ],
     [
      "2026-12-31 21:46 UTC",
-     9811.95
+     9812.27
     ]
    ],
    "signals": {
     "BTC-USD": {
      "side": "short",
      "strength": 52,
-     "stop": 55843.04575892857,
+     "stop": 55842.98716517857,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
@@ -45347,7 +45347,7 @@
     "ETH-USD": {
      "side": "short",
      "strength": 57,
-     "stop": 1820.05952671596,
+     "stop": 1819.8894827706474,
      "target": null,
      "trail_atr": 3.0,
      "rr": null,
@@ -45479,8 +45479,8 @@
    "key": "quick",
    "name": "Quick trend (profit at 2x risk)",
    "about": "The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.",
-   "equity": 3992.2976612139637,
-   "cash": 3058.2861499532783,
+   "equity": 3992.2979291733805,
+   "cash": 3058.286670694288,
    "start_cash": 10000.0,
    "opened_this_run": [
     5315
@@ -45637,13 +45637,13 @@
      "symbol": "BTC-USD",
      "name": "Bitcoin",
      "side": "short",
-     "entry": 49382.46875,
-     "qty": 0.004572811786339618,
-     "notional": 225.81673513854787,
-     "margin": 225.81673513854787,
+     "entry": 49382.41015625,
+     "qty": 0.004572812093262619,
+     "notional": 225.81648235695477,
+     "margin": 225.81648235695477,
      "leverage": 1.0,
-     "stop": 55843.04575892857,
-     "target": 36461.314732142855,
+     "stop": 55842.98716517857,
+     "target": 36461.256138392855,
      "trail_atr": 3.0,
      "max_days": null,
      "size_mult": 1.0,
@@ -45664,9 +45664,9 @@
       ],
       "score": 36
      },
-     "liquidation": 98518.02515625,
+     "liquidation": 98517.90826171875,
      "strategy": "quick",
-     "mark": 49382.46875,
+     "mark": 49382.41015625,
      "upnl": 0.0
     }
    ],
@@ -253615,10 +253615,10 @@
       "score": 36
      },
      "liquidation": 98453.25,
-     "exit": 49382.46875,
+     "exit": 49382.41015625,
      "exit_reason": "5 EMA crossed the 20 EMA against the trade",
      "closed_at": "2026-12-31 21:46 UTC",
-     "pnl": -0.14848524471953836,
+     "pnl": -0.1482172853029367,
      "strategy": "quick"
     }
    ],
@@ -298412,8 +298412,8 @@
     "BTC-USD": {
      "side": "short",
      "strength": 24,
-     "stop": 55843.04575892857,
-     "target": 36461.314732142855,
+     "stop": 55842.98716517857,
+     "target": 36461.256138392855,
      "trail_atr": 3.0,
      "rr": 2.0,
      "analysis": "Bitcoin is at $49,382 (Dec 31). Daily RSI(14) 49 (neutral), weekly RSI 31. Price is below its 50-day average ($53,522) and below its 200-day ($68,018). Nearest support $41,402, resistance $50,837. Structure: mixed (lower high, higher low). Last break of structure: down through $82,571 on Oct 08. Nearest open gap above: $53,517 to $58,740 (bearish). Inverse gap acting as resistance: $48,069 to $49,086. Liquidity above: equal highs near $87,255. Liquidity below: stops likely under the swing low $42,478. Swept the swing high $51,023 on Dec 31 and closed back below. Swept the swing high $50,651 on Dec 31 and closed back below. Bottom/top zone (information only, not traded): MVRV 1.01 on 2026-12-30. Daily Supertrend: down for 64 days, line at $53,039. Lower timeframes (2026-12-31 17:00 UTC): 4h Supertrend up, 1h down, +1.5% in 24h, last 4h break of structure up. Liquidity zones: prior day high $50,128 / low $47,640; buy-side liquidity above at $49,216 and $49,701; sell-side liquidity below at $48,149 and $47,643; 4h gap below $47,223-$47,739.",
@@ -351759,7 +351759,7 @@
     "BTC-USD": {
      "side": "short",
      "strength": 35,
-     "stop": 54766.282924107145,
+     "stop": 54766.224330357145,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
@@ -351781,7 +351781,7 @@
     "ETH-USD": {
      "side": "short",
      "strength": 30,
-     "stop": 1782.7579389299665,
+     "stop": 1782.587894984654,
      "target": null,
      "trail_atr": 2.5,
      "rr": null,
@@ -351911,7 +351911,7 @@
    "key": "fast9",
    "name": "Fast trend (9/20 EMA + anchored VWAP)",
    "about": "Daily: long when price is above its 9-day and 20-day EMAs and its VWAP anchored at the last 9/20 cross, short when below all three, flat otherwise. Leverage scales with how far apart the 9 and 20 EMAs are (strength). Crypto only. 2.5 ATR stop; exits when the setup no longer holds.",
-   "equity": 9659.99379939819,
+   "equity": 9659.889784861374,
    "cash": 7640.891109346691,
    "start_cash": 10000.0,
    "opened_this_run": [],
@@ -351940,8 +351940,8 @@
      "confluence": null,
      "liquidation": 62117.23869977678,
      "strategy": "fast9",
-     "mark": 49382.46875,
-     "upnl": -64.9947521936585
+     "mark": 49382.41015625,
+     "upnl": -64.9921183248198
     },
     {
      "id": 3,
@@ -351994,8 +351994,8 @@
      "confluence": null,
      "liquidation": 356.2506124818557,
      "strategy": "fast9",
-     "mark": 1596.25,
-     "upnl": 15.936701703326843
+     "mark": 1596.0799560546875,
+     "upnl": 15.830053297671867
     }
    ],
    "closed": [
@@ -394608,7 +394608,7 @@
     ],
     [
      "2026-12-31 21:46 UTC",
-     9659.99
+     9659.89
     ]
    ],
    "signals": {
@@ -394624,7 +394624,7 @@
     "ETH-USD": {
      "side": "long",
      "strength": 55,
-     "stop": 1409.7420610700335,
+     "stop": 1409.572017124721,
      "target": null,
      "rr": null,
      "analysis": "Ether is at $1,596 (Dec 31). Daily RSI(14) 54 (neutral), weekly RSI 35. Price is above its 50-day average ($1,595) and below its 200-day ($2,033). Nearest support $1,573, resistance $1,712. Structure: higher highs and higher lows (bullish). Last break of structure: up through $1,540 on Dec 19. Nearest open gap above: $1,843 to $1,898 (bearish). Inverse gap acting as resistance: $1,600 to $1,645. Liquidity above: stops likely past the swing high $1,624. Liquidity below: stops likely under the swing low $1,539. Swept the swing high $1,540 on Dec 29 and closed back below. Swept the swing high $1,624 on Dec 31 and closed back below. Bottom/top zone (information only, not traded): MVRV 0.83 on 2026-12-30 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 85 days, line at $1,643. Lower timeframes (2026-12-31 17:00 UTC): 4h Supertrend up, 1h down, +1.6% in 24h, last 4h break of structure up. Liquidity zones: prior day high $1,602 / low $1,532; buy-side liquidity above at $1,584 and $1,615; sell-side liquidity below at $1,566 and $1,524; 4h gap below $1,578-$1,594.",
@@ -394647,18 +394647,18 @@
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "class": "Crypto",
-   "price": 49382.46875,
+   "price": 49382.41015625,
    "as_of": "2026-12-31",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 48.62029831208737,
-   "rsi_w": 31.39281909992289,
-   "rsi2": 53.728285155615204,
-   "sma50": 53521.9521875,
-   "sma200": 68018.0317578125,
+   "rsi": 48.62012804490252,
+   "rsi_w": 31.392733916579417,
+   "rsi2": 53.7265705491769,
+   "sma50": 53521.951015625,
+   "sma200": 68018.03146484375,
    "support": 41401.928385416664,
    "resistance": 50837.302734375,
-   "ret63": -0.36506076112477337,
+   "ret63": -0.3650615144988345,
    "cycle_txt": "Bitcoin is 985 days past its last halving and 451 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer.",
    "structure_txt": "Structure: mixed (lower high, higher low). Last break of structure: down through $82,571 on Oct 08. Nearest open gap above: $53,517 to $58,740 (bearish). Inverse gap acting as resistance: $48,069 to $49,086. Liquidity above: equal highs near $87,255. Liquidity below: stops likely under the swing low $42,478. Swept the swing high $51,023 on Dec 31 and closed back below. Swept the swing high $50,651 on Dec 31 and closed back below. Bottom/top zone (information only, not traded): MVRV 1.01 on 2026-12-30. Daily Supertrend: down for 64 days, line at $53,039. Lower timeframes (2026-12-31 17:00 UTC): 4h Supertrend up, 1h down, +1.5% in 24h, last 4h break of structure up. Liquidity zones: prior day high $50,128 / low $47,640; buy-side liquidity above at $49,216 and $49,701; sell-side liquidity below at $48,149 and $47,643; 4h gap below $47,223-$47,739.",
    "series": [
@@ -395380,7 +395380,7 @@
     ],
     [
      "2026-12-31",
-     49382.46875
+     49382.41015625
     ]
    ]
   },
@@ -395388,18 +395388,18 @@
    "symbol": "ETH-USD",
    "name": "Ether",
    "class": "Crypto",
-   "price": 1596.25,
+   "price": 1596.0799560546875,
    "as_of": "2026-12-31",
    "stale_days": 0,
    "tradeable": true,
-   "rsi": 53.99165106909486,
-   "rsi_w": 35.08712099428085,
-   "rsi2": 75.60542014767691,
-   "sma50": 1595.2192504882812,
-   "sma200": 2032.5126037597656,
+   "rsi": 53.97522360111181,
+   "rsi_w": 35.079552101140706,
+   "rsi2": 75.50612422937587,
+   "sma50": 1595.215849609375,
+   "sma200": 2032.511753540039,
    "support": 1572.5626525878906,
    "resistance": 1712.3831787109375,
-   "ret63": -0.29039732709496313,
+   "ret63": -0.2904729190373939,
    "cycle_txt": "Bitcoin is 985 days past its last halving and 451 days past the cycle peak. Past bear markets bottomed 363 to 406 days after their peaks, down 77% to 85%. We are past that window: the cycle leans toward a bottoming zone, though it can run longer. Altcoins follow Bitcoin's cycle with higher beta.",
    "structure_txt": "Structure: higher highs and higher lows (bullish). Last break of structure: up through $1,540 on Dec 19. Nearest open gap above: $1,843 to $1,898 (bearish). Inverse gap acting as resistance: $1,600 to $1,645. Liquidity above: stops likely past the swing high $1,624. Liquidity below: stops likely under the swing low $1,539. Swept the swing high $1,540 on Dec 29 and closed back below. Swept the swing high $1,624 on Dec 31 and closed back below. Bottom/top zone (information only, not traded): MVRV 0.83 on 2026-12-30 (under 1: the average holder is at a loss, only seen near past bear-market lows). Daily Supertrend: down for 85 days, line at $1,643. Lower timeframes (2026-12-31 17:00 UTC): 4h Supertrend up, 1h down, +1.6% in 24h, last 4h break of structure up. Liquidity zones: prior day high $1,602 / low $1,532; buy-side liquidity above at $1,584 and $1,615; sell-side liquidity below at $1,566 and $1,524; 4h gap below $1,578-$1,594.",
    "series": [
@@ -396121,7 +396121,7 @@
     ],
     [
      "2026-12-31",
-     1596.25
+     1596.0799560546875
     ]
    ]
   },
