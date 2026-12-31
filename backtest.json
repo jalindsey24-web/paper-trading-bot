@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31 00:02 UTC",
+ "generated": "2026-12-31 00:03 UTC",
  "start": "2022-07-29",
  "end": "2026-12-31",
  "years": 4.424366872005476,
@@ -17,16 +17,16 @@
    "name": "Trend + auto leverage",
    "about": "Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x the stop distance away. More leverage means more risk per trade, not just less margin.",
    "metrics": {
-    "total_return": 7.274432430510853,
-    "cagr": 0.612234258133737,
+    "total_return": 7.273061663982357,
+    "cagr": 0.6121738868883231,
     "max_drawdown": -0.3847191143386456,
-    "sharpe": 1.293109590643888,
+    "sharpe": 1.29302305614429,
     "trades": 375,
     "win_rate": 0.4026666666666667,
     "profit_factor": 1.678654817307519,
     "avg_win": 1069.7058887943506,
     "avg_loss": -429.56799275101946,
-    "end_equity": 82706.10227581805,
+    "end_equity": 82692.40094250558,
     "avg_leverage": 1.9566666666666668,
     "liquidations": 0
    },
@@ -995,7 +995,7 @@
     ],
     [
      "2026-12-31",
-     82706.1
+     82692.4
     ]
    ]
   },
@@ -1004,16 +1004,16 @@
    "name": "Quick trend (profit at 2x risk)",
    "about": "The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.",
    "metrics": {
-    "total_return": 26.129050769686028,
-    "cagr": 1.1085620126829427,
+    "total_return": 26.12858848477673,
+    "cagr": 1.108553891613417,
     "max_drawdown": -0.36723271518346445,
-    "sharpe": 1.7190686214079611,
+    "sharpe": 1.719060902952531,
     "trades": 791,
     "win_rate": 0.38811630847029077,
-    "profit_factor": 2.7710075915630483,
+    "profit_factor": 2.770921104233664,
     "avg_win": 1335.1702286778057,
-    "avg_loss": -305.6271546456544,
-    "end_equity": 271290.5076968603,
+    "avg_loss": -305.63669402819124,
+    "end_equity": 271285.8848477673,
     "avg_leverage": 2.0949178255372947,
     "liquidations": 0
    },
@@ -1027,7 +1027,7 @@
     {
      "asset": "Bitcoin",
      "trades": 194,
-     "pnl": 46265.20519832787,
+     "pnl": 46260.58813718003,
      "wins": 76
     },
     {
@@ -1982,7 +1982,7 @@
     ],
     [
      "2026-12-31",
-     271290.51
+     271285.88
     ]
    ]
   },
@@ -2978,16 +2978,16 @@
    "name": "Fast trend (9/20 EMA + anchored VWAP)",
    "about": "Daily: long when price is above its 9-day and 20-day EMAs and its VWAP anchored at the last 9/20 cross, short when below all three, flat otherwise. Leverage scales with how far apart the 9 and 20 EMAs are (strength). Crypto only. 2.5 ATR stop; exits when the setup no longer holds.",
    "metrics": {
-    "total_return": 2.2429272597149588,
-    "cagr": 0.30461557436931486,
+    "total_return": 2.242538991063871,
+    "cagr": 0.3045802685194725,
     "max_drawdown": -0.26343863286947955,
-    "sharpe": 1.1578641225178423,
+    "sharpe": 1.1577542032261467,
     "trades": 370,
     "win_rate": 0.31351351351351353,
-    "profit_factor": 1.7936210578417597,
-    "avg_win": 362.5081201928302,
+    "profit_factor": 1.793540369988737,
+    "avg_win": 362.4918123992782,
     "avg_loss": -92.30204385317212,
-    "end_equity": 32415.927933105395,
+    "end_equity": 32412.046844322216,
     "avg_leverage": 1.3857297297297297,
     "liquidations": 0
    },
@@ -2995,7 +2995,7 @@
     {
      "asset": "Ether",
      "trades": 106,
-     "pnl": 7012.966009162633,
+     "pnl": 7011.074305110611,
      "wins": 37
     },
     {
@@ -3938,7 +3938,7 @@
     ],
     [
      "2026-12-31",
-     32415.93
+     32412.05
     ]
    ]
   }
@@ -3946,16 +3946,16 @@
  "benchmark": {
   "name": "Buy and hold, equal weight",
   "metrics": {
-   "total_return": 0.865873177694362,
-   "cagr": 0.16112369689084538,
+   "total_return": 0.8660829840441395,
+   "cagr": 0.16115496609353697,
    "max_drawdown": -0.5336675846223382,
-   "sharpe": 0.5730596649367027,
+   "sharpe": 0.5731263309262078,
    "trades": 0,
    "win_rate": null,
    "profit_factor": null,
    "avg_win": null,
    "avg_loss": null,
-   "end_equity": 18658.73177694362
+   "end_equity": 18660.829840441394
   },
   "equity": [
    [
@@ -4832,7 +4832,7 @@
    ],
    [
     "2026-12-31",
-    18658.73
+    18660.83
    ]
   ]
  }
