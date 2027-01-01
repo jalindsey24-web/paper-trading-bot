@@ -2680,6 +2680,107 @@
    "price_cautious": 0.65,
    "price_multiplied": 0.5694,
    "price_assumed": true
+  },
+  {
+   "id": 108741,
+   "strategy": "lean3",
+   "window_end": "2027-01-01T19:00:00+00:00",
+   "side": "no",
+   "opened_at": "2027-01-01T18:57:29.963397+00:00",
+   "minute": 12.5,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-27JAN011400-00",
+     "ask": 0.89
+    },
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-27JAN011400-00",
+     "ask": 0.922
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-27JAN011400-00",
+     "ask": 0.69
+    }
+   ],
+   "price_cautious": 0.69,
+   "price_multiplied": 0.5662,
+   "price_assumed": true
+  },
+  {
+   "id": 108742,
+   "strategy": "lean2_btc_sol",
+   "window_end": "2027-01-01T19:00:00+00:00",
+   "side": "no",
+   "opened_at": "2027-01-01T18:57:29.963397+00:00",
+   "minute": 12.5,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-27JAN011400-00",
+     "ask": 0.89
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-27JAN011400-00",
+     "ask": 0.69
+    }
+   ],
+   "price_cautious": 0.69,
+   "price_multiplied": 0.6141,
+   "price_assumed": true
+  },
+  {
+   "id": 108743,
+   "strategy": "lean2_eth_sol",
+   "window_end": "2027-01-01T19:00:00+00:00",
+   "side": "no",
+   "opened_at": "2027-01-01T18:57:29.963397+00:00",
+   "minute": 12.5,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-27JAN011400-00",
+     "ask": 0.922
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-27JAN011400-00",
+     "ask": 0.69
+    }
+   ],
+   "price_cautious": 0.69,
+   "price_multiplied": 0.6362,
+   "price_assumed": true
+  },
+  {
+   "id": 108744,
+   "strategy": "all_coins_pairs",
+   "window_end": "2027-01-01T19:00:00+00:00",
+   "side": "no",
+   "opened_at": "2027-01-01T18:58:04.425103+00:00",
+   "minute": 13.1,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-27JAN011400-00",
+     "ask": 0.9
+    },
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-27JAN011400-00",
+     "ask": 0.9
+    }
+   ],
+   "price_cautious": 0.9,
+   "price_multiplied": 0.81,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -3780282,7 +3780383,7 @@
    "won": true
   }
  ],
- "next_id": 108741,
+ "next_id": 108745,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2027-01-01T18:30:00+00:00": [
@@ -3780564,10 +3780665,14 @@
    "all_coins_triples|no|BTC+XRP+ZEC",
    "all_coins_triples|no|BNB+ETH+XRP",
    "all_coins_triples|no|ETH+XRP+ZEC",
-   "all_coins_triples|no|BNB+XRP+ZEC"
+   "all_coins_triples|no|BNB+XRP+ZEC",
+   "lean3|no",
+   "lean2_btc_sol|no",
+   "lean2_eth_sol|no",
+   "all_coins_pairs|no|BTC+SOL"
   ]
  },
- "all_checked": "2027-01-01T19:00:00+00:00|12",
+ "all_checked": "2027-01-01T19:00:00+00:00|13",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 35684,
@@ -3780706,7 +3780811,7 @@
  "summary": {
   "bets": 108640,
   "won": 62758,
-  "open": 100,
+  "open": 104,
   "pnl_cautious": -142623.94,
   "pnl_multiplied": 450359.63
  }
