@@ -1721,6 +1721,30 @@
    "price_cautious": 0.65,
    "price_multiplied": 0.3944,
    "price_assumed": true
+  },
+  {
+   "id": 103912,
+   "strategy": "all_coins_pairs",
+   "window_end": "2027-01-01T07:00:00+00:00",
+   "side": "no",
+   "opened_at": "2027-01-01T06:54:12.123505+00:00",
+   "minute": 9.2,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BNB",
+     "ticker": "KXBNB15M-27JAN010200-00",
+     "ask": 0.6
+    },
+    {
+     "symbol": "HYPE",
+     "ticker": "KXHYPE15M-27JAN010200-00",
+     "ask": 0.85
+    }
+   ],
+   "price_cautious": 0.6,
+   "price_multiplied": 0.51,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -3613166,7 +3613190,7 @@
    "won": true
   }
  ],
- "next_id": 103912,
+ "next_id": 103913,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2027-01-01T06:30:00+00:00": [
@@ -3613489,10 +3613513,11 @@
    "all_coins_triples|yes|BNB+BTC+SOL",
    "all_coins_triples|yes|BTC+DOGE+XRP",
    "all_coins_triples|yes|BNB+BTC+XRP",
-   "all_coins_triples|yes|BNB+BTC+DOGE"
+   "all_coins_triples|yes|BNB+BTC+DOGE",
+   "all_coins_pairs|no|BNB+HYPE"
   ]
  },
- "all_checked": "2027-01-01T07:00:00+00:00|7",
+ "all_checked": "2027-01-01T07:00:00+00:00|9",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 34052,
@@ -3613631,7 +3613656,7 @@
  "summary": {
   "bets": 103847,
   "won": 59645,
-  "open": 64,
+  "open": 65,
   "pnl_cautious": -141971.93,
   "pnl_multiplied": 421720.66
  }
