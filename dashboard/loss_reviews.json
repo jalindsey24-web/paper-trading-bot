@@ -1,6 +1,30 @@
 {
  "rows": [
   {
+   "rid": "2027-01-01 10:31 UTC-0",
+   "at": "2027-01-01 10:31 UTC",
+   "version": "fifteen",
+   "change": "fifteen: dropped the rule skipping side = yes (no longer holds)"
+  },
+  {
+   "rid": "2027-01-01 10:31 UTC-1",
+   "at": "2027-01-01 10:31 UTC",
+   "version": "fifteen",
+   "change": "fifteen: dropped the rule skipping momentum = against the 15-min move (no longer holds)"
+  },
+  {
+   "rid": "2027-01-01 10:31 UTC-2",
+   "at": "2027-01-01 10:31 UTC",
+   "version": "fifteen_kronos",
+   "change": "fifteen_kronos: dropped the rule skipping coin = BTC (no longer holds)"
+  },
+  {
+   "rid": "2027-01-01 10:31 UTC-3",
+   "at": "2027-01-01 10:31 UTC",
+   "version": "fifteen_kronos",
+   "change": "fifteen_kronos: dropped the rule skipping price = under 30c (no longer holds)"
+  },
+  {
    "rid": "2027-01-01 09:47 UTC-0",
    "at": "2027-01-01 09:47 UTC",
    "version": "fifteen",
@@ -1427,77 +1451,53 @@
    "at": "2026-12-29 15:46 UTC",
    "version": "all",
    "change": "no change: no loss pattern held up in both halves"
-  },
-  {
-   "rid": "2026-12-29 15:00 UTC-0",
-   "at": "2026-12-29 15:00 UTC",
-   "version": "all",
-   "change": "no change: no loss pattern held up in both halves"
   }
  ],
  "rules": [
   {
-   "rid": "rule-fifteen-side-yes",
+   "rid": "rule-fifteen-coin-SOL",
    "version": "fifteen",
-   "rule": "skip side = yes",
-   "since": "2026-12-31",
-   "bets": 521,
-   "return_per_dollar": -0.194,
-   "t": -2.5
-  },
-  {
-   "rid": "rule-fifteen-momentum-against the 15-min move",
-   "version": "fifteen",
-   "rule": "skip momentum = against the 15-min move",
-   "since": "2027-01-01",
-   "bets": 656,
-   "return_per_dollar": -0.169,
-   "t": -2.12
+   "rule": "skip coin = SOL",
+   "since": "2026-12-30",
+   "bets": 418,
+   "return_per_dollar": -0.37,
+   "t": -5.79
   },
   {
    "rid": "rule-fifteen-price-under 30c",
    "version": "fifteen",
    "rule": "skip price = under 30c",
    "since": "2027-01-01",
-   "bets": 591,
-   "return_per_dollar": -0.385,
-   "t": -4.23
-  },
-  {
-   "rid": "rule-fifteen-edge-10-15c",
-   "version": "fifteen",
-   "rule": "skip edge = 10-15c",
-   "since": "2027-01-01",
-   "bets": 261,
-   "return_per_dollar": -0.229,
-   "t": -2.98
-  },
-  {
-   "rid": "rule-fifteen-coin-SOL",
-   "version": "fifteen",
-   "rule": "skip coin = SOL",
-   "since": "2026-12-30",
-   "bets": 427,
-   "return_per_dollar": -0.384,
-   "t": -6.11
-  },
-  {
-   "rid": "rule-fifteen-minutes left-6-9",
-   "version": "fifteen",
-   "rule": "skip minutes left = 6-9",
-   "since": "2027-01-01",
-   "bets": 280,
-   "return_per_dollar": -0.536,
-   "t": -5.46
+   "bets": 576,
+   "return_per_dollar": -0.377,
+   "t": -4.05
   },
   {
    "rid": "rule-fifteen-edge-20c+",
    "version": "fifteen",
    "rule": "skip edge = 20c+",
    "since": "2027-01-01",
-   "bets": 397,
-   "return_per_dollar": -0.217,
-   "t": -2.16
+   "bets": 392,
+   "return_per_dollar": -0.218,
+   "t": -2.15
+  },
+  {
+   "rid": "rule-fifteen-minutes left-6-9",
+   "version": "fifteen",
+   "rule": "skip minutes left = 6-9",
+   "since": "2027-01-01",
+   "bets": 273,
+   "return_per_dollar": -0.524,
+   "t": -5.21
+  },
+  {
+   "rid": "rule-fifteen-edge-10-15c",
+   "version": "fifteen",
+   "rule": "skip edge = 10-15c",
+   "since": "2027-01-01",
+   "bets": 255,
+   "return_per_dollar": -0.218,
+   "t": -2.78
   },
   {
    "rid": "rule-fifteen-time (ET)-6 AM-12 PM",
@@ -1725,33 +1725,6 @@
    "t": -4.0
   },
   {
-   "rid": "rule-fifteen_kronos-edge-20c+",
-   "version": "fifteen_kronos",
-   "rule": "skip edge = 20c+",
-   "since": "2026-12-27",
-   "bets": 160,
-   "return_per_dollar": -0.657,
-   "t": -8.2
-  },
-  {
-   "rid": "rule-fifteen_kronos-momentum-against the 15-min move",
-   "version": "fifteen_kronos",
-   "rule": "skip momentum = against the 15-min move",
-   "since": "2026-12-31",
-   "bets": 328,
-   "return_per_dollar": -0.217,
-   "t": -3.18
-  },
-  {
-   "rid": "rule-fifteen_kronos-time (ET)-12-6 AM",
-   "version": "fifteen_kronos",
-   "rule": "skip time (ET) = 12-6 AM",
-   "since": "2026-12-24",
-   "bets": 139,
-   "return_per_dollar": -0.202,
-   "t": -2.53
-  },
-  {
    "rid": "rule-fifteen_kronos-side-no",
    "version": "fifteen_kronos",
    "rule": "skip side = no",
@@ -1770,13 +1743,31 @@
    "t": -2.29
   },
   {
-   "rid": "rule-fifteen_kronos-coin-BTC",
+   "rid": "rule-fifteen_kronos-momentum-against the 15-min move",
    "version": "fifteen_kronos",
-   "rule": "skip coin = BTC",
-   "since": "2026-12-30",
-   "bets": 203,
-   "return_per_dollar": -0.268,
-   "t": -3.11
+   "rule": "skip momentum = against the 15-min move",
+   "since": "2026-12-31",
+   "bets": 327,
+   "return_per_dollar": -0.219,
+   "t": -3.19
+  },
+  {
+   "rid": "rule-fifteen_kronos-edge-20c+",
+   "version": "fifteen_kronos",
+   "rule": "skip edge = 20c+",
+   "since": "2026-12-27",
+   "bets": 159,
+   "return_per_dollar": -0.663,
+   "t": -8.25
+  },
+  {
+   "rid": "rule-fifteen_kronos-time (ET)-12-6 AM",
+   "version": "fifteen_kronos",
+   "rule": "skip time (ET) = 12-6 AM",
+   "since": "2026-12-24",
+   "bets": 138,
+   "return_per_dollar": -0.205,
+   "t": -2.55
   },
   {
    "rid": "rule-fifteen_kronos-minutes left-6-9",
@@ -1788,60 +1779,6 @@
    "t": -5.46
   },
   {
-   "rid": "rule-fifteen_kronos-price-under 30c",
-   "version": "fifteen_kronos",
-   "rule": "skip price = under 30c",
-   "since": "2026-12-31",
-   "bets": 177,
-   "return_per_dollar": -0.597,
-   "t": -5.3
-  },
-  {
-   "rid": "rule-fifteen_m7-side-no",
-   "version": "fifteen_m7",
-   "rule": "skip side = no",
-   "since": "2026-12-28",
-   "bets": 1022,
-   "return_per_dollar": -0.206,
-   "t": -3.54
-  },
-  {
-   "rid": "rule-fifteen_m7-momentum-against the 15-min move",
-   "version": "fifteen_m7",
-   "rule": "skip momentum = against the 15-min move",
-   "since": "2026-12-28",
-   "bets": 701,
-   "return_per_dollar": -0.256,
-   "t": -3.3
-  },
-  {
-   "rid": "rule-fifteen_m7-edge-15-20c",
-   "version": "fifteen_m7",
-   "rule": "skip edge = 15-20c",
-   "since": "2026-12-30",
-   "bets": 194,
-   "return_per_dollar": -0.307,
-   "t": -3.35
-  },
-  {
-   "rid": "rule-fifteen_m7-minutes left-under 6",
-   "version": "fifteen_m7",
-   "rule": "skip minutes left = under 6",
-   "since": "2026-12-28",
-   "bets": 362,
-   "return_per_dollar": -0.212,
-   "t": -2.09
-  },
-  {
-   "rid": "rule-fifteen_m7-price-under 30c",
-   "version": "fifteen_m7",
-   "rule": "skip price = under 30c",
-   "since": "2026-12-28",
-   "bets": 920,
-   "return_per_dollar": -0.278,
-   "t": -3.72
-  },
-  {
    "rid": "rule-fifteen_m7-coin-SOL",
    "version": "fifteen_m7",
    "rule": "skip coin = SOL",
@@ -1849,6 +1786,33 @@
    "bets": 642,
    "return_per_dollar": -0.255,
    "t": -4.0
+  },
+  {
+   "rid": "rule-fifteen_m7-side-no",
+   "version": "fifteen_m7",
+   "rule": "skip side = no",
+   "since": "2026-12-28",
+   "bets": 1019,
+   "return_per_dollar": -0.212,
+   "t": -3.64
+  },
+  {
+   "rid": "rule-fifteen_m7-momentum-against the 15-min move",
+   "version": "fifteen_m7",
+   "rule": "skip momentum = against the 15-min move",
+   "since": "2026-12-28",
+   "bets": 698,
+   "return_per_dollar": -0.265,
+   "t": -3.41
+  },
+  {
+   "rid": "rule-fifteen_m7-price-under 30c",
+   "version": "fifteen_m7",
+   "rule": "skip price = under 30c",
+   "since": "2026-12-28",
+   "bets": 919,
+   "return_per_dollar": -0.282,
+   "t": -3.77
   },
   {
    "rid": "rule-fifteen_m7-edge-10-15c",
@@ -1860,6 +1824,15 @@
    "t": -3.07
   },
   {
+   "rid": "rule-fifteen_m7-minutes left-under 6",
+   "version": "fifteen_m7",
+   "rule": "skip minutes left = under 6",
+   "since": "2026-12-28",
+   "bets": 360,
+   "return_per_dollar": -0.226,
+   "t": -2.22
+  },
+  {
    "rid": "rule-fifteen_m7-coin-ETH",
    "version": "fifteen_m7",
    "rule": "skip coin = ETH",
@@ -1867,6 +1840,15 @@
    "bets": 279,
    "return_per_dollar": -0.278,
    "t": -2.41
+  },
+  {
+   "rid": "rule-fifteen_m7-edge-15-20c",
+   "version": "fifteen_m7",
+   "rule": "skip edge = 15-20c",
+   "since": "2026-12-30",
+   "bets": 193,
+   "return_per_dollar": -0.315,
+   "t": -3.43
   },
   {
    "rid": "rule-fifteen_m7-time (ET)-12-6 PM",
@@ -2009,25 +1991,25 @@
    "wid": "fifteen-coin: SOL",
    "version": "fifteen",
    "group": "coin: SOL",
-   "bets": 427,
-   "return_per_dollar": -0.384,
-   "t": -6.11
+   "bets": 418,
+   "return_per_dollar": -0.37,
+   "t": -5.79
   },
   {
    "wid": "fifteen-minutes left: 6-9",
    "version": "fifteen",
    "group": "minutes left: 6-9",
-   "bets": 280,
-   "return_per_dollar": -0.536,
-   "t": -5.46
+   "bets": 273,
+   "return_per_dollar": -0.524,
+   "t": -5.21
   },
   {
    "wid": "fifteen-time (ET): 12-6 AM",
    "version": "fifteen",
    "group": "time (ET): 12-6 AM",
-   "bets": 323,
-   "return_per_dollar": -0.318,
-   "t": -4.77
+   "bets": 298,
+   "return_per_dollar": -0.297,
+   "t": -4.25
   },
   {
    "wid": "fifteen_book-minutes left: 6-9",
@@ -2142,12 +2124,12 @@
    "t": -3.21
   },
   {
-   "wid": "fifteen_fadeq-time (ET): 6 PM-12 AM",
+   "wid": "fifteen_fadeq-time (ET): 12-6 AM",
    "version": "fifteen_fadeq",
-   "group": "time (ET): 6 PM-12 AM",
-   "bets": 33,
-   "return_per_dollar": -0.31,
-   "t": -1.68
+   "group": "time (ET): 12-6 AM",
+   "bets": 43,
+   "return_per_dollar": -0.309,
+   "t": -1.81
   },
   {
    "wid": "fifteen_fadeqa-side: no",
@@ -2201,9 +2183,9 @@
    "wid": "fifteen_kronos-edge: 20c+",
    "version": "fifteen_kronos",
    "group": "edge: 20c+",
-   "bets": 160,
-   "return_per_dollar": -0.657,
-   "t": -8.2
+   "bets": 159,
+   "return_per_dollar": -0.663,
+   "t": -8.25
   },
   {
    "wid": "fifteen_kronos-minutes left: 6-9",
@@ -2233,41 +2215,41 @@
    "wid": "fifteen_m7-price: under 30c",
    "version": "fifteen_m7",
    "group": "price: under 30c",
-   "bets": 920,
-   "return_per_dollar": -0.278,
-   "t": -3.72
+   "bets": 919,
+   "return_per_dollar": -0.282,
+   "t": -3.77
   },
   {
    "wid": "fifteen_m7-side: no",
    "version": "fifteen_m7",
    "group": "side: no",
-   "bets": 1022,
-   "return_per_dollar": -0.206,
-   "t": -3.54
+   "bets": 1019,
+   "return_per_dollar": -0.212,
+   "t": -3.64
   },
   {
    "wid": "fifteen_mid-time (ET): 12-6 AM",
    "version": "fifteen_mid",
    "group": "time (ET): 12-6 AM",
-   "bets": 389,
-   "return_per_dollar": 0.038,
-   "t": 0.76
+   "bets": 393,
+   "return_per_dollar": 0.032,
+   "t": 0.65
   },
   {
    "wid": "fifteen_mid-side: no",
    "version": "fifteen_mid",
    "group": "side: no",
-   "bets": 1198,
-   "return_per_dollar": 0.027,
-   "t": 0.94
+   "bets": 1201,
+   "return_per_dollar": 0.024,
+   "t": 0.85
   },
   {
    "wid": "fifteen_mid-edge: under 10c",
    "version": "fifteen_mid",
    "group": "edge: under 10c",
-   "bets": 992,
-   "return_per_dollar": 0.032,
-   "t": 1.03
+   "bets": 994,
+   "return_per_dollar": 0.03,
+   "t": 0.96
   },
   {
    "wid": "fifteen_o5-minutes left: under 6",
