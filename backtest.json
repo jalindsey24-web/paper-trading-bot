@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 00:02 UTC",
+ "generated": "2027-01-01 00:04 UTC",
  "start": "2022-07-30",
  "end": "2027-01-01",
  "years": 4.424366872005476,
@@ -17,16 +17,16 @@
    "name": "Trend + auto leverage",
    "about": "Same trades as trend following, but each position is levered by its strength: 1x at 50 or below, rising to Kalshi's max for the market at 90, and the max above 90 (3x where Kalshi lists none). Always cut so liquidation sits at least 1.5x the stop distance away. More leverage means more risk per trade, not just less margin.",
    "metrics": {
-    "total_return": 6.841128300602518,
-    "cagr": 0.5927527806258941,
+    "total_return": 6.839679174843249,
+    "cagr": 0.5926862447590353,
     "max_drawdown": -0.3847192036978735,
-    "sharpe": 1.2661607545416163,
+    "sharpe": 1.266066263384449,
     "trades": 376,
     "win_rate": 0.40425531914893614,
     "profit_factor": 1.699636862291419,
     "avg_win": 1055.0951532659797,
     "avg_loss": -421.24140827661597,
-    "end_equity": 78382.79490405909,
+    "end_equity": 78368.30891137736,
     "avg_leverage": 1.9522340425531914,
     "liquidations": 0
    },
@@ -995,7 +995,7 @@
     ],
     [
      "2027-01-01",
-     78382.79
+     78368.31
     ]
    ]
   },
@@ -1004,16 +1004,16 @@
    "name": "Quick trend (profit at 2x risk)",
    "about": "The leveraged trend trades, but each one takes profit once price moves twice the stop distance (6 ATR) in its favour, instead of trailing. If the trend is still on, it re-enters the next run with a fresh stop and target. Added Dec 5 2026 at the owner's request for quicker trades alongside the swings; it passed the backtest on its own, including with 0.1% and 0.2% costs.",
    "metrics": {
-    "total_return": 26.046503461565568,
-    "cagr": 1.107110183328878,
+    "total_return": 26.04414162921818,
+    "cagr": 1.1070685933471598,
     "max_drawdown": -0.36723271518346434,
-    "sharpe": 1.7179234883710117,
+    "sharpe": 1.717884494302779,
     "trades": 793,
     "win_rate": 0.3871374527112232,
     "profit_factor": 2.759928760566149,
     "avg_win": 1331.8884633550067,
     "avg_loss": -304.8400970172417,
-    "end_equity": 270465.03461565566,
+    "end_equity": 270441.4162921818,
     "avg_leverage": 2.0941614123581336,
     "liquidations": 0
    },
@@ -1982,7 +1982,7 @@
     ],
     [
      "2027-01-01",
-     270465.03
+     270441.42
     ]
    ]
   },
@@ -2978,16 +2978,16 @@
    "name": "Fast trend (9/20 EMA + anchored VWAP)",
    "about": "Daily: long when price is above its 9-day and 20-day EMAs and its VWAP anchored at the last 9/20 cross, short when below all three, flat otherwise. Leverage scales with how far apart the 9 and 20 EMAs are (strength). Crypto only. 2.5 ATR stop; exits when the setup no longer holds.",
    "metrics": {
-    "total_return": 2.2554790698682123,
-    "cagr": 0.30575517078059344,
+    "total_return": 2.255345786949618,
+    "cagr": 0.30574308771619374,
     "max_drawdown": -0.2634386328694792,
-    "sharpe": 1.1607965519700039,
+    "sharpe": 1.1607610365183254,
     "trades": 370,
     "win_rate": 0.31351351351351353,
     "profit_factor": 1.7939078107372262,
     "avg_win": 362.6234736944192,
     "avg_loss": -92.31665622523532,
-    "end_equity": 32540.33194437273,
+    "end_equity": 32538.9997071442,
     "avg_leverage": 1.3864864864864865,
     "liquidations": 0
    },
@@ -3938,7 +3938,7 @@
     ],
     [
      "2027-01-01",
-     32540.33
+     32539.0
     ]
    ]
   }
@@ -3946,16 +3946,16 @@
  "benchmark": {
   "name": "Buy and hold, equal weight",
   "metrics": {
-   "total_return": 0.9052071634458887,
-   "cagr": 0.16717640834097813,
+   "total_return": 0.90560629437284,
+   "cagr": 0.16723504448710447,
    "max_drawdown": -0.5316720927660636,
-   "sharpe": 0.5867866883270096,
+   "sharpe": 0.5869126704024579,
    "trades": 0,
    "win_rate": null,
    "profit_factor": null,
    "avg_win": null,
    "avg_loss": null,
-   "end_equity": 19052.071634458887
+   "end_equity": 19056.0629437284
   },
   "equity": [
    [
@@ -4832,7 +4832,7 @@
    ],
    [
     "2027-01-01",
-    19052.07
+    19056.06
    ]
   ]
  }
