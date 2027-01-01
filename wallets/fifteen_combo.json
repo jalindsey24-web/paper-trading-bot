@@ -1702,6 +1702,78 @@
    "price_cautious": 0.62,
    "price_multiplied": 0.3819,
    "price_assumed": true
+  },
+  {
+   "id": 102698,
+   "strategy": "lean2_btc_eth",
+   "window_end": "2027-01-01T04:15:00+00:00",
+   "side": "no",
+   "opened_at": "2027-01-01T04:07:19.114486+00:00",
+   "minute": 7.3,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-26DEC312315-15",
+     "ask": 0.61
+    },
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC312315-15",
+     "ask": 0.76
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.4636,
+   "price_assumed": true
+  },
+  {
+   "id": 102699,
+   "strategy": "all_coins_pairs",
+   "window_end": "2027-01-01T04:15:00+00:00",
+   "side": "no",
+   "opened_at": "2027-01-01T04:07:19.114486+00:00",
+   "minute": 7.3,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-26DEC312315-15",
+     "ask": 0.61
+    },
+    {
+     "symbol": "ETH",
+     "ticker": "KXETH15M-26DEC312315-15",
+     "ask": 0.76
+    }
+   ],
+   "price_cautious": 0.61,
+   "price_multiplied": 0.4636,
+   "price_assumed": true
+  },
+  {
+   "id": 102700,
+   "strategy": "lean2_eth_sol",
+   "window_end": "2027-01-01T04:15:00+00:00",
+   "side": "no",
+   "opened_at": "2027-01-01T04:08:46.194807+00:00",
+   "minute": 8.8,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-26DEC312315-15",
+     "ask": 0.83
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-26DEC312315-15",
+     "ask": 0.68
+    }
+   ],
+   "price_cautious": 0.68,
+   "price_multiplied": 0.5644,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -3571080,7 +3571152,7 @@
    "won": true
   }
  ],
- "next_id": 102698,
+ "next_id": 102701,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2027-01-01T03:45:00+00:00": [
@@ -3571379,10 +3571451,13 @@
    "all_coins_triples|yes|DOGE+NEAR+ZEC",
    "all_coins_triples|yes|BNB+HYPE+ZEC",
    "all_coins_triples|yes|BNB+NEAR+ZEC",
-   "all_coins_triples|yes|HYPE+NEAR+ZEC"
+   "all_coins_triples|yes|HYPE+NEAR+ZEC",
+   "lean2_btc_eth|no",
+   "all_coins_pairs|no|BTC+ETH",
+   "lean2_eth_sol|no"
   ]
  },
- "all_checked": "2027-01-01T04:15:00+00:00|6",
+ "all_checked": "2027-01-01T04:15:00+00:00|8",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 33637,
@@ -3571521,7 +3571596,7 @@
  "summary": {
   "bets": 102634,
   "won": 58956,
-  "open": 63,
+  "open": 66,
   "pnl_cautious": -140213.24,
   "pnl_multiplied": 417160.92
  }
