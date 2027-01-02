@@ -2376,6 +2376,59 @@
    "price_cautious": 0.79,
    "price_multiplied": 0.6643,
    "price_assumed": true
+  },
+  {
+   "id": 115644,
+   "strategy": "lean3",
+   "window_end": "2027-01-02T09:30:00+00:00",
+   "side": "no",
+   "opened_at": "2027-01-02T09:28:19.530266+00:00",
+   "minute": 13.3,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-27JAN020430-30",
+     "ask": 0.77
+    },
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-27JAN020430-30",
+     "ask": 0.89
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-27JAN020430-30",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.4317,
+   "price_assumed": true
+  },
+  {
+   "id": 115645,
+   "strategy": "lean2_eth_sol",
+   "window_end": "2027-01-02T09:30:00+00:00",
+   "side": "no",
+   "opened_at": "2027-01-02T09:28:19.530266+00:00",
+   "minute": 13.3,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "ETH-USD",
+     "ticker": "KXETH15M-27JAN020430-30",
+     "ask": 0.89
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-27JAN020430-30",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.5607,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -4020658,7 +4020711,7 @@
    "won": false
   }
  ],
- "next_id": 115644,
+ "next_id": 115646,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2027-01-02T09:00:00+00:00": [
@@ -4021001,10 +4021054,12 @@
    "all_coins_triples|no|BNB+BTC+SOL",
    "all_coins_triples|no|BTC+SOL+ZEC",
    "all_coins_triples|no|BNB+BTC+ZEC",
-   "all_coins_triples|no|BNB+SOL+ZEC"
+   "all_coins_triples|no|BNB+SOL+ZEC",
+   "lean3|no",
+   "lean2_eth_sol|no"
   ]
  },
- "all_checked": "2027-01-02T09:30:00+00:00|12",
+ "all_checked": "2027-01-02T09:30:00+00:00|13",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 37924,
@@ -4021143,7 +4021198,7 @@
  "summary": {
   "bets": 115554,
   "won": 66810,
-  "open": 89,
+  "open": 91,
   "pnl_cautious": -151061.56,
   "pnl_multiplied": 478310.96
  }
