@@ -1,6 +1,11 @@
 {
  "rows": [
   {
+   "rid": "2027-01-02 00:00 UTC-0",
+   "at": "2027-01-02 00:00 UTC",
+   "change": "quick: now skips new trades where asset is Copper (lost -22% of margin per trade over 150 trades, in both halves)"
+  },
+  {
    "rid": "2027-01-01 00:04 UTC-0",
    "at": "2027-01-01 00:04 UTC",
    "change": "quick: now skips new trades where strength is under 50 (lost -1% of margin per trade over 4527 trades, in both halves)"
@@ -151,7 +156,7 @@
    "rid": "quick-strength-under 50",
    "strategy": "quick",
    "rule": "skip strength = under 50",
-   "trades": 4527,
+   "trades": 4529,
    "return_per_trade": -0.007,
    "t": -5.73
   },
@@ -159,25 +164,33 @@
    "rid": "quick-leverage-1x",
    "strategy": "quick",
    "rule": "skip leverage = 1x",
-   "trades": 4527,
+   "trades": 4529,
    "return_per_trade": -0.007,
    "t": -5.73
+  },
+  {
+   "rid": "quick-asset-Copper",
+   "strategy": "quick",
+   "rule": "skip asset = Copper",
+   "trades": 150,
+   "return_per_trade": -0.225,
+   "t": -6.57
   },
   {
    "rid": "tsmom-strength-under 50",
    "strategy": "tsmom",
    "rule": "skip strength = under 50",
-   "trades": 581,
+   "trades": 582,
    "return_per_trade": -0.048,
-   "t": -5.05
+   "t": -5.04
   },
   {
    "rid": "tsmom-leverage-1x",
    "strategy": "tsmom",
    "rule": "skip leverage = 1x",
-   "trades": 588,
+   "trades": 589,
    "return_per_trade": -0.048,
-   "t": -5.09
+   "t": -5.08
   },
   {
    "rid": "tsmom-asset-Copper",
@@ -193,17 +206,9 @@
    "wid": "trend_lev-asset: Copper",
    "strategy": "trend_lev",
    "what": "asset: Copper",
-   "trades": 78,
-   "return_per_trade": -0.008,
-   "t": -0.89
-  },
-  {
-   "wid": "trend_lev-side: short",
-   "strategy": "trend_lev",
-   "what": "side: short",
-   "trades": 158,
-   "return_per_trade": -0.004,
-   "t": -0.23
+   "trades": 80,
+   "return_per_trade": -0.006,
+   "t": -0.64
   },
   {
    "wid": "trend_lev-asset: WTI crude oil",
@@ -214,18 +219,26 @@
    "t": 0
   },
   {
+   "wid": "trend_lev-side: short",
+   "strategy": "trend_lev",
+   "what": "side: short",
+   "trades": 162,
+   "return_per_trade": 0.0,
+   "t": 0.03
+  },
+  {
    "wid": "quick-asset: Copper",
    "strategy": "quick",
    "what": "asset: Copper",
    "trades": 150,
-   "return_per_trade": -0.221,
-   "t": -6.41
+   "return_per_trade": -0.225,
+   "t": -6.57
   },
   {
    "wid": "quick-strength: under 50",
    "strategy": "quick",
    "what": "strength: under 50",
-   "trades": 4527,
+   "trades": 4529,
    "return_per_trade": -0.007,
    "t": -5.73
   },
@@ -233,7 +246,7 @@
    "wid": "quick-leverage: 1x",
    "strategy": "quick",
    "what": "leverage: 1x",
-   "trades": 4527,
+   "trades": 4529,
    "return_per_trade": -0.007,
    "t": -5.73
   },
@@ -249,17 +262,17 @@
    "wid": "tsmom-leverage: 1x",
    "strategy": "tsmom",
    "what": "leverage: 1x",
-   "trades": 588,
+   "trades": 589,
    "return_per_trade": -0.048,
-   "t": -5.09
+   "t": -5.08
   },
   {
    "wid": "tsmom-strength: under 50",
    "strategy": "tsmom",
    "what": "strength: under 50",
-   "trades": 581,
+   "trades": 582,
    "return_per_trade": -0.048,
-   "t": -5.05
+   "t": -5.04
   },
   {
    "wid": "fast9-leverage: 3x+",
@@ -281,9 +294,9 @@
    "wid": "fast9-side: short",
    "strategy": "fast9",
    "what": "side: short",
-   "trades": 187,
+   "trades": 188,
    "return_per_trade": 0.003,
-   "t": 0.34
+   "t": 0.32
   }
  ]
 }
