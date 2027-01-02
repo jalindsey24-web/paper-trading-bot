@@ -3459,6 +3459,131 @@
    "price_cautious": 0.63,
    "price_multiplied": 0.4884,
    "price_assumed": true
+  },
+  {
+   "id": 113620,
+   "strategy": "lean2_btc_sol",
+   "window_end": "2027-01-02T05:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2027-01-02T04:57:30.148968+00:00",
+   "minute": 12.5,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC-USD",
+     "ticker": "KXBTC15M-27JAN020000-00",
+     "ask": 0.89
+    },
+    {
+     "symbol": "SOL-USD",
+     "ticker": "KXSOL15M-27JAN020000-00",
+     "ask": 0.78
+    }
+   ],
+   "price_cautious": 0.78,
+   "price_multiplied": 0.6942,
+   "price_assumed": true
+  },
+  {
+   "id": 113621,
+   "strategy": "all_coins_pairs",
+   "window_end": "2027-01-02T05:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2027-01-02T04:58:00.856002+00:00",
+   "minute": 13.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-27JAN020000-00",
+     "ask": 0.908
+    },
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-27JAN020000-00",
+     "ask": 0.77
+    }
+   ],
+   "price_cautious": 0.77,
+   "price_multiplied": 0.6992,
+   "price_assumed": true
+  },
+  {
+   "id": 113622,
+   "strategy": "all_coins_pairs",
+   "window_end": "2027-01-02T05:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2027-01-02T04:58:00.856002+00:00",
+   "minute": 13.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-27JAN020000-00",
+     "ask": 0.908
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-27JAN020000-00",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.572,
+   "price_assumed": true
+  },
+  {
+   "id": 113623,
+   "strategy": "all_coins_pairs",
+   "window_end": "2027-01-02T05:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2027-01-02T04:58:00.856002+00:00",
+   "minute": 13.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-27JAN020000-00",
+     "ask": 0.77
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-27JAN020000-00",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.4851,
+   "price_assumed": true
+  },
+  {
+   "id": 113624,
+   "strategy": "all_coins_triples",
+   "window_end": "2027-01-02T05:00:00+00:00",
+   "side": "yes",
+   "opened_at": "2027-01-02T04:58:00.856002+00:00",
+   "minute": 13.0,
+   "stake": 10.0,
+   "legs": [
+    {
+     "symbol": "BTC",
+     "ticker": "KXBTC15M-27JAN020000-00",
+     "ask": 0.908
+    },
+    {
+     "symbol": "SOL",
+     "ticker": "KXSOL15M-27JAN020000-00",
+     "ask": 0.77
+    },
+    {
+     "symbol": "DOGE",
+     "ticker": "KXDOGE15M-27JAN020000-00",
+     "ask": 0.63
+    }
+   ],
+   "price_cautious": 0.63,
+   "price_multiplied": 0.4405,
+   "price_assumed": true
   }
  ],
  "closed": [
@@ -3950098,7 +3950223,7 @@
    "won": true
   }
  ],
- "next_id": 113620,
+ "next_id": 113625,
  "rule": "paper only: BTC+ETH+SOL same-side combo when every leg's ask is 60-95c, any time in the window; prices assumed (cautious = cheapest leg, multiplied = product)",
  "seen": {
   "2027-01-02T04:30:00+00:00": [
@@ -3950451,10 +3950576,15 @@
    "all_coins_triples|no|BNB+BTC+SOL",
    "all_coins_triples|no|BTC+HYPE+SOL",
    "all_coins_triples|no|BTC+NEAR+SOL",
-   "all_coins_triples|no|BTC+SOL+ZEC"
+   "all_coins_triples|no|BTC+SOL+ZEC",
+   "lean2_btc_sol|yes",
+   "all_coins_pairs|yes|BTC+SOL",
+   "all_coins_pairs|yes|BTC+DOGE",
+   "all_coins_pairs|yes|DOGE+SOL",
+   "all_coins_triples|yes|BTC+DOGE+SOL"
   ]
  },
- "all_checked": "2027-01-02T05:00:00+00:00|9",
+ "all_checked": "2027-01-02T05:00:00+00:00|13",
  "by_strategy": {
   "all_coins_pairs": {
    "bets": 37249,
@@ -3950593,7 +3950723,7 @@
  "summary": {
   "bets": 113493,
   "won": 65613,
-  "open": 126,
+  "open": 131,
   "pnl_cautious": -148614.17,
   "pnl_multiplied": 469422.9
  }
